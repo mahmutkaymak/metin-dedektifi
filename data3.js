@@ -1,0 +1,39 @@
+/* Senaryo Sınavı (ortak yazılı sınav biçimi): durum + metin + 5 soru (4 anlam oluşturma, 1 kural uygulama) */
+window.SENARYOLAR=[
+{id:"s1",sinif:9,tema:1,tur:"Şiir",baslik:"Okul Dergisi Şiir Köşesi",
+ durum:"Okul dergisinin şiir köşesine bir arkadaşın şiir gönderdi. Yayımlanmadan önce şiiri sen inceleyeceksin.",
+ metin:["Bazı sözler vardır, kuş gibi konar omzuna,","bazıları taş olur, düşer yüreğinin tam ortasına.","Ben seçtim kuşu: kırmadan, incitmeden,","bir selam bıraktım kapında, bir gülümseme.","Sözün inceliği, belki de bu:","yük olmadan hafifletmek insanı."],
+ q:[
+ {t:"Anlam",q:"Şiirdeki “taş olan söz” neyi anlatır?",o:["Karşıdakini kıran, ona ağır gelen sözleri","Yoldaki gerçek taşları","Taş atma oyununu","Bina yapımında kullanılan malzemeyi"],why:"Taş burada mecaz anlamdadır; kırıcı ve ağır sözü anlatır."},
+ {t:"Anlam",q:"Şiirde konuşan kişi nasıl bir tutum benimsemiştir?",o:["Kırıcı olmayan, nazik sözü seçmiştir","Aklına geleni söylemeyi seçmiştir","Hiç konuşmamayı seçmiştir","Sert konuşmayı seçmiştir"],why:"“Ben seçtim kuşu” dizesi nazik sözü seçtiğini gösterir."},
+ {t:"Anlam",q:"“Yük olmadan hafifletmek insanı” dizesi şiirin hangi düşüncesini özetler?",o:["İnce söz insanı rahatlatır, ona yük olmaz","Sözlerin hiç etkisi yoktur","İnsanlar yük taşımalıdır","Şiir ağır bir konudur"],why:"Şiirin sonuç dizesi, sözün inceliğini hafifletici olmakla tanımlar."},
+ {t:"Anlam",q:"“Kuş gibi konar omzuna” ifadesinde hangi söz sanatı vardır?",o:["Benzetme","Abartma","Karşıtlık","Konuşturma"],why:"“Gibi” edatıyla söz, kuşa benzetilmiştir."},
+ {t:"Kural",q:"Şiiri betimleyen paragrafta hangi cümlenin yazımı ve noktalaması DOĞRUDUR?",o:["Şiirdeki ben, herkes gibi değil, kimseyi kırmamaya çalışan biridir.","Şiirdeki ben herkez gibi değil kimseyi kırmamaya çalışan biridir.","Şiirdeki ben, herşey gibi değil, kimseyi kırmamaya çalışan biridir.","Şiirdeki Ben, herkes gibi değil, kimseyi kırmamaya çalışan biridir."],why:"“Herkes” s ile yazılır; cümle içindeki özel olmayan sözcük küçük harfle başlar."}]},
+{id:"s2",sinif:9,tema:1,tur:"Deneme",baslik:"Okul Radyosu Konuşması",
+ durum:"Okul radyosunda “nezaket” üzerine bir konuşma yapılacak. Konuşma metni için bir öğrencinin yazdığı denemeyi inceliyorsun.",
+ metin:["Nezaket, büyük cümleler kurmak değil, küçük cümleleri doğru yerde kullanmaktır.","Bir “lütfen” ya da “rica ederim”, bazen en uzun nutuktan daha çok iş görür.","Oysa hızlı yaşadığımız bu çağda, bu küçük sözleri çoğu zaman ihmal ediyoruz.","Bence bunun nedeni, nezaketi zayıflık sanmamızdır.","Hâlbuki karşımızdakine değer vermek, kendi değerimizi de artırır."],
+ q:[
+ {t:"Anlam",q:"Yazarın ana düşüncesi aşağıdakilerden hangisidir?",o:["Nezaket, küçük ve yerinde sözlerle gösterilir ve insanı değerli kılar","Büyük cümleler kurmak daha önemlidir","Hızlı yaşamak her zaman iyidir","Nezaket bir zayıflıktır"],why:"İlk ve son cümleler nezaketin küçük sözlerle ve değer vermekle ilgili olduğunu söyler."},
+ {t:"Anlam",q:"“Bence” sözcüğü metnin hangi özelliğini gösterir?",o:["Yazarın kişisel görüşünü içtenlikle dile getirdiğini","Metnin bir masal olduğunu","Metnin haber metni olduğunu","Metnin ilan olduğunu"],why:"Deneme, yazarın kendi görüşünü kişisel bir üslupla anlattığı türdür."},
+ {t:"Anlam",q:"Yazara göre insanlar küçük nezaket sözlerini neden ihmal eder?",o:["Nezaketi zayıflık sandıkları için","Bu sözleri hiç öğrenmedikleri için","Büyük cümleleri sevdikleri için","Hiç konuşmadıkları için"],why:"4. cümle nedeni açıkça belirtir."},
+ {t:"Anlam",q:"“Küçük sözler en uzun nutuktan daha çok iş görür” düşüncesi hangi düşünceyi geliştirme yoluyla kurulmuştur?",o:["Karşılaştırma","Tanık gösterme","Tanımlama","Sayısal verilerden yararlanma"],why:"Küçük sözler ile uzun nutuk karşılaştırılmıştır."},
+ {t:"Kural",q:"Hangi cümlenin yazımı ve noktalaması DOĞRUDUR?",o:["Bence, nezaketi zayıflık sanmak yanlış bir düşüncedir.","Bence nezaketi zayıflık sanmak, yanlış, bir düşüncedir.","bence nezaketi zayıflık sanmak yanlış bir düşüncedir","Bence nezaketi zayıflık sanmak yanlış bir düşünce dir."],why:"Cümle büyük harfle başlar; “düşüncedir” bitişik yazılır; gereksiz virgül konmaz."}]},
+{id:"s3",sinif:9,tema:2,tur:"Hikâye",baslik:"Hikâye Atölyesi",
+ durum:"Edebiyat kulübünün hikâye atölyesinde bir arkadaşının yazdığı kısa hikâyeyi birlikte inceliyorsunuz.",
+ metin:["Murat, her sabah okula giderken köşedeki bakkalın önünden geçerdi.","Bakkal Cemal Amca, ona her seferinde bir elma uzatırdı.","Murat bir gün elmayı almadı; çünkü cebinde bozuk para yoktu ve utanıyordu.","Cemal Amca gülümseyip “Elma parayla değil, selamla alınır evlat,” dedi.","Murat o gün elmayı alırken önce yüksek sesle selam verdi.","Yıllar sonra bile o selamın elmadan tatlı olduğunu hatırlar."],
+ q:[
+ {t:"Anlam",q:"Hikâyede Murat'ı elmayı almaktan alıkoyan duygu hangisidir?",o:["Utanma","Kızgınlık","Korku","Sevinç"],why:"“Cebinde bozuk para yoktu ve utanıyordu” cümlesi bunu söyler."},
+ {t:"Anlam",q:"Cemal Amca'nın sözü hikâyede hangi temayı öne çıkarır?",o:["Maddi karşılıktan çok insani ilişkinin değerini","Alışverişin kurallarını","Elmanın yararlarını","Bakkallığın zorluklarını"],why:"“Elma parayla değil, selamla alınır” sözü insani ilişkiyi öne çıkarır."},
+ {t:"Anlam",q:"Murat'ın elmayı almaması olay örgüsünün hangi bölümüdür?",o:["Düğüm","Giriş","Çözüm","Sonuç"],why:"Olayın sorunlu hâle geldiği bölüm düğümdür."},
+ {t:"Anlam",q:"Son cümledeki “elmadan tatlı” ifadesi hangi anlamdadır?",o:["Mecaz: selamın verdiği duygusal hoşluk","Gerçek: şekerli olma","Terim anlam","Yan anlamı yoktur"],why:"Selamın tadı gerçek değil, duygusal bir hoşluktur."},
+ {t:"Kural",q:"Hangi cümlenin yazımı DOĞRUDUR?",o:["Murat, hiçbir şey söylemeden elmayı aldı.","Murat, hiç bir şey söylemeden elmayı aldı.","Murat, hiçbirşey söylemeden elmayı aldı.","Murat, hiç-bir şey söylemeden elmayı aldı."],why:"“Hiçbir” bitişik, “şey” ayrı yazılır."}]},
+{id:"s4",sinif:9,tema:2,tur:"Anı",baslik:"Aile Albümü",
+ durum:"Aile albümünüzdeki bir fotoğrafın arkasına yazılmış bir anıyı inceliyorsun.",
+ metin:["Albümdeki en eski fotoğrafta dedemle ben, köyün meydanındaki çınarın altındayız.","O gün dedem bana “Bak, çınar yüz yıllık,” demişti.","Ben yüz yılın ne kadar uzun olduğunu düşünürken o gülümsedi.","“Zaman ağaca değil, insana ağır gelir,” dedi.","Aradan yıllar geçti; çınar hâlâ orada, dedem ise yalnızca fotoğrafta.","Her baktığımda ağacın gölgesinde onun sesini duyuyorum."],
+ q:[
+ {t:"Anlam",q:"Anlatıcı neden her baktığında dedesinin sesini duyduğunu söylüyor?",o:["Anı, fotoğraf ve çınar aracılığıyla canlı kalıyor","Dedesi hâlâ yanında yaşıyor","Çınar insan gibi konuşuyor","Fotoğrafın sesi var"],why:"Fotoğraf ve ağaç, anıyı canlı tutan nesnelerdir."},
+ {t:"Anlam",q:"“Zaman ağaca değil, insana ağır gelir” sözü neyi anlatır?",o:["İnsanın zamanın geçişini ağaçtan daha çok hissettiğini","Ağacın hasta olduğunu","İnsanların ağaç kestiğini","Yüz yılın kısa olduğunu"],why:"Ağaç yüzyıl yaşar; insan ömrü kısa olduğu için zamanı daha çok hisseder."},
+ {t:"Anlam",q:"Bu metin neden anı türüne girer?",o:["Gerçek bir yaşantının birinci kişi ağzından anlatıldığı için","Hayal ürünü bir olay anlatıldığı için","Bilgi verme amacı taşıdığı için","Yalnızca konuşmalardan oluştuğu için"],why:"Anı, yaşanmış olayların kişinin kendi ağzından anlatılmasıdır."},
+ {t:"Anlam",q:"Çınar ağacı metinde neyi simgeler?",o:["Zamanın geçişine karşın süren bağı","Mevsimlerin değişmesini","Köyün adını","Dedenin mesleğini"],why:"Dede yok olsa da çınar yaşıyor ve anıyı taşıyor."},
+ {t:"Kural",q:"Hangi cümlenin yazımı ve noktalaması DOĞRUDUR?",o:["Dedemin sözünü hiç unutmadım; çünkü her baktığımda hatırlıyorum.","Dedemin sözünü hiç unutmadım çünkü, her baktığımda hatırlıyorum.","Dedemin sözünü hiç unutmadım. çünkü her baktığımda hatırlıyorum.","dedemin sözünü hiç unutmadım; çünkü her baktığımda hatırlıyorum."],why:"Cümle büyük harfle başlar; “çünkü”den önce noktalı virgül ya da virgül kullanılır, sonra kullanılmaz."}]}
+];

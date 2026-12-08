@@ -1,0 +1,131 @@
+"use strict";
+/* ===== ÖĞRETMEN GERİ DÖNÜTÜ: süre, başarı, tamamlanma, sıralama, öğretmen paneli ===== */
+S.prof=S.prof||null;S.tel=S.tel||{};S.tel.sure=S.tel.sure||{};S.tel.oyun=S.tel.oyun||{};
+if(!S.tel.id){S.tel.id=(Date.now().toString(36)+Math.random().toString(36).slice(2,8));}
+const CFG=()=>window.MD_CFG||{};
+const gunAnahtar=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let _lastKey=null,_dirty=false,_sonGonder=0,_sonEtkin=Date.now();
+(function(){const st=document.createElement("style");st.textContent=`
+.pf{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.pf input,.pf select{width:100%;padding:11px;font-size:16px;border-radius:10px;border:2px solid #d8d2c4;margin:4px 0 10px;box-sizing:border-box;background:#fff}
+.pf label{font-size:13px;color:#555;font-weight:600}
+.sir{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;margin:4px 0;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.sir.ben{background:#fff3c4;border:2px solid var(--gold)}.sir .n{width:30px;text-align:center;font-weight:700;font-size:16px}.sir .ad{flex:1;min-width:0}.sir .ad small{display:block;color:#777}.sir .p{font-weight:700}
+.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{padding:6px 5px;border-bottom:1px solid #e6e1d6;text-align:center;white-space:nowrap}.tb td:first-child,.tb th:first-child{text-align:left;position:sticky;left:0;background:#fbf7ee}
+.tbw{overflow-x:auto;background:#fff;border-radius:12px}.ozet{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.ozet div{background:#fff;border-radius:12px;padding:10px;text-align:center}.ozet b{display:block;font-size:22px;color:var(--navy)}
+.pill{display:inline-block;padding:3px 9px;border-radius:10px;margin:2px;font-size:13px;background:#f4efe3}.pill.k{background:#fdeeee}
+`;document.head.appendChild(st)})();
+
+/* --- etkinlik takibi (yalnızca ekran açık ve kullanıcı etkinken süre) --- */
+["pointerdown","keydown","touchstart","scroll"].forEach(e=>addEventListener(e,()=>{_sonEtkin=Date.now()},{passive:true}));
+setInterval(()=>{if(document.hidden||Date.now()-_sonEtkin>45000)return;const g=gunAnahtar();S.tel.sure[g]=(S.tel.sure[g]||0)+5;_dirty=true;
+ const k=Object.keys(S.tel.sure).sort();if(k.length>40)k.slice(0,k.length-40).forEach(x=>delete S.tel.sure[x]);
+ if(S.tel.sure[g]%30===0)save();TEL.gonder(false)},5000);
+addEventListener("visibilitychange",()=>{if(document.hidden){save();TEL.gonder(true)}});
+
+/* award/bitis sarmalayıcıları: etkinlik başarı oranı */
+const _award0=award;award=function(k,p){_lastKey=k;return _award0(k,p)};
+const _bitis0=bitis;bitis=function(c){
+ try{if(c&&typeof c.pt==="number"&&c.max){const k=_lastKey||"";let ad="Diğer";
+  if(k.startsWith("m|")){const o=OYUNLAR.find(x=>x.k===k.split("|")[2]);ad=o?o.ad:"Metin etkinliği"}else if(k.startsWith("c|"))ad="Kart sınaması";else if(k.startsWith("s|"))ad="Senaryo";
+  TEL.kayit(ad,c.pt,c.max)}}catch(e){}
+ _lastKey=null;return _bitis0(c)};
+
+const TEL={
+ kayit(ad,pt,max){const o=S.tel.oyun[ad]=S.tel.oyun[ad]||{n:0,pt:0,max:0};o.n++;o.pt+=pt;o.max+=max;_dirty=true;save();this.gonder(false)},
+ olay(t,d){if(t==="yarisma"){const ad="Yarışma: "+({gun:"Günün yarışması",tema:"Tema finali",hiz:"Hız turu",duello:"Düello"}[d.mod]||d.mod);this.kayit(ad,d.dg||0,d.n||0)}},
+ tamam(g){
+  const ms=METINLER.filter(m=>m.sinif===g);let d=0,t=0;ms.forEach(m=>{const o=oyl(m);t+=o.length;d+=o.filter(x=>isDone(dkey(m,x.k))).length});
+  const ks=KARTLAR.filter(k=>!k.sinif||k.sinif.includes(g)),kd=ks.filter(k=>isDone("c|"+k.id)).length;
+  const ss=SENARYOLAR.filter(s=>s.sinif===g),sd=ss.filter(s=>isDone("s|"+s.id)).length;
+  const T=t+ks.length+ss.length,D=d+kd+sd;
+  return{metin:[d,t],kart:[kd,ks.length],senaryo:[sd,ss.length],genel:T?Math.round(D/T*100):0};
+ },
+ basari(){let p=0,m=0;const o={};Object.entries(S.tel.oyun).forEach(([k,v])=>{o[k]={n:v.n,pct:v.max?Math.round(v.pt/v.max*100):0};if(!k.startsWith("Yarışma"))({p,m}={p:p+v.pt,m:m+v.max})});return{genel:m?Math.round(p/m*100):0,oyun:o}},
+ sure7(){const a=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);a.push(Math.round((S.tel.sure[gunAnahtar(d)]||0)/60))}return a},
+ payload(){
+  if(S.sinif)S.tel.sinif=S.sinif;const g=S.tel.sinif||9,tm=this.tamam(g),b=this.basari(),s7=this.sure7(),L=(typeof lig==="function")?lig():{l:{ad:"",ikon:""},v:0},P=S.prof||{};
+  return{id:S.tel.id,takma:P.takma||"",adSoyad:P.adSoyad||"",okul:P.okul||"",sube:P.sube||"",sinif:g,puan:S.pts,xp:L.v,lig:L.l.ad,
+   sureToplamDk:Math.round(Object.values(S.tel.sure).reduce((a,c)=>a+c,0)/60),sureBugunDk:s7[0],sure7Dk:s7.reduce((a,c)=>a+c,0),sure7:s7,
+   metinPct:tm.metin[1]?Math.round(tm.metin[0]/tm.metin[1]*100):0,kartPct:tm.kart[1]?Math.round(tm.kart[0]/tm.kart[1]*100):0,senaryoPct:tm.senaryo[1]?Math.round(tm.senaryo[0]/tm.senaryo[1]*100):0,genelPct:tm.genel,
+   basariPct:b.genel,oyun:b.oyun}},
+ gonder(zorla){
+  const c=CFG();if(!c.endpoint||!S.prof||!S.prof.takma)return;if(!_dirty&&!zorla)return;
+  const now=Date.now();if(!zorla&&now-_sonGonder<60000)return;_sonGonder=now;_dirty=false;
+  try{fetch(c.endpoint,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(this.payload())}).catch(()=>{_dirty=true})}catch(e){_dirty=true}
+ },
+ async oku(q){const c=CFG();if(!c.endpoint)throw new Error("Bağlantı yok");const u=c.endpoint+(c.endpoint.includes("?")?"&":"?")+q;const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+  try{const r=await fetch(u,{signal:ctl.signal});return await r.json()}finally{clearTimeout(t)}}
+};
+window.TEL=TEL;
+
+/* --- profil formu --- */
+function profilForm(geri){
+ const c=CFG(),P=S.prof||{},ok=(c.okullar||[]);
+ app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>🏅 Profilim</h2><div class="card">Sıralamada <b>yalnızca takma adın</b> görünür. Süre, başarı ve ilerleme bilgilerin öğretmenine gönderilir. İstersen gerçek adını da yazabilirsin; onu yalnızca öğretmen görür.</div>
+ <div class="pf"><label>Takma ad (zorunlu)</label><input id="tk" maxlength="20" value="${eh(P.takma||"")}" placeholder="örn. GeceKusu">
+ <label>Ad soyad (isteğe bağlı, yalnız öğretmen görür)</label><input id="as" maxlength="40" value="${eh(P.adSoyad||"")}">
+ <label>Okul</label><select id="ok">${ok.map(x=>`<option ${P.okul===x?"selected":""}>${eh(x)}</option>`).join("")}<option value="">Diğer / belirtmek istemiyorum</option></select>
+ <label>Sınıf ve şube (örn. 9/A)</label><input id="sb" maxlength="8" value="${eh(P.sube||"")}"></div>
+ <div class="row"><button class="btn gold" id="kyd">Kaydet</button>${P.takma?`<button class="btn ghost" id="sil">Profili sil</button>`:""}</div><div id="fb"></div>`;
+ $("#geri").onclick=geri||salon;
+ $("#kyd").onclick=()=>{const tk=$("#tk").value.trim();if(tk.length<2){$("#fb").innerHTML=`<div class="fb bad">Takma ad en az 2 karakter olmalı.</div>`;return}
+  S.prof={takma:tk,adSoyad:$("#as").value.trim(),okul:$("#ok").value,sube:$("#sb").value.trim().toUpperCase()};save();_dirty=true;TEL.gonder(true);(geri||salon)()};
+ if($("#sil"))$("#sil").onclick=()=>{S.prof=null;save();(geri||salon)()};
+ toTop();
+}
+
+/* --- sıralama --- */
+async function siralama(sek="genel",met="puan"){
+ const c=CFG();
+ app.innerHTML=`<button class="btn ghost" id="geri">← Yarışma Salonu</button><h2>📊 Sıralama</h2><div class="card">Yükleniyor…</div>`;$("#geri").onclick=salon;
+ let veri;try{veri=await TEL.oku("islem=siralama&sinif="+(S.sinif||""))}catch(e){app.querySelector(".card").innerHTML="Sıralama şu an alınamadı. Bağlantını kontrol edip tekrar dene."+(c.endpoint?"":"<br><small>Öğretmen henüz sıralama bağlantısını açmadı.</small>");return}
+ if(!veri||!veri.ok){app.querySelector(".card").textContent="Sıralama şu an alınamadı.";return}
+ const P=S.prof||{};let L=(veri.liste||[]).filter(x=>x.sinif===S.sinif);
+ if(sek==="okul")L=L.filter(x=>x.okul&&x.okul===P.okul);if(sek==="sinif")L=L.filter(x=>x.okul===P.okul&&x.sube&&x.sube===P.sube);
+ L.sort((a,b)=>(b[met]||0)-(a[met]||0));
+ const ben=L.findIndex(x=>x.id===S.tel.id);
+ const tab=(k,ad)=>`<button class="btn ${sek===k?"gold":"ghost"}" data-s="${k}">${ad}</button>`,tab2=(k,ad)=>`<button class="btn ${met===k?"gold":"ghost"}" data-m="${k}">${ad}</button>`;
+ app.innerHTML=`<button class="btn ghost" id="geri">← Yarışma Salonu</button><h2>📊 Sıralama · ${S.sinif}. Sınıf</h2><div class="row">${tab("genel","Genel")}${tab("okul","Okulum")}${tab("sinif","Sınıfım")}</div><div class="row">${tab2("puan","Toplam puan")}${tab2("xp","Yarışma puanı")}</div>
+ ${ben>=0?`<div class="card">Sıran: <b>${ben+1}.</b> / ${L.length}</div>`:(S.prof&&S.prof.takma?`<div class="card muted">Henüz listede değilsin; birkaç etkinlik yapınca görünürsün.</div>`:`<div class="card">Listede görünmek için önce <b>profil</b> oluştur.</div>`)}
+ ${L.slice(0,30).map((x,i)=>`<div class="sir ${x.id===S.tel.id?"ben":""}"><span class="n">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span class="ad">${eh(x.takma||"?")}<small>${eh(x.okul||"")} ${eh(x.sube||"")}</small></span><span class="p">${x[met]||0}</span></div>`).join("")||`<div class="card muted">Liste boş.</div>`}`;
+ $("#geri").onclick=salon;app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>siralama(b.dataset.s,met));app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>siralama(sek,b.dataset.m));toTop();
+}
+
+/* --- öğretmen paneli --- */
+function ogretmenGiris(){
+ app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>👩‍🏫 Öğretmen paneli</h2><div class="pf"><label>Öğretmen kodu</label><input id="kod" type="password" autocomplete="off"><button class="btn gold" id="gir">Giriş</button></div><div id="fb"></div>`;
+ $("#geri").onclick=sinifSec;$("#gir").onclick=async()=>{const k=$("#kod").value;$("#fb").innerHTML="Yükleniyor…";try{const v=await TEL.oku("islem=panel&kod="+encodeURIComponent(k));if(!v||!v.ok){$("#fb").innerHTML=`<div class="fb bad">${eh((v&&v.hata)||"Kod yanlış.")}</div>`;return}ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+}
+function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
+ const fark=x=>{const s=new Date(x.sonGorulme);return isNaN(s)?999:Math.floor((Date.now()-s)/864e5)};
+ const sb=[...new Set(rows.map(x=>x.sube).filter(Boolean))].sort();
+ let R=rows.filter(x=>!sube||x.sube===sube);R.sort((a,b)=>(b[sirala]||0)-(a[sirala]||0));
+ const ort=k=>R.length?Math.round(R.reduce((a,x)=>a+(+x[k]||0),0)/R.length):0,bugun=R.filter(x=>fark(x)===0).length;
+ const agg={};R.forEach(x=>{let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}Object.entries(o).forEach(([k,v])=>{const a=agg[k]=agg[k]||{n:0,s:0};a.n+=v.n;a.s+=v.pct*v.n})});
+ const zor=Object.entries(agg).filter(([k,a])=>a.n>=3).map(([k,a])=>[k,Math.round(a.s/a.n),a.n]).sort((a,b)=>a[1]-b[1]).slice(0,6);
+ const gelmeyen=R.filter(x=>fark(x)>=3);
+ const th=(k,ad)=>`<th data-o="${k}" style="cursor:pointer">${ad}${sirala===k?" ▼":""}</th>`;
+ app.innerHTML=`<button class="btn ghost" id="geri">← Çıkış</button><h2>👩‍🏫 Öğretmen paneli</h2>
+ <div class="row"><select id="sf" class="sel"><option value="">Tüm şubeler</option>${sb.map(x=>`<option ${x===sube?"selected":""}>${eh(x)}</option>`).join("")}</select><button class="btn ghost" id="yn">↻ Yenile</button></div>
+ <div class="ozet"><div><b>${R.length}</b>öğrenci</div><div><b>${bugun}</b>bugün aktif</div><div><b>${ort("sure7Dk")} dk</b>ort. 7 günlük süre</div><div><b>%${ort("genelPct")}</b>ort. tamamlama</div><div><b>%${ort("basariPct")}</b>ort. başarı</div><div><b>${ort("xp")}</b>ort. yarışma puanı</div></div>
+ ${zor.length?`<div class="card"><b>⚠️ En çok zorlanılan etkinlikler</b><div>${zor.map(z=>`<span class="pill k">${eh(z[0])} · %${z[1]} (${z[2]})</span>`).join("")}</div></div>`:""}
+ ${gelmeyen.length?`<div class="card"><b>😴 3+ gündür girmeyenler</b><div>${gelmeyen.map(x=>`<span class="pill">${eh(x.adSoyad||x.takma)}</span>`).join("")}</div></div>`:""}
+ <div class="tbw"><table class="tb"><tr><th>Öğrenci</th>${th("sube","Şube")}${th("sureBugunDk","Bugün dk")}${th("sure7Dk","7 gün dk")}${th("genelPct","Tamam %")}${th("basariPct","Başarı %")}${th("xp","Yarışma")}${th("puan","Puan")}<th>Son</th></tr>
+ ${R.map(x=>`<tr><td>${eh(x.adSoyad||x.takma||"?")}${x.adSoyad&&x.takma?`<br><small>${eh(x.takma)}</small>`:""}</td><td>${eh(x.sube||"")}</td><td>${x.sureBugunDk||0}</td><td>${x.sure7Dk||0}</td><td>${x.genelPct||0}</td><td>${x.basariPct||0}</td><td>${x.xp||0}</td><td>${x.puan||0}</td><td>${fark(x)>=999?"-":fark(x)===0?"bugün":fark(x)+" g"}</td></tr>`).join("")}</table></div><p class="muted">Ayrıntılar Google E-Tablo'da da var. Başlığa dokunarak sırala.</p>`;
+ $("#geri").onclick=sinifSec;$("#sf").onchange=e=>ogretmenPanel(rows,kod,e.target.value,sirala);
+ $("#yn").onclick=async()=>{try{const v=await TEL.oku("islem=panel&kod="+encodeURIComponent(kod));if(v&&v.ok)ogretmenPanel(v.rows||[],kod,sube,sirala)}catch(e){}};
+ app.querySelectorAll("th[data-o]").forEach(h=>h.onclick=()=>ogretmenPanel(rows,kod,sube,h.dataset.o));toTop();
+}
+
+/* --- ekranlara bağlama --- */
+const _salon0=salon;salon=function(){_salon0();
+ const P=S.prof,l=document.querySelector(".lig");
+ if(l)l.insertAdjacentHTML("afterend",`<div class="mod" id="mp"><span class="ik">🏅</span><div><b>${P&&P.takma?"Profilim: "+eh(P.takma):"Sıralamaya katıl"}</b><div class="muted">${P&&P.takma?`${eh(P.okul||"")} ${eh(P.sube||"")} · değiştirmek için dokun`:"Takma ad seç; öğretmenin gelişimini görsün"}</div></div></div>`);
+ app.insertAdjacentHTML("beforeend",`<div class="mod" id="m5"><span class="ik">📊</span><div><b>Sıralama</b><div class="muted">Genel, okul ve sınıf sıralaması</div></div></div>`);
+ $("#mp").onclick=()=>profilForm(salon);$("#m5").onclick=()=>siralama();
+};
+const _sinifSec0=sinifSec;sinifSec=function(){_sinifSec0();app.insertAdjacentHTML("beforeend",`<div class="row" style="justify-content:center;margin-top:6px"><button class="btn ghost" id="ogr" style="opacity:.75">👩‍🏫 Öğretmen paneli</button></div>`);$("#ogr").onclick=ogretmenGiris};
+
+/* ilk ekran app.js içinde çizildi; sarmalayıcılarla yeniden çiz */
+$("#snf").onclick=sinifSec;S.sinif?sinifHome():sinifSec();
