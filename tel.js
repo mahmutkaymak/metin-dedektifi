@@ -41,7 +41,7 @@ const TEL={
   const T=t+ks.length+ss.length,D=d+kd+sd;
   return{metin:[d,t],kart:[kd,ks.length],senaryo:[sd,ss.length],genel:T?Math.round(D/T*100):0};
  },
- basari(){let p=0,m=0;const o={};Object.entries(S.tel.oyun).forEach(([k,v])=>{o[k]={n:v.n,pct:v.max?Math.round(v.pt/v.max*100):0};if(!k.startsWith("Yarışma"))({p,m}={p:p+v.pt,m:m+v.max})});return{genel:m?Math.round(p/m*100):0,oyun:o}},
+ basari(){let p=0,m=0;const o={};Object.entries(S.tel.oyun).forEach(([k,v])=>{o[k]={n:v.n,d:Math.round(v.pt),y:Math.max(0,Math.round(v.max-v.pt)),pct:v.max?Math.round(v.pt/v.max*100):0};if(!k.startsWith("Yarışma"))({p,m}={p:p+v.pt,m:m+v.max})});return{genel:m?Math.round(p/m*100):0,oyun:o}},
  sure7(){const a=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);a.push(Math.round((S.tel.sure[gunAnahtar(d)]||0)/60))}return a},
  payload(){
   if(S.sinif)S.tel.sinif=S.sinif;const g=S.tel.sinif||9,tm=this.tamam(g),b=this.basari(),s7=this.sure7(),L=(typeof lig==="function")?lig():{l:{ad:"",ikon:""},v:0},P=S.prof||{};
