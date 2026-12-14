@@ -1,28 +1,35 @@
 /* Maarif: derslikleri MEB ders kitabındaki tema/tür sırasına göre dizer */
 (function(){
  const PLAN={
-  9:[["🧭 Temel okuma becerileri",["k1","k2","k9"]],
-     ["📖 1. Tema · Sözün İnceliği",["k5","k3","k4a","k4b","k4c","k6","k10"]],
+  9:[["📖 1. Tema · Sözün İnceliği",["k5","k3","k4a","k4b","k4c","k6","k10"]],
      ["📖 2. Tema · Anlam Arayışı",["k7","k8"]],
      ["📖 3. Tema · Anlamın Yapı Taşları",["k13"]],
      ["📖 4. Tema · Dilin Zenginliği",["k14"]],
-     ["✍️ Yazım ve Noktalama (her temada)",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]],
-  10:[["🧭 Metin tahlili (her temada)",["c10j","c10k"]],
-     ["📖 1. Tema · Sözün Ezgisi",["c10a","c10b","c10l"]],
+     ["🧭 Her temada: temel okuma becerileri",["k1","k2","k9"]],
+     ["✍️ Her temada: yazım ve noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]],
+  10:[["📖 1. Tema · Sözün Ezgisi",["c10a","c10b","c10l"]],
      ["📖 2. Tema · Kelimelerin Ritmi",["c10c","c10d","c10m","c10e"]],
      ["📖 3. Tema · Dünden Bugüne",["c10f","c10g"]],
      ["📖 4. Tema · Nesillerin Mirası",["c10h","c10i"]],
+     ["🧭 Her temada: metin tahlili",["c10j","c10k"]],
      ["🔁 Tekrar · 9. sınıf kavramları",["k1","k2","k3","k4a","k4b","k4c","k5","k8","k9"]],
-     ["✍️ Yazım ve Noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]],
-  11:[["🧭 Metin tahlili (her temada)",["c11g"]],
-     ["📖 1. Tema · Bir Diyeceğim Var!",["c11a","c11b"]],
+     ["✍️ Her temada: yazım ve noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]],
+  11:[["📖 1. Tema · Bir Diyeceğim Var!",["c11a","c11b"]],
      ["📖 2. Tema · Kültür Yolculuğu",["c11c","c11d"]],
      ["📖 3. Tema · Yaşamın İzinde",["c11e"]],
      ["📖 4. Tema · Hayatın Aynası",["c11f"]],
      ["✍️ Yazma atölyeleri (e-posta, dönüştürme, afiş)",["c11h"]],
+     ["🧭 Her temada: metin tahlili",["c11g"]],
      ["🔁 Tekrar · 9. sınıf kavramları",["k1","k2","k3","k4a","k4b","k4c","k5","k8","k9"]],
-     ["✍️ Yazım ve Noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]]
+     ["✍️ Her temada: yazım ve noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]]
  };
+ function sirala(){
+  try{const pl=PLAN[S.sinif];if(!pl||!window.KARTLAR)return;
+   const r={};let i=0;pl.forEach(([a,l])=>l.forEach(id=>{if(!(id in r))r[id]=i++}));
+   const o=new Map(KARTLAR.map((k,j)=>[k.id,j]));
+   KARTLAR.sort((a,b)=>((a.id in r)?r[a.id]:1e4+o.get(a.id))-((b.id in r)?r[b.id]:1e4+o.get(b.id)))}catch(e){}
+ }
+ window.__kartSirala=sirala;
  function diz(){
   try{
    const pl=PLAN[S.sinif];if(!pl||!app.querySelector(".koridor"))return;
@@ -45,5 +52,6 @@
    yer.replaceWith(frag);
   }catch(e){}
  }
- if(typeof maarif==="function"){const _m=maarif;maarif=function(){_m.apply(this,arguments);diz()}}
+ if(typeof maarif==="function"){const _m=maarif;maarif=function(){sirala();_m.apply(this,arguments);diz()}}
+ ["rehber","sinifHome","gHafiza","gCark","kavramHaritasi","gHarita"].forEach(n=>{try{if(typeof window[n]==="function"){const f=window[n];window[n]=function(){sirala();return f.apply(this,arguments)}}}catch(e){}});
 })();
