@@ -94,8 +94,13 @@ async function siralama(sek="genel",met="puan"){
 
 /* --- öğretmen paneli --- */
 function ogretmenGiris(){
- app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>👩‍🏫 Öğretmen paneli</h2><div class="pf"><label>Öğretmen kodu</label><input id="kod" type="password" autocomplete="off"><button class="btn gold" id="gir">Giriş</button></div><div id="fb"></div>`;
- $("#geri").onclick=sinifSec;$("#gir").onclick=async()=>{const k=$("#kod").value;$("#fb").innerHTML="Yükleniyor…";try{const v=await TEL.oku("islem=panel&kod="+encodeURIComponent(k));if(!v||!v.ok){$("#fb").innerHTML=`<div class="fb bad">${eh((v&&v.hata)||"Kod yanlış.")}</div>`;return}ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+ const KK="md_ok";let kayit="";try{kayit=localStorage.getItem(KK)||""}catch(e){}
+ const gir=async(k,hatirla,sessiz)=>{$("#fb").innerHTML="Yükleniyor…";try{const v=await TEL.oku("islem=panel&kod="+encodeURIComponent(k));
+  if(!v||!v.ok){try{if(sessiz)localStorage.removeItem(KK)}catch(e){}$("#fb").innerHTML=sessiz?"":`<div class="fb bad">${eh((v&&v.hata)||"Kod yanlış.")}</div>`;return}
+  try{if(hatirla)localStorage.setItem(KK,k)}catch(e){}ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+ app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>👩‍🏫 Öğretmen paneli</h2><div class="pf"><label>Öğretmen kodu</label><input id="kod" type="password" autocomplete="off"><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="hat" checked> Bu cihazda hatırla</label><button class="btn gold" id="gir">Giriş</button></div><div id="fb"></div>`;
+ $("#geri").onclick=sinifSec;$("#gir").onclick=()=>gir($("#kod").value,$("#hat").checked,false);
+ if(kayit)gir(kayit,true,true);
 }
 function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  const fark=x=>{const s=new Date(x.sonGorulme);return isNaN(s)?999:Math.floor((Date.now()-s)/864e5)};
@@ -107,13 +112,14 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  const gelmeyen=R.filter(x=>fark(x)>=3);
  const th=(k,ad)=>`<th data-o="${k}" style="cursor:pointer">${ad}${sirala===k?" ▼":""}</th>`;
  app.innerHTML=`<button class="btn ghost" id="geri">← Çıkış</button><h2>👩‍🏫 Öğretmen paneli</h2>
- <div class="row"><select id="sf" class="sel"><option value="">Tüm şubeler</option>${sb.map(x=>`<option ${x===sube?"selected":""}>${eh(x)}</option>`).join("")}</select><button class="btn ghost" id="yn">↻ Yenile</button></div>
+ <div class="row"><select id="sf" class="sel"><option value="">Tüm şubeler</option>${sb.map(x=>`<option ${x===sube?"selected":""}>${eh(x)}</option>`).join("")}</select><button class="btn ghost" id="yn">↻ Yenile</button><button class="btn ghost" id="ku" style="opacity:.8">🔒 Kodu bu cihazdan sil</button></div>
  <div class="ozet"><div><b>${R.length}</b>öğrenci</div><div><b>${bugun}</b>bugün aktif</div><div><b>${ort("sure7Dk")} dk</b>ort. 7 günlük süre</div><div><b>%${ort("genelPct")}</b>ort. tamamlama</div><div><b>%${ort("basariPct")}</b>ort. başarı</div><div><b>${ort("xp")}</b>ort. yarışma puanı</div></div>
  ${zor.length?`<div class="card"><b>⚠️ En çok zorlanılan etkinlikler</b><div>${zor.map(z=>`<span class="pill k">${eh(z[0])} · %${z[1]} (${z[2]})</span>`).join("")}</div></div>`:""}
  ${gelmeyen.length?`<div class="card"><b>😴 3+ gündür girmeyenler</b><div>${gelmeyen.map(x=>`<span class="pill">${eh(x.adSoyad||x.takma)}</span>`).join("")}</div></div>`:""}
  <div class="tbw"><table class="tb"><tr><th>Öğrenci</th>${th("sube","Şube")}${th("sureBugunDk","Bugün dk")}${th("sure7Dk","7 gün dk")}${th("genelPct","Tamam %")}${th("basariPct","Başarı %")}${th("xp","Yarışma")}${th("puan","Puan")}<th>Son</th></tr>
  ${R.map(x=>`<tr><td>${eh(x.adSoyad||x.takma||"?")}${x.adSoyad&&x.takma?`<br><small>${eh(x.takma)}</small>`:""}</td><td>${eh(x.sube||"")}</td><td>${x.sureBugunDk||0}</td><td>${x.sure7Dk||0}</td><td>${x.genelPct||0}</td><td>${x.basariPct||0}</td><td>${x.xp||0}</td><td>${x.puan||0}</td><td>${fark(x)>=999?"-":fark(x)===0?"bugün":fark(x)+" g"}</td></tr>`).join("")}</table></div><p class="muted">Ayrıntılar Google E-Tablo'da da var. Başlığa dokunarak sırala.</p>`;
  $("#geri").onclick=sinifSec;$("#sf").onchange=e=>ogretmenPanel(rows,kod,e.target.value,sirala);
+ $("#ku").onclick=()=>{try{localStorage.removeItem("md_ok")}catch(e){}$("#ku").textContent="✔ Silindi"};
  $("#yn").onclick=async()=>{try{const v=await TEL.oku("islem=panel&kod="+encodeURIComponent(kod));if(v&&v.ok)ogretmenPanel(v.rows||[],kod,sube,sirala)}catch(e){}};
  app.querySelectorAll("th[data-o]").forEach(h=>h.onclick=()=>ogretmenPanel(rows,kod,sube,h.dataset.o));toTop();
 }
