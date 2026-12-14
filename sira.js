@@ -1,0 +1,49 @@
+/* Maarif: derslikleri MEB ders kitabındaki tema/tür sırasına göre dizer */
+(function(){
+ const PLAN={
+  9:[["🧭 Temel okuma becerileri",["k1","k2","k9"]],
+     ["📖 1. Tema · Sözün İnceliği",["k5","k3","k4a","k4b","k4c","k6","k10"]],
+     ["📖 2. Tema · Anlam Arayışı",["k7","k8"]],
+     ["📖 3. Tema · Anlamın Yapı Taşları",["k13"]],
+     ["📖 4. Tema · Dilin Zenginliği",["k14"]],
+     ["✍️ Yazım ve Noktalama (her temada)",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]],
+  10:[["🧭 Metin tahlili (her temada)",["c10j","c10k"]],
+     ["📖 1. Tema · Sözün Ezgisi",["c10a","c10b","c10l"]],
+     ["📖 2. Tema · Kelimelerin Ritmi",["c10c","c10d","c10m","c10e"]],
+     ["📖 3. Tema · Dünden Bugüne",["c10f","c10g"]],
+     ["📖 4. Tema · Nesillerin Mirası",["c10h","c10i"]],
+     ["🔁 Tekrar · 9. sınıf kavramları",["k1","k2","k3","k4a","k4b","k4c","k5","k8","k9"]],
+     ["✍️ Yazım ve Noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]],
+  11:[["🧭 Metin tahlili (her temada)",["c11g"]],
+     ["📖 1. Tema · Bir Diyeceğim Var!",["c11a","c11b"]],
+     ["📖 2. Tema · Kültür Yolculuğu",["c11c","c11d"]],
+     ["📖 3. Tema · Yaşamın İzinde",["c11e"]],
+     ["📖 4. Tema · Hayatın Aynası",["c11f"]],
+     ["✍️ Yazma atölyeleri (e-posta, dönüştürme, afiş)",["c11h"]],
+     ["🔁 Tekrar · 9. sınıf kavramları",["k1","k2","k3","k4a","k4b","k4c","k5","k8","k9"]],
+     ["✍️ Yazım ve Noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]]
+ };
+ function diz(){
+  try{
+   const pl=PLAN[S.sinif];if(!pl||!app.querySelector(".koridor"))return;
+   const els={};app.querySelectorAll(".derslik[data-k]").forEach(e=>els[e.dataset.k]=e);
+   const ilk=app.querySelector(".kat");if(!ilk)return;
+   const ana=ilk.parentNode,yer=document.createElement("div");ana.insertBefore(yer,ilk);
+   const frag=document.createDocumentFragment();let n=0;const kullan=new Set();
+   const grupla=(ad,idler)=>{
+    const l=idler.filter(id=>els[id]&&!kullan.has(id));if(!l.length)return;
+    const k=document.createElement("div");k.className="kat";k.textContent=ad;frag.appendChild(k);
+    const c=document.createElement("div");c.className="koridor";
+    l.forEach((id,i)=>{kullan.add(id);const e=els[id];n++;e.classList.remove("sol","sag");e.classList.add(i%2?"sag":"sol");
+     const p=e.querySelector(".plaka");if(p)p.innerHTML=p.innerHTML.replace(/Derslik \d+/,"Derslik "+n);c.appendChild(e)});
+    frag.appendChild(c)};
+   pl.forEach(([ad,l])=>grupla(ad,l));
+   grupla("📌 Diğer",Object.keys(els));
+   app.querySelectorAll(".kat,.koridor").forEach(e=>{if(!e.querySelector(".derslik")&&e.className==="koridor")e.remove();});
+   app.querySelectorAll(".kat").forEach(e=>e.remove());
+   app.querySelectorAll(".koridor").forEach(e=>e.remove());
+   yer.replaceWith(frag);
+  }catch(e){}
+ }
+ if(typeof maarif==="function"){const _m=maarif;maarif=function(){_m.apply(this,arguments);diz()}}
+})();
