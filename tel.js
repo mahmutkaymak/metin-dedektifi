@@ -99,17 +99,17 @@ async function siralama(sek="genel",met="puan"){
 /* --- öğretmen paneli --- */
 let _pm={rol:"",ogretmen:null,gruplar:[]},_pg="";
 const _url=()=>location.origin+location.pathname.replace(/index\.html$/,"");
-function ogretmenGiris(){
+function ogretmenGiris(atla){
  const KK="md_ok";let kayit="";try{kayit=localStorage.getItem(KK)||""}catch(e){}
  const gir=async(k,hatirla,sessiz)=>{$("#fb").innerHTML="Yükleniyor…";try{const v=await TEL.oku("islem=panel&kod="+encodeURIComponent(k));
   if(!v||!v.ok){try{if(sessiz)localStorage.removeItem(KK)}catch(e){}$("#fb").innerHTML=sessiz?"":`<div class="fb bad">${eh((v&&v.hata)||"Kod yanlış.")}</div>`;return}
   try{if(hatirla)localStorage.setItem(KK,k)}catch(e){}_pm={rol:v.rol||"",ogretmen:v.ogretmen||null,gruplar:v.gruplar||[]};_pg="";ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
  app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>👩‍🏫 Öğretmen paneli</h2><div class="pf"><label>Öğretmen kodu</label><input id="kod" type="password" autocomplete="off"><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="hat" checked style="width:auto;margin:0"> Bu cihazda hatırla</label><button class="btn gold" id="gir">Giriş</button></div><div id="fb"></div>
  <div class="card"><b>İlk kez mi giriyorsun?</b><div class="muted" style="margin:4px 0 8px">Kendi öğrencilerin için hesap aç. Sana bir <b>sınıf kodu</b> verilir; öğrencilerin onu profilinde girer, yalnızca onların verisini sen görürsün.</div><button class="btn ghost" id="kyt">➕ Öğretmen hesabı oluştur</button></div>`;
- $("#geri").onclick=sinifSec;$("#gir").onclick=()=>gir($("#kod").value,$("#hat").checked,false);$("#kyt").onclick=()=>ogretmenKayit(gir);
- if(kayit)gir(kayit,true,true);
+ $("#geri").onclick=sinifSec;$("#gir").onclick=()=>gir($("#kod").value,$("#hat").checked,false);$("#kyt").onclick=()=>ogretmenKayit(false);
+ if(kayit&&!atla)gir(kayit,true,true);
 }
-function ogretmenKayit(gir){
+function ogretmenKayit(admindenMi){
  const ok=(CFG().okullar||[])[0]||"";
  app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>➕ Öğretmen hesabı</h2><div class="pf">
  <label>Ad soyad</label><input id="ka" maxlength="50" autocomplete="off">
@@ -118,7 +118,7 @@ function ogretmenKayit(gir){
  <label>Kendi belirleyeceğin giriş kodu (en az 6 karakter)</label><input id="k1" type="password" autocomplete="new-password">
  <label>Giriş kodunu tekrar yaz</label><input id="k2" type="password" autocomplete="new-password">
  <button class="btn gold" id="ky">Hesabı oluştur</button></div><div id="fb"></div>`;
- $("#geri").onclick=ogretmenGiris;
+ $("#geri").onclick=()=>admindenMi?ogretmenGiris():ogretmenGiris(true);
  $("#ky").onclick=async()=>{const f=$("#fb"),a=$("#ka").value.trim(),k=$("#k1").value;
   if(a.length<3){f.innerHTML=`<div class="fb bad">Ad soyadını yaz.</div>`;return}
   if(k.length<6){f.innerHTML=`<div class="fb bad">Giriş kodu en az 6 karakter olmalı.</div>`;return}
@@ -126,7 +126,7 @@ function ogretmenKayit(gir){
   f.textContent="Kaydediliyor…";
   try{const q=["islem=kayit","anahtar="+encodeURIComponent($("#kk").value.trim()),"ad="+encodeURIComponent(a),"okul="+encodeURIComponent($("#ko").value.trim()),"kod="+encodeURIComponent(k)].join("&");
    const v=await TEL.oku(q);if(!v||!v.ok){f.innerHTML=`<div class="fb bad">${eh((v&&v.hata)||"Kayıt yapılamadı.")}</div>`;return}
-   try{localStorage.setItem("md_ok",k)}catch(e){}
+   try{if(!admindenMi)localStorage.setItem("md_ok",k)}catch(e){}
    _pm={rol:"ogretmen",ogretmen:{ad:v.ad,okul:v.okul,grup:v.grup},gruplar:[]};_pg="";ogretmenPanel([],k)}
   catch(e){f.innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
  toTop();
@@ -144,7 +144,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  const gAd=admin?(_pg===""?"Tüm gruplar":_pg==="-"?"Grupsuz öğrenciler":((_pm.gruplar.find(g=>g.grup===_pg)||{}).ad||_pg)):(hoca?hoca.ad:"");
  app.innerHTML=`<button class="btn ghost" id="geri">← Çıkış</button><h2>👩‍🏫 ${admin?"Yönetici paneli":"Öğretmen paneli"}</h2>
  ${hoca&&!admin?`<div class="card"><b>${eh(hoca.ad)}</b>${hoca.okul?" · "+eh(hoca.okul):""}<div style="margin:8px 0">Sınıf kodun: <b style="font-size:26px;letter-spacing:3px;color:var(--navy)">${eh(hoca.grup)}</b></div><div class="muted">Öğrencilerin uygulamada <b>Profilim</b> bölümüne bu kodu yazsın. Yalnızca kodu yazan öğrenciler sende görünür.</div><div class="row" style="margin-top:8px"><button class="btn ghost" id="kp">📋 Öğrencilere gönder</button></div></div>`:""}
- <div class="row">${admin?`<select id="gf" class="sel"><option value="">Tüm gruplar</option><option value="-" ${_pg==="-"?"selected":""}>Grupsuz (kodsuz) öğrenciler</option>${_pm.gruplar.map(g=>`<option value="${eh(g.grup)}" ${_pg===g.grup?"selected":""}>${eh(g.ad)}${g.okul?" · "+eh(g.okul):""} (${eh(g.grup)})</option>`).join("")}</select>`:""}<select id="sf" class="sel"><option value="">Tüm şubeler</option>${sb.map(x=>`<option ${x===sube?"selected":""}>${eh(x)}</option>`).join("")}</select><button class="btn ghost" id="yn">↻ Yenile</button></div>
+ <div class="row">${admin?`<select id="gf" class="sel"><option value="">Tüm gruplar</option><option value="-" ${_pg==="-"?"selected":""}>Grupsuz (kodsuz) öğrenciler</option>${_pm.gruplar.map(g=>`<option value="${eh(g.grup)}" ${_pg===g.grup?"selected":""}>${eh(g.ad)}${g.okul?" · "+eh(g.okul):""} (${eh(g.grup)})</option>`).join("")}</select>`:""}<select id="sf" class="sel"><option value="">Tüm şubeler</option>${sb.map(x=>`<option ${x===sube?"selected":""}>${eh(x)}</option>`).join("")}</select><button class="btn ghost" id="yn">↻ Yenile</button>${admin?`<button class="btn ghost" id="yh">➕ Öğretmen hesabı aç</button>`:""}</div>
  <div class="card"><b>📥 Öğrenci verilerini indir</b><div class="muted" style="margin:2px 0 8px">${R.length} öğrenci${sube?" · "+eh(sube):""}${admin?" · "+eh(gAd):""} için doğru/yanlış, başarı, süre ve ilerleme.</div><div class="row"><button class="btn gold" id="xl">📊 Excel</button><button class="btn gold" id="pd">📄 PDF</button><button class="btn gold" id="wd">📝 Word</button></div><div id="ifb"></div></div>
  <div class="ozet"><div><b>${R.length}</b>öğrenci</div><div><b>${bugun}</b>bugün aktif</div><div><b>${ort("sure7Dk")} dk</b>ort. 7 günlük süre</div><div><b>%${ort("genelPct")}</b>ort. tamamlama</div><div><b>%${ort("basariPct")}</b>ort. başarı</div><div><b>${ort("xp")}</b>ort. yarışma puanı</div></div>
  ${zor.length?`<div class="card"><b>⚠️ En çok zorlanılan etkinlikler</b><div>${zor.map(z=>`<span class="pill k">${eh(z[0])} · %${z[1]} (${z[2]})</span>`).join("")}</div></div>`:""}
@@ -157,6 +157,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  if($("#gf"))$("#gf").onchange=e=>{_pg=e.target.value;ogretmenPanel(rows,kod,sube,sirala)};
  $("#ku").onclick=()=>{try{localStorage.removeItem("md_ok")}catch(e){}$("#ku").textContent="✔ Silindi"};
  $("#yn").onclick=async()=>{try{const v=await TEL.oku("islem=panel&kod="+encodeURIComponent(kod));if(v&&v.ok){_pm={rol:v.rol||"",ogretmen:v.ogretmen||null,gruplar:v.gruplar||[]};ogretmenPanel(v.rows||[],kod,sube,sirala)}}catch(e){}};
+ if($("#yh"))$("#yh").onclick=()=>ogretmenKayit(true);
  if($("#kp"))$("#kp").onclick=async()=>{const m=`Metin Dedektifi: ${_url()}\nProfilim bölümüne sınıf kodunu yaz: ${hoca.grup}`;
   try{if(navigator.share){await navigator.share({title:"Metin Dedektifi",text:m});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(m);$("#kp").textContent="✔ Kopyalandı"}catch(e){prompt("Kopyala:",m)}};
@@ -174,7 +175,7 @@ const _salon0=salon;salon=function(){_salon0();
  app.insertAdjacentHTML("beforeend",`<div class="mod" id="m5"><span class="ik">📊</span><div><b>Sıralama</b><div class="muted">Genel, okul ve sınıf sıralaması</div></div></div>`);
  $("#mp").onclick=()=>profilForm(salon);$("#m5").onclick=()=>siralama();
 };
-const _sinifSec0=sinifSec;sinifSec=function(){_sinifSec0();app.insertAdjacentHTML("beforeend",`<div class="row" style="justify-content:center;margin-top:6px"><button class="btn ghost" id="ogr" style="opacity:.75">👩‍🏫 Öğretmen paneli</button></div>`);$("#ogr").onclick=ogretmenGiris};
+const _sinifSec0=sinifSec;sinifSec=function(){_sinifSec0();app.insertAdjacentHTML("beforeend",`<div class="row" style="justify-content:center;margin-top:6px"><button class="btn ghost" id="ogr" style="opacity:.75">👩‍🏫 Öğretmen paneli</button></div>`);$("#ogr").onclick=()=>ogretmenGiris()};
 
 /* ilk ekran app.js içinde çizildi; sarmalayıcılarla yeniden çiz */
 $("#snf").onclick=sinifSec;S.sinif?sinifHome():sinifSec();
