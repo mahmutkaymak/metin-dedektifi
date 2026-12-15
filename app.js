@@ -325,7 +325,7 @@ function gKural(m,o){
 function senaryoListe(){
  const ss=SENARYOLAR.filter(s=>s.sinif===S.sinif);
  let h=`<button class="btn ghost" id="geri">← Amel Çarşısı</button><h2>📜 Senaryo Sınavı</h2><div class="muted">Her senaryoda bir durum, bir metin ve 5 soru var: 4 anlam oluşturma, 1 kural uygulama.</div>`;
- ss.forEach(s=>{const d=S.done["s|"+s.id];h+=`<div class="card click" data-s="${s.id}"><div class="row"><span style="font-size:26px">${TURIKON[s.tur]}</span><div style="flex:1"><b>${s.baslik}</b><div class="muted">${TEMALAR.find(t=>t.id===s.tema).ad} · ${s.tur}</div></div>${d!==undefined?`<span class="tag g">✔ ${d}/50</span>`:""}</div></div>`});
+ ss.forEach(s=>{const d=S.done["s|"+s.id];h+=`<div class="card click" data-s="${s.id}"><div class="row"><span style="font-size:26px">${TURIKON[s.tur]}</span><div style="flex:1"><b>${s.baslik}</b><div class="muted">${((temalar().find(t=>t.id===s.tema)||{}).ad||"")} · ${s.tur}</div></div>${d!==undefined?`<span class="tag g">✔ ${d}/50</span>`:""}</div></div>`});
  app.innerHTML=h;$("#geri").onclick=carsi;app.querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>senaryo(e.dataset.s));toTop();
 }
 function senaryo(id){
