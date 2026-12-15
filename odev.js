@@ -68,7 +68,7 @@ function odevForm(kod){
   const adlar={m:"Metin",c:"Kart",s:"Senaryo"},sec=odSecenek(t,+$("#og").value).find(x=>x.id===id);let hedef=t+"|"+id,ad=adlar[t]+": "+(sec?sec.ad:id);
   if(t==="m"&&$("#oe")&&$("#oe").value){const m=METINLER.find(x=>x.id===id),o=oyl(m).find(x=>x.k===$("#oe").value);hedef+="|"+$("#oe").value;ad+=" — "+(o?o.ad:"")}
   f.textContent="Kaydediliyor…";
-  try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&hedef="+encodeURIComponent(hedef)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent($("#os").value));
+  try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&hedef="+encodeURIComponent(hedef)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent($("#os").value)+_asq());
    if(!v||!v.ok){f.innerHTML=`<div class="fb bad">${eh((v&&v.hata)||"Ödev verilemedi.")}</div>`;return}paneleDon(kod)}
   catch(e){f.innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
  toTop();
