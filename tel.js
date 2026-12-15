@@ -134,7 +134,10 @@ async function davetKontrol(){
  toTop();
 }
 /* --- öğretmen paneli --- */
-let _pm={rol:"",ogretmen:null,gruplar:[]},_pg="",_pu="";
+let _pm={rol:"",ogretmen:null,gruplar:[],odevler:[]},_pg="",_pu="";
+const _pmSet=v=>{_pm={rol:v.rol||"",ogretmen:v.ogretmen||null,gruplar:v.gruplar||[],odevler:v.odevler||[]}};
+const odList=x=>{try{const a=typeof x.odev==="string"?JSON.parse(x.odev||"[]"):(x.odev||[]);return Array.isArray(a)?a:[]}catch(e){return[]}};
+async function paneleDon(kod){try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);ogretmenPanel(v.rows||[],kod);return}}catch(e){}ogretmenGiris()}
 const _url=()=>location.origin+location.pathname.replace(/index\.html$/,"");
 const _pq=(u,k)=>"islem=panel&u="+encodeURIComponent(u)+"&kod="+encodeURIComponent(k);
 const _kayitOku=()=>{let v="";try{v=localStorage.getItem("md_ok")||""}catch(e){}if(!v)return null;const i=v.indexOf("\n");return i<0?{u:"yonetici",k:v}:{u:v.slice(0,i),k:v.slice(i+1)}};
@@ -144,7 +147,7 @@ function ogretmenGiris(atla){
  const kayit=_kayitOku();
  const gir=async(u,k,hatirla,sessiz)=>{u=u.trim().toLowerCase();$("#fb").innerHTML="Yükleniyor…";try{const v=await TEL.oku(_pq(u,k));
   if(!v||!v.ok){try{if(sessiz)localStorage.removeItem("md_ok")}catch(e){}$("#fb").innerHTML=sessiz?"":`<div class="fb bad">${eh((v&&v.hata)||"Kullanıcı adı veya şifre yanlış.")}</div>`;return}
-  try{if(hatirla)localStorage.setItem("md_ok",u+"\n"+k)}catch(e){}_pu=u;_pm={rol:v.rol||"",ogretmen:v.ogretmen||null,gruplar:v.gruplar||[]};_pg="";ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+  try{if(hatirla)localStorage.setItem("md_ok",u+"\n"+k)}catch(e){}_pu=u;_pmSet(v);_pg="";ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
  app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>👩‍🏫 Öğretmen girişi</h2><div class="pf"><label>Kullanıcı adı</label><input id="kul" autocomplete="username" autocapitalize="none" value="${eh(kayit?kayit.u:"")}"><label>Şifre</label><input id="kod" type="password" autocomplete="current-password"><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="hat" checked style="width:auto;margin:0"> Bu cihazda hatırla</label><button class="btn gold" id="gir">Giriş</button></div><div id="fb"></div>
  <div class="card muted">Hesabın yoksa kullanıcı adı ve şifreni uygulamanın yöneticisinden iste.</div>`;
  $("#geri").onclick=sinifSec;$("#gir").onclick=()=>gir($("#kul").value,$("#kod").value,$("#hat").checked,false);
@@ -157,7 +160,7 @@ function hesapSonuc(v,kod,baslik){
  <div class="muted">Şifre yalnızca şimdi görünür; sistemde şifrelenmiş saklanır. Öğretmene gönder; o da panelden şifresini değiştirebilir.</div>
  <div class="row" style="margin-top:10px"><button class="btn gold" id="gn">📤 Öğretmene gönder</button></div></div>`;
  $("#gn").onclick=()=>_gonderMetin(m,$("#gn"));
- $("#geri").onclick=async()=>{try{const r=await TEL.oku(_pq("yonetici",kod));if(r&&r.ok){_pm={rol:"admin",ogretmen:null,gruplar:r.gruplar||[]};ogretmenPanel(r.rows||[],kod);return}}catch(e){}ogretmenGiris()};
+ $("#geri").onclick=async()=>{try{const r=await TEL.oku(_pq("yonetici",kod));if(r&&r.ok){_pmSet(r);ogretmenPanel(r.rows||[],kod);return}}catch(e){}ogretmenGiris()};
  toTop();
 }
 function hesapForm(kod){
@@ -166,7 +169,7 @@ function hesapForm(kod){
  <label>Okul</label><input id="ko" maxlength="80" value="${eh((CFG().okullar||[])[0]||"")}">
  <label>Kullanıcı adı (boş bırakırsan addan üretilir)</label><input id="ku" maxlength="30" autocapitalize="none" autocomplete="off" placeholder="örn. ayse.kaya">
  <button class="btn gold" id="ky">Hesabı oluştur ve şifre üret</button></div><div id="fb"></div>`;
- $("#geri").onclick=async()=>{try{const r=await TEL.oku(_pq("yonetici",kod));if(r&&r.ok){_pm={rol:"admin",ogretmen:null,gruplar:r.gruplar||[]};ogretmenPanel(r.rows||[],kod);return}}catch(e){}ogretmenGiris()};
+ $("#geri").onclick=async()=>{try{const r=await TEL.oku(_pq("yonetici",kod));if(r&&r.ok){_pmSet(r);ogretmenPanel(r.rows||[],kod);return}}catch(e){}ogretmenGiris()};
  $("#ky").onclick=async()=>{const f=$("#fb"),a=$("#ka").value.trim();if(a.length<3){f.innerHTML=`<div class="fb bad">Ad soyadı yaz.</div>`;return}
   f.textContent="Oluşturuluyor…";
   try{const v=await TEL.oku("islem=hesapac&kod="+encodeURIComponent(kod)+"&ad="+encodeURIComponent(a)+"&okul="+encodeURIComponent($("#ko").value.trim())+"&kullanici="+encodeURIComponent($("#ku").value.trim()));
@@ -183,6 +186,9 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  const agg={};R.forEach(x=>{let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}Object.entries(o).forEach(([k,v])=>{const a=agg[k]=agg[k]||{n:0,s:0};a.n+=v.n;a.s+=v.pct*v.n})});
  const zor=Object.entries(agg).filter(([k,a])=>a.n>=3).map(([k,a])=>[k,Math.round(a.s/a.n),a.n]).sort((a,b)=>a[1]-b[1]).slice(0,6);
  const gelmeyen=R.filter(x=>fark(x)>=3);
+
+ const OD=_pm.odevler||[],odHTML=OD.map(o=>{const og=rows.filter(x=>x.grup===o.grup),yap=og.filter(x=>odList(x).includes(o.id)),yok=og.filter(x=>!odList(x).includes(o.id)),hg=admin?((_pm.gruplar.find(g=>g.grup===o.grup)||{}).ad||""):"";
+  return `<div style="border-top:1px solid #eee;padding:8px 0"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><span style="flex:1;min-width:0"><b>${eh(o.ad)}</b><br><small class="muted">${hg?eh(hg)+" · ":""}${o.son?"Son: "+odTarih(o.son)+" · ":""}✅ ${yap.length}/${og.length} yaptı</small></span><span><button class="btn ghost" data-oy="${eh(o.id)}">Kim yapmadı?</button> <button class="btn ghost" data-os="${eh(o.id)}">🗑</button></span></div><div class="muted" id="oy_${eh(o.id)}" hidden style="margin-top:4px">${yok.length?"Yapmayanlar: "+yok.map(x=>eh(x.adSoyad||x.takma)).join(", "):"Herkes yaptı 🎉"}</div></div>`}).join("");
  const th=(k,ad)=>`<th data-o="${k}" style="cursor:pointer">${ad}${sirala===k?" ▼":""}</th>`;
  const gAd=admin?(_pg===""?"Tüm gruplar":_pg==="-"?"Grupsuz öğrenciler":((_pm.gruplar.find(g=>g.grup===_pg)||{}).ad||_pg)):(hoca?hoca.ad:"");
  app.innerHTML=`<button class="btn ghost" id="geri">← Çıkış</button><h2>👩‍🏫 ${admin?"Yönetici paneli":"Öğretmen paneli"}</h2>
@@ -192,6 +198,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  <div class="row"><button class="btn gold" id="kp">📤 Bağlantıyı paylaş</button><button class="btn ghost" id="qi">⬇️ QR resmini indir</button><button class="btn ghost" id="sd">🔑 Şifremi değiştir</button></div></div>`:""}
  <div class="row">${admin?`<select id="gf" class="sel"><option value="">Tüm gruplar</option><option value="-" ${_pg==="-"?"selected":""}>Grupsuz (kodsuz) öğrenciler</option>${_pm.gruplar.map(g=>`<option value="${eh(g.grup)}" ${_pg===g.grup?"selected":""}>${eh(g.ad)}${g.okul?" · "+eh(g.okul):""} (${eh(g.grup)})</option>`).join("")}</select>`:""}<select id="sf" class="sel"><option value="">Tüm şubeler</option>${sb.map(x=>`<option ${x===sube?"selected":""}>${eh(x)}</option>`).join("")}</select><button class="btn ghost" id="yn">↻ Yenile</button>${admin?`<button class="btn ghost" id="yh">➕ Öğretmen hesabı aç</button>`:""}</div>
  ${admin&&_pm.gruplar.length?`<div class="card"><b>👥 Öğretmenler</b>${_pm.gruplar.map(g=>`<div class="row" style="justify-content:space-between;align-items:center;margin:6px 0"><span>${eh(g.ad)}<br><small class="muted">${eh(g.kullanici||"")} · kod ${eh(g.grup)}</small></span><button class="btn ghost" data-sy="${eh(g.kullanici||"")}">🔑 Şifre yenile</button></div>`).join("")}</div>`:""}
+ <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>📚 Ödevler</b>${admin?"":`<button class="btn gold" id="oa">➕ Ödev ver</button>`}</div>${odHTML||`<div class="muted" style="margin-top:6px">${admin?"Henüz ödev yok. Ödevi öğretmenler kendi hesabıyla verir.":"Henüz ödev vermedin. Metin, kavram kartı ya da senaryo seçip ödev verebilirsin; öğrenciler sınıf ekranında görür."}</div>`}</div>
  <div class="card"><b>📥 Öğrenci verilerini indir</b><div class="muted" style="margin:2px 0 8px">${R.length} öğrenci${sube?" · "+eh(sube):""}${admin?" · "+eh(gAd):""} için doğru/yanlış, başarı, süre ve ilerleme.</div><div class="row"><button class="btn gold" id="xl">📊 Excel</button><button class="btn gold" id="pd">📄 PDF</button><button class="btn gold" id="wd">📝 Word</button></div><div id="ifb"></div></div>
  <div class="ozet"><div><b>${R.length}</b>öğrenci</div><div><b>${bugun}</b>bugün aktif</div><div><b>${ort("sure7Dk")} dk</b>ort. 7 günlük süre</div><div><b>%${ort("genelPct")}</b>ort. tamamlama</div><div><b>%${ort("basariPct")}</b>ort. başarı</div><div><b>${ort("xp")}</b>ort. yarışma puanı</div></div>
  ${zor.length?`<div class="card"><b>⚠️ En çok zorlanılan etkinlikler</b><div>${zor.map(z=>`<span class="pill k">${eh(z[0])} · %${z[1]} (${z[2]})</span>`).join("")}</div></div>`:""}
@@ -203,8 +210,12 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  $("#geri").onclick=sinifSec;$("#sf").onchange=e=>ogretmenPanel(rows,kod,e.target.value,sirala);
  if($("#gf"))$("#gf").onchange=e=>{_pg=e.target.value;ogretmenPanel(rows,kod,sube,sirala)};
  $("#ku").onclick=()=>{try{localStorage.removeItem("md_ok")}catch(e){}$("#ku").textContent="✔ Silindi"};
- $("#yn").onclick=async()=>{try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pm={rol:v.rol||"",ogretmen:v.ogretmen||null,gruplar:v.gruplar||[]};ogretmenPanel(v.rows||[],kod,sube,sirala)}}catch(e){}};
+ $("#yn").onclick=async()=>{try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);ogretmenPanel(v.rows||[],kod,sube,sirala)}}catch(e){}};
  if($("#yh"))$("#yh").onclick=()=>hesapForm(kod);
+ if($("#oa"))$("#oa").onclick=()=>odevForm(kod);
+ app.querySelectorAll("[data-oy]").forEach(b=>b.onclick=()=>{const e=document.getElementById("oy_"+b.dataset.oy);if(e)e.hidden=!e.hidden});
+ app.querySelectorAll("[data-os]").forEach(b=>b.onclick=async()=>{if(!confirm("Bu ödev silinsin mi? Öğrencilerin ekranından da kalkar."))return;
+  try{const v=await TEL.oku("islem=odevsil&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(b.dataset.os));if(v&&v.ok)paneleDon(kod);else b.textContent="!"}catch(e){b.textContent="!"}});
  app.querySelectorAll("[data-sy]").forEach(b=>b.onclick=async()=>{const u=b.dataset.sy;if(!u||!confirm(u+" için yeni şifre üretilsin mi? Eski şifre geçersiz olur."))return;
   try{const v=await TEL.oku("islem=sifreyenile&kod="+encodeURIComponent(kod)+"&kullanici="+encodeURIComponent(u));if(v&&v.ok)hesapSonuc(v,kod,"🔑 Yeni şifre");else b.textContent="Olmadı"}catch(e){b.textContent="Bağlantı yok"}});
  if($("#sd"))$("#sd").onclick=async()=>{const y=prompt("Yeni şifre (en az 6 karakter):");if(!y)return;
@@ -213,7 +224,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  if($("#qrc"))qrCiz($("#qrc"),_davet(hoca.grup),440);
  if($("#kp"))$("#kp").onclick=()=>_gonderMetin(`Metin Dedektifi'ne katıl: ${_davet(hoca.grup)}\n(Bağlantıyı aç, adını ve sınıfını yaz. Sınıf kodu: ${hoca.grup})`,$("#kp"));
  if($("#qi"))$("#qi").onclick=()=>qrIndir(hoca);
- const meta={etiket:gAd,okul:hoca?hoca.okul:"",sube};
+ const meta={etiket:gAd,okul:hoca?hoca.okul:"",sube,odevler:OD};
  const ver=(uz,fn)=>()=>{if(!R.length){$("#ifb").innerHTML=`<div class="fb bad">İndirilecek öğrenci yok.</div>`;return}
   try{if(uz==="pdf"){RAPOR.pdf(R,meta);return}RAPOR.indir(fn(R,meta),RAPOR.dosyaAd(meta,uz));$("#ifb").innerHTML=`<div class="fb ok">✔ Hazırlandı (${uz==="xlsx"?"Excel":"Word"})</div>`}catch(e){$("#ifb").innerHTML=`<div class="fb bad">Dosya hazırlanamadı.</div>`}};
  $("#xl").onclick=ver("xlsx",RAPOR.xlsx);$("#wd").onclick=ver("docx",RAPOR.docx);$("#pd").onclick=ver("pdf");

@@ -1,0 +1,75 @@
+"use strict";
+/* ===== ÖDEV: öğretmen verir, öğrenci sınıf ekranında görür, yapılınca panelde işaretlenir ===== */
+const odTarih=t=>{const m=String(t||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+"."+m[2]+"."+m[1]:""};
+const odGecti=t=>{const m=String(t||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3],23,59,59)<new Date():false};
+function odYapildi(h){const p=String(h).split("|");
+ if(p[0]==="m"&&p.length===2){const m=METINLER.find(x=>x.id===p[1]);if(!m)return false;const l=oyl(m);return l.length>0&&l.every(o=>isDone(dkey(m,o.k)))}
+ return isDone(h)}
+function odAc(h){const p=String(h).split("|");
+ try{
+  if(p[0]==="c")return kart(p[1]);
+  if(p[0]==="s")return senaryo(p[1]);
+  const m=METINLER.find(x=>x.id===p[1]);if(!m)return;
+  if(m.sinif!==S.sinif){S.sinif=m.sinif;save();try{applyTheme()}catch(e){}}
+  if(p.length===3)return oyun(m,p[2]);
+  return metin(m.id);
+ }catch(e){}}
+const odListe=()=>(S.tel&&S.tel.odevListe)||[];
+
+/* --- yapılan ödevler yükle: yapıldı bilgisi kalıcı (bir kez yapılan geri alınmaz) --- */
+function odTamam(){S.tel.odevYapildi=S.tel.odevYapildi||{};let d=false;
+ odListe().forEach(o=>{if(!S.tel.odevYapildi[o.id]&&odYapildi(o.hedef)){S.tel.odevYapildi[o.id]=1;d=true}});
+ if(d)save();return Object.keys(S.tel.odevYapildi)}
+if(window.TEL){const _p=TEL.payload;TEL.payload=function(){const o=_p.call(this);try{o.odev=odTamam()}catch(e){o.odev=[]}return o}}
+
+async function odYukle(){
+ if(!(S.prof&&S.prof.grup&&CFG().endpoint))return false;
+ try{const v=await TEL.oku("islem=odevler&grup="+encodeURIComponent(S.prof.grup));
+  if(v&&v.ok){const eski=JSON.stringify(odListe());S.tel.odevListe=v.odevler||[];if(JSON.stringify(S.tel.odevListe)!==eski){save();_dirty=true}return true}}catch(e){}
+ return false}
+
+/* --- öğrenci: sınıf ekranında "Ödevlerim" --- */
+function odKartHTML(){
+ const L=odListe().map(o=>({...o,d:odYapildi(o.hedef)}));if(!L.length)return"";
+ L.sort((a,b)=>(a.d-b.d)||String(a.son||"9999").localeCompare(String(b.son||"9999")));
+ const bek=L.filter(x=>!x.d).length;
+ return`<b>📚 Ödevlerim</b> <span class="muted">${bek?bek+" bekliyor":"hepsi tamam 🎉"}</span>`+L.slice(0,8).map(o=>{const g=!o.d&&odGecti(o.son);
+  return`<div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span style="flex:1;min-width:0">${o.d?"✅":g?"⏰":"⏳"} ${eh(o.ad)}${o.son?`<br><small class="muted">Son: ${odTarih(o.son)}${g?" · süresi geçti":""}</small>`:""}</span><button class="btn ${o.d?"ghost":"gold"}" data-od="${eh(o.id)}">${o.d?"Tekrar":"Başla"}</button></div>`}).join("");
+}
+function odKartCiz(){
+ const kt=document.getElementById("odevk");const h=odKartHTML();
+ if(!h){if(kt)kt.remove();return}
+ if(!kt){const hedef=app.querySelector(".dash")||app.querySelector(".hero")||app.querySelector(".kapi-ust")||app.querySelector("h2");const html=`<div class="card" id="odevk">${h}</div>`;
+  if(hedef)hedef.insertAdjacentHTML("afterend",html);else app.insertAdjacentHTML("afterbegin",html)}else kt.innerHTML=h;
+ app.querySelectorAll("[data-od]").forEach(b=>b.onclick=()=>{const o=odListe().find(x=>x.id===b.dataset.od);if(o)odAc(o.hedef)})}
+if(typeof sinifHome==="function"){const _sh=sinifHome;sinifHome=function(){_sh.apply(this,arguments);
+ try{if(S.prof&&S.prof.grup){const ilk=app.firstElementChild;odKartCiz();odYukle().then(ok=>{if(ok&&app.firstElementChild===ilk||ok&&document.getElementById("odevk"))odKartCiz()})}}catch(e){}}}
+if(S.prof&&S.prof.grup)setTimeout(()=>odYukle(),1500);
+
+/* --- öğretmen: ödev ver ekranı --- */
+function odSecenek(tur,g){
+ if(tur==="m")return METINLER.filter(m=>m.sinif===g).map(m=>({id:m.id,ad:m.baslik}));
+ if(tur==="c")return KARTLAR.filter(k=>!k.sinif||k.sinif.includes(g)).map(k=>({id:k.id,ad:k.baslik}));
+ return SENARYOLAR.filter(s=>s.sinif===g).map(s=>({id:s.id,ad:s.baslik}))}
+function odevForm(kod){
+ app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>📚 Ödev ver</h2><div class="pf">
+ <label>Ödev türü</label><select id="ot"><option value="m">Metin / metin etkinliği</option><option value="c">Kavram kartı</option><option value="s">Senaryo</option></select>
+ <label>Sınıf düzeyi</label><select id="og"><option>9</option><option>10</option><option>11</option></select>
+ <label>Konu</label><select id="oi"></select>
+ <div id="oek"></div>
+ <label>Son teslim tarihi (isteğe bağlı)</label><input id="os" type="date">
+ <button class="btn gold" id="ov">Ödevi ver</button></div><div id="fb"></div>`;
+ const dol=()=>{const t=$("#ot").value,g=+$("#og").value;$("#oi").innerHTML=odSecenek(t,g).map(x=>`<option value="${eh(x.id)}">${eh(x.ad)}</option>`).join("")||`<option value="">(bu düzeyde yok)</option>`;ek()},
+  ek=()=>{const t=$("#ot").value;if(t!=="m"){$("#oek").innerHTML="";return}const m=METINLER.find(x=>x.id===$("#oi").value);
+   $("#oek").innerHTML=m?`<label>Hangi etkinlik?</label><select id="oe"><option value="">Tüm etkinlikler</option>${oyl(m).map(o=>`<option value="${eh(o.k)}">${eh(o.ad)}</option>`).join("")}</select>`:""};
+ $("#ot").onchange=dol;$("#og").onchange=dol;$("#oi").onchange=ek;dol();
+ $("#geri").onclick=()=>paneleDon(kod);
+ $("#ov").onclick=async()=>{const t=$("#ot").value,id=$("#oi").value,f=$("#fb");if(!id){f.innerHTML=`<div class="fb bad">Bir konu seç.</div>`;return}
+  const adlar={m:"Metin",c:"Kart",s:"Senaryo"},sec=odSecenek(t,+$("#og").value).find(x=>x.id===id);let hedef=t+"|"+id,ad=adlar[t]+": "+(sec?sec.ad:id);
+  if(t==="m"&&$("#oe")&&$("#oe").value){const m=METINLER.find(x=>x.id===id),o=oyl(m).find(x=>x.k===$("#oe").value);hedef+="|"+$("#oe").value;ad+=" — "+(o?o.ad:"")}
+  f.textContent="Kaydediliyor…";
+  try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&hedef="+encodeURIComponent(hedef)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent($("#os").value));
+   if(!v||!v.ok){f.innerHTML=`<div class="fb bad">${eh((v&&v.hata)||"Ödev verilemedi.")}</div>`;return}paneleDon(kod)}
+  catch(e){f.innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+ toTop();
+}

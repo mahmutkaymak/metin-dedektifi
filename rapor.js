@@ -22,10 +22,11 @@ const RAPOR=(function(){
  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
 
  /* --- veri: öğrenci özeti + etkinlik ayrıntısı --- */
- function veri(rows,hocaAd){
+ function veri(rows,odevler){
+  const OV=odevler&&odevler.length?odevler:null;
   const fark=x=>{const s=new Date(x.sonGorulme);return isNaN(s)?null:Math.floor((Date.now()-s)/864e5)};
   const sonTxt=x=>{const f=fark(x);return f===null?"-":f===0?"bugün":f+" gün önce"};
-  const oz=[["Öğrenci","Takma ad","Şube","Sınıf","Doğru","Yanlış","Başarı %","Tamamlama %","Bugün dk","7 gün dk","En zayıf etkinlik","Son giriş"]];
+  const oz=[["Öğrenci","Takma ad","Şube","Sınıf","Doğru","Yanlış","Başarı %","Tamamlama %","Bugün dk","7 gün dk","En zayıf etkinlik","Son giriş"].concat(OV?["Ödev"]:[])];
   const det=[["Öğrenci","Şube","Etkinlik","Deneme","Doğru","Yanlış","Başarı %"]];
   rows.forEach(x=>{
    let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}
@@ -35,7 +36,8 @@ const RAPOR=(function(){
     liste.push([ad,x.sube||"",k,+v.n||0,d,y,pct]);
     if(!yar&&(d+y)>=5&&pct<zp){zp=pct;zay=k+" (%"+pct+")"}});
    liste.sort((a,b)=>a[6]-b[6]).forEach(r=>det.push(r));
-   oz.push([ad,x.takma||"",x.sube||"",x.sinif||"",td,ty,(td+ty)?Math.round(td/(td+ty)*100):0,+x.genelPct||0,+x.sureBugunDk||0,+x.sure7Dk||0,zay,sonTxt(x)]);
+   let odv=[];if(OV){let yl=[];try{yl=typeof x.odev==="string"?JSON.parse(x.odev||"[]"):(x.odev||[])}catch(e){}const og=OV.filter(o=>o.grup===x.grup);odv=[og.length?og.filter(o=>yl.includes(o.id)).length+"/"+og.length:""]}
+   oz.push([ad,x.takma||"",x.sube||"",x.sinif||"",td,ty,(td+ty)?Math.round(td/(td+ty)*100):0,+x.genelPct||0,+x.sureBugunDk||0,+x.sure7Dk||0,zay,sonTxt(x)].concat(odv));
   });
   const g=oz.slice(1),topD=g.reduce((a,r)=>a+r[4],0),topY=g.reduce((a,r)=>a+r[5],0);
   return{oz,det,n:g.length,ort:(topD+topY)?Math.round(topD/(topD+topY)*100):0};
@@ -51,7 +53,7 @@ const RAPOR=(function(){
 
  /* --- Excel --- */
  function xlsx(rows,meta){
-  const V=veri(rows),col=n=>{let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+  const V=veri(rows,meta.odevler),col=n=>{let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
   const sayfa=(tablo,pctK,gen)=>{
    const satir=tablo.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>{const ref=col(j)+(i+1);
     if(i===0)return`<c r="${ref}" t="inlineStr" s="1"><is><t>${esc(v)}</t></is></c>`;
@@ -65,7 +67,7 @@ const RAPOR=(function(){
    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Özet" sheetId="1" r:id="rId1"/><sheet name="Etkinlik ayrıntısı" sheetId="2" r:id="rId2"/></sheets></workbook>`],
    ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
    ["xl/styles.xml",styles],
-   ["xl/worksheets/sheet1.xml",sayfa(V.oz,[6],[24,16,8,7,8,8,10,13,10,10,34,14])],
+   ["xl/worksheets/sheet1.xml",sayfa(V.oz,[6],[24,16,8,7,8,8,10,13,10,10,34,14,9])],
    ["xl/worksheets/sheet2.xml",sayfa(V.det,[6],[24,8,40,9,8,8,10])]
   ];
   const b=zip(f);return new Blob([b],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
@@ -73,7 +75,7 @@ const RAPOR=(function(){
 
  /* --- Word --- */
  function docx(rows,meta){
-  const V=veri(rows);
+  const V=veri(rows,meta.odevler);
   const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${o.b?"<w:b/>":""}${o.c?`<w:color w:val="${o.c}"/>`:""}<w:sz w:val="${o.z||18}"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
   const par=(t,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.sb||0}" w:after="${o.sa||60}"/></w:pPr>${run(t,o)}</w:p>`;
   const tablo=(T,w,pctK)=>{
@@ -86,7 +88,7 @@ const RAPOR=(function(){
   };
   const body=par("Metin Dedektifi — Öğrenci Raporu",{b:1,z:36,c:"7A2B4A"})+par([meta.etiket,meta.okul,meta.sube?meta.sube+" şubesi":"",tarih()].filter(Boolean).join("  ·  "),{z:20,sa:40})+
    par(V.n+" öğrenci  ·  genel doğru oranı %"+V.ort,{z:20,b:1,sa:160})+
-   par("1. Öğrenci özeti",{b:1,z:26,sb:120})+tablo(V.oz,[2300,1400,800,700,800,800,950,1150,850,850,2900,1300],6)+
+   par("1. Öğrenci özeti",{b:1,z:26,sb:120})+tablo(V.oz,[2300,1400,800,700,800,800,950,1150,850,850,2500,1300].concat(V.oz[0].length>12?[900]:[]),6)+
    `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`+par("2. Etkinliklere göre doğru / yanlış (en zayıf önce)",{b:1,z:26})+tablo(V.det,[2800,900,4500,1000,900,900,1100],6)+
    par("Renkler: kırmızı %50 altı, sarı %50–79, yeşil %80 ve üzeri. Yarışma etkinlikleri başarı toplamına dahil edilmez.",{z:16,c:"666666",sb:120});
   const f=[
@@ -99,7 +101,7 @@ const RAPOR=(function(){
 
  /* --- PDF: tam ekran rapor + yazdır (PDF olarak kaydet) --- */
  function pdf(rows,meta){
-  const V=veri(rows),t=(T,pk)=>`<table class="rt"><thead><tr>${T[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.slice(1).map(r=>`<tr>${r.map((v,j)=>`<td${j===pk?` style="background:#${renk(+v)}"`:""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const V=veri(rows,meta.odevler),t=(T,pk)=>`<table class="rt"><thead><tr>${T[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.slice(1).map(r=>`<tr>${r.map((v,j)=>`<td${j===pk?` style="background:#${renk(+v)}"`:""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   let ov=document.getElementById("raporov");if(ov)ov.remove();
   ov=document.createElement("div");ov.id="raporov";
   ov.innerHTML=`<style>
