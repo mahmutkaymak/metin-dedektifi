@@ -57,6 +57,7 @@ function odevForm(kod){
  <label>Sınıf düzeyi</label><select id="og"><option>9</option><option>10</option><option>11</option></select>
  <label>Konu</label><select id="oi"></select>
  <div id="oek"></div>
+ <label>Hangi sınıflara verilsin?</label><div id="osn" style="margin:4px 0 10px">${((_pm.siniflar)||[]).map(c=>`<label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#222;font-weight:500;margin:6px 0"><input type="checkbox" class="osc" value="${eh(c.grup)}" ${(!_pg||_pg===c.grup)?"checked":""} style="width:auto;margin:0"> ${eh(c.ad)}</label>`).join("")||`<div class="muted">Önce bir sınıf aç.</div>`}</div>
  <label>Son teslim tarihi (isteğe bağlı)</label><input id="os" type="date">
  <button class="btn gold" id="ov">Ödevi ver</button></div><div id="fb"></div>`;
  const dol=()=>{const t=$("#ot").value,g=+$("#og").value;$("#oi").innerHTML=odSecenek(t,g).map(x=>`<option value="${eh(x.id)}">${eh(x.ad)}</option>`).join("")||`<option value="">(bu düzeyde yok)</option>`;ek()},
@@ -67,9 +68,13 @@ function odevForm(kod){
  $("#ov").onclick=async()=>{const t=$("#ot").value,id=$("#oi").value,f=$("#fb");if(!id){f.innerHTML=`<div class="fb bad">Bir konu seç.</div>`;return}
   const adlar={m:"Metin",c:"Kart",s:"Senaryo"},sec=odSecenek(t,+$("#og").value).find(x=>x.id===id);let hedef=t+"|"+id,ad=adlar[t]+": "+(sec?sec.ad:id);
   if(t==="m"&&$("#oe")&&$("#oe").value){const m=METINLER.find(x=>x.id===id),o=oyl(m).find(x=>x.k===$("#oe").value);hedef+="|"+$("#oe").value;ad+=" — "+(o?o.ad:"")}
-  f.textContent="Kaydediliyor…";
-  try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&hedef="+encodeURIComponent(hedef)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent($("#os").value)+_asq());
-   if(!v||!v.ok){f.innerHTML=`<div class="fb bad">${eh((v&&v.hata)||"Ödev verilemedi.")}</div>`;return}paneleDon(kod)}
-  catch(e){f.innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+  const kodlar=[...app.querySelectorAll(".osc:checked")].map(x=>x.value);if(!kodlar.length){f.innerHTML=`<div class="fb bad">En az bir sınıf seç.</div>`;return}
+  f.textContent="Kaydediliyor…";const sonuc=[];
+  for(const g of kodlar){try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&grup="+encodeURIComponent(g)+"&hedef="+encodeURIComponent(hedef)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent($("#os").value)+_asq());
+    sonuc.push({g,ok:!!(v&&v.ok),hata:(v&&v.hata)||"Verilemedi"})}catch(e){sonuc.push({g,ok:false,hata:"Bağlantı kurulamadı"})}}
+  const ad2=g=>((_pm.siniflar.find(c=>c.grup===g)||{}).ad||g),iyi=sonuc.filter(x=>x.ok),kotu=sonuc.filter(x=>!x.ok);
+  if(!kotu.length){paneleDon(kod);return}
+  f.innerHTML=`<div class="fb ${iyi.length?"ok":"bad"}">${iyi.length?"✔ Verildi: "+iyi.map(x=>eh(ad2(x.g))).join(", ")+"<br>":""}${kotu.map(x=>eh(ad2(x.g))+": "+eh(x.hata)).join("<br>")}</div>${iyi.length?`<button class="btn gold" id="pd2" style="margin-top:8px">Panele dön</button>`:""}`;
+  if($("#pd2"))$("#pd2").onclick=()=>paneleDon(kod)};
  toTop();
 }
