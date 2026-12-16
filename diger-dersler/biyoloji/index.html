@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biyoloji Dedektifi · 9-10-11. Sınıf</title>
+<meta name="claude:search" content="Lise 9, 10 ve 11. sınıf Biyoloji için Maarif Modeli etkinlik uygulaması. Her durakta bilgi kartı, etkinlik ve kısa ölçme vardır. Şema ve çizimlerle Türkiye ve dünya haritaları, grafikler, şemalar ve karikatürler içerir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Yön: haritacılık paftası + saha defteri. Mürekkep lacivert, kâğıt gri-yeşil, işaret vermilyon, güneş sarısı. */
+:root{--kagit:#E7EEEC;--kart:#F8FBFA;--murekkep:#10303B;--soluk:#4C6970;--su:#2A7F9E;--izo:#BBD0CF;--isaret:#D8452B;--dogru:#2E7A52;--yanlis:#B23A2A;--cizgi:#C3D4D2;--gun:#F0B032;--gok:#CDE5EE;--dag:#9DB9BF;--yes:#4E8F5C;--yesk:#2F6B40;--top:#C7A276;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--kagit:#0E1B20;--kart:#15272E;--murekkep:#E3EEEC;--soluk:#93AEB3;--su:#63B6D2;--izo:#223A43;--isaret:#FF6E50;--dogru:#5CC48C;--yanlis:#F08373;--cizgi:#2B444D;--gun:#F2C14E;--gok:#1C3743;--dag:#3C5B66;--yes:#3E7D50;--yesk:#2B5B38;--top:#8A6D4B;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--kagit);color:var(--murekkep);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;text-wrap:balance;margin:0;line-height:1.12}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.izo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;fill:none;stroke:var(--izo);stroke-width:1}
+#kok{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:12px 14px 56px;display:flex;flex-direction:column;gap:14px}
+#ekran{display:flex;flex-direction:column;gap:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--isaret);outline-offset:2px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;animation:yuk .35s ease both}
+.kod{display:inline-block;font:500 12px/1 "IBM Plex Mono",monospace;border:1px solid var(--su);color:var(--su);border-radius:5px;padding:4px 6px;white-space:nowrap}
+.sat{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.btn{border:1.5px solid var(--murekkep);background:transparent;border-radius:12px;padding:10px 14px;font-weight:600;min-height:46px}
+.btn.ana{background:var(--murekkep);color:var(--kart)}.btn.mini{min-height:34px;padding:4px 10px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.sol{align-self:flex-start;border-radius:999px;padding:6px 14px;min-height:38px;background:var(--kart)}
+.soluk{color:var(--soluk);font-size:14px}
+.not{border:1px dashed var(--soluk);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--soluk);background:var(--kart)}.not b{color:var(--murekkep)}
+.say{font:800 44px/1 "Bricolage Grotesque",sans-serif}
+.bsl{font-size:clamp(28px,8vw,38px);font-weight:800;letter-spacing:-.02em}
+.pb{height:6px;border-radius:3px;background:var(--cizgi);overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--dogru);border-radius:3px}
+.sinifk{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px;animation:yuk .35s ease both}
+.sinifk[disabled]{opacity:.5}.gno{width:56px;height:56px;border-radius:14px;background:var(--murekkep);color:var(--kart);display:grid;place-items:center;font:800 28px "Bricolage Grotesque",sans-serif;flex:none}
+.gg{flex:1;min-width:0}.gg h3{font-size:20px}
+.unk{display:flex;flex-direction:column;text-align:left;width:100%;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;overflow:hidden;padding:0;animation:yuk .35s ease both}
+.unk .ub svg{display:block;width:100%;height:auto}.unk .ui{padding:12px 14px 14px}.unk h3{font-size:19px;margin-top:2px}
+.etk{display:flex;gap:12px;align-items:center;border:1px solid var(--cizgi);border-radius:14px;padding:10px;background:var(--kart);text-align:left;width:100%}
+.etk .no{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 18px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--isaret)}
+.etk.ok .no{background:var(--dogru)}.etk.orta .no{background:var(--gun);color:#10303B}
+.etk .g{flex:1;min-width:0}.etk h3{font-size:17px}.etk .y{font:500 11px/1.4 "IBM Plex Mono",monospace;color:var(--soluk)}
+.bec{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--cizgi);padding-top:8px;margin-top:8px}
+.sahne{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--cizgi);background:var(--gok);animation:yuk .35s ease both}.sahne svg{display:block;width:100%;height:auto}
+.rozet{position:absolute;left:10px;top:10px;display:flex;gap:6px;align-items:center;background:color-mix(in srgb,var(--kart) 88%,transparent);border:1px solid var(--cizgi);border-radius:999px;padding:5px 10px 5px 8px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.04em}
+.rozet i{width:9px;height:9px;border-radius:50%;background:var(--isaret);display:block}
+.bas2{display:flex;flex-direction:column;gap:8px}.bas2 h1{font-size:clamp(28px,8vw,40px);font-weight:800;letter-spacing:-.02em}
+.alt2{font-size:14px;color:var(--soluk)}.alt2 b{color:var(--isaret)}
+.gor{border-left:5px solid var(--isaret);border-radius:6px 14px 14px 6px;padding:10px 14px;background:color-mix(in srgb,var(--isaret) 7%,var(--kart))}
+.gor .b{font:700 20px/1.25 "Bricolage Grotesque",sans-serif}
+.yk{border-left:5px solid var(--dogru);border-radius:6px 14px 14px 6px;padding:10px 14px;background:color-mix(in srgb,var(--dogru) 9%,var(--kart))}
+.asm{display:flex;gap:6px}.asm span{flex:1;text-align:center;font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;padding:9px 4px;border-radius:999px;border:1.5px solid var(--cizgi);color:var(--soluk);background:var(--kart)}
+.asm .on{background:var(--murekkep);color:var(--kart);border-color:var(--murekkep)}.asm .ok{border-color:var(--dogru);color:var(--dogru)}
+.kk{gap:12px}.kk h2{font-size:26px}.kk p{margin:0;font-size:17px;line-height:1.55}
+.hat{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--gun) 24%,var(--kart));border:1px solid var(--gun);font-weight:600}
+.dts{display:flex;gap:6px}.dts i{height:6px;flex:1;border-radius:3px;background:var(--cizgi)}.dts i.on{background:var(--isaret)}.dts i.d{background:var(--dogru)}
+.ill{border-radius:14px;border:1px solid var(--cizgi);overflow:hidden;background:var(--gok)}.ill>svg{display:block;width:100%;height:auto}.ill.d2{padding:8px;background:var(--kart)}.ill .hr{border-radius:10px}
+.hr{display:block;width:100%;height:auto;touch-action:manipulation;border-radius:12px;border:1px solid var(--cizgi);user-select:none}
+.rg.sel{stroke:var(--isaret);stroke-width:2.4;filter:brightness(.9)}
+.soru{font:600 20px/1.35 "IBM Plex Sans",sans-serif}
+.sec{display:flex;flex-direction:column;gap:8px}.sb{text-align:left;display:flex;gap:10px;align-items:flex-start}.sb b{color:var(--su)}
+.tas{font-size:18px;line-height:1.4}.tas b{font-weight:700}
+.kats{display:flex;flex-wrap:wrap;gap:8px}.kb{display:flex;align-items:center;gap:8px;border-width:2.5px}.kb i{width:12px;height:12px;border-radius:50%;display:block}
+.cum{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--cizgi);background:var(--kart);border-radius:12px;padding:12px;margin:0 0 8px}
+.cum .kutu{flex:none;width:26px;height:26px;border:2px solid var(--soluk);border-radius:7px;display:grid;place-items:center;font-weight:800;color:transparent;margin-top:1px}
+.cum[aria-pressed=true]{border-color:var(--su);background:color-mix(in srgb,var(--su) 14%,transparent)}.cum[aria-pressed=true] .kutu{background:var(--su);border-color:var(--su);color:#fff}
+.cum .et{display:block;font:600 12px/1.3 "IBM Plex Mono",monospace;margin-top:6px}
+.altb{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--kart);border-top:1px solid var(--cizgi);margin:0 -14px -14px;padding:10px 14px;border-radius:0 0 16px 16px}
+.sr{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px;font-weight:600}.chs{display:flex;flex-wrap:wrap;gap:8px}.chip{text-align:left}
+.es{display:grid;grid-template-columns:1fr 1fr;gap:8px}.es>div{display:flex;flex-direction:column;gap:8px}.eb{text-align:left;font-size:14px;min-height:50px}.eb.on{border-color:var(--su);background:color-mix(in srgb,var(--su) 16%,transparent)}
+.sal{animation:sal .35s}@keyframes sal{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.vt{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}.vt td{border-top:1px solid var(--cizgi);padding:4px 2px}
+.ayar{display:flex;flex-direction:column;gap:6px}.ay{display:flex;gap:10px;align-items:center}.ay span{flex:1;font-size:14px}.ay b{min-width:36px;text-align:center}
+.hal{position:relative;width:170px;height:170px;align-self:center;display:grid;place-items:center}.hal svg{position:absolute;inset:0;transform:rotate(-90deg)}.hal .halka{transition:stroke-dashoffset 1s ease}
+.big{font:800 46px/1 "Bricolage Grotesque",sans-serif;text-align:center}
+.konf{position:absolute;left:50%;top:50%;width:0;height:0}.konf i{position:absolute;width:9px;height:14px;border-radius:2px;opacity:0;animation:pat .9s ease-out forwards}
+@keyframes pat{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes yuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sinifk,.unk,.etk{background:color-mix(in srgb,var(--tn,var(--kart)) 20%,var(--kart));border:1.5px solid color-mix(in srgb,var(--tn,var(--cizgi)) 45%,var(--cizgi))}
+.gno{background:var(--tn,var(--murekkep))!important;color:#fff!important}.etk .no{background:var(--tn,var(--isaret))}.etk.ok .no{background:var(--dogru)}.unk .kod{border-color:var(--tn);color:var(--tn)}.unk .pb i,.sinifk .pb i{background:var(--tn)}
+.etk.orta .no{background:var(--gun);color:#10303B}
+</style>
+</head>
+<body>
+<svg class="izo" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><ellipse cx="320" cy="130" rx="60" ry="38"/><ellipse cx="320" cy="130" rx="95" ry="62"/><ellipse cx="320" cy="130" rx="135" ry="88"/><ellipse cx="320" cy="130" rx="180" ry="118"/><ellipse cx="320" cy="130" rx="230" ry="150"/><ellipse cx="60" cy="600" rx="50" ry="70"/><ellipse cx="60" cy="600" rx="90" ry="118"/><ellipse cx="60" cy="600" rx="135" ry="170"/><ellipse cx="60" cy="600" rx="185" ry="225"/><ellipse cx="60" cy="600" rx="240" ry="285"/></g></svg>
+<main id="kok">
+<header class="sahne" id="bas">
+<svg viewBox="0 0 400 220" role="img" aria-label="Hücre, yaprak, DNA ve mikroskop çizimi"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gok)"/><stop offset="1" stop-color="var(--kart)"/></linearGradient></defs><rect width="400" height="220" fill="url(#hg)"/><circle cx="330" cy="54" r="24" fill="var(--gun)"/><circle cx="330" cy="54" r="38" fill="none" stroke="var(--gun)" stroke-opacity=".35" stroke-width="2"/><path d="M0 196Q100 182 200 196T400 192V220H0Z" fill="var(--yes)"/><g stroke="var(--murekkep)" stroke-width="1.3"><ellipse cx="96" cy="140" rx="62" ry="50" fill="#bfe3b0"/><ellipse cx="96" cy="140" rx="62" ry="50" fill="none" stroke-width="2.2"/><circle cx="90" cy="134" r="17" fill="#e5a6c3"/><circle cx="90" cy="134" r="6" fill="#b04a7a"/><ellipse cx="128" cy="160" rx="13" ry="7" fill="#f4b183"/><ellipse cx="62" cy="162" rx="11" ry="6" fill="#f4b183"/><ellipse cx="124" cy="116" rx="9" ry="5" fill="#8fd18b"/><path d="M168 120c30-40 80-44 110-16-14 40-68 52-110 16z" fill="#7fbf6f"/><path d="M170 120c30-6 60-8 104-14" fill="none"/></g><g fill="none" stroke="var(--su)" stroke-width="3" stroke-linecap="round"><path d="M300 90c14 16 34 16 48 32s34 16 48 32M300 122c14-16 34-16 48 0s34 0 48 16"/></g><g stroke="var(--murekkep)" stroke-width="1" opacity=".6"><path d="M312 100l24 10M322 112l24-8M336 126l22 10M346 138l24-6M360 150l22 8"/></g><path d="M0 206Q50 198 100 206T200 206T300 206T400 206V220H0Z" fill="var(--su)" opacity=".85"/></svg>
+<div style="position:absolute;left:16px;right:16px;top:14px"><div style="font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--isaret)">MAARİF MODELİ · 9-10-11. SINIF</div><h1 style="font-size:clamp(34px,10vw,52px);font-weight:800;letter-spacing:-.02em;margin-top:6px">Biyoloji Dedektifi</h1><p style="margin:6px 0 0;max-width:30ch;font-weight:500">Öğren, dene, ölç.</p></div>
+</header>
+<div class="not" id="not0"><b>Taslak sürüm.</b> Metinleri ve soruları Claude yazdı; sayısal değerleri ve olayları bir biyoloji öğretmeni kontrol etmeli.</div>
+<div id="ekran"></div>
+</main>
+<script src="geo.js"></script>
+<script src="viz.js"></script>
+<script src="viz2.js"></script>
+<script src="bviz.js"></script><script src="engine.js"></script>
+<script src="reg.js"></script><script src="b9.js"></script><script src="b10.js"></script><script src="b11.js"></script>
+<script>ana()</script>
+</body>
+</html>
