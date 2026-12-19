@@ -4,11 +4,16 @@ const KEY="matematik-maarif-v1";
 let S={best:{},att:{},gor:{},son:9};
 try{const k=JSON.parse(localStorage.getItem(KEY)||"null");if(k&&k.best&&k.att)S=Object.assign(S,k)}catch(e){}
 const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* Program 2026 sırasına geçiş: eski kimlikleri yeni kimliklere taşı (bir kez) */
+(()=>{if(S.v>=2)return;const M={9:{3:5,4:3,5:4},10:{1:3,2:4,3:5,4:1,5:6,6:2},11:{1:3,3:1}};
+ const nid=id=>{const m=/^(\d+)\.(\d)\.(.*)$/.exec(id);if(!m)return id;const mp=M[+m[1]];return mp&&mp[+m[2]]?m[1]+"."+mp[+m[2]]+"."+m[3]:id};
+ ["best","gor"].forEach(k=>{const o=S[k]||{},r={};Object.keys(o).forEach(id=>{r[nid(id)]=o[id]});S[k]=r});S.v=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
 const $=s=>document.querySelector(s),E=$("#ekran");
 const DATA={};            /* DATA[sinif]={u:[{n,ad,saat,d:[durak]}]} */
 const BEC=[{id:"mek",ad:"Problem çözme",k:"Problem",kod:"Problem çözme"},{id:"har",ad:"Temsil ve gösterim",k:"Temsil",kod:"Temsil · gösterim"},{id:"sor",ad:"Akıl yürütme",k:"Akıl yürüt",kod:"Akıl yürütme"},{id:"gra",ad:"Veri ve grafik",k:"Veri",kod:"Grafik · veri"},{id:"deg",ad:"Değişim ve ilişki",k:"Değişim",kod:"Değişim · ilişki"},{id:"kav",ad:"Kavramsal anlama",k:"Kavram",kod:"Kavram"}];
 const SEVAD=["Başlamadı","Keşfediyor","Gelişiyor","Yetkin","Usta"];
-const UADs={9:{1:"Sayılar",2:"Nicelikler ve Değişimler",3:"Algoritma ve Bilişim",4:"Geometrik Şekiller",5:"Eşlik ve Benzerlik",6:"İstatistiksel Araştırma",7:"Veriden Olasılığa"},10:{1:"Sayılar",2:"Nicelikler ve Değişimler",3:"Sayma ve Algoritma",4:"Geometrik Şekiller",5:"Analitik İnceleme",6:"İstatistiksel Araştırma",7:"Veriden Olasılığa"},11:{1:"Trigonometri",2:"Üstel ve Logaritmik",3:"Fonksiyonlarda İşlemler",4:"Çokgenler",5:"İstatistik"}};
+const UADs={9:{1:"Sayılar",2:"Nicelikler ve Değişimler",3:"Geometrik Şekiller",4:"Eşlik ve Benzerlik",5:"Algoritma ve Bilişim",6:"İstatistiksel Araştırma",7:"Veriden Olasılığa"},10:{1:"Geometrik Şekiller",2:"İstatistiksel Araştırma",3:"Sayılar",4:"Nicelikler ve Değişimler",5:"Sayma, Algoritma ve Bilişim",6:"Analitik İnceleme",7:"Veriden Olasılığa"},11:{1:"İstatistiksel Araştırma",2:"Geometrik Şekiller",3:"Trigonometri",4:"Üstel ve Logaritmik Fonksiyonlar",5:"Fonksiyonlarda İşlemler"}};
 const sev=(n,pct)=>!n?0:(n>=6&&pct>=80)?4:(n>=4&&pct>=65)?3:(n>=2&&pct>=50)?2:1;
 const UREN={1:"#8E6BBF",2:"#D9822B",3:"#4E8F5C",4:"#2A7F9E",5:"#B8892A",6:"#D8452B",7:"#2B8A8A"},SREN={9:"#2A7F9E",10:"#4E8F5C",11:"#D9822B"};
 const yukari=()=>window.scrollTo({top:0});

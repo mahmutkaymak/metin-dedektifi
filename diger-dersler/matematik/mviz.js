@@ -117,7 +117,9 @@ function Vkutu(o){const W=300,[a0,b0]=o.r,L=16,R=16,sx=x=>L+(x-a0)/(b0-a0)*(W-L-
  return MSV(W,H,"Kutu grafiği",s)}
 
 /* Ünite sahneleri */
-function Vunit(k){const gid="mu"+k.replace("-","_"),d=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gok)"/><stop offset="1" stop-color="var(--kart)"/></linearGradient></defs><rect width="400" height="120" fill="url(#${gid})"/>`;
+/* ünite çizimi eski sıraya göre çizildi; yeni numaradan eskiye çevir */
+const VOLD={"9-3":"9-4","9-4":"9-5","9-5":"9-3","10-1":"10-4","10-2":"10-6","10-3":"10-1","10-4":"10-2","10-5":"10-3","10-6":"10-5","11-1":"11-5","11-2":"11-4","11-3":"11-1","11-4":"11-2","11-5":"11-3"};
+function Vunit(k){k=VOLD[k]||k;const gid="mu"+k.replace("-","_"),d=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gok)"/><stop offset="1" stop-color="var(--kart)"/></linearGradient></defs><rect width="400" height="120" fill="url(#${gid})"/>`;
  const gr=`<rect x="0" y="102" width="400" height="18" fill="#d8cfb8"/>`,pen=`<path d="M300 20l60 60l-10 14l-14-10z" fill="#f0c04a" ${MFM}/><path d="M350 94l-14 -10l4 -12z" fill="#f2d7b0" ${MFM}/>`;
  const sym=(x,y,t,c,sz=34)=>TX(x,y,t,sz,900,"middle",c||"var(--murekkep)");
  const ax=(x,y,w,h)=>`<path d="M${x} ${y+h}H${x+w}M${x} ${y+h}V${y}" stroke="var(--murekkep)" stroke-width="2" fill="none"/>`;
