@@ -31,7 +31,7 @@ const RAPOR=(function(){
   rows.forEach(x=>{
    let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}
    let td=0,ty=0,zay="",zp=101;const ad=x.adSoyad||x.takma||"?";const liste=[];
-   Object.keys(o).forEach(k=>{const v=o[k],d=+v.d||0,y=+v.y||0,pct=(d+y)?Math.round(d/(d+y)*100):(+v.pct||0);
+   Object.keys(o).forEach(k=>{if(k[0]==="_")return;const v=o[k],d=+v.d||0,y=+v.y||0,pct=(d+y)?Math.round(d/(d+y)*100):(+v.pct||0);
     const yar=k.indexOf("Yarışma")===0;if(!yar){td+=d;ty+=y}
     liste.push([ad,x.sube||"",k,+v.n||0,d,y,pct]);
     if(!yar&&(d+y)>=5&&pct<zp){zp=pct;zay=k+" (%"+pct+")"}});

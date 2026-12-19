@@ -209,7 +209,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  const sb=[...new Set(rows.map(x=>x.sube).filter(Boolean))].sort();
  let R=rows.filter(x=>(!sube||x.sube===sube)&&(!_pg||(_pg==="-"?!x.grup:x.grup===_pg)));R.sort((a,b)=>(b[sirala]||0)-(a[sirala]||0));
  const ort=k=>R.length?Math.round(R.reduce((a,x)=>a+(+x[k]||0),0)/R.length):0,bugun=R.filter(x=>fark(x)===0).length;
- const agg={};R.forEach(x=>{let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}Object.entries(o).forEach(([k,v])=>{const a=agg[k]=agg[k]||{n:0,s:0};a.n+=v.n;a.s+=v.pct*v.n})});
+ const agg={};R.forEach(x=>{let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}Object.entries(o).forEach(([k,v])=>{if(k[0]==="_")return;const a=agg[k]=agg[k]||{n:0,s:0};a.n+=v.n;a.s+=v.pct*v.n})});
  const zor=Object.entries(agg).filter(([k,a])=>a.n>=3).map(([k,a])=>[k,Math.round(a.s/a.n),a.n]).sort((a,b)=>a[1]-b[1]).slice(0,6);
  const gelmeyen=R.filter(x=>fark(x)>=3);
 
