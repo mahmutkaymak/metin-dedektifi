@@ -84,7 +84,7 @@ function Vline(o){const W=o.w||300,Hh=o.h||180,L=36,R=12,T=o.t?28:14,B=o.leg===f
  o.s.forEach((a,k)=>{const c=a.c||PAL[k%8],pts=a.v.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
   if(o.fill&&k===0)s+=`<polygon points="${X(0)},${Y(mn)} ${pts} ${X(xs.length-1)},${Y(mn)}" fill="${c}" opacity=".16"/>`;
   s+=`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" ${a.d?'stroke-dasharray="6 4"':""}/>`;
-  a.v.forEach((v,i)=>{if(a.v.length<=12)s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${c}"/>`})});
+  a.v.forEach((v,i)=>{if(a.v.length<=12)s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${c}"/>`;if(o.lab)s+=TX(X(i),Y(v)+(k%2?13:-6),v,9,700,"middle",c)})});
  if(o.leg!==false)o.s.forEach((a,k)=>{const x=L+k*(W-L)/o.s.length;s+=`<rect x="${x}" y="${Hh-14}" width="12" height="4" rx="2" fill="${a.c||PAL[k%8]}"/>`+TX(x+16,Hh-9,esc(a.n),10,600,"start")});
  if(o.u)s+=TX(L,T-3,o.u,9.5,500,"start","var(--soluk)");
  return`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${esc(o.t||"Çizgi grafik")}">${s}</svg>`}

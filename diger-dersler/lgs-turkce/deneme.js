@@ -11,7 +11,7 @@ const _ana=ana;
 ana=function(){dnDur();EX=null;_ana();
  const en=Object.values(S.dn).map(x=>x.net);
  const html=`<section class="kart" style="background:#fdeede"><h2 style="font-size:22px">📝 Deneme Sınavları</h2>
- <div class="soluk">${DENEMELER.length} deneme · her biri ${DENEMELER[0].q.length} soru · süreli · bağlam temelli sorular${en.length?` · en iyi net: <b>${Math.max(...en)}</b>`:""}</div>
+ <div class="soluk">${DENEMELER.length} deneme · her biri ${DENEMELER[0].q.length} soru · giderek zorlaşan · bağlam temelli sorular${en.length?` · en iyi net: <b>${Math.max(...en)}</b>`:""}</div>
  <button class="btn ana" id="dnGit" style="margin-top:10px">Denemelere git</button></section>`;
  const k=E.querySelector("section.kart");if(k)k.insertAdjacentHTML("afterend",html);else E.insertAdjacentHTML("afterbegin",html);
  const b=document.getElementById("dnGit");if(b)b.onclick=dnListe};
@@ -20,7 +20,7 @@ function dnListe(){dnDur();EX=null;bas(true);yukari();
  E.innerHTML=`<button class="btn mini" id="gr">← Ana sayfa</button>
  <section class="kart"><h2 style="font-size:22px">📝 Deneme Sınavları</h2><div class="soluk">Gerçek sınav havasında çöz: süre işler, soru soru ilerlersin. Net = doğru − yanlış/3. Sonunda konu ve zorluk analizini görürsün.</div></section>
  ${DENEMELER.map(d=>{const r=S.dn[d.id];const zk=d.q.filter(q=>q.z==3).length;return`<section class="kart" style="background:#f8e9dc"><h3 style="margin:0 0 4px">${d.ad}</h3>
- <div class="soluk">${d.q.length} soru · ${d.sure} dk · ${zk} zor soru · ${d.q.filter(q=>q.not||q.v).length} bağlamlı soru</div>
+ <div class="soluk">${d.q.length} soru · ${d.sure} dk · zorluk: ${"●".repeat(Math.min(5,Math.ceil((+d.id.slice(1))/2)))}${"○".repeat(5-Math.min(5,Math.ceil((+d.id.slice(1))/2)))} · ${zk} zor soru · ${d.q.filter(q=>q.not||q.v).length} bağlamlı</div>
  ${r?`<div style="margin:8px 0"><span class="kod">En iyi net: ${r.net}</span> <span class="kod">${r.d}D ${r.y}Y ${r.b}B</span></div>`:""}
  <button class="btn ana" data-d="${d.id}">${r?"Tekrar çöz":"Başla"}</button></section>`}).join("")}`;
  document.getElementById("gr").onclick=ana;
