@@ -4,6 +4,8 @@ const KEY="felsefe-maarif-v1";
 let S={best:{},att:{},gor:{},son:9};
 try{const k=JSON.parse(localStorage.getItem(KEY)||"null");if(k&&k.best&&k.att)S=Object.assign(S,k)}catch(e){}
 const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* Program 2026: 10.2.1 (Mantık) -> 10.2.2 kimlik taşıma */
+(()=>{if(S.v>=2)return;["best","gor"].forEach(k=>{const o=S[k]||{};if(o["10.2.1"]!==undefined){o["10.2.2"]=o["10.2.1"];delete o["10.2.1"]}});S.v=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}})();
 const $=s=>document.querySelector(s),E=$("#ekran");
 const DATA={};            /* DATA[sinif]={u:[{n,ad,saat,d:[durak]}]} */
 const BEC=[{id:"mek",ad:"Kavram ve tanım",k:"Kavram",kod:"Kavram çözümleme"},{id:"har",ad:"Şema ve görsel",k:"Şema",kod:"Görsel okuma"},{id:"sor",ad:"Felsefi sorgulama",k:"Sorgula",kod:"Neden · nasıl"},{id:"gra",ad:"Metin ve kaynak",k:"Metin",kod:"Metin çözümleme"},{id:"deg",ad:"Karşılaştırma",k:"Karşılaştır",kod:"Görüşleri kıyaslama"},{id:"kav",ad:"Muhakeme",k:"Muhakeme",kod:"Argüman kurma"}];
