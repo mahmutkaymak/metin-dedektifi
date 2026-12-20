@@ -195,7 +195,7 @@ function selRound(c){ // c:{m,o,sents,items:[{q(html),a:[],why,hint}],cls,box,cb
  draw();
 }
 function gKanit(m,o){selRound({m,o,sents:m.sent,poem:NAZIM.includes(m.tur),cls:"kanitmode",counter:"🎒 Kanıt torbası",items:m.kanit.map(x=>({q:x[0],a:x[1],why:"Doğru cümle(ler) yeşil çerçeveyle gösterildi."})),cb:(pt,max)=>metinBit(m,o,dkey(m,o.k),pt,max)})}
-function gDed(m,o){selRound({m,o,sents:m.sent,poem:NAZIM.includes(m.tur),box:true,counter:"🧵",items:m.ded.map(x=>({q:"📌 İddia: “"+x[0]+"”<br><span class='muted'>Bu iddiayı destekleyen kanıt cümle(ler)ini kırmızı iple bağla (işaretle).</span>",a:x[1],why:x[2]})),cb:(pt,max)=>metinBit(m,o,dkey(m,o.k),pt,max)})}
+function gDed(m,o){selRound({m,o,sents:m.sent,poem:NAZIM.includes(m.tur),box:true,counter:"🧵",items:m.ded.map(x=>({q:"📌 İddia: “"+x[0]+"”<br><span class='muted'><b>Görevin:</b> Metinde bu iddiayı <b>doğrulayan</b> cümleyi bul ve dokun (kırmızı iple bağlarsın). Kendi yorumunu değil, metinde <b>açıkça yazan</b> cümleyi ara. Bir iddia için 1–2 cümle gerekebilir; seçince <b>Kontrol et</b>’e bas.</span>",a:x[1],why:x[2]})),cb:(pt,max)=>metinBit(m,o,dkey(m,o.k),pt,max)})}
 
 /* ===== ÇOKTAN SEÇMELİ GENEL AKIŞ ===== */
 function runMC(c){ // c:{back,title,cls,items:[{q,o:[{t,ok}],why,tag}],textHTML,timer,bubble,kart,cb}

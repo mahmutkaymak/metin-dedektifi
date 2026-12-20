@@ -98,9 +98,16 @@ function gYazim(m,o){
 function gHiz(m,o){
  const items=shuf([...m.kanit.map(x=>({q:x[0],a:x[1]})),...m.ded.map(x=>({q:"İddia: “"+x[0]+"” için kanıt",a:x[1]}))]);
  const max=items.length*10;let i=0,pt=0,tl=60,iv=null,locked=false,ended=false;
- app.innerHTML=ust(m,o,`<span class="torba" id="tm">⏱️ 60</span>`)+`<div class="card" style="text-align:center"><b>60 saniyen var!</b><div class="muted">Soruyu oku, kanıt cümleye hemen dokun. Doğru cümle puan kazandırır; takılırsan “Pas” de.</div><button class="btn gold" id="go" style="margin-top:8px">Başla</button></div>`;
+ app.innerHTML=ust(m,o,`<span class="torba">⏸ Süre işlemiyor</span>`)+`<div class="card" style="text-align:center"><b>⏱️ Hız Avı: 60 saniyede kaç kanıt yakalarsın?</b><div style="text-align:left;margin:8px 0;line-height:1.5"><b>Ne yapacaksın?</b><br>1️⃣ Ekranda bir <b>soru</b> çıkar.<br>2️⃣ Aşağıdaki metinde cevabı veren <b>cümleye bir kez dokun</b>.<br>3️⃣ Doğruysa yeşil olur, <b>+10 puan</b> alırsın ve yeni soru gelir. Yanlışsa kırmızı olur, tekrar dene.<br>4️⃣ Bilmiyorsan <b>Pas</b> de, sıradaki soruya geç.</div><div class="muted">✅ Önce <b>süresiz bir deneme sorusu</b> çözeceksin. Süre, sen “Süreyi başlat” diyene kadar işlemez.</div><button class="btn gold" id="go" style="margin-top:8px">▶ Deneme sorusuna geç</button></div>`;
  $("#geri").onclick=()=>{clearInterval(iv);metin(m.id)};
- $("#go").onclick=start;
+ $("#go").onclick=pratik;
+ function pratik(){
+  const it=items[0];
+  app.innerHTML=ust(m,o,`<span class="torba">🎯 Deneme</span>`)+`<div class="card" style="background:#fff6d6"><b>🎯 DENEME TURU — süre işlemiyor, puan yok.</b><div class="muted">Aşağıdaki soruyu oku, cevabı veren cümleye dokun.</div></div><div class="card"><b>${it.q}</b></div><div class="card ${NAZIM.includes(m.tur)?"poem":""} txt" id="mt">${sentHTML(m.sent)}</div><div id="pf"></div>`;
+  $("#geri").onclick=()=>metin(m.id);
+  app.querySelectorAll(".sent").forEach(e=>e.onclick=()=>{const k=+e.dataset.i;
+   if(it.a.includes(k)){e.classList.add("ok");$("#pf").innerHTML=`<div class="fb good"><b>Tam böyle! 👏</b> Gerçek turda aynısını süreyle yapacaksın. Soru değiştikçe metin aynı kalır, sen yeni cümleyi bulursun.</div><div class="row"><button class="btn gold" id="go2">⏱️ Süreyi başlat (60 sn)</button></div>`;app.querySelectorAll(".sent").forEach(x=>x.onclick=null);$("#go2").onclick=start;window.scrollTo(0,document.body.scrollHeight)}
+   else{e.classList.add("no");setTimeout(()=>e.classList.remove("no"),500);$("#pf").innerHTML=`<div class="fb bad">Bu cümle değil. Soruda ne isteniyorsa onu söyleyen cümleyi ara, tekrar dene.</div>`}})}
  function start(){
   function draw(){
    if(i>=items.length){return fin()}

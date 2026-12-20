@@ -51,7 +51,7 @@ function gSozcuk(m,o){
  sents.forEach((ws,si)=>ws.forEach(w=>{const c=clean(w);map.push({si,w,c,id});if(c.length>=3&&stems.some(s=>c.startsWith(s)||c.includes(s)))tg.add(id);id++}));
  const T=tg.size,max=T*5+10;let sel=new Set();
  function draw(done,fb){
-  let h=ust(m,o)+`<div class="card"><b>Metnin kilit sözcüklerini yakala!</b><div class="muted">Metnin anlamını taşıyan <b>${T}</b> sözcük saklı. Dokunarak işaretle.</div><div class="toks ${NAZIM.includes(m.tur)?"poem":""}">`;
+  let h=ust(m,o)+`<div class="card"><b>🔍 Sözcük Avcısı: metnin kilit sözcüklerini bul</b><div style="text-align:left;line-height:1.5;margin-top:6px"><b>Kilit sözcük nedir?</b> Metinden çıkarırsan anlamı bozulan, metnin asıl konusunu taşıyan sözcüktür (ad, fiil ya da önemli bir sıfat; “ve, ama, bir” gibi sözcükler değil).<br><i>Örnek:</i> “Çocuk, kırık oyuncağını sessizce toparladı.” → kilit sözcükler: <b>kırık, oyuncak, sessizce</b>.<br><br><b>Ne yapacaksın?</b><br>1️⃣ Metni oku. 2️⃣ Kilit sandığın sözcüklere <b>dokun</b> (renkleri değişir; yanlışsa tekrar dokunup kaldır). Yaklaşık <b>${T}</b> sözcük saklı. 3️⃣ <b>Kontrol et</b>’e bas; bulduklarını göreceksin. 4️⃣ Sonra bu sözcüklerden biriyle <b>kendi cümleni</b> yazarsın.</div><div class="toks ${NAZIM.includes(m.tur)?"poem":""}">`;
   let cur=-1;map.forEach(x=>{if(x.si!==cur){if(cur>=0)h+="<br>";cur=x.si}h+=`<span class="tok ${sel.has(x.id)?"sel":""} ${done&&tg.has(x.id)?"hit":""}" data-i="${x.id}">${esc(x.w)}</span> `});
   h+=`</div></div>${done?"":`<div class="row"><button class="btn" id="kon">Kontrol et</button></div>`}<div id="fb">${fb||""}</div>`;
   app.innerHTML=h;$("#geri").onclick=()=>metin(m.id);

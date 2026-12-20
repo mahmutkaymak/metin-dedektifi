@@ -9,11 +9,9 @@ ded:["Üstte bir iddia var.","İddiayı destekleyen, metinde açıkça yazan cü
 mer:["Metni oku.","Merdivenin her basamağında üç seçenek var: BULGU metinde yazanı, ÇIKARIM ondan çıkan sonucu, YORUM genel değerlendirmeyi söyler.","Her basamak için doğru cümleye dokun."],
 yap:["Metni oku.","Üç parçayı sırayla seç: 1) metne gönderme, 2) çıkarım, 3) gerekçe (çünkü…).","Seçtiklerin birleşip bir yorum cümlesi olur."],
 kisa:["Metni oku ve soruyu düşün.","Yorumun 3 parça olsun: metne gönderme + çıkarım + gerekçe (çünkü…).","Yazmakta zorlanırsan altındaki parçalara dokun, cümlen kurulsun; sonra kendi sözcüklerinle düzelt."],
-hiz:["60 saniyen var.","Soruyu oku, cevabı veren cümleye hemen dokun.","Doğru cümle puan kazandırır; takılırsan Pas de."],
 dizme:["Cümleler karışık verildi, ilk cümle yerinde.","Sıradaki cümleye dokun; yanlış yerleştirdiysen yeniden dokunup geri al.","Bağlaçlara, zamirlere, “önce/sonra” gibi sözcüklere bak."],
 yazim:["Hasta cümle ekranda: içinde bir yazım ya da noktalama hatası var.","1) Hatalı sözcüğe (ya da noktalama yerine) dokun.","2) Doğru yazımı seç; kural açıklaması çıkar."],
 dava:["1) Metinde dediğini destekleyen cümlelere dokun (kanıt).","2) Dava sorusuna yorumunu yaz; parçalara dokunarak da kurabilirsin.","3) Sonunda indirilebilir Dedektif Raporu hazırlanır."],
-sozcuk:["Metinde anlamı taşıyan kilit sözcükler saklı.","Kilit sözcük: çıkarırsan anlam bozulan sözcük. Dokunarak işaretle.","Sonra işaretlediklerinle bir cümle kurarsın."],
 zincir:["Üç halka var: BULGU (metinde ne görüyorum?), ÇIKARIM (bundan ne anlıyorum?), YORUM (genel olarak ne söylenebilir?).","Her halka için bir cümle yaz ya da kartlardan seç.","Sırayla dolunca zincir tamamlanır."],
 mimar:["Güçlü bir analiz paragrafı 4 parçadan oluşur: metne gönderme → çıkarım → gerekçe (çünkü…) → genel yorum.","Cümle parçalarına bu sırayla dokun.","Parçalar yerine oturunca paragraf hazır."],
 anlatici:["Aşağıdaki bölümü başka bir anlatıcının ağzından yeniden yaz: olay aynı, bakış değişir.","1. kişiye çevirirken “o/onlar” yerine “ben/biz” kullan; fiil kişisi de değişir.","Zorlanırsan başlangıç parçalarına dokun. En altta ne değiştiğini 1–2 cümleyle açıkla."],
@@ -41,7 +39,7 @@ function guncelle(){
  const sh=app.querySelector(".sahne.s-"+k);if(!sh)return;
  busy=true;
  if(N[k]&&!app.querySelector(".nasil")){
-  const ac=(S.ny[k]||1)<=3?" open":"";
+  const ac=(S.ny[k]||1)<=6?" open":"";
   sh.insertAdjacentHTML("afterend",`<details class="nasil"${ac}><summary>❓ Nasıl oynanır?</summary><ol>${N[k].map(x=>`<li>${x}</li>`).join("")}</ol></details>`)}
  const cm=C[k]||{};
  Object.keys(cm).forEach(id=>{const ta=app.querySelector("#"+id);if(!ta||ta.dataset.yy)return;ta.dataset.yy=1;
