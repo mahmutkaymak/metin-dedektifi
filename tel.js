@@ -134,7 +134,7 @@ async function davetKontrol(){
  toTop();
 }
 /* --- öğretmen paneli --- */
-let _pm={rol:"",ogretmen:null,gruplar:[],odevler:[],siniflar:[],ogretmenler:[],talepler:[]},_pg="",_pu="",_pas="";
+let _pm={rol:"",ogretmen:null,gruplar:[],odevler:[],siniflar:[],ogretmenler:[],talepler:[]},_pg="",_pu="",_pas="",_pt="";
 const _pmSet=v=>{_pm={rol:v.rol||"",ogretmen:v.ogretmen||null,gruplar:v.gruplar||[],odevler:v.odevler||[],siniflar:v.siniflar||[],ogretmenler:v.ogretmenler||[],talepler:v.talepler||[]}};
 const odList=x=>{try{const a=typeof x.odev==="string"?JSON.parse(x.odev||"[]"):(x.odev||[]);return Array.isArray(a)?a:[]}catch(e){return[]}};
 async function paneleDon(kod){try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);ogretmenPanel(v.rows||[],kod);return}}catch(e){}ogretmenGiris()}
@@ -203,6 +203,12 @@ function davetEkran(c,kod){if(!c){paneleDon(kod);return}const h=_pm.ogretmen||{}
  qrCiz($("#qrc"),link,440);$("#geri").onclick=()=>paneleDon(kod);
  $("#kp").onclick=()=>_gonderMetin(`Metin Dedektifi — ${c.ad} sınıfı: ${link}\n(Bağlantıyı aç, adını ve sınıfını yaz. Sınıf kodu: ${c.grup})`,$("#kp"));
  $("#qi").onclick=()=>qrIndir({grup:c.grup,ad:(h.ad?h.ad+" · ":"")+c.ad,okul:h.okul||""});toTop()}
+function tabloSec(OD){if(!OD.length)return"";if(_pt&&!OD.some(o=>o.id===_pt))_pt="";
+ return `<div class="card" style="padding:10px"><b>📊 Öğrenci tablosu</b><select id="tsec" class="sel" style="width:100%;margin-top:6px"><option value="">Genel · uygulamadaki toplam etkinlik</option>${OD.map(o=>`<option value="${eh(o.id)}" ${o.id===_pt?"selected":""}>📚 Ödev: ${eh(o.ad)}</option>`).join("")}</select></div>`}
+function tabloOd(OD,R){const o=OD.find(v=>v.id===_pt);if(!o||typeof ODP==="undefined")return"";
+ const L=R.filter(x=>x.grup===o.grup).map(x=>({x,s:ODP.puanla(o,x)})).sort((a,b)=>b.s.puan-a.s.puan||String(a.x.adSoyad||a.x.takma).localeCompare(String(b.x.adSoyad||b.x.takma),"tr"));
+ const yap=L.filter(v=>!v.s.yok).length,ort=L.length?Math.round(L.reduce((t,v)=>t+v.s.puan,0)/L.length):0;
+ return `<div class="muted" style="margin:6px 0"><b>${eh(o.ad)}</b> · ✅ ${yap}/${L.length} yaptı · ortalama ${ort}/100${o.kapat?" · ⛔ süre bitti":""}</div><div class="tbw"><table class="tb"><tr><th>Öğrenci</th><th>Şube</th><th>Durum</th><th>Puan</th></tr>${L.map(v=>`<tr><td>${eh(v.x.adSoyad||v.x.takma||"?")}${v.x.adSoyad&&v.x.takma?`<br><small>${eh(v.x.takma)}</small>`:""}</td><td>${eh(v.x.sube||"")}</td><td>${v.s.yok?eh(v.s.durum||"Yapılmadı"):"✅ Yapıldı"}</td><td><b>${v.s.puan}</b></td></tr>`).join("")}</table></div><p class="muted">Yeni ödev verince tablodan o ödevi seçersin; her ödevin sonucu ayrı tutulur.</p>`}
 function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  const fark=x=>{const s=new Date(x.sonGorulme);return isNaN(s)?999:Math.floor((Date.now()-s)/864e5)};
  const admin=_pm.rol==="admin",hoca=_pm.ogretmen,SN=admin?_pm.gruplar:(_pm.siniflar||[]),sAd=g=>((SN.find(c=>c.grup===g)||{}).ad||""),sEt=g=>{const c=SN.find(c=>c.grup===g);return c?(admin&&c.ogretmen?c.ogretmen+" · ":"")+c.ad:""};
@@ -231,10 +237,12 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  ${zor.length?`<div class="card"><b>⚠️ En çok zorlanılan etkinlikler</b><div>${zor.map(z=>`<span class="pill k">${eh(z[0])} · %${z[1]} (${z[2]})</span>`).join("")}</div></div>`:""}
  ${gelmeyen.length?`<div class="card"><b>😴 3+ gündür girmeyenler</b><div>${gelmeyen.map(x=>`<span class="pill">${eh(x.adSoyad||x.takma)}</span>`).join("")}</div></div>`:""}
  ${R.length?"":`<div class="card muted">Henüz öğrenci yok. ${admin?"":"Öğrenciler profillerine sınıf kodunu yazıp birkaç etkinlik yapınca burada görünür."}</div>`}
- <div class="tbw"><table class="tb"><tr><th>Öğrenci</th>${th("sube","Şube")}${th("sureBugunDk","Bugün dk")}${th("sure7Dk","7 gün dk")}${th("genelPct","Tamam %")}${th("basariPct","Başarı %")}${th("xp","Yarışma")}${th("puan","Puan")}<th>Son</th></tr>
- ${R.map(x=>`<tr><td>${eh(x.adSoyad||x.takma||"?")}${x.adSoyad&&x.takma?`<br><small>${eh(x.takma)}</small>`:""}</td><td>${eh(x.sube||"")}</td><td>${x.sureBugunDk||0}</td><td>${x.sure7Dk||0}</td><td>${x.genelPct||0}</td><td>${x.basariPct||0}</td><td>${x.xp||0}</td><td>${x.puan||0}</td><td>${fark(x)>=999?"-":fark(x)===0?"bugün":fark(x)+" g"}</td></tr>`).join("")}</table></div><p class="muted">Başlığa dokunarak sırala.</p>
+ ${tabloSec(OD)}
+ ${tabloOd(OD,R)||`<div class="tbw"><table class="tb"><tr><th>Öğrenci</th>${th("sube","Şube")}${th("sureBugunDk","Bugün dk")}${th("sure7Dk","7 gün dk")}${th("genelPct","Tamam %")}${th("basariPct","Başarı %")}${th("xp","Yarışma")}${th("puan","Puan")}<th>Son</th></tr>
+ ${R.map(x=>`<tr><td>${eh(x.adSoyad||x.takma||"?")}${x.adSoyad&&x.takma?`<br><small>${eh(x.takma)}</small>`:""}</td><td>${eh(x.sube||"")}</td><td>${x.sureBugunDk||0}</td><td>${x.sure7Dk||0}</td><td>${x.genelPct||0}</td><td>${x.basariPct||0}</td><td>${x.xp||0}</td><td>${x.puan||0}</td><td>${fark(x)>=999?"-":fark(x)===0?"bugün":fark(x)+" g"}</td></tr>`).join("")}</table></div><p class="muted">Başlığa dokunarak sırala. Bu sütunlar uygulamadaki toplam etkinliği gösterir; ödev sonucu için yukarıdan ödevi seç.</p>`}
  ${!admin?`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>✉️ Yöneticiye talep</b><button class="btn ghost" id="tf">➕ Talep gönder</button></div><div class="muted" style="margin-top:4px">Eklenmesini istediğin metin, soru ya da etkinlik için yöneticiye yaz.</div>${(_pm.talepler||[]).slice(0,5).map(t=>`<div style="border-top:1px solid #eee;padding:6px 0">${TD[t.durum]||""} <b>${eh(t.baslik)}</b> <small class="muted">· ${eh(t.durum)}</small>${t.yanit?`<div class="muted">💬 ${eh(t.yanit)}</div>`:""}</div>`).join("")}</div>`:""}
  <div class="row" style="justify-content:center"><button class="btn ghost" id="ku" style="opacity:.8">🔒 Bilgilerimi bu cihazdan sil</button></div>`;
+ if($("#tsec"))$("#tsec").onchange=e=>{_pt=e.target.value;ogretmenPanel(rows,kod,sube,sirala)};
  $("#geri").onclick=()=>{if(_pas){_pas="";paneleDon(kod)}else sinifSec()};$("#sf").onchange=e=>ogretmenPanel(rows,kod,e.target.value,sirala);
  if($("#gf"))$("#gf").onchange=e=>{_pg=e.target.value;ogretmenPanel(rows,kod,sube,sirala)};
  $("#ku").onclick=()=>{try{localStorage.removeItem("md_ok")}catch(e){}$("#ku").textContent="✔ Silindi"};
