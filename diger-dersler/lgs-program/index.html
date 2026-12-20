@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LGS Bireysel Program · 8. Sınıf</title>
+<style>
+:root{--bg:#eef2ea;--kart:#fffdf8;--m:#1f3a44;--s:#5b717a;--c:#d6e0d4;--vur:#cfe6df;--vur2:#bcd9cf;--sari:#f6e7b8;--pem:#f6d9d3;--dogru:#2e7a52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--m);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:620px;margin:auto;padding:14px 14px 80px}
+a{color:inherit}h1,h2,h3{margin:0;line-height:1.2}h1{font-size:23px}h2{font-size:18px}h3{font-size:16px}
+.k{background:var(--kart);border:1px solid var(--c);border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #1f3a4410}
+.mut{color:var(--s);font-size:14px}.sm{font-size:13px}
+.b{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:14px;padding:10px 14px;font:600 15px system-ui;cursor:pointer;background:var(--vur);color:var(--m);text-decoration:none}
+.b:active{transform:scale(.98)}.b.y{background:var(--sari)}.b.p{background:var(--pem)}.b.g{background:#e6ebe4}.b.big{padding:14px 18px;font-size:17px;width:100%;justify-content:center;background:var(--vur2)}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=date],input[type=number],select{width:100%;padding:11px;border:1px solid #c3d0c2;border-radius:12px;font:16px system-ui;background:#fff;color:var(--m)}
+.hero{background:linear-gradient(135deg,#cfe6df,#f6e7b8);border-radius:22px;padding:16px;margin:8px 0}
+.hero .r{align-items:center;gap:14px;flex-wrap:nowrap}.gunb{font-size:34px;font-weight:800;line-height:1}
+.chip{display:inline-block;border-radius:10px;padding:2px 9px;font-size:13px;font-weight:700;margin-right:6px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;margin:7px 0;border-left:6px solid #ccc}
+.it input{width:24px;height:24px;margin-top:2px;flex:none}.it.ok{opacity:.55}.it.ok .ad{text-decoration:line-through}
+.it .ad{font-weight:600}.gh{margin:14px 0 4px;font-weight:800;display:flex;justify-content:space-between}
+.bar{height:10px;background:#dfe7dc;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#7cb99a}
+.uy{background:#fbe3a8;border-radius:14px;padding:10px;margin:10px 0;font-size:14px}
+.wk{display:block;width:100%;text-align:left;border:1px solid var(--c);background:var(--kart);border-radius:14px;padding:10px;margin:7px 0;font:inherit;color:inherit;cursor:pointer}
+.wk.now{border:2px solid #3f9a78;background:#eaf6ef}
+#baski{display:none}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}body>*:not(#baski){display:none!important}#baski{display:block}
+.pg{page-break-after:always;font:13px/1.45 system-ui,sans-serif;color:#000}.pg:last-child{page-break-after:auto}
+.pg table{width:100%;border-collapse:collapse;margin:6px 0}.pg th,.pg td{border:1px solid #888;padding:5px 6px;vertical-align:top}.pg th{background:#e8e8e8;text-align:left}
+.pg h1{font-size:20px}.pg .ln{border-bottom:1px solid #888;height:22px}}
+</style></head><body><div class="w" id="app"></div><div id="baski"></div>
+<script src="konular.js"></script>
+<script>
+"use strict";
+const KEY="lgs-program-v1",D=864e5,SINAV0="2027-06-13";
+const $=s=>document.querySelector(s),app=$("#app");
+const eh=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const GUN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const tr=d=>d.getDate()+" "+AY[d.getMonth()],trg=d=>tr(d)+" "+GUN[d.getDay()];
+const bugun=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)};
+const fark=(a,b)=>Math.round((a-b)/D);
+const sa=h=>h>=1?(Math.floor(h)+" sa"+(h%1?" "+Math.round(h%1*60)+" dk":"")):Math.round(h*60)+" dk";
+let ST={P:null,yap:{}},hafta=null,gorun="hafta";
+try{const k=JSON.parse(localStorage.getItem(KEY)||"null");if(k&&k.P)ST=Object.assign(ST,k)}catch(e){}
+const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const dersBul=id=>LGS_DERS.find(d=>d.id===id);
+/* ---------- uygulamalardaki ilerlemeyi oku (aynı cihazda) ---------- */
+const oto={};
+function otoOku(d){if(!d.key)return null;if(oto[d.key]!==undefined)return oto[d.key];let v=null;try{const k=JSON.parse(localStorage.getItem(d.key)||"null");if(k&&k.best)v=k.best}catch(e){}return oto[d.key]=v}
+function bitti(ders,k){if(ST.yap[k.id])return 1;const b=otoOku(ders);return b&&k.d&&k.d.length&&k.d.every(x=>b[x]!==undefined)?2:0}
+/* ---------- program kurucu ---------- */
+function kur(P){
+ const bas=pd(P.bas),sinav=pd(P.sinav),son=add(sinav,-P.tampon),gs=Math.max(1,fark(son,bas)+1);
+ const W=Math.max(1,Math.ceil(gs/7)),H=[],cum=[0];
+ for(let i=0;i<W;i++){const b=add(bas,7*i),dn=Math.min(7,gs-7*i);H.push({no:i+1,bas:b,dn,tur:"icerik",gunler:[],items:[]});cum.push(cum[i]+dn)}
+ const tot=cum[W],hic=P.hic||[];
+ const havuz=[];
+ LGS_DERS.filter(d=>P.dersler.includes(d.id)).forEach(d=>{
+  const K=d.konu.filter(k=>!hic.includes(k.id)),T=K.reduce((a,k)=>a+k.s,0);let c=0;
+  K.forEach(k=>{havuz.push({id:k.id,ders:d,konu:k,m:(c+k.s/2)/T});c+=k.s})});
+ havuz.sort((a,b)=>a.m-b.m||LGS_DERS.indexOf(a.ders)-LGS_DERS.indexOf(b.ders));
+ const HT=havuz.reduce((a,i)=>a+i.konu.s,0);let cs=0;
+ havuz.forEach(it=>{const m=(cs+it.konu.s/2)/HT*tot;cs+=it.konu.s;let w=0;while(w<W-1&&m>=cum[w+1])w++;H[w].items.push(it)});
+ const sira=LGS_DERS.map(d=>d.id);
+ H.forEach(h=>{
+  const g=Math.min(P.gun,h.dn),itemDay=g>=2?g-1:1,yuk=Array(itemDay).fill(0),dg=Array(itemDay).fill(0).map(()=>[]);
+  [...h.items].sort((a,b)=>b.konu.s-a.konu.s).forEach(it=>{let bi=0,bc=1e9;for(let j=0;j<itemDay;j++){const c=yuk[j]+(dg[j].some(x=>x.ders===it.ders)?1.5:0);if(c<bc){bc=c;bi=j}}dg[bi].push(it);yuk[bi]+=it.konu.s});
+  for(let j=0;j<h.dn;j++){
+   const t=add(h.bas,j);let tur="serbest",its=[];
+   if(j<itemDay){tur="calis";its=dg[j].sort((a,b)=>sira.indexOf(a.ders.id)-sira.indexOf(b.ders.id))}
+   else if(g>=2&&j===g-1){tur="tekrar";its=[{id:"R"+h.no,ders:null,konu:{id:"R"+h.no,ad:"Haftalık tekrar: bu haftanın konularından yanlış analizi + mini deneme",s:1}}]}
+   h.gunler.push({tarih:t,tur,items:its})}
+  h.saat=h.items.reduce((a,i)=>a+i.konu.s,0);h.son=add(h.bas,h.dn-1)});
+ const gt=[["📖 Türkçe","Yanlış defterindeki Türkçe sorularını yeniden çöz; paragraf ve dil bilgisi karışık 20 soru"],["📐 Matematik","Formül kartlarını gözden geçir; zorlandığın konulardan 20 soru"],["🔬 Fen Bilimleri","Konu özetlerini oku; grafik ve deney soruları çöz"],["🇹🇷 İnkılap + 🕌 Din","Kronoloji ve kavram kartlarını tekrar et; 10+10 soru"],["🌐 İngilizce + serbest","Kelime ve kalıp tekrarı; zayıf kaldığın konuya dön"],["📝 Tam deneme","Sözel bölüm (50 soru, 75 dk) + ara + Sayısal bölüm (40 soru, 80 dk) tek oturumda; sonra yanlış analizi"],["🌿 Dinlenme","Hafif yürüyüş, uyku düzeni; yeni konu yok"]];
+ const gt2=[["📝 Tam deneme","Sınav saatinde, sınav düzeninde bir deneme çöz; yanlışları incele"],["📖 Türkçe + 📐 Matematik","Yalnız yanlış defterin ve formül kartların"],["🔬 Fen + 🇹🇷 İnkılap","Özet kartlar; yeni soru çözme baskısı yok"],["🕌 Din + 🌐 İngilizce","Kısa tekrar"],["🎒 Hazırlık","Giriş belgesi, kalem, silgi, saat; erken yat"],["🌿 Dinlenme","Zihnini dinlendir"],["🏁 SINAV GÜNÜ","Sakin ol, soruları dikkatle oku. Başarılar!"]];
+ const T=(ad,g,no,tur)=>{const h={no,bas:add(son,1+(no-W-1)*7),dn:7,tur,gunler:[],items:[],ad};g.forEach((x,j)=>{const t=add(h.bas,j);h.gunler.push({tarih:t,tur:"tekrar",items:[{id:"X"+no+"_"+j,ders:null,konu:{id:"X"+no+"_"+j,ad:x[0]+" — "+x[1],s:0}}]})});h.son=add(h.bas,6);h.saat=0;return h};
+ H.push(T("Genel tekrar haftası",gt,W+1,"tekrar"));H.push(T("Sınav haftası",gt2,W+2,"sinav"));
+ return {H,W,son,sinav,bas}}
+const hKonu=h=>h.items;
+function hepsi(sch){return sch.H.flatMap(h=>h.items)}
+function ozet(sch){const it=hepsi(sch);let d=0;it.forEach(i=>{if(bitti(i.ders,i.konu))d++});return{n:it.length,d}}
+function suAnHafta(sch){const t=bugun();if(t<sch.H[0].bas)return 0;for(let i=0;i<sch.H.length;i++)if(t<=sch.H[i].son)return i;return sch.H.length-1}
+/* ---------- ekranlar ---------- */
+function ilk(){
+ const P=ST.P||{ad:"",bas:iso(bugun()),sinav:SINAV0,tampon:14,gun:6,dk:150,dersler:LGS_DERS.map(d=>d.id)};
+ app.innerHTML=`<a class="b g" href="../">← Diğer Dersler</a>
+ <div class="hero"><h1>📅 LGS Bireysel Program</h1><div class="mut" style="margin-top:6px">Bir öğrenci için kişisel çalışma takvimi: konular sınav tarihine göre haftalara bölünür, sınavdan <b>iki hafta önce</b> tüm konular biter, son iki hafta tekrar ve denemeye ayrılır.</div></div>
+ <div class="k"><h2>Ne yapacaksın?</h2><div class="mut" style="margin-top:4px">1) Bilgileri doldur. 2) “Programı oluştur”a bas. 3) Her gün ekranda o günün konularını görür, bitirince kutuyu işaretlersin. İstersen haftayı PDF olarak yazdırabilirsin.</div>
+ <label>Öğrencinin adı</label><input type="text" id="ad" value="${eh(P.ad)}" placeholder="Örn. Ayşe">
+ <label>Başlangıç tarihi</label><input type="date" id="bas" value="${P.bas}">
+ <label>Sınav tarihi (2027 LGS: 13 Haziran 2027, MEB)</label><input type="date" id="sinav" value="${P.sinav}">
+ <label>Konuların bitmesi için sınavdan kaç gün önce?</label><select id="tam">${[10,14,21].map(n=>`<option value="${n}" ${n===P.tampon?"selected":""}>${n} gün önce${n===14?" (iki hafta, önerilen)":""}</option>`).join("")}</select>
+ <label>Haftada kaç gün çalışacak?</label><select id="gun">${[5,6,7].map(n=>`<option ${n===P.gun?"selected":""}>${n}</option>`).join("")}</select>
+ <label>Çalışma günü başına süre (dakika)</label><select id="dk">${[60,90,120,150,180,210,240].map(n=>`<option ${n===P.dk?"selected":""}>${n}</option>`).join("")}</select>
+ <label>Hangi dersler programda olsun?</label><div class="r" id="dl">${LGS_DERS.map(d=>`<label style="margin:2px 0;font-weight:600"><input type="checkbox" value="${d.id}" ${P.dersler.includes(d.id)?"checked":""} style="width:auto"> ${d.ik} ${d.ad}</label>`).join("")}</div>
+ <div id="onizle"></div></div>
+ <button class="b big" id="kur">Programı oluştur ▶</button>
+ <p class="mut sm">Konu kapsamı ve süreler Claude tarafından taslak olarak hazırlanmıştır; alan öğretmeni MEB 8. sınıf programıyla doğrulamalıdır.</p>`;
+ const oku=()=>({ad:$("#ad").value.trim(),bas:$("#bas").value,sinav:$("#sinav").value,tampon:+$("#tam").value,gun:+$("#gun").value,dk:+$("#dk").value,dersler:[...document.querySelectorAll("#dl input:checked")].map(x=>x.value),hic:(ST.P&&ST.P.hic)||[]});
+ const on=()=>{const p=oku(),o=$("#onizle");if(!p.bas||!p.sinav||!p.dersler.length||pd(p.sinav)<=add(pd(p.bas),p.tampon+6)){o.innerHTML=`<div class="uy">Tarihleri ve dersleri kontrol et: başlangıçtan sınava en az üç hafta olmalı.</div>`;return null}
+  const s=kur(p),sa_=hepsi(s).reduce((a,i)=>a+i.konu.s,0),hf=sa_/s.W,kap=p.gun*p.dk/60*.85,gerek=Math.ceil(hf/(p.gun*.85)*60/5)*5;
+  o.innerHTML=`<div class="uy" style="background:#dff1e6"><b>${s.W} hafta</b> konu çalışması + 2 hafta tekrar/deneme · toplam ≈ <b>${Math.round(sa_)} saat</b> · haftada ≈ <b>${sa(hf)}</b>${hf>kap?`<br>⚠️ Bu yük seçtiğin süreye sığmıyor. Günlük ≈ <b>${gerek} dk</b> gerekir; süreyi artır, haftada gün sayısını artır ya da başlangıcı öne al.`:`<br>✅ Seçtiğin süreye sığıyor.`}</div>`;return p};
+ document.querySelectorAll("input,select").forEach(e=>e.oninput=on);on();
+ $("#kur").onclick=()=>{const p=on();if(!p)return;if(!p.ad){$("#ad").focus();$("#ad").style.borderColor="#c0392b";return}
+  ST.P=p;kaydet();hafta=null;ana()}}
+function satir(it){const d=it.ders,k=it.konu,b=d?bitti(d,k):(ST.yap[k.id]?1:0),renk=d?d.renk:"#6b8a7a",bg=d?d.bg:"#eef3ec";
+ const git=d&&d.href?`<a class="b" href="${d.href}" style="padding:5px 10px;font-size:13px;background:${d.bg}">Çalışmaya git →</a>`:d?`<span class="mut sm">kendi kaynağınla çalış</span>`:"";
+ return `<div class="it ${b?"ok":""}" style="border-color:${renk};background:${bg}"><input type="checkbox" data-id="${k.id}" ${b?"checked":""} ${b===2?"disabled":""}>
+ <div style="flex:1;min-width:0"><div class="ad">${d?`<span class="chip" style="background:${renk};color:#fff">${d.ik} ${d.ad}</span>`:""}${eh(k.ad)}</div><div class="mut sm">${k.s?sa(k.s)+" · ":""}${b===2?"✔ uygulamada tamamlandı · ":""}${git}</div></div></div>`}
+function haftaHTML(sch,i){const h=sch.H[i],t=bugun();
+ return `<div class="r sp"><button class="b g" id="on" ${i?"":"disabled"}>‹</button><div style="text-align:center"><h2>${h.tur==="icerik"?"Hafta "+h.no+" / "+sch.W:h.ad}</h2><div class="mut sm">${tr(h.bas)} – ${tr(h.son)}${h.tur==="icerik"?" · "+h.items.length+" konu · ≈ "+sa(h.saat):""}</div></div><button class="b g" id="sn" ${i<sch.H.length-1?"":"disabled"}>›</button></div>`+
+ h.gunler.map(g=>{const bu=iso(g.tarih)===iso(t);return `<div class="gh" ${bu?'style="color:#1d7a5a"':""}><span>${bu?"👉 Bugün · ":""}${trg(g.tarih)}</span><span class="mut sm">${g.tur==="serbest"?"serbest / dinlenme":g.items.length&&g.items[0].konu.s?sa(g.items.reduce((a,x)=>a+x.konu.s,0)):""}</span></div>`+(g.items.length?g.items.map(satir).join(""):`<div class="mut sm" style="padding:4px 8px">${g.tur==="calis"?"✏️ Boş gün: eksik kalanları tamamla, yanlış defterine bak":"🌿 Dinlenme / serbest gün"}</div>`)}).join("")}
+function ana(){
+ const P=ST.P,sch=kur(P),oz=ozet(sch),t=bugun(),kalan=fark(sch.sinav,t),now=suAnHafta(sch);if(hafta==null)hafta=now;
+ const sinav=sch.sinav;let geri=0;sch.H.slice(0,now).forEach(h=>h.items.forEach(i=>{if(!bitti(i.ders,i.konu))geri++}));
+ const pct=oz.n?Math.round(oz.d/oz.n*100):0,R=34,C=2*Math.PI*R;
+ app.innerHTML=`<div class="r sp"><a class="b g" href="../">← Diğer Dersler</a><button class="b g" id="ayar">⚙️ Ayarlar</button></div>
+ <div class="hero"><div class="r"><svg width="86" height="86" viewBox="0 0 86 86" style="flex:none"><circle cx="43" cy="43" r="${R}" fill="none" stroke="#fff" stroke-width="10"/><circle cx="43" cy="43" r="${R}" fill="none" stroke="#2e9a6e" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="18" font-weight="800" fill="#1f3a44">%${pct}</text></svg>
+ <div><div class="mut">${eh(P.ad)} için LGS programı</div><div class="gunb">${kalan>0?kalan+" gün":"Sınav günü!"}</div><div class="mut sm">${kalan>0?"sınava kaldı · ":""}${trg(sinav)}</div><div class="sm"><b>${oz.d}/${oz.n}</b> başlık tamamlandı</div></div></div></div>
+ ${geri>=1?`<div class="uy">📌 Önceki haftalardan <b>${geri}</b> başlık açık.${geri>=3?` Plan kaydıysa <b>Yeniden planla</b> ile kalan konuları sınava kadar yeniden dağıtabilirsin.`:""}</div>`:now>=0&&t>=sch.H[0].bas?`<div class="uy" style="background:#dff1e6">✅ Plan gününde ilerliyorsun, böyle devam.</div>`:""}
+ ${t<sch.H[0].bas?`<div class="uy">Program <b>${trg(sch.H[0].bas)}</b> günü başlıyor.</div>`:""}
+ <div class="r" style="margin:8px 0"><button class="b ${gorun==="hafta"?"":"g"}" id="gh">📆 Hafta</button><button class="b ${gorun==="tum"?"":"g"}" id="gt">🗓️ Tüm program</button></div>
+ <div id="ic"></div>
+ <div class="k"><h3>📄 PDF ve paylaşım</h3><div class="r" style="margin-top:8px"><button class="b y" id="pw">📄 Bu haftanın PDF'i</button><button class="b y" id="pa">📚 Tüm program PDF</button><button class="b" id="kp">📋 Durumu kopyala</button><button class="b p" id="yp">🔁 Yeniden planla</button></div><div id="msj" class="mut sm" style="margin-top:6px"></div></div>
+ <p class="mut sm">Konu kapsamı ve süreler Claude tarafından taslak olarak hazırlanmıştır; alan öğretmeni MEB 8. sınıf programıyla doğrulamalıdır. Konular, uygulamadaki LGS Türkçe ve Matematik çalışmaları bitince otomatik işaretlenir.</p>`;
+ const ic=$("#ic");
+ const ciz=()=>{if(gorun==="hafta"){ic.innerHTML=`<div class="k">${haftaHTML(sch,hafta)}</div>`;
+   const on=$("#on"),sn=$("#sn");if(on)on.onclick=()=>{hafta--;ciz()};if(sn)sn.onclick=()=>{hafta++;ciz()};
+   ic.querySelectorAll("input[data-id]").forEach(c=>c.onchange=()=>{if(c.checked)ST.yap[c.dataset.id]=1;else delete ST.yap[c.dataset.id];kaydet();ana()})}
+  else{ic.innerHTML=`<div class="k"><h2>Tüm program</h2>`+sch.H.map((h,i)=>{const n=h.items.length,d=h.items.filter(x=>bitti(x.ders,x.konu)).length;return `<button class="wk ${i===now?"now":""}" data-h="${i}"><div class="r sp"><b>${h.tur==="icerik"?"Hafta "+h.no:h.ad}</b><span class="mut sm">${tr(h.bas)} – ${tr(h.son)}</span></div>${n?`<div class="bar" style="margin:6px 0"><i style="width:${Math.round(d/n*100)}%"></i></div><div class="mut sm">${[...new Set(h.items.map(x=>x.ders.ad))].join(" · ")} · ${d}/${n}</div>`:`<div class="mut sm">Tekrar ve deneme</div>`}</button>`}).join("")+`</div>`;
+   ic.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hafta=+b.dataset.h;gorun="hafta";ana()})}};ciz();
+ $("#gh").onclick=()=>{gorun="hafta";ana()};$("#gt").onclick=()=>{gorun="tum";ana()};$("#ayar").onclick=ayarlar;
+ $("#pw").onclick=()=>yazdir(sch,[hafta]);$("#pa").onclick=()=>yazdir(sch,sch.H.map((_,i)=>i));
+ $("#kp").onclick=async()=>{const m=`LGS Programı · ${P.ad}\nSınava ${kalan} gün kaldı (${trg(sinav)})\nHafta ${Math.min(now+1,sch.W)}/${sch.W} · Tamamlanan: ${oz.d}/${oz.n} başlık (%${pct})\nÖnceki haftalardan açık: ${geri} başlık`;try{await navigator.clipboard.writeText(m);$("#msj").textContent="Kopyalandı; WhatsApp'a yapıştırabilirsin."}catch(e){$("#msj").textContent=m}};
+ $("#yp").onclick=()=>{const k=$("#msj");k.innerHTML=`<div class="uy"><b>Yeniden planlansın mı?</b> Tamamlanan başlıklar korunur; kalanlar bugünden sınava kadar yeniden dağıtılır. Önceki haftaların görünümü kalkar.<div class="r" style="margin-top:8px"><button class="b" id="ev">Evet, yeniden planla</button><button class="b g" id="vz">Vazgeç</button></div></div>`;$("#vz").onclick=()=>k.innerHTML="";
+  $("#ev").onclick=()=>{const hic=[...(P.hic||[])];sch.H.forEach(h=>h.items.forEach(i=>{if(bitti(i.ders,i.konu)&&!hic.includes(i.id))hic.push(i.id)}));const bs=iso(t>pd(P.bas)?t:pd(P.bas));ST.P=Object.assign({},P,{bas:bs,hic});hafta=null;kaydet();ana()}}}
+function ayarlar(){ilk();const a=document.createElement("div");a.innerHTML=`<div class="k"><div class="r"><button class="b g" id="geri">← Programa dön</button><button class="b y" id="lnk">🔗 Ayar bağlantısı kopyala</button></div><div id="lm" class="mut sm" style="margin-top:6px">Bağlantıyı öğrenciye gönderirsen kendi telefonunda aynı ayarlarla açılır (ilerleme her cihazda ayrı tutulur).</div></div>`;app.prepend(a);
+ $("#geri").onclick=()=>ST.P?ana():0;
+ $("#lnk").onclick=async()=>{const P=ST.P;if(!P)return;const u=location.href.split("#")[0]+"#p="+btoa(unescape(encodeURIComponent(JSON.stringify({ad:P.ad,bas:P.bas,sinav:P.sinav,tampon:P.tampon,gun:P.gun,dk:P.dk,dersler:P.dersler,hic:P.hic||[]}))));try{await navigator.clipboard.writeText(u);$("#lm").textContent="Bağlantı kopyalandı."}catch(e){$("#lm").textContent=u}}}
+/* ---------- PDF (yazdır) ---------- */
+function yazdir(sch,list){const P=ST.P,B=$("#baski");
+ B.innerHTML=list.map(i=>{const h=sch.H[i];
+  const rows=h.gunler.map(g=>{const its=g.items.length?g.items.map(x=>`<div>☐ ${x.ders?`<b>${eh(x.ders.ad)}:</b> `:""}${eh(x.konu.ad)}${x.konu.s?` <i>(${sa(x.konu.s)})</i>`:""}</div>`).join(""):"<i>"+(g.tur==="calis"?"Boş gün: eksikleri tamamla, yanlış defterine bak":"Dinlenme / serbest gün")+"</i>";return `<tr><td style="width:24%"><b>${GUN[g.tarih.getDay()]}</b><br>${tr(g.tarih)}</td><td>${its}</td><td style="width:14%">Tamam ✓<br>&nbsp;</td></tr>`}).join("");
+  return `<div class="pg"><h1>LGS Haftalık Çalışma Programı</h1><div><b>Öğrenci:</b> ${eh(P.ad)} &nbsp; <b>${h.tur==="icerik"?"Hafta "+h.no+" / "+sch.W:h.ad}</b> &nbsp; ${tr(h.bas)} – ${tr(h.son)} &nbsp; <b>Sınava:</b> ${Math.max(0,fark(sch.sinav,h.bas))} gün</div>
+  ${h.tur==="icerik"?`<div style="margin:6px 0"><b>Haftanın hedefi:</b> ${h.items.length} başlık · ≈ ${sa(h.saat)}</div>`:""}
+  <table><tr><th>Gün</th><th>Yapılacaklar</th><th>Durum</th></tr>${rows}</table>
+  <div style="margin-top:8px"><b>Haftalık değerlendirme</b><div>Bu hafta en çok zorlandığım konu: <div class="ln"></div></div><div>Yanlış defterine eklediğim soru sayısı: ____ &nbsp; Haftalık deneme neti: ____</div><div>Veli / öğretmen notu: <div class="ln"></div><div class="ln"></div></div></div>
+  <div style="margin-top:10px;font-size:11px;color:#444">Bu program Claude tarafından hazırlanmış taslaktır; alan öğretmeni MEB 8. sınıf programıyla doğrulamalıdır. Sınav tarihi: ${trg(sch.sinav)} (MEB).</div></div>`}).join("");
+ setTimeout(()=>window.print(),50)}
+/* ---------- başlangıç ---------- */
+(function(){const m=location.hash.match(/^#p=(.+)$/);if(m){try{const P=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(P&&P.bas&&P.sinav&&Array.isArray(P.dersler)){if(!ST.P||confirm("Bağlantıdaki programı bu cihaza yükleyeyim mi? Mevcut program ayarları değişir.")){ST.P=Object.assign({gun:6,dk:150,tampon:14,hic:[]},P);kaydet()}}}catch(e){}history.replaceState(null,"",location.pathname)}
+ ST.P?ana():ilk()})();
+</script></body></html>
