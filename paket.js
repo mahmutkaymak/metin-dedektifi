@@ -77,7 +77,12 @@ function paketKur(kod){
   for(const g of kodlar){try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&grup="+encodeURIComponent(g)+"&hedef="+encodeURIComponent(hedef)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent(son)+_asq());sonuc.push({g,ok:!!(v&&v.ok),hata:(v&&v.hata)||"Verilemedi"})}catch(e){sonuc.push({g,ok:false,hata:"Bağlantı kurulamadı"})}}
   const ad2=g=>((_pm.siniflar.find(c=>c.grup===g)||{}).ad||g),kotu=sonuc.filter(x=>!x.ok),iyi=sonuc.filter(x=>x.ok);
   if(!kotu.length){paneleDon(kod);return}
-  f.innerHTML=`<div class="fb ${iyi.length?"ok":"bad"}">${iyi.length?"✔ Verildi: "+iyi.map(x=>E(ad2(x.g))).join(", ")+"<br>":""}${kotu.map(x=>E(ad2(x.g))+": "+E(x.hata)).join("<br>")}</div>`};
+  f.innerHTML=`<div class="fb ${iyi.length?"ok":"bad"}">${iyi.length?"✔ Verildi: "+iyi.map(x=>E(ad2(x.g))).join(", ")+"<br>":""}${kotu.map(x=>E(ad2(x.g))+": "+E(x.hata)).join("<br>")}</div>
+   ${kotu.some(x=>/Geçersiz/i.test(x.hata))?`<div class="muted" style="margin:6px 0">Sunucu henüz “paket” biçimini tanımıyor (Apps Script güncellemesi gerekiyor). O zamana kadar paketi bölümlerine ayırıp her bölümü ayrı ödev olarak verebilirsin.</div><button class="btn ghost" id="pkay" type="button">Bölümleri ayrı ödevler olarak ver</button><div id="pkay2"></div>`:""}`;
+  const ay=$("#pkay");if(ay)ay.onclick=async()=>{const o=$("#pkay2");let ok=0,hata=[];const n=sec.length;
+   for(let i=0;i<n;i++){const h=sec[i],ad="Hafta "+durum.hafta+" · "+(i+1)+"/"+n+" · "+bilgi(h).ad;o.textContent="Veriliyor… "+(i+1)+"/"+n;
+    for(const g of kotu.map(x=>x.g)){try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&grup="+encodeURIComponent(g)+"&hedef="+encodeURIComponent(h)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent(son)+_asq());if(v&&v.ok)ok++;else hata.push(bilgi(h).ad)}catch(e){hata.push(bilgi(h).ad)}}}
+   o.innerHTML=`<div class="fb ${hata.length?"bad":"ok"}">✔ ${ok} ödev verildi.${hata.length?"<br>Verilemeyenler: "+[...new Set(hata)].map(E).join(", "):""}</div><button class="btn gold" id="pkd2" type="button">Panele dön</button>`;$("#pkd2").onclick=()=>paneleDon(kod)}};
  app.querySelectorAll(".osc").forEach(c=>c.addEventListener("change",ciz));
  ciz()}
 {const f0=odevForm;odevForm=function(kod){f0.apply(this,arguments);try{paketKur(kod)}catch(e){}}}
