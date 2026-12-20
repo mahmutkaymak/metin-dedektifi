@@ -203,7 +203,7 @@ function runMC(c){ // c:{back,title,cls,items:[{q,o:[{t,ok}],why,tag}],textHTML,
  function draw(){
   const it=items[n];let tries=0,done=false,tl=20,iv=null;
   app.innerHTML=`<button class="btn ghost" id="geri">←</button><div class="sahne ${c.cls||"s-kanit"}">${c.title||""}${c.wave?`<span class="wave"><i></i><i></i><i></i><i></i></span>`:""}</div><div class="muted">Soru ${n+1}/${items.length}${it.tag?` · <span class="tag">${it.tag}</span>`:""}</div>`+
-   (c.textHTML?`<div class="card">${c.textHTML()}</div>`:"")+`<div class="card"><b>${it.q}</b>${c.timer?`<div class="timer" id="tm">⏳ 20</div>`:""}</div><div id="ops"></div><div id="fb"></div>`;
+   (c.textHTML?`<div class="card">${c.textHTML()}</div>`:"")+`<div class="card"><b>${it.q}</b><div class="muted" style="margin-top:4px">${c.ipucu||"👆 Tek bir cevap seç: doğru olduğunu düşündüğün seçeneğe dokun."}</div>${c.timer?`<div class="timer" id="tm">⏳ 20</div>`:""}</div><div id="ops"></div><div id="fb"></div>`;
   $("#geri").onclick=c.back;
   if(c.timer){iv=setInterval(()=>{tl--;const e=$("#tm");if(e)e.textContent="⏳ "+Math.max(tl,0);if(tl<=0)clearInterval(iv)},1000)}
   $("#ops").innerHTML=it.o.map((x,i)=>`<button class="opt ${c.bubble?"bubble":""} ${c.kart?"kart":""}" data-i="${i}">${x.t}</button>`).join("");
@@ -223,18 +223,18 @@ function mcOf(m,o,items,extra){
  runMC(Object.assign({back:()=>metin(m.id),title:o.ikon+" "+o.ad,cls:"s-"+o.k,items,textHTML:()=>metinHTML(m),cb:(pt,max)=>metinBit(m,o,dkey(m,o.k),pt,max)},extra||{}));
 }
 function gSes(m,o){mcOf(m,o,m.ses.map(x=>({q:x[0],o:opts(x[1]),why:x[2]})),{bubble:true,wave:true})}
-function gYalan(m,o){mcOf(m,o,m.yalan.map(x=>({q:"Aşağıdaki ifadelerden hangisi METNE UYMUYOR?",o:opts(x[0]),why:x[1]})),{kart:true,timer:true})}
+function gYalan(m,o){mcOf(m,o,m.yalan.map(x=>({q:"Dört ifadeden üçü metne uygundur, biri uygun değildir. <u>Metne UYMAYAN (yanlış olan)</u> ifadeyi bul.",o:opts(x[0]),why:x[1]})),{kart:true,timer:true})}
 
 /* ===== YORUM MERDİVENİ ===== */
 function gMer(m,o){
  const names=["BULGU","ÇIKARIM","YORUM"];
- const qs=["Metinde açıkça yazan ne?","Bu bulgudan ne anlaşılır?","Bundan çıkarılabilecek en uygun yorum hangisi?"];
+ const qs=["Metinde açıkça yazan bilgiyi seç (metne bak, senin yorumun değil).","Bir önceki cümleden çıkan sonucu seç: bu bilgiden ne anlaşılır?","Genel değerlendirmeyi seç: bu sonuç bize ne öğretir ya da neyi gösterir?"];
  const whys=["Bulgu, metinde doğrudan yazan bilgidir.","Çıkarım, bulgudan yola çıkarak varılan sonuçtur.","Yorum, metnin ötesine geçip genel bir değerlendirme yapar."];
  let L=0,pt=0;const max=m.mer.length*30;
  function ladder(){
   const lad=m.mer[L].map(opts);let cur=0,tries=0,chosen=[],msg="",shake=-1;
   function draw(){
-   let h=ust(m,o,`<span class="torba">Merdiven ${L+1}/${m.mer.length}</span>`)+`<div class="card">${metinHTML(m)}</div><div class="stairs"><div class="flag">${cur>=3?"🚩🎉":"🚩"}</div>`;
+   let h=ust(m,o,`<span class="torba">Merdiven ${L+1}/${m.mer.length}</span>`)+`<div class="card">${metinHTML(m)}</div><div class="card" style="background:#fff8e1"><b>🪜 Görevin:</b> Üç basamağı sırayla çık. Her basamakta <b>tek bir doğru cümleye</b> dokun; doğru seçersen bir üst basamağa geçersin.</div><div class="stairs"><div class="flag">${cur>=3?"🚩🎉":"🚩"}</div>`;
    for(let i=2;i>=0;i--){
     const st=i<cur?"done":i===cur?"cur":"lock";
     h+=`<div class="step ${st} ${shake===i?"shake":""}" style="margin-left:${i*12}%"><b>${st==="cur"?"🧗 ":""}${i+1}. Basamak · ${names[i]}</b> ${st==="done"?"✔":st==="lock"?"🔒":""}`;
@@ -268,7 +268,7 @@ function gYap(m,o){
   const sets=m.yap[P].map(opts);let pick=[null,null,null],tries=0,fb="",fin=false;
   function draw(){
    const prev=pick.map((p,i)=>p===null?`<i class="muted">(${lab[i]}…)</i>`:`<span class="p${i}">${sets[i][p].t}</span>`).join(" ");
-   app.innerHTML=ust(m,o,`<span class="torba">Yapboz ${P+1}/${m.yap.length}</span>`)+`<div class="card">${metinHTML(m)}</div><div class="card"><b>Üç parçayı birleştirerek metne dayalı bir yorum cümlesi kur:</b></div>`+
+   app.innerHTML=ust(m,o,`<span class="torba">Yapboz ${P+1}/${m.yap.length}</span>`)+`<div class="card">${metinHTML(m)}</div><div class="card"><b>Görevin: 3 parçadan birer tane seç, böylece metne dayanan bir yorum cümlesi kur.</b><div class="muted">1. parça metinden neyi gösterdiğini, 2. parça ondan ne anladığını, 3. parça nedenini söyler. Cümlen mantıklı çıkmalı; seçince <b>Kontrol et</b>’e bas.</div></div>`+
    sets.map((s,i)=>`<div class="card"><div class="muted">${i+1}. parça · ${lab[i]}</div>${s.map((x,j)=>`<button class="opt piece ${pick[i]===j?"sel":""}" data-s="${i}" data-j="${j}" ${fin?"disabled":""}>${x.t}</button>`).join("")}</div>`).join("")+
    `<div class="tahta ${fin?"snap":""}"><b>Cümlen:</b><br>${prev}</div><div id="fb">${fb}</div><div class="row" style="margin-top:8px">${fin?`<button class="btn gold" id="ilr">${P<m.yap.length-1?"Sonraki yapboz":"Bitir"}</button>`:`<button class="btn" id="kon" ${pick.includes(null)?"disabled":""}>Kontrol et</button>`}</div>`;
    $("#geri").onclick=()=>metin(m.id);
