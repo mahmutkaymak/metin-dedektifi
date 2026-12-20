@@ -13,7 +13,7 @@ function siraGame(m,o,cfg){
   const st=S_[i],n=st.cards.length;let pool=shuf(st.cards.map((c,k)=>k));if(pool.join()===pool.slice().sort().join())pool=pool.reverse();
   let placed=[],tries=0,fin=false,res=[],fb="";
   function draw(){
-   let h=ust(m,o,`<span class="torba">${i+1}/${S_.length}</span>`)+`<div class="card"><b>${cfg.title}</b><div class="muted">${cfg.hint}</div></div>`;
+   let h=ust(m,o,`<span class="torba">${i+1}/${S_.length}</span>`)+`<div class="card"><b>${cfg.title}</b><div class="muted">${cfg.hint}</div><div class="muted" style="margin-top:4px">👆 Alttaki kartlara <b>sırayla</b> dokun; her kart bir sonraki boş kutuya yerleşir. Yanlış koyduysan kutuya dokunup geri al, sonra <b>Kontrol et</b>’e bas.</div></div>`;
    if(st.intro)h+=`<div class="card" style="background:#f6f1e3"><i>${st.intro}</i></div>`;
    for(let k=0;k<n;k++){const v=placed[k];const c=res.length?(res[k]?"ok":"no"):"";h+=`<div class="slot ${v!==undefined?"dolu":""} ${c}" data-k="${k}"><span class="no">${k+1}</span>${v!==undefined?st.cards[v]:`<i class='muted'>${cfg.slots?cfg.slots[k]:"…"}</i>`}</div>`}
    h+=`<div class="muted" style="margin-top:8px">Kartlar:</div>`+pool.filter(k=>!placed.includes(k)).map(k=>`<button class="opt" data-i="${k}" ${fin?"disabled":""}>${st.cards[k]}</button>`).join("");
