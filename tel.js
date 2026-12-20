@@ -27,7 +27,7 @@ addEventListener("visibilitychange",()=>{if(document.hidden){save();TEL.gonder(t
 const _award0=award;award=function(k,p){_lastKey=k;return _award0(k,p)};
 const _bitis0=bitis;bitis=function(c){
  try{if(c&&typeof c.pt==="number"&&c.max){const k=_lastKey||"";let ad="Diğer";
-  if(k.startsWith("m|")){const o=OYUNLAR.find(x=>x.k===k.split("|")[2]);ad=o?o.ad:"Metin etkinliği"}else if(k.startsWith("c|"))ad="Kart sınaması";else if(k.startsWith("s|"))ad="Senaryo";
+  if(k.startsWith("m|")){const o=OYUNLAR.find(x=>x.k===k.split("|")[2]);ad=o?o.ad:"Metin etkinliği"}else if(k.startsWith("c|"))ad="Kart sınaması";else if(k.startsWith("w|"))ad="Yazarlık etkinliği";else if(k.startsWith("s|"))ad="Senaryo";
   TEL.kayit(ad,c.pt,c.max)}}catch(e){}
  _lastKey=null;return _bitis0(c)};
 

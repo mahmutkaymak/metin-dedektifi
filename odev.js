@@ -2,12 +2,15 @@
 /* ===== ÖDEV: öğretmen verir, öğrenci sınıf ekranında görür, yapılınca panelde işaretlenir ===== */
 const odTarih=t=>{const m=String(t||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+"."+m[2]+"."+m[1]:""};
 const odGecti=t=>{const m=String(t||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3],23,59,59)<new Date():false};
-function odYapildi(h){const p=String(h).split("|");
+/* haftalık paket: hedef "p|parça~parça~…" biçimindedir */
+const odParca=h=>String(h).startsWith("p|")?String(h).slice(2).split("~").filter(Boolean):[String(h)];
+function odYapildi(h){if(String(h).startsWith("p|"))return odParca(h).every(odYapildi);const p=String(h).split("|");
  if(p[0]==="m"&&p.length===2){const m=METINLER.find(x=>x.id===p[1]);if(!m)return false;const l=oyl(m);return l.length>0&&l.every(o=>isDone(dkey(m,o.k)))}
  if(p[0]==="s"&&/^y\d+$/.test(p[1])){const l=SENARYOLAR.filter(x=>x.sinif===+p[1].slice(1));return l.length>0&&l.every(x=>isDone("s|"+x.id))}
  return isDone(h)}
 function odAc(h){const p=String(h).split("|");
  try{
+  if(p[0]==="p")return window.paketEkran&&window.paketEkran(h);
   if(p[0]==="w"){S.sinif=9;save();try{applyTheme()}catch(e){}return window.tamamEtkinlik&&window.tamamEtkinlik(p[1])}
   if(p[0]==="c")return kart(p[1]);
   if(p[0]==="s"&&/^y\d+$/.test(p[1])){S.sinif=+p[1].slice(1);save();try{applyTheme()}catch(e){}return senaryoListe()}
@@ -69,7 +72,7 @@ function odPlanDizi(g){
  PL.filter(x=>!x[0].startsWith("🧭")&&!x[0].startsWith("📖")).forEach(x=>kartlar(x[1],x[0].replace(/^\S+\s*/,"")));
  return out}
 function odOneri(grup,g){
- const dizi=odPlanDizi(g),ver=(_pm.odevler||[]).filter(o=>o.grup===grup).map(o=>o.hedef||"");
+ const dizi=odPlanDizi(g),ver=(_pm.odevler||[]).filter(o=>o.grup===grup).flatMap(o=>odParca(o.hedef||""));
  const yapildi=p=>ver.some(h=>h===p.hedef||h.startsWith(p.hedef+"|"));
  const kalan=dizi.filter(p=>!yapildi(p));
  return{dizi,kalan,biten:dizi.length-kalan.length}}

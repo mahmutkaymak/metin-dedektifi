@@ -9,16 +9,16 @@ const ODP=(function(){
  const TURK={kanit:"okuma",ses:"okuma",yalan:"okuma",ded:"okuma",mer:"okuma",yap:"okuma",hiz:"okuma",zincir:"okuma",kars:"okuma",
   kural:"dil",yazim:"dil",dizme:"dil",sozcuk:"dil",uslup:"dil",
   kisa:"yorum",dava:"yorum",mimar:"yorum",anlatici:"yorum",curut:"yorum",elestiri:"yorum"};
- const TURAD={okuma:"Okuma",dil:"Dil",yorum:"Yorum",kart:"Kavram kartı",senaryo:"Senaryo"};
- const SURE={okuma:150,dil:120,yorum:240,kart:150,senaryo:240}; /* etkinlik başına makul süre (sn) */
- const tur=k=>{const p=String(k).split("|");return p[0]==="c"?"kart":p[0]==="s"?"senaryo":(TURK[p[2]]||"okuma")};
- function anahtar(h){const p=String(h).split("|");
+ const TURAD={okuma:"Okuma",dil:"Dil",yorum:"Yorum",kart:"Kavram kartı",senaryo:"Senaryo",yazma:"Yazma"};
+ const SURE={okuma:150,dil:120,yorum:240,kart:150,senaryo:240,yazma:900}; /* etkinlik başına makul süre (sn) */
+ const tur=k=>{const p=String(k).split("|");return p[0]==="w"?"yazma":p[0]==="c"?"kart":p[0]==="s"?"senaryo":(TURK[p[2]]||"okuma")};
+ function anahtar(h){if(String(h).startsWith("p|"))return odParca(h).flatMap(anahtar);const p=String(h).split("|");
   if(p[0]==="m"&&p.length===2){const m=METINLER.find(x=>x.id===p[1]);return m?oyl(m).map(o=>dkey(m,o.k)):[]}
   if(p[0]==="s"&&/^y\d+$/.test(p[1]))return SENARYOLAR.filter(x=>x.sinif===+p[1].slice(1)).map(x=>"s|"+x.id);
   return[String(h)]}
- function kapsam(h){const a=anahtar(h),p=String(h).split("|");if(p[0]==="m"&&p.length>=2)a.push("m|"+p[1]);return a}
- function hedefSn(h){const a=anahtar(h),p=String(h).split("|");let s=a.reduce((t,k)=>t+(SURE[tur(k)]||150),0);if(p[0]==="m")s+=120;return s}
- const adAl=k=>{const p=String(k).split("|");if(p[0]==="c")return"Kart sınaması";if(p[0]==="s")return"Senaryo";const o=(typeof OYUNLAR!=="undefined"?OYUNLAR:[]).find(x=>x.k===p[2]);return o?o.ad:"Etkinlik"};
+ function kapsam(h){if(String(h).startsWith("p|"))return odParca(h).flatMap(kapsam);const a=anahtar(h),p=String(h).split("|");if(p[0]==="m"&&p.length>=2)a.push("m|"+p[1]);return a}
+ function hedefSn(h){if(String(h).startsWith("p|"))return odParca(h).reduce((t,x)=>t+hedefSn(x),0);const a=anahtar(h),p=String(h).split("|");let s=a.reduce((t,k)=>t+(SURE[tur(k)]||150),0);if(p[0]==="m")s+=120;return s}
+ const adAl=k=>{const p=String(k).split("|");if(p[0]==="w")return"Yazarlık etkinliği";if(p[0]==="c")return"Kart sınaması";if(p[0]==="s")return"Senaryo";const o=(typeof OYUNLAR!=="undefined"?OYUNLAR:[]).find(x=>x.k===p[2]);return o?o.ad:"Etkinlik"};
  const gunA=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 
  /* ---------- ÖĞRENCİ TARAFI: veri toplama ---------- */
