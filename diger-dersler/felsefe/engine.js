@@ -116,10 +116,14 @@ function kurRun(d,st,cb){const v=st.veri,tur=st.tur||["Sütun grafik","Daire gra
   $("#kt").onclick=()=>{const tl=st.tol||adim/2+0.01;const ok=v.filter((x,i)=>Math.abs(val[i]-x[1])<=tl).length;const p=Math.round(2*ok/v.length);pt+=p;$("#kt").remove();$("#geb").innerHTML=geb(ok===v.length,ok===v.length?"Grafik doğru.":`${ok}/${v.length} sütun doğru.`,"Doğru değerler: "+v.map(x=>x[0]+" "+x[1]).join(", ")+".")+`<button class="btn ana" id="ilr" style="margin-top:10px">Devam</button>`;$("#ilr").onclick=()=>cb(pt)}};
  A()}
 const RUN={mc:(d,st,cb)=>mcRun(d,st.q,cb,st),sec:secRun,sinif:sinifRun,harita:haritaRun,sirala:siralaRun,esle:esleRun,kur:kurRun};
-function seri(d,steps,done){let i=0,tot=0;const next=()=>{if(i>=steps.length)return done(tot);const st=steps[i++];AS="dene";const alt=steps.length>1?`<b>Adım ${i}/${steps.length}</b>${st.ad?" · "+st.ad:""}`:"";RUN[st.t](d,{...st,alt},p=>{tot+=p;next()})};next()}
+const GTIP={sinif:["Her kartı okuyup doğru gruba yerleştirirsin.","Kartı ve ardından gruba dokun; yanlışsa açıklama çıkar."],sec:["Verilen ifadeler arasından doğru olanları seçersin.","Her ifadeye dokunarak işaretle, sonra Kontrol et’e bas."],esle:["Soldaki ile sağdaki kavramları eşleştirirsin.","Önce soldakine, sonra eşine dokun. Doğruysa çift kilitlenir."],sirala:["Karışık verilen adımları doğru sıraya dizersin.","Adımlara sırayla dokun; yanlışsa geri alıp tekrar dene."],mc:["Sorulara doğru seçeneği bularak cevap verirsin.","Soruyu (varsa şekli) oku, bir seçeneğe dokun; açıklaması çıkar."]};
+function giris(d,st,alt,devam){const t=GTIP[st.t]||["",""];
+ E.innerHTML=hdr(d,"",alt)+`<section class="kart"><h3 style="margin:0 0 6px">🎯 Görevin</h3><p style="margin:4px 0"><b>${st.g||t[0]}</b></p><p class="soluk" style="margin:4px 0">${t[1]}</p></section><section class="kart"><p class="soluk" style="margin:0">Hazır olunca başla. Bu ekranda süre ve puan işlemez.</p><button class="btn" id="basla" style="margin-top:8px">▶ Başla</button></section>`;
+ geriBagla(d);$("#basla").onclick=devam}
+function seri(d,steps,done){let i=0,tot=0;const next=()=>{if(i>=steps.length)return done(tot);const st=steps[i++];AS="dene";const alt=steps.length>1?`<b>Adım ${i}/${steps.length}</b>${st.ad?" · "+st.ad:""}`:"";giris(d,st,alt,()=>RUN[st.t](d,{...st,alt},p=>{tot+=p;next()}))};next()}
 
 /* ================= AKIŞ ================= */
-function baslat(d){ogren(d,()=>seri(d,d.d,pt=>{AS="olc";mcRun(d,d.o,p=>bitis(d,pt+p),{g:"Kartlarda okuduğun bilgiyi hatırla ve cevapla.",not:"<b>Ölç:</b> Bu durakta öğrendiklerini sına."})}))}
+function baslat(d){ogren(d,()=>seri(d,d.d,pt=>{AS="olc";giris(d,{t:"mc",g:"Kartlarda öğrendiklerini sınıyorsun: "+d.o.length+" kısa soruyu yanıtla."},"<b>Ölç</b> · kısa değerlendirme",()=>mcRun(d,d.o,p=>bitis(d,pt+p),{g:"Kartlarda okuduğun bilgiyi hatırla ve cevapla.",not:"<b>Ölç:</b> Bu durakta öğrendiklerini sına."}))}))}
 function bitis(d,pt){const mx=dmax(d),b=d.b,ek=bDuzey(b),yeni=bDuzey(b,{pt,max:mx});
  const t=S.att[b]=S.att[b]||{n:0,pt:0,max:0};t.n++;t.pt+=pt;t.max+=mx;S.best[d.id]=Math.max(S.best[d.id]||0,pt);kaydet();yukari();
  const oran=pt/mx,C=2*Math.PI*54,iyi=oran>=0.6,bb=BEC.find(x=>x.id===b);
