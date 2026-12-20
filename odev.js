@@ -39,8 +39,8 @@ function odKartHTML(){
  const L=odListe().map(o=>({...o,d:odYapildi(o.hedef)}));if(!L.length)return"";
  L.sort((a,b)=>(a.d-b.d)||String(a.son||"9999").localeCompare(String(b.son||"9999")));
  const bek=L.filter(x=>!x.d).length;
- return`<b>📚 Ödevlerim</b> <span class="muted">${bek?bek+" bekliyor":"hepsi tamam 🎉"}</span>`+L.slice(0,8).map(o=>{const g=!o.d&&odGecti(o.son);
-  return`<div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span style="flex:1;min-width:0">${o.d?"✅":g?"⏰":"⏳"} ${eh(o.ad)}${o.son?`<br><small class="muted">Son: ${odTarih(o.son)}${g?" · süresi geçti":""}</small>`:""}</span><button class="btn ${o.d?"ghost":"gold"}" data-od="${eh(o.id)}">${o.d?"Tekrar":"Başla"}</button></div>`}).join("");
+ return`<b>📚 Ödevlerim</b> <span class="muted">${bek?bek+" bekliyor":"hepsi tamam 🎉"}</span>`+L.slice(0,8).map(o=>{const g=!o.d&&odGecti(o.son),kp=!o.d&&o.kapat;
+  return`<div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span style="flex:1;min-width:0">${o.d?"✅":kp?"⛔":g?"⏰":"⏳"} ${eh(o.ad)}${o.son?`<br><small class="muted">Son: ${odTarih(o.son)}${kp?" · süre bitti, puan verilmez":g?" · süresi geçti":""}</small>`:""}</span><button class="btn ${o.d?"ghost":"gold"}" data-od="${eh(o.id)}">${o.d?"Tekrar":"Başla"}</button></div>`}).join("");
 }
 function odKartCiz(){
  const kt=document.getElementById("odevk");const h=odKartHTML();

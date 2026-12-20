@@ -94,6 +94,7 @@ const ODP=(function(){
   return sonuc([{id:"tam",f:avg(ps)==null?1:avg(ps),lin:true},{id:"dog",f:avg(ps)},{id:"oku",f:avg(po)}],{kismi:true})}
 
  function puanla(o,x){const tamam=odevlerX(x).includes(o.id),oy=ayr(x.oyun,{}),z=(oy._od||{})[o.id];
+  if(o.kapat){const kt=+o.kapat;if(!tamam)return bos({durum:"Süre bitti · yapılmadı",kapali:true});if(z&&z.e&&z.e>kt)return bos({durum:"Süre bittikten sonra yapıldı · puan verilmez",kapali:true})}
   if(!tamam)return bos({durum:z&&z.n?"Devam ediyor ("+z.d+"/"+z.n+")":"Yapılmadı"});
   if(!z||!z.s&&!z.i[1])return kismi(o,x);
   const kr=[];const f01=v=>Math.max(0,Math.min(1,v));
