@@ -23,6 +23,7 @@
      ["🔁 Tekrar · 9. sınıf kavramları",["k1","k2","k3","k4a","k4b","k4c","k5","k8","k9"]],
      ["✍️ Her temada: yazım ve noktalama",["y1","y2","y3","y4","y5","y6","n1","n2","n3","n4","n5","n6","n7","n8"]]]
  };
+ window.__PLAN=PLAN;
  function sirala(){
   try{const pl=PLAN[S.sinif];if(!pl||!window.KARTLAR)return;
    const r={};let i=0;pl.forEach(([a,l])=>l.forEach(id=>{if(!(id in r))r[id]=i++}));

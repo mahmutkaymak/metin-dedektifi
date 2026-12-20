@@ -55,8 +55,25 @@ function odSecenek(tur,g){
  const sl=SENARYOLAR.filter(s=>s.sinif===g).map(s=>({id:s.id,ad:s.baslik}));
  if(tur==="y")return sl.length?[{id:"*",ad:"Tüm senaryolar ("+sl.length+")"},...sl]:[];
  return sl}
+
+/* --- Yıllık plana göre sıradaki paket önerisi --- */
+function odPlanDizi(g){
+ const PL=(window.__PLAN||{})[g];if(!PL)return[];const out=[],kv=new Map((window.KARTLAR||[]).map(k=>[k.id,k]));
+ const kartlar=(l,tm)=>l.forEach(id=>{const k=kv.get(id);if(k&&(!k.sinif||k.sinif.includes(g)))out.push({t:"c",id,ad:"Kavram kartı: "+k.baslik,hedef:"c|"+id,tema:tm,kaz:k.cikti||""})});
+ PL.filter(x=>x[0].startsWith("🧭")).forEach(x=>kartlar(x[1],"Temel beceriler · "+x[0].replace(/^\S+\s*/,"")));
+ let ti=0;
+ PL.filter(x=>x[0].startsWith("📖")).forEach(x=>{ti++;const tm=x[0].replace(/^\S+\s*/,"");kartlar(x[1],tm);
+  METINLER.filter(m=>m.sinif===g&&m.tema===ti).forEach(m=>out.push({t:"m",id:m.id,ad:"Metin: "+m.baslik,hedef:"m|"+m.id,tema:tm,kaz:"Metin etkinlikleri · "+m.tur+" (okuma, kanıt, yorum, söz sanatı)"}))});
+ PL.filter(x=>!x[0].startsWith("🧭")&&!x[0].startsWith("📖")).forEach(x=>kartlar(x[1],x[0].replace(/^\S+\s*/,"")));
+ return out}
+function odOneri(grup,g){
+ const dizi=odPlanDizi(g),ver=(_pm.odevler||[]).filter(o=>o.grup===grup).map(o=>o.hedef||"");
+ const yapildi=p=>ver.some(h=>h===p.hedef||h.startsWith(p.hedef+"|"));
+ const kalan=dizi.filter(p=>!yapildi(p));
+ return{dizi,kalan,biten:dizi.length-kalan.length}}
 function odevForm(kod){
  app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>📚 Ödev ver</h2><div class="pf">
+ <div id="oner"></div>
  <label>Ödev türü</label><select id="ot"><option value="m">Metin / metin etkinliği</option><option value="c">Kavram kartı</option><option value="s">Senaryo</option><option value="y">Yazılıya hazırlık</option></select>
  <label>Sınıf düzeyi</label><select id="og"><option>9</option><option>10</option><option>11</option></select>
  <label>Konu</label><select id="oi"></select>
@@ -68,6 +85,19 @@ function odevForm(kod){
   ek=()=>{const t=$("#ot").value;if(t!=="m"){$("#oek").innerHTML="";return}const m=METINLER.find(x=>x.id===$("#oi").value);
    $("#oek").innerHTML=m?`<label>Hangi etkinlik?</label><select id="oe"><option value="">Tüm etkinlikler</option>${oyl(m).map(o=>`<option value="${eh(o.k)}">${eh(o.ad)}</option>`).join("")}</select>`:""};
  $("#ot").onchange=dol;$("#og").onchange=dol;$("#oi").onchange=ek;dol();
+ const oGrade=()=>{const c=[...app.querySelectorAll(".osc:checked")][0];const gr=c?c.value:"";const sn=(_pm.siniflar||[]).find(x=>x.grup===gr);const m=sn&&String(sn.ad||"").match(/\b(9|10|11)\b/);return{grup:gr,g:m?+m[1]:+$("#og").value,ad:sn?sn.ad:""}};
+ function onerCiz(){const k=oGrade(),R=odOneri(k.grup,k.g),box=$("#oner");if(!box)return;
+  if(!R.dizi.length){box.innerHTML="";return}
+  if(!R.kalan.length){box.innerHTML=`<div class="card" style="background:#e8f6ea"><b>🎉 ${eh(k.ad||"Bu sınıf")} için ${k.g}. sınıf planındaki tüm paketler verilmiş.</b></div>`;return}
+  const p=R.kalan[0],nx=R.kalan.slice(1,4);
+  box.innerHTML=`<div class="card" style="background:#fff8e1;border:2px solid #f0c75e"><b>💡 Önerilen sıradaki paket</b> <span class="muted">· ${eh(k.ad||"")} ${k.g}. sınıf · plan: ${R.biten}/${R.dizi.length}</span>
+   <div style="margin:8px 0"><b style="font-size:17px">${eh(p.ad)}</b><br><span class="muted">${eh(p.tema)}</span>${p.kaz?`<br><span class="muted">Kazanım/içerik: ${eh(p.kaz)}</span>`:""}</div>
+   <button class="btn gold" id="onkul">✔ Bu paketi kullan</button>
+   ${nx.length?`<details style="margin-top:8px"><summary class="muted">Sonraki öneriler</summary>${nx.map((x,i)=>`<div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><span style="flex:1;min-width:0;font-size:14px">${eh(x.ad)}<br><small class="muted">${eh(x.tema)}</small></span><button class="btn ghost" data-on="${i}">Seç</button></div>`).join("")}</details>`:""}
+   <div class="muted" style="margin-top:6px;font-size:13px">Öneri, ders kitabındaki tema sırasına göre bu sınıfa daha önce verdiğin ödevlere bakılarak yapılır. Dilersen aşağıdan başka bir ödev seçebilirsin.</div></div>`;
+  const sec=x=>{$("#ot").value=x.t;$("#og").value=String(k.g);dol();$("#oi").value=x.id;ek();$("#ov").scrollIntoView({behavior:"smooth",block:"center"});$("#fb").innerHTML=`<div class="fb ok">✔ “${eh(x.ad)}” seçildi. Sınıfı ve son teslim tarihini kontrol edip <b>Ödevi ver</b>’e bas.</div>`};
+  $("#onkul").onclick=()=>sec(p);box.querySelectorAll("[data-on]").forEach(b=>b.onclick=()=>sec(nx[+b.dataset.on]))}
+ app.querySelectorAll(".osc").forEach(c=>c.onchange=onerCiz);onerCiz();
  $("#geri").onclick=()=>paneleDon(kod);
  $("#ov").onclick=async()=>{const t=$("#ot").value,id=$("#oi").value,f=$("#fb");if(!id){f.innerHTML=`<div class="fb bad">Bir konu seç.</div>`;return}
   const adlar={m:"Metin",c:"Kart",s:"Senaryo",y:"Yazılıya hazırlık"},sec=odSecenek(t,+$("#og").value).find(x=>x.id===id);let hedef=t+"|"+id,ad=adlar[t]+": "+(sec?sec.ad:id);
