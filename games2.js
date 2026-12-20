@@ -96,7 +96,8 @@ function gYazim(m,o){
 
 /* ---- Hız Avı ---- */
 function gHiz(m,o){
- const items=shuf([...m.kanit.map(x=>({q:x[0],a:x[1]})),...m.ded.map(x=>({q:"İddia: “"+x[0]+"” için kanıt",a:x[1]}))]);
+ const bir=a=>a.length>1?" <span class=\"muted\">(Bu dizelerden herhangi birine dokunman yeter.)</span>":"";
+ const items=shuf([...m.kanit.map(x=>({q:"👆 "+x[0].replace(/işaretle\.?$/,"bul ve dokun.")+bir(x[1]),a:x[1]})),...m.ded.map(x=>({q:"👆 Şu bilgi doğru kabul edilsin: <i>“"+x[0]+"”</i><br>Metinde <b>bunu kanıtlayan</b> cümleyi bul ve dokun."+bir(x[1]),a:x[1]}))]);
  const max=items.length*10;let i=0,pt=0,tl=60,iv=null,locked=false,ended=false;
  app.innerHTML=ust(m,o,`<span class="torba">⏸ Süre işlemiyor</span>`)+`<div class="card" style="text-align:center"><b>⏱️ Hız Avı: 60 saniyede kaç kanıt yakalarsın?</b><div style="text-align:left;margin:8px 0;line-height:1.5"><b>Ne yapacaksın?</b><br>1️⃣ Ekranda bir <b>soru</b> çıkar.<br>2️⃣ Aşağıdaki metinde cevabı veren <b>cümleye bir kez dokun</b>.<br>3️⃣ Doğruysa yeşil olur, <b>+10 puan</b> alırsın ve yeni soru gelir. Yanlışsa kırmızı olur, tekrar dene.<br>4️⃣ Bilmiyorsan <b>Pas</b> de, sıradaki soruya geç.</div><div class="muted">✅ Önce <b>süresiz bir deneme sorusu</b> çözeceksin. Süre, sen “Süreyi başlat” diyene kadar işlemez.</div><button class="btn gold" id="go" style="margin-top:8px">▶ Deneme sorusuna geç</button></div>`;
  $("#geri").onclick=()=>{clearInterval(iv);metin(m.id)};
