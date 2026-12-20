@@ -242,9 +242,16 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  if($("#yh"))$("#yh").onclick=()=>hesapForm(kod);
  if($("#oa"))$("#oa").onclick=()=>odevForm(kod);
  app.querySelectorAll("[data-ac]").forEach(b=>b.onclick=async()=>{const u=b.dataset.ac;if(!u)return;_pas=u;try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);_pg="";ogretmenPanel(v.rows||[],kod);return}}catch(e){}_pas="";b.textContent="Açılamadı"});
- app.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{
-  if(!b.dataset.s){b.dataset.s=1;b.dataset.t=b.textContent;b.textContent=b.dataset.ac?"Emin misin? Tekrar dokun":"Emin misin? Bitiş sonrası yapılan puan almaz";setTimeout(()=>{delete b.dataset.s;b.textContent=b.dataset.t},4500);return}
-  try{const v=await TEL.oku("islem=odevkapat&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(b.dataset.ok)+(b.dataset.ac?"&ac=1":"")+_asq());if(v&&v.ok)paneleDon(kod);else b.textContent="Sunucu eki gerekli"}catch(e){b.textContent="!"}});
+ app.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.ok,ac=!!b.dataset.ac,kap=b.closest("div[style*='border-top']");if(!kap||kap.querySelector(".okc"))return;
+  const kt=document.createElement("div");kt.className="okc card";kt.style.cssText="margin-top:8px;background:#fff4e0;border:2px solid #e0a030";
+  kt.innerHTML=`<b>${ac?"Ödev yeniden açılsın mı?":"Ödevin süresi bitirilsin mi?"}</b><div class="muted" style="margin:4px 0">${ac?"Süre kapanışı kaldırılır; sonradan yapanlar da puan alır.":"Bundan sonra bu ödevi yapan öğrenci puan alamaz. Önceden yapanların puanı korunur."}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" data-ev>${ac?"Evet, aç":"Evet, bitir"}</button><button class="btn ghost" data-vz>Vazgeç</button></div><div class="muted okm" style="margin-top:6px"></div>`;
+  kap.appendChild(kt);
+  kt.querySelector("[data-vz]").onclick=()=>kt.remove();
+  kt.querySelector("[data-ev]").onclick=async()=>{const m=kt.querySelector(".okm");m.textContent="Kaydediliyor…";
+   try{const v=await TEL.oku("islem=odevkapat&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(id)+(ac?"&ac=1":"")+_asq());
+    if(v&&v.ok){paneleDon(kod);return}
+    m.innerHTML=`<span style="color:#b3261e">${v&&v.hata?eh(v.hata):"Sunucuda bu özellik henüz yüklü değil. Güncel Apps Script ekini yükledikten sonra çalışır."}</span>`}catch(e){m.innerHTML=`<span style="color:#b3261e">Bağlantı kurulamadı.</span>`}}});
  app.querySelectorAll("[data-oy]").forEach(b=>b.onclick=()=>{const e=document.getElementById("oy_"+b.dataset.oy);if(e)e.hidden=!e.hidden});
  app.querySelectorAll("[data-os]").forEach(b=>b.onclick=async()=>{if(!confirm("Bu ödev silinsin mi? Öğrencilerin ekranından da kalkar."))return;
   try{const v=await TEL.oku("islem=odevsil&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(b.dataset.os)+_asq());if(v&&v.ok)paneleDon(kod);else b.textContent="!"}catch(e){b.textContent="!"}});
