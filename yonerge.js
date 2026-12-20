@@ -29,9 +29,23 @@ kars:{ta:["Her ikisinde de …","Ortak nokta: …","Bu yüzden benzerler, çünk
 elestiri:{t1:["Bu metin … anlatıyor.","Metin … hakkındadır."],t2:["Metinde “…” ayrıntısı var.","Bu ayrıntı … gösteriyor."],t3:["Bence … çünkü …","Güçlü yönü …, çünkü …","Zayıf yönü …, çünkü …"]}
 };
 S.ny=S.ny||{};
+if(typeof yRun==='function'){const _yr=yRun;yRun=function(c){if(c.__g)return _yr(c);const n=c.items.length;app.innerHTML=`<button class="btn ghost" id="geri">←</button><div class="sahne s-kanit">${c.ikon} ${c.ad}</div><div class="card" style="background:#fff8e1"><b>🎯 Görevin</b><p style="margin:6px 0">${n} soruyu yanıtla. Her sorunun süresi <b>${c.sure} saniye</b>.</p></div><div class="card"><b>📋 Ne yapacaksın?</b><ol style="margin:6px 0 0 18px;padding:0;line-height:1.5"><li>Soruyu oku, seçeneklerden birine <b>bir kez dokun</b>.</li><li>Üstteki süre çubuğu azalır; süre dolarsa soru yanlış sayılır.</li><li>Doğru cevap puan verir; <b>hızlı</b> cevaplarsan ve <b>üst üste</b> doğru yaparsan ekstra puan kazanırsın.</li><li>Her cevaptan sonra açıklama çıkar; hazır olunca <b>Sonraki</b>’ye bas.</li></ol></div><div class="muted" style="text-align:center;margin:6px 0">Süre, <b>Başla</b>’ya basınca işlemeye başlar.</div><div class="row" style="justify-content:center"><button class="btn gold" id="basla">▶ Başla</button></div>`;toTop();$("#geri").onclick=c.back;$("#basla").onclick=()=>{c.__g=1;_yr(c)}}}
 window.__oy=null;
 const _oyun=oyun;
-oyun=function(m,k){window.__oy=k;S.ny[k]=(S.ny[k]||0)+1;save();_oyun(m,k)};
+const KENDI={hiz:1,sozcuk:1}; /* kendi giriş ekranı olanlar */
+const ORNEK={kanit:"Soru: “Şair neden üzgün?” → metinde bunu söyleyen cümleye dokunursun.",ded:"İddia: “Anlatıcı yalnızdır.” → bunu doğrulayan cümleye dokunursun.",yalan:"Dört ifadeden üçü metne uyar; uymayanı seçersin.",kural:"“Herşey yolunda de.” gibi hatalı cümleleri bulursun.",dava:"Önce kanıt cümlelere dokunur, sonra “Bence … çünkü metinde ‘…’ deniyor.” diye yazarsın."};
+function giris(m,k,devam){
+ const o=OYUNLAR.find(x=>x.k===k)||{ad:"Etkinlik",ikon:"🎯",acik:""};
+ const st=N[k]||[];
+ app.innerHTML=`<button class="btn ghost" id="geri">← ${esc(m.baslik)}</button><div class="sahne s-${k}"><span style="font-size:22px">${o.ikon}</span>${o.ad}</div>
+ <div class="card" style="background:#fff8e1"><b>🎯 Görevin</b><p style="margin:6px 0">${o.acik}</p>${ORNEK[k]?`<div class="muted"><b>Örnek:</b> ${ORNEK[k]}</div>`:""}</div>
+ ${st.length?`<div class="card"><b>📋 Ne yapacaksın?</b><ol style="margin:6px 0 0 18px;padding:0;line-height:1.5">${st.map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}
+ <div class="muted" style="text-align:center;margin:6px 0">Hazır olunca başla. Bu ekranda süre ve puan işlemez.</div>
+ <div class="row" style="justify-content:center"><button class="btn gold" id="basla">▶ Başla</button></div>`;
+ toTop();$("#geri").onclick=()=>metin(m.id);$("#basla").onclick=devam}
+oyun=function(m,k){window.__oy=null;S.ny[k]=(S.ny[k]||0)+1;save();
+ if(KENDI[k]||!N[k]){window.__oy=k;return _oyun(m,k)}
+ giris(m,k,()=>{window.__oy=k;_oyun(m,k)})};
 ["metin","sinifHome","maarif","carsi","salon"].forEach(f=>{try{const o=eval(f);if(typeof o==="function")eval(f+"=function(){window.__oy=null;return o.apply(this,arguments)}")}catch(e){}});
 let busy=false;
 function guncelle(){
@@ -39,7 +53,7 @@ function guncelle(){
  const sh=app.querySelector(".sahne.s-"+k);if(!sh)return;
  busy=true;
  if(N[k]&&!app.querySelector(".nasil")){
-  const ac=(S.ny[k]||1)<=6?" open":"";
+  const ac="";
   sh.insertAdjacentHTML("afterend",`<details class="nasil"${ac}><summary>❓ Nasıl oynanır?</summary><ol>${N[k].map(x=>`<li>${x}</li>`).join("")}</ol></details>`)}
  const cm=C[k]||{};
  Object.keys(cm).forEach(id=>{const ta=app.querySelector("#"+id);if(!ta||ta.dataset.yy)return;ta.dataset.yy=1;
