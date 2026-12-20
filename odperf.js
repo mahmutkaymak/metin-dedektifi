@@ -135,23 +135,30 @@ const ODP=(function(){
   const dolu=G.filter(v=>v.g.not!=null),ort=dolu.length?Math.round(dolu.reduce((s,v)=>s+v.g.not,0)/dolu.length):0,nod=(_pm.odevler||[]).filter(o=>!_pg||_pg==="-"||o.grup===_pg).length;
   app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>🏅 Performans Notu</h2><div class="muted">Tüm ödevlerin eşit ağırlıklı ortalaması · yapılmayan ödev 0</div>
   <div class="ozet"><div><b>${R.length}</b>öğrenci</div><div><b>${nod}</b>ödev</div><div><b>${dolu.length?ort:"-"}</b>sınıf ortalaması</div><div><b>${dolu.filter(v=>v.g.not>=70).length}</b>70 ve üstü</div></div>
-  <div class="row"><button class="btn gold" id="ind">📥 Excel (CSV)</button><button class="btn ghost" id="rub">📋 Puanlama anahtarı</button></div><div id="rbk"></div>
+  <div class="row"><button class="btn gold" id="ind">📥 Excel (.xlsx)</button><button class="btn ghost" id="rub">📋 Puanlama anahtarı</button></div><div id="rbk"></div>
   ${R.length?"":`<div class="card muted">Bu seçimde öğrenci yok.</div>`}${nod?"":`<div class="card muted">Henüz ödev verilmemiş. Ödev verince notlar burada görünür.</div>`}
   ${G.map((v,i)=>{const n=v.g.not;return`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;cursor:pointer" data-s="${i}"><span style="flex:1;min-width:0"><b>${eh(ad(v.x))}</b><br><small class="muted">${eh(v.x.sube||"")} · ${v.g.L.filter(z=>!z.s.yok).length}/${v.g.L.length} ödev yaptı</small></span><span style="text-align:center;min-width:76px;border-radius:12px;padding:6px 8px;background:${n==null?"#eee":renk(n)}"><b style="font-size:22px">${n==null?"-":n}</b><br><small>${n==null?"ödev yok":duzeyAd(n)}</small></span></div>
    <div id="sd${i}" hidden style="margin-top:8px">${v.g.L.map(z=>`<div class="row" style="justify-content:space-between;gap:8px;border-top:1px solid #eee;padding:6px 0"><span style="flex:1;min-width:0;font-size:14px">${eh(z.o.ad)}</span><span class="pill" style="background:${renk(z.s.puan)};color:#222"><b>${z.s.puan}</b>${z.s.yok?" · "+eh(z.s.durum||"Yapılmadı"):z.s.kismi?" · tahmini":""}</span></div>`).join("")||`<div class="muted">Ödev yok.</div>`}</div></div>`}).join("")}`;
   document.getElementById("geri").onclick=geri;document.getElementById("rub").onclick=()=>{const e=document.getElementById("rbk");e.innerHTML=e.innerHTML?"":rubrikHTML()};
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const e=document.getElementById("sd"+b.dataset.s);e.hidden=!e.hidden});
   document.getElementById("ind").onclick=()=>{const OD=(_pm.odevler||[]).filter(o=>!_pg||_pg==="-"||o.grup===_pg);
-   const s=[["Öğrenci","Şube"].concat(OD.map(o=>o.ad),["Performans notu","Düzey"])];
-   G.forEach(v=>{s.push([ad(v.x),v.x.sube||""].concat(OD.map(o=>{const z=v.g.L.find(q=>q.o.id===o.id);return z?z.s.puan:""}),[v.g.not==null?"":v.g.not,v.g.not==null?"":duzeyAd(v.g.not)]))});
-   csv("Performans_Notu_"+tr(_pg)+"_"+gunA()+".csv",s)};
+   const ort=a=>a.length?Math.round(a.reduce((s,v)=>s+v,0)/a.length*10)/10:"";
+   const s1=[["Öğrenci","Şube"].concat(KRIT.map(k=>k[1]+" ("+k[2]+" p)"),["TOPLAM PUAN (Performans notu /100)","Düzey"])];
+   G.forEach(v=>{const kp=KRIT.map(k=>{const a=[];v.g.L.forEach(z=>{if(z.s.yok)a.push(0);else{const q=z.s.kr.find(r=>r.id===k[0]);if(q&&q.uyg)a.push(q.puan)}});return ort(a)});
+    s1.push([ad(v.x),v.x.sube||""].concat(kp,[v.g.not==null?"":v.g.not,v.g.not==null?"":duzeyAd(v.g.not)]))});
+   const s2=[["Öğrenci","Şube"].concat(OD.map(o=>o.ad),["Ortalama (Performans notu)"])];
+   G.forEach(v=>{s2.push([ad(v.x),v.x.sube||""].concat(OD.map(o=>{const z=v.g.L.find(q=>q.o.id===o.id);return z?z.s.puan:""}),[v.g.not==null?"":v.g.not]))});
+   const s3=[["Öğrenci","Ödev"].concat(KRIT.map(k=>k[1]+" ("+k[2]+" p)"),["Ödev puanı (/100)"])];
+   G.forEach(v=>v.g.L.forEach(z=>{s3.push([ad(v.x),z.o.ad].concat(KRIT.map(k=>{if(z.s.yok)return 0;const q=z.s.kr.find(r=>r.id===k[0]);return q&&q.uyg?q.puan:"-"}),[z.s.puan]))}));
+   const b=RAPOR.xlsxGenel([{ad:"Kriterlere göre",t:s1,w:[26,8].concat(KRIT.map(()=>14),[20,14]),pk:KRIT.length+2},{ad:"Ödev puanları",t:s2,w:[26,8].concat(OD.map(()=>16),[16]),pk:OD.length+2},{ad:"Ödev ayrıntısı",t:s3,w:[26,30].concat(KRIT.map(()=>14),[14]),pk:KRIT.length+2}]);
+   RAPOR.indir(b,"Performans_Notu_"+tr(_pg)+"_"+gunA()+".xlsx")};
   toTop()}
 
  function odevEkran(oid){const o=(_pm.odevler||[]).find(z=>z.id===oid);if(!o)return;const R=filtre(K.rows,K.sube).filter(x=>x.grup===o.grup);
   const P=R.map(x=>({x,s:puanla(o,x)})).sort((a,b)=>b.s.puan-a.s.puan||ad(a.x).localeCompare(ad(b.x),"tr")),yap=P.filter(v=>!v.s.yok),ort=P.length?Math.round(P.reduce((s,v)=>s+v.s.puan,0)/P.length):0,ortY=yap.length?Math.round(yap.reduce((s,v)=>s+v.s.puan,0)/yap.length):0;
   app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>🏅 Ödev puanları</h2><div class="muted"><b>${eh(o.ad)}</b>${o.son?" · Son: "+odTarih(o.son):""}</div>
   <div class="ozet"><div><b>${yap.length}/${P.length}</b>yaptı</div><div><b>${P.length?ort:"-"}</b>ortalama (yapmayan 0)</div><div><b>${yap.length?ortY:"-"}</b>yapanların ortalaması</div><div><b>${P.filter(v=>v.s.puan>=70).length}</b>70 ve üstü</div></div>
-  <div class="row"><button class="btn gold" id="ind">📥 Excel (CSV)</button><button class="btn ghost" id="rub">📋 Puanlama anahtarı</button></div><div id="rbk"></div>
+  <div class="row"><button class="btn gold" id="ind">📥 Excel (.xlsx)</button><button class="btn ghost" id="rub">📋 Puanlama anahtarı</button></div><div id="rbk"></div>
   ${P.map((v,i)=>`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;cursor:pointer" data-s="${i}"><span style="flex:1;min-width:0"><b>${eh(ad(v.x))}</b><br><small class="muted">${eh(v.x.sube||"")}${v.s.yok?" · "+eh(v.s.durum||"Yapılmadı"):v.s.kismi?" · tahmini (eski ödev)":""}</small></span><span style="text-align:center;min-width:76px;border-radius:12px;padding:6px 8px;background:${renk(v.s.puan)}"><b style="font-size:22px">${v.s.puan}</b><br><small>${duzeyAd(v.s.puan)}</small></span></div><div id="sd${i}" hidden style="margin-top:8px">${detayHTML(v.s)}</div></div>`).join("")}`;
   document.getElementById("geri").onclick=geri;document.getElementById("rub").onclick=()=>{const e=document.getElementById("rbk");e.innerHTML=e.innerHTML?"":rubrikHTML()};
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const e=document.getElementById("sd"+b.dataset.s);e.hidden=!e.hidden});

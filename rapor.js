@@ -73,6 +73,26 @@ const RAPOR=(function(){
   const b=zip(f);return new Blob([b],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
  }
 
+ /* --- Genel çok sayfalı Excel: sayfalar=[{ad,t:[[başlık..],[satır..]],w:[genişlikler],pk:renkli sütun}] --- */
+ function xlsxGenel(sayfalar){
+  const col=n=>{let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+  const sayfa=(S)=>{const tablo=S.t,pk=S.pk;
+   const satir=tablo.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>{const ref=col(j)+(i+1);
+    if(i===0)return`<c r="${ref}" t="inlineStr" s="1"><is><t>${esc(v)}</t></is></c>`;
+    if(typeof v==="number"){const st=j===pk?(v<50?2:v<80?3:4):0;return`<c r="${ref}"${st?` s="${st}"`:""}><v>${v}</v></c>`}
+    return`<c r="${ref}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`}).join("")+"</row>").join("");
+   return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>${S.w.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${satir}</sheetData></worksheet>`};
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF7A2B4A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF${renk(0)}"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF${renk(60)}"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF${renk(90)}"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="5" borderId="0" xfId="0" applyFill="1"/></cellXfs></styleSheet>`;
+  const n=sayfalar.length,idx=sayfalar.map((_,i)=>i+1);
+  const f=[
+   ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${idx.map(i=>`<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+   ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sayfalar.map((S,i)=>`<sheet name="${esc(S.ad)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+   ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${idx.map(i=>`<Relationship Id="rId${i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i}.xml"/>`).join("")}<Relationship Id="rId${n+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+   ["xl/styles.xml",styles]].concat(sayfalar.map((S,i)=>["xl/worksheets/sheet"+(i+1)+".xml",sayfa(S)]));
+  return new Blob([zip(f)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+ }
+
  /* --- Word --- */
  function docx(rows,meta){
   const V=veri(rows,meta.odevler);
@@ -122,6 +142,6 @@ const RAPOR=(function(){
   document.getElementById("rpk").onclick=()=>ov.remove();
   document.getElementById("rpr").onclick=()=>{try{window.print()}catch(e){}};
  }
- return{veri,xlsx,docx,pdf,indir,dosyaAd};
+ return{veri,xlsx,xlsxGenel,docx,pdf,indir,dosyaAd};
 })();
 window.RAPOR=RAPOR;
