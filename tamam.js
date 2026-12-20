@@ -42,54 +42,54 @@ function sahne(gok,ogeler){
 /* ---------- etkinlikler ---------- */
 const TAM=[
 {id:"w1",tur:"Hikâye",tema:2,ip:{t:"gorsel",gok:"gece",o:["deniz","kayalik","fener","tekne"],alt:"Gece, denizde küçük bir tekne ve uzakta bir fener"},
- bas:"Fenerin ışığı o gece her zamankinden soluktu. Yaşlı Hasan, küçük teknesinin halatını çözerken içinde tuhaf bir huzursuzluk duydu. Karanlığa baktı ve …",min:40,anah:["fener","deniz","ışık","tekne","dalga","karanlık"],
+ bas:"Fenerin ışığı o gece her zamankinden soluktu. Yaşlı Hasan, küçük teknesinin halatını çözerken içinde tuhaf bir huzursuzluk duydu. Karanlığa baktı ve …",min:45,anah:["fener","deniz","ışık","tekne","dalga","karanlık"],
  ornek:"… dalgaların arasında kısa bir çığlık duyduğunu sandı. Küreklere asıldı. Ay bulutların ardına saklanmış, yalnızca fenerin zayıf ışığı yolu gösteriyordu. Biraz sonra suda bir şeyin kıpırdadığını gördü: yolunu kaybetmiş genç bir balıkçıydı bu. Hasan elini uzattı, onu teknesine çekti. O gece fenerin neden solduğunu anladı: ışık, birine yol göstermek için hâlâ yanıyordu."},
 {id:"w2",tur:"Anı",tema:2,ip:{t:"gorsel",gok:"yagmur",o:["sokak","yagmur","insan","semsiye"],alt:"Yağmurlu bir akşam, ışıklı sokakta şemsiyeli biri"},
- bas:"O yağmurlu akşamı hiç unutmam. Okuldan çıkmış, şemsiyem olmadığı için yağmurun altında eve yürüyordum. Tam köşeyi dönerken …",min:40,anah:["yağmur","şemsiye","sokak","ıslak","akşam"],
+ bas:"O yağmurlu akşamı hiç unutmam. Okuldan çıkmış, şemsiyem olmadığı için yağmurun altında eve yürüyordum. Tam köşeyi dönerken …",min:45,anah:["yağmur","şemsiye","sokak","ıslak","akşam"],
  ornek:"… karşıma yaşlı bir komşumuz çıktı. Elindeki büyük şemsiyeyi bana uzatıp “Islanma evladım,” dedi. Önce çekindim, sonra yan yana yürümeye başladık. Yol boyunca bana kendi çocukluğunu anlattı. Eve vardığımda üstüm hâlâ biraz ıslaktı ama içim sıcacıktı. O akşam, küçük bir iyiliğin insanı nasıl ısıttığını öğrendim."},
 {id:"w3",tur:"Gezi yazısı",tema:3,ip:{t:"gorsel",gok:"dogum",o:["dag","patika","yuruyen"],alt:"Gün doğarken dağ patikasında yürüyen bir gezgin"},
- bas:"Sabahın ilk ışıklarıyla patikaya adım attığımda dağ henüz uykusundaydı. Çam kokusu ve uzaktan gelen bir su sesi eşliğinde yürümeye başladım. Yolun ilk dönemecinde …",min:40,anah:["dağ","patika","yürü","manzara","koku","ses"],
+ bas:"Sabahın ilk ışıklarıyla patikaya adım attığımda dağ henüz uykusundaydı. Çam kokusu ve uzaktan gelen bir su sesi eşliğinde yürümeye başladım. Yolun ilk dönemecinde …",min:45,anah:["dağ","patika","yürü","manzara","koku","ses"],
  ornek:"… bütün vadi önümde açıldı. Aşağıda sisin içinde küçük bir köy, yukarıda karlı doruklar vardı. Biraz soluklanıp çantamdan ekmek ve peynir çıkardım. Rüzgâr çam kokusunu yüzüme çarpıyor, kuşlar sanki yolculuğumu selamlıyordu. Gezmenin yalnızca yer görmek değil, yeri hissetmek olduğunu o dönemeçte anladım."},
 {id:"w4",tur:"Fabl",tema:3,ip:{t:"gorsel",gok:"gunduz",o:["agac","karga","tilki"],alt:"Ağaç dalında bir karga, altında yukarı bakan bir tilki"},
- bas:"Bir gün ormanda aç bir tilki dolaşırken ağacın dalında oturan bir karga gördü. Kargayı gagasında bir parça ekmekle görünce gözleri parladı ve …",min:40,anah:["tilki","karga","ders","ekmek","kandır"],
+ bas:"Bir gün ormanda aç bir tilki dolaşırken ağacın dalında oturan bir karga gördü. Kargayı gagasında bir parça ekmekle görünce gözleri parladı ve …",min:45,anah:["tilki","karga","ders","ekmek","kandır"],
  ornek:"… hemen ağacın altına geldi. “Ne güzel kanatların var, sesin de en az o kadar güzeldir,” diye seslendi. Karga övgüye kanıp ötmek için gagasını açınca ekmek yere düştü. Tilki ekmeği kapıp kaçtı. Karga pişman oldu. Ders: Boş övgülere kapılan, elindekini kaybeder."},
 {id:"w5",tur:"Hikâye",tema:2,ip:{t:"atasozu",s:"Damlaya damlaya göl olur."},
- bas:"Ela, babasının eski kumbarasını rafta bulduğunda içinde yalnızca birkaç bozuk para vardı. Bu parayla ne alınabilirdi ki? Yine de kumbarayı yatağının yanına koydu ve …",min:40,anah:["damla","göl","biriktir","küçük","sabır","emek"],
+ bas:"Ela, babasının eski kumbarasını rafta bulduğunda içinde yalnızca birkaç bozuk para vardı. Bu parayla ne alınabilirdi ki? Yine de kumbarayı yatağının yanına koydu ve …",min:45,anah:["damla","göl","biriktir","küçük","sabır","emek"],
  ornek:"… her gün harçlığından küçük bir miktar atmaya başladı. Arkadaşları dalga geçti ama o vazgeçmedi. Aylar geçti, kumbara ağırlaştı. Bir sabah kumbarayı açtığında yıllardır hayalini kurduğu teleskobu alabileceğini fark etti. Küçük adımların ne kadar büyük işler yaptığını o gün anladı."},
 {id:"w6",tur:"Deneme",tema:1,ip:{t:"atasozu",s:"Söz gümüşse sükût altındır."},
- bas:"Bazen en doğru söz, hiç söylenmeyen sözdür. “Söz gümüşse sükût altındır” derler; ama susmak her zaman erdem midir? Bence …",min:40,anah:["söz","sus","sessiz","konuş","düşün","sükût"],
+ bas:"Bazen en doğru söz, hiç söylenmeyen sözdür. “Söz gümüşse sükût altındır” derler; ama susmak her zaman erdem midir? Bence …",min:45,anah:["söz","sus","sessiz","konuş","düşün","sükût"],
  ornek:"… susmanın da konuşmanın da yeri vardır. Öfkeliyken söylenen bir söz kalp kırar, düşünerek susmak ise hem bizi hem karşımızdakini korur. Ama haksızlık karşısında susmak altın değil, kayıtsızlıktır. Önemli olan, ne zaman konuşacağımızı ve ne zaman susacağımızı bilmektir. Sözün değeri, doğru zamanda söylenmesindedir."},
 {id:"w7",tur:"Anı",tema:2,ip:{t:"atasozu",s:"Ağaç yaşken eğilir."},
- bas:"Dedemin bahçesindeki küçük elma ağacını hâlâ gözümün önüne getiririm. Her yaz dedem onun gövdesine bir ip bağlar, “Ağaç yaşken eğilir,” derdi. O zamanlar bunun ne demek olduğunu bilmezdim; ta ki …",min:40,anah:["ağaç","eğil","dede","öğren","küçük","alışkanlık"],
+ bas:"Dedemin bahçesindeki küçük elma ağacını hâlâ gözümün önüne getiririm. Her yaz dedem onun gövdesine bir ip bağlar, “Ağaç yaşken eğilir,” derdi. O zamanlar bunun ne demek olduğunu bilmezdim; ta ki …",min:45,anah:["ağaç","eğil","dede","öğren","küçük","alışkanlık"],
  ornek:"… bir gün bir dalın yamuk büyüdüğünü ve artık eğilmediğini görene kadar. Dedem gülümseyip “Alışkanlıklar da böyledir,” dedi. Küçükken kazandığımız doğrular ve yanlışlar bizimle büyür. O günden sonra her gün erken kalkmayı, kitap okumayı ve sözümde durmayı kendime ip gibi bağladım."},
 {id:"w8",tur:"Hikâye",tema:2,ip:{t:"konu",s:"Kütüphanede unutulmuş bir mektup"},
- bas:"Okul kütüphanesinde ödevime kaynak ararken eski bir kitabın arasından sarı bir zarf düştü. Üzerinde yalnızca “Bunu bulana” yazıyordu. Zarfı açtığımda …",min:40,anah:["mektup","kütüphane","zarf","kitap","yaz"],
+ bas:"Okul kütüphanesinde ödevime kaynak ararken eski bir kitabın arasından sarı bir zarf düştü. Üzerinde yalnızca “Bunu bulana” yazıyordu. Zarfı açtığımda …",min:45,anah:["mektup","kütüphane","zarf","kitap","yaz"],
  ornek:"… içinde özenle katlanmış bir kâğıt vardı. “Bu kütüphaneyi seven herkese,” diye başlıyordu mektup. Yıllar önce buranın öğrencisi olan biri, en sevdiği kitabın raf numarasını yazmış ve ona ulaşan kişiye bir dilek bırakmıştı: “Okumayı hiç bırakma.” Mektubu cebime koydum, kitabı aldım ve ilk sayfayı açtım."},
 {id:"w9",tur:"Deneme",tema:1,ip:{t:"konu",s:"Bir sözün gücü"},
- bas:"Bir söz, bir insanın bütün gününü değiştirebilir. Güzel bir söz insanı yüreklendirir, kırıcı bir söz uzun yıllar unutulmaz. Bunu en iyi, …",min:40,anah:["söz","güç","kalp","insan","dil","etki"],
+ bas:"Bir söz, bir insanın bütün gününü değiştirebilir. Güzel bir söz insanı yüreklendirir, kırıcı bir söz uzun yıllar unutulmaz. Bunu en iyi, …",min:45,anah:["söz","güç","kalp","insan","dil","etki"],
  ornek:"… çocukluğumda öğretmenimin söylediği tek cümleyle anladım. Okumakta zorlanırken bana “Sen bunu yaparsın,” dedi. O gün bu cümle, bin ders kadar işe yaradı. Sözün gücü, onu söyleyenin niyetinde ve dinleyenin yüreğinde saklıdır. Bu yüzden sözü, kırmak için değil onarmak için kullanmalıyız."},
 {id:"w10",tur:"Şiir",tema:1,ip:{t:"konu",s:"Pencere (Konu: bir pencereden görülen sabah)"},
  bas:"Pencerenin ardında sabah uyanır,\nCamda bir damla, yolunu arar.",min:14,satir:true,anah:["pencere","sabah","cam","ışık","damla"],
  ornek:"Gökyüzü gülümser, bulutlar dağılır,\nİçime bir sevinç, ışık gibi dolar.\nBir kuş konar saksıdaki çiçeğe,\nBen pencereden dünyaya bakarım."},
 {id:"w11",tur:"Gezi yazısı",tema:3,ip:{t:"gorsel",gok:"aksam",o:["tren"],alt:"Akşam, Anadolu'da ilerleyen bir tren"},
- bas:"Tren, akşamın kızıllığına karışarak Anadolu’nun ortasında ilerliyordu. Cama yaslanmış, geçen tarlalara ve küçük istasyonlara bakıyordum. Bir istasyonda tren durduğunda …",min:40,anah:["tren","istasyon","yolculuk","pencere","Anadolu","manzara"],
+ bas:"Tren, akşamın kızıllığına karışarak Anadolu’nun ortasında ilerliyordu. Cama yaslanmış, geçen tarlalara ve küçük istasyonlara bakıyordum. Bir istasyonda tren durduğunda …",min:45,anah:["tren","istasyon","yolculuk","pencere","Anadolu","manzara"],
  ornek:"… peronda simit satan bir çocuk koşarak yaklaştı. Cama uzanıp sıcak bir simit aldım; kokusu bütün vagona yayıldı. Karşımdaki teyze bana yanındaki bohçadan kuru üzüm uzattı. Tren yeniden hareket ederken anladım ki bir yeri gezmek, o yerin insanlarıyla birkaç dakika sofra paylaşmaktır."},
 {id:"w12",tur:"Deneme",tema:4,ip:{t:"konu",s:"Kitap okumak neden önemlidir?"},
- bas:"Kitap okumak, yalnızca vakit geçirmek değildir; başka hayatlara, başka düşüncelere açılan bir kapıdır. Bir kitabı elimize aldığımızda …",min:40,anah:["kitap","oku","düşünce","hayal","bilgi","dil"],
+ bas:"Kitap okumak, yalnızca vakit geçirmek değildir; başka hayatlara, başka düşüncelere açılan bir kapıdır. Bir kitabı elimize aldığımızda …",min:45,anah:["kitap","oku","düşünce","hayal","bilgi","dil"],
  ornek:"… sanki yazarla sohbet etmeye başlarız. Kelime dağarcığımız genişler, hayal gücümüz gelişir, başkalarının yaşadıklarından ders alırız. Okuyan insan, anlatılanı daha iyi anlar ve düşüncelerini daha açık ifade eder. Bu yüzden her gün biraz da olsa kitap okumak, kendimize yapabileceğimiz en güzel yatırımdır."}
 ];
 
 const ANL=[
-{id:"a1",ad:"Kayıp Anahtar",ip:{t:"gorsel",gok:"gece",o:["sokak","insan"],alt:"Gece sokakta anahtarını arayan biri"},min:30,
+{id:"a1",ad:"Kayıp Anahtar",ip:{t:"gorsel",gok:"gece",o:["sokak","insan"],alt:"Gece sokakta anahtarını arayan biri"},min:45,
  bas:{birinci:"Cebimi üçüncü kez yokladım ama anahtar yoktu. Sokak lambasının altında durup …",ilahi:"Selim cebini üçüncü kez yokladı ama anahtar yoktu. Sokak lambasının altında durdu; annesinin kızacağını düşünüp içinden korkuyordu. …",gozlemci:"Selim cebini üçüncü kez yokladı ama anahtar yoktu. Sokak lambasının altında durdu, çevresine baktı. …"},
  ornek:{birinci:"… yerdeki taşların arasına eğildim. Kalbim hızla çarpıyordu. Birden ayağımın dibinde bir parıltı gördüm. Anahtarı bulduğumda derin bir nefes aldım ve eve koştum.",ilahi:"… yerdeki taşların arasına eğildi. Kalbi hızla çarpıyor, kafasında annesinin yüz ifadesi dolaşıyordu. Birden ayağının dibinde bir parıltı gördü. Anahtarı bulduğunda içi rahatladı ve eve koştu.",gozlemci:"… yerdeki taşların arasına eğildi. Elleriyle toprağı yokladı, bir süre kıpırdamadan durdu. Sonra ayağının dibinden bir şey aldı, avucunda parladı. Anahtarı cebine koyup hızlı adımlarla eve doğru yürüdü."}},
-{id:"a2",ad:"Sınav Sabahı",ip:{t:"gorsel",gok:"gunduz",o:["okul"],alt:"Sabah, okulun bahçesi ve bayrak"},min:30,
+{id:"a2",ad:"Sınav Sabahı",ip:{t:"gorsel",gok:"gunduz",o:["okul"],alt:"Sabah, okulun bahçesi ve bayrak"},min:45,
  bas:{birinci:"Okul kapısından girerken ellerimin titrediğini fark ettim. Sınıfa yaklaştıkça …",ilahi:"Elif okul kapısından girerken ellerinin titrediğini fark etti. Sınıfa yaklaştıkça sınavdan kötü not alacağı endişesi büyüyordu. …",gozlemci:"Elif okul kapısından girdi. Elleri hafifçe titriyordu. Sınıfa yaklaştıkça adımları yavaşladı. …"},
  ornek:{birinci:"… derin bir nefes aldım. Kendime “Hazırlandım, yapabilirim,” dedim. Sıramda oturup kâğıdı aldığımda korkum yavaş yavaş dağıldı. İlk soruyu okuyunca gülümsedim.",ilahi:"… derin bir nefes aldı. Kendine “Hazırlandım, yapabilirim,” diye düşündü. Sırasında oturup kâğıdı aldığında korkusu yavaş yavaş dağıldı. İlk soruyu okuyunca içi ısındı.",gozlemci:"… derin bir nefes aldı. Dudakları kıpırdadı, sanki kendi kendine bir şey söyledi. Sırasına oturup kâğıdı aldı. İlk soruyu okuyunca omuzları gevşedi."}},
-{id:"a3",ad:"Eski Fotoğraf",ip:{t:"gorsel",gok:"aksam",o:["cerceve"],alt:"Duvarda asılı eski bir aile fotoğrafı"},min:30,
+{id:"a3",ad:"Eski Fotoğraf",ip:{t:"gorsel",gok:"aksam",o:["cerceve"],alt:"Duvarda asılı eski bir aile fotoğrafı"},min:45,
  bas:{birinci:"Büyükannemin odasında duvarda eski bir fotoğraf buldum. Yaklaşıp dikkatle baktım ve …",ilahi:"Zeynep, büyükannesinin odasında duvarda eski bir fotoğraf buldu. Yaklaşıp dikkatle baktı; fotoğraftaki genç kadının büyükannesi olduğunu fark edince içi burkuldu. …",gozlemci:"Zeynep, büyükannesinin odasında duvarda eski bir fotoğraf buldu. Yaklaşıp dikkatle baktı. Elini çerçevenin kenarına götürdü. …"},
  ornek:{birinci:"… fotoğraftaki genç kadının gülüşünü tanıdım. Büyükannem o kadar mutlu görünüyordu ki gözlerim doldu. Fotoğrafı iki elimle tutup uzun uzun baktım.",ilahi:"… fotoğraftaki genç kadının gülüşünü tanıdı. Büyükannesinin o kadar mutlu göründüğünü görünce gözleri doldu. Geçmişin ne kadar uzakta olduğunu düşündü.",gozlemci:"… çerçevenin tozunu parmağıyla sildi. Fotoğraftaki genç kadının yüzüne uzun uzun baktı. Sonra çerçeveyi yavaşça yerine astı ve odadan çıktı."}},
-{id:"a4",ad:"Terk Edilmiş Bahçe",ip:{t:"gorsel",gok:"gunduz",o:["cit","ev","cicek"],alt:"Çitle çevrili, bakımsız bir bahçe ve ev"},min:30,
+{id:"a4",ad:"Terk Edilmiş Bahçe",ip:{t:"gorsel",gok:"gunduz",o:["cit","ev","cicek"],alt:"Çitle çevrili, bakımsız bir bahçe ve ev"},min:45,
  bas:{birinci:"Mahallenin ucundaki eski bahçenin çitini aralayıp içeri girdim. İçeride …",ilahi:"Can, mahallenin ucundaki eski bahçenin çitini aralayıp içeri girdi. Burada küçükken oynadığı günleri hatırlıyor, içini bir hüzün kaplıyordu. …",gozlemci:"Can, mahallenin ucundaki eski bahçenin çitini aralayıp içeri girdi. Çevresine baktı, ayakları otlara dolandı. …"},
  ornek:{birinci:"… otların arasında hâlâ açan birkaç çiçek vardı. Eğilip birini kokladım. Çocukluğum bir anda gözümün önüne geldi. Bahçeyi tekrar toplayacağıma kendi kendime söz verdim.",ilahi:"… otların arasında hâlâ açan birkaç çiçek vardı. Eğilip birini kokladı; çocukluğu bir anda gözünün önüne geldi. Bahçeyi tekrar toplamaya karar verdi, içi bir umutla doldu.",gozlemci:"… otların arasında hâlâ açan birkaç çiçek vardı. Eğilip birini kopardı, sonra bıraktı. Çitin yanındaki eski tırmığı aldı ve otları temizlemeye başladı."}}
 ];
@@ -175,7 +175,8 @@ function akis(c){
   let kn=false;$("#geri").onclick=yaz;app.querySelectorAll(".ya-c").forEach(e=>e.onclick=()=>{app.querySelectorAll(".ya-c").forEach(x=>x.classList.remove("on"));e.classList.add("on");kn=true});
   $("#orn").onclick=()=>{$("#ob").innerHTML=`<div style="margin-top:8px">${c.basHtml?"":""}<div style="background:#eef7ee;border-radius:10px;padding:12px;font:16px/1.6 Georgia,serif;white-space:pre-line">${E(c.ornek)}</div></div>`;$("#orn").style.display="none"};
   $("#bit").onclick=()=>{const ch=app.querySelectorAll(".olc:checked").length;let pt=3+ch*2;if(c.ank)pt=Math.min(10,pt+(kn?1:0)-0);else if(bul.length)pt=Math.min(10,pt+1);if(c.ank&&!kn)pt=Math.min(pt,9);pt=Math.min(10,pt);award(c.key,pt);
-   bitis({pt,max:10,back:c.geri,backLabel:"Listeye dön",again:yaz,extra:`<div class="muted">Yazın cihazında saklandı. İstersen öğretmenine göstermek için kopyalayabilirsin.</div><div class="row" style="margin:8px 0"><button class="btn ghost" id="kop">📋 Yazımı kopyala</button></div>`});
+   bitis({pt,max:10,back:c.geri,backLabel:"Listeye dön",again:yaz,extra:`<div class="muted">Yazın cihazında saklandı. Sınıf kodunu girdiysen öğretmenine gönderebilirsin.</div><div class="row" style="margin:8px 0"><button class="btn gold" id="gon">📨 Öğretmenime gönder</button><button class="btn ghost" id="kop">📋 Kopyala</button></div><div id="gfb"></div>`});
+   const gb=$("#gon");if(gb)gb.onclick=()=>gonder(c,gb);
    const kb=$("#kop");if(kb)kb.onclick=()=>{const t=c.baslik+"\n\n"+(c.kopBas||"")+"\n"+(S.yazi[c.key]||"");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>kb.textContent="✔ Kopyalandı").catch(()=>{try{navigator.share&&navigator.share({text:t})}catch(e){}})}}
   toTop()};
  giris()}
@@ -205,7 +206,54 @@ function donEtkinlik(id){
   yaziGorev:`Paragrafı ${A.ad.toLocaleLowerCase("tr")} ile yeniden yaz.`,kanitSoru:"Yeni anlatıcıyı en iyi gösteren cümleye dokun.",
   olcut:["Olayı değiştirmeden yazdım.","Zamirleri ve kişi eklerini doğru değiştirdim.","Anlatıcıyı baştan sona korudum."],geri:listeAnl})}
 
-window.yazarlikAtolyesi=hub;window.tamamIp=ipHtml;window.tamamEtkinlik=tamamEtkinlik;window.TAMAM_VERI={TAM,ANL,DON};
+
+/* ---------- öğretmene gönder ---------- */
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+async function gonder(c,btn){
+ const P=S.prof||{},cfg=window.MD_CFG||{},fb=h=>{const e=$("#gfb");if(e)e.innerHTML=h};
+ if(!cfg.endpoint){fb('<div class="fb bad">Bağlantı ayarlı değil; şimdilik “Kopyala” düğmesini kullan.</div>');return}
+ if(!P.takma||!P.grup){fb('<div class="fb bad">Öğretmenine göndermek için önce profilinde <b>öğretmenin sınıf kodunu</b> girmelisin.</div><button class="btn gold" id="pgit">👤 Profilime git</button>');$("#pgit").onclick=()=>profilForm(listeTam);return}
+ const metin=S.yazi[c.key]||"";if(!metin.trim())return;
+ btn.disabled=true;btn.textContent="Gönderiliyor…";
+ const o={islem:"yazigonder",id:S.tel.id,grup:P.grup,takma:P.takma,adSoyad:P.adSoyad||"",sube:P.sube||"",etkinlik:c.key,baslik:c.baslik,bas:c.kopBas||"",metin:metin.slice(0,6000),kelime:kelime(metin),zaman:new Date().toISOString()};
+ try{await fetch(cfg.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})}catch(e){btn.disabled=false;btn.textContent="📨 Öğretmenime gönder";fb('<div class="fb bad">Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.</div>');return}
+ let ok=false;for(let i=0;i<3&&!ok;i++){await bekle(i?2500:1800);try{const v=await TEL.oku("islem=yazidurum&id="+encodeURIComponent(S.tel.id)+"&etkinlik="+encodeURIComponent(c.key)+"&grup="+encodeURIComponent(P.grup));ok=!!(v&&v.ok&&v.var)}catch(e){}}
+ if(ok){S.yaziGon=S.yaziGon||{};S.yaziGon[c.key]=Date.now();save();btn.textContent="✔ Öğretmenine iletildi";fb('<div class="fb ok">✔ Yazın öğretmenine ulaştı. Düzeltip tekrar göndermek istersen yazını yeniden açıp gönderebilirsin.</div>')}
+ else{btn.disabled=false;btn.textContent="📨 Tekrar dene";fb('<div class="fb bad">Gönderdim ama öğretmenine ulaştığını doğrulayamadım. Sınıf kodunu kontrol et ve biraz sonra tekrar dene.</div>')}}
+
+/* ---------- öğretmen paneli: öğrenci yazıları ---------- */
+function pdfYazi(list,baslik){
+ let ov=document.getElementById("yzov");if(ov)ov.remove();ov=document.createElement("div");ov.id="yzov";
+ const tr=t=>new Date(t).toLocaleDateString("tr-TR");
+ ov.innerHTML=`<style>#yzov{position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;padding:14px;font-family:Georgia,serif;color:#222}#yzov .bar{position:sticky;top:0;background:#fff;padding:6px 0;display:flex;gap:8px}#yzov .bar button{padding:10px 14px;font-size:15px;border-radius:10px;border:2px solid #4a2a63;background:#4a2a63;color:#fff}#yzov .bar button.g{background:#fff;color:#4a2a63}#yzov h1{font-size:20px;margin:4px 0;color:#4a2a63}#yzov .y{page-break-after:always;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid #ccc}#yzov .y:last-child{page-break-after:auto}#yzov .m{font:12px Arial;color:#555;margin:2px 0 8px}#yzov .b{background:#f6f1e6;border-left:4px solid #c9922b;padding:8px 10px;margin:6px 0;white-space:pre-wrap}#yzov .t{font-size:16px;line-height:1.7;white-space:pre-wrap;margin-top:8px}@media print{@page{size:A4 portrait;margin:15mm}body>*:not(#yzov){display:none!important}#yzov{position:static;overflow:visible;padding:0}#yzov .bar{display:none}}</style>
+ <div class="bar"><button id="yzp">🖨️ Yazdır / PDF kaydet</button><button class="g" id="yzk">Kapat</button></div>
+ ${list.map(r=>`<div class="y"><h1>${E(r.baslik||"Yazarlık etkinliği")}</h1><div class="m">${E(r.adSoyad||r.takma||"Öğrenci")}${r.sube?" · "+E(r.sube):""} · ${r.kelime||""} sözcük · ${tr(r.zaman||r.tarih)}</div>${r.bas?`<div class="b"><i>Verilen başlangıç:</i><br>${E(r.bas)}</div>`:""}<div class="t">${E(r.metin||"")}</div></div>`).join("")}
+ <div class="m" style="margin-top:6px">${E(baslik||"")} · Metin Dedektifi · Yazarlık Atölyesi</div>`;
+ document.body.appendChild(ov);ov.scrollTop=0;$("#yzk").onclick=()=>ov.remove();$("#yzp").onclick=()=>{try{window.print()}catch(e){}}}
+async function ogrYazilar(kod){
+ app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>✍️ Öğrenci yazıları</h2><div class="card">Yükleniyor…</div>`;
+ $("#geri").onclick=()=>paneleDon(kod);
+ let v=null;try{v=await TEL.oku(_pq(_pu,kod).replace("islem=panel","islem=yazilar"))}catch(e){}
+ if(!v||!v.ok){app.querySelector(".card").innerHTML=`Yazılar alınamadı. ${v&&v.hata?E(v.hata):"Sunucuya yazı desteği eklenmemiş olabilir ya da bağlantı yok."}`;return}
+ const R=(v.rows||[]).slice().sort((a,b)=>String(b.zaman||b.tarih).localeCompare(String(a.zaman||a.tarih)));
+ const SN=(_pm.siniflar||[]),ad=g=>(SN.find(c=>c.grup===g)||{}).ad||"";
+ let sf="";
+ const ciz=()=>{const L=R.filter(r=>!sf||r.grup===sf);
+  app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>✍️ Öğrenci yazıları</h2>
+  <div class="pf"><label>Sınıf</label><select id="ysf"><option value="">Tümü</option>${SN.map(c=>`<option value="${E(c.grup)}" ${sf===c.grup?"selected":""}>${E(c.ad)}</option>`).join("")}</select></div>
+  ${L.length?`<button class="btn gold" id="yhep">🖨️ Listelenen ${L.length} yazıyı PDF yap</button>`:""}
+  ${L.map((r,i)=>`<div class="ya-k" data-y="${i}"><i>📝</i><div><b>${E(r.adSoyad||r.takma||"Öğrenci")}${r.sube?" · "+E(r.sube):""}</b><span class="muted">${E(r.baslik||"")} · ${r.kelime||""} sözcük</span><br><span class="ya-ch">${E(new Date(r.zaman||r.tarih).toLocaleDateString("tr-TR"))}</span></div></div>`).join("")||`<div class="card">Henüz gönderilmiş yazı yok.</div>`}`;
+  $("#geri").onclick=()=>paneleDon(kod);$("#ysf").onchange=e=>{sf=e.target.value;ciz()};
+  const h=$("#yhep");if(h)h.onclick=()=>pdfYazi(L,sf?ad(sf):"Tüm sınıflar");
+  app.querySelectorAll("[data-y]").forEach(e=>e.onclick=()=>detay(L[+e.dataset.y],ciz))};
+ const detay=(r,geri)=>{app.innerHTML=`<button class="btn ghost" id="geri">← Listeye dön</button><div class="card"><h2 style="margin:0">${E(r.baslik||"")}</h2><div class="muted">${E(r.adSoyad||r.takma||"")} ${r.sube?"· "+E(r.sube):""} · ${r.kelime||""} sözcük</div>${r.bas?`<div style="margin-top:8px">${basHtml(r.bas)}</div>`:""}<div style="margin-top:10px;font:17px/1.7 Georgia,serif;white-space:pre-wrap">${E(r.metin||"")}</div></div><button class="btn gold" id="ypd">🖨️ PDF çıktısı al</button>`;$("#geri").onclick=geri;$("#ypd").onclick=()=>pdfYazi([r],ad(r.grup))};
+ ciz()}
+try{const p0=ogretmenPanel;ogretmenPanel=function(rows,kod,sube,sirala){p0.apply(this,arguments);try{
+ const kart=[...app.querySelectorAll(".card")].find(c=>c.querySelector("b")&&/Performans Notu/.test(c.querySelector("b").textContent))||[...app.querySelectorAll(".card")].find(c=>c.querySelector("b")&&/Ödevler/.test(c.querySelector("b").textContent));if(!kart||app.querySelector("#yzb"))return;
+ kart.insertAdjacentHTML("afterend",`<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>✍️ Öğrenci yazıları</b><div class="muted" style="font-size:13px">Yazarlık Atölyesi’nden gönderilen metinler · PDF çıktısı</div></span><button class="btn gold" id="yzb">Aç</button></div></div>`);
+ $("#yzb").onclick=()=>ogrYazilar(kod)}catch(e){}}}catch(e){}
+
+window.yazarlikAtolyesi=hub;window.ogrYazilar=ogrYazilar;window.tamamIp=ipHtml;window.tamamEtkinlik=tamamEtkinlik;window.TAMAM_VERI={TAM,ANL,DON};
 
 /* ---------- ana ekrana yeni başlık ---------- */
 function ekle(){
