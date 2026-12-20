@@ -123,7 +123,7 @@ function ana(){
  ${t<sch.H[0].bas?`<div class="uy">Program <b>${trg(sch.H[0].bas)}</b> günü başlıyor.</div>`:""}
  <div class="r" style="margin:8px 0"><button class="b ${gorun==="hafta"?"":"g"}" id="gh">📆 Hafta</button><button class="b ${gorun==="tum"?"":"g"}" id="gt">🗓️ Tüm program</button></div>
  <div id="ic"></div>
- <div class="k"><h3>📄 PDF ve paylaşım</h3><div class="r" style="margin-top:8px"><button class="b y" id="pw">📄 Bu haftanın PDF'i</button><button class="b y" id="pa">📚 Tüm program PDF</button><button class="b" id="kp">📋 Durumu kopyala</button><button class="b p" id="yp">🔁 Yeniden planla</button></div><div id="msj" class="mut sm" style="margin-top:6px"></div></div>
+ <div class="k"><h3>📄 PDF ve paylaşım</h3><div class="r" style="margin-top:8px"><button class="b y" id="pw">📄 Bu haftanın PDF'i</button><button class="b y" id="pa">📚 Tüm program PDF</button><button class="b g" id="yz">🖨️ Yazıcıya gönder</button><button class="b" id="kp">📋 Durumu kopyala</button><button class="b p" id="yp">🔁 Yeniden planla</button></div><div id="msj" class="mut sm" style="margin-top:6px"></div></div>
  <p class="mut sm">Konu kapsamı ve süreler Claude tarafından taslak olarak hazırlanmıştır; alan öğretmeni MEB 8. sınıf programıyla doğrulamalıdır. Konular, uygulamadaki LGS Türkçe ve Matematik çalışmaları bitince otomatik işaretlenir.</p>`;
  const ic=$("#ic");
  const ciz=()=>{if(gorun==="hafta"){ic.innerHTML=`<div class="k">${haftaHTML(sch,hafta)}</div>`;
@@ -132,14 +132,58 @@ function ana(){
   else{ic.innerHTML=`<div class="k"><h2>Tüm program</h2>`+sch.H.map((h,i)=>{const n=h.items.length,d=h.items.filter(x=>bitti(x.ders,x.konu)).length;return `<button class="wk ${i===now?"now":""}" data-h="${i}"><div class="r sp"><b>${h.tur==="icerik"?"Hafta "+h.no:h.ad}</b><span class="mut sm">${tr(h.bas)} – ${tr(h.son)}</span></div>${n?`<div class="bar" style="margin:6px 0"><i style="width:${Math.round(d/n*100)}%"></i></div><div class="mut sm">${[...new Set(h.items.map(x=>x.ders.ad))].join(" · ")} · ${d}/${n}</div>`:`<div class="mut sm">Tekrar ve deneme</div>`}</button>`}).join("")+`</div>`;
    ic.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hafta=+b.dataset.h;gorun="hafta";ana()})}};ciz();
  $("#gh").onclick=()=>{gorun="hafta";ana()};$("#gt").onclick=()=>{gorun="tum";ana()};$("#ayar").onclick=ayarlar;
- $("#pw").onclick=()=>yazdir(sch,[hafta]);$("#pa").onclick=()=>yazdir(sch,sch.H.map((_,i)=>i));
+ $("#pw").onclick=()=>pdfIndir(sch,[hafta],"Hafta"+sch.H[hafta].no);$("#pa").onclick=()=>pdfIndir(sch,sch.H.map((_,i)=>i),"Tum_Program");$("#yz").onclick=()=>yazdir(sch,[hafta]);
  $("#kp").onclick=async()=>{const m=`LGS Programı · ${P.ad}\nSınava ${kalan} gün kaldı (${trg(sinav)})\nHafta ${Math.min(now+1,sch.W)}/${sch.W} · Tamamlanan: ${oz.d}/${oz.n} başlık (%${pct})\nÖnceki haftalardan açık: ${geri} başlık`;try{await navigator.clipboard.writeText(m);$("#msj").textContent="Kopyalandı; WhatsApp'a yapıştırabilirsin."}catch(e){$("#msj").textContent=m}};
  $("#yp").onclick=()=>{const k=$("#msj");k.innerHTML=`<div class="uy"><b>Yeniden planlansın mı?</b> Tamamlanan başlıklar korunur; kalanlar bugünden sınava kadar yeniden dağıtılır. Önceki haftaların görünümü kalkar.<div class="r" style="margin-top:8px"><button class="b" id="ev">Evet, yeniden planla</button><button class="b g" id="vz">Vazgeç</button></div></div>`;$("#vz").onclick=()=>k.innerHTML="";
   $("#ev").onclick=()=>{const hic=[...(P.hic||[])];sch.H.forEach(h=>h.items.forEach(i=>{if(bitti(i.ders,i.konu)&&!hic.includes(i.id))hic.push(i.id)}));const bs=iso(t>pd(P.bas)?t:pd(P.bas));ST.P=Object.assign({},P,{bas:bs,hic});hafta=null;kaydet();ana()}}}
 function ayarlar(){ilk();const a=document.createElement("div");a.innerHTML=`<div class="k"><div class="r"><button class="b g" id="geri">← Programa dön</button><button class="b y" id="lnk">🔗 Ayar bağlantısı kopyala</button></div><div id="lm" class="mut sm" style="margin-top:6px">Bağlantıyı öğrenciye gönderirsen kendi telefonunda aynı ayarlarla açılır (ilerleme her cihazda ayrı tutulur).</div></div>`;app.prepend(a);
  $("#geri").onclick=()=>ST.P?ana():0;
  $("#lnk").onclick=async()=>{const P=ST.P;if(!P)return;const u=location.href.split("#")[0]+"#p="+btoa(unescape(encodeURIComponent(JSON.stringify({ad:P.ad,bas:P.bas,sinav:P.sinav,tampon:P.tampon,gun:P.gun,dk:P.dk,dersler:P.dersler,hic:P.hic||[]}))));try{await navigator.clipboard.writeText(u);$("#lm").textContent="Bağlantı kopyalandı."}catch(e){$("#lm").textContent=u}}}
-/* ---------- PDF (yazdır) ---------- */
+
+/* ---------- PDF dosyası (kütüphanesiz: sayfa tuvale çizilir, JPEG olarak PDF'e gömülür) ---------- */
+function sar(c,t,x,w){const k=String(t).split(/\s+/),L=[];let s="";k.forEach(w2=>{const d=s?s+" "+w2:w2;if(c.measureText(d).width>w&&s){L.push(s);s=w2}else s=d});if(s)L.push(s);return L}
+function sayfaCiz(sch,i){const P=ST.P,h=sch.H[i],cv=document.createElement("canvas");cv.width=1240;cv.height=1754;const c=cv.getContext("2d"),F="system-ui,'Segoe UI',Roboto,Arial,sans-serif",M=80,W=1240-2*M;
+ c.fillStyle="#fff";c.fillRect(0,0,1240,1754);c.fillStyle="#1f3a44";c.textBaseline="top";
+ c.fillStyle="#cfe6df";c.fillRect(0,0,1240,150);c.fillStyle="#1f3a44";c.font="800 46px "+F;c.fillText("LGS Haftalık Çalışma Programı",M,30);
+ c.font="600 26px "+F;c.fillText(P.ad+"  ·  "+(h.tur==="icerik"?"Hafta "+h.no+" / "+sch.W:h.ad)+"  ·  "+tr(h.bas)+" – "+tr(h.son),M,98);
+ let y=176;c.font="500 26px "+F;c.fillText("Sınava "+Math.max(0,fark(sch.sinav,h.bas))+" gün"+(h.tur==="icerik"?"  ·  Hedef: "+h.items.length+" başlık, ≈ "+sa(h.saat):""),M,y);y+=52;
+ const c1=230,c3=170,c2=W-c1-c3;
+ c.fillStyle="#e3ebe1";c.fillRect(M,y,W,44);c.fillStyle="#1f3a44";c.font="700 24px "+F;c.fillText("Gün",M+12,y+9);c.fillText("Yapılacaklar",M+c1+12,y+9);c.fillText("Durum",M+c1+c2+12,y+9);y+=44;
+ h.gunler.forEach(g=>{
+  const bl=[];c.font="500 24px "+F;
+  if(g.items.length)g.items.forEach(x=>{const ad=(x.ders?x.ders.ad+": ":"")+x.konu.ad+(x.konu.s?"  ("+sa(x.konu.s)+")":"");bl.push({ders:x.ders,L:sar(c,"☐ "+ad,0,c2-24)})});
+  else bl.push({ders:null,L:[g.tur==="calis"?"Boş gün: eksikleri tamamla, yanlış defterine bak":"Dinlenme / serbest gün"],ip:true});
+  const n=bl.reduce((a,b)=>a+b.L.length,0),rh=Math.max(78,n*34+22+(bl.length-1)*8);
+  c.strokeStyle="#9fb3a8";c.lineWidth=2;c.strokeRect(M,y,W,rh);c.beginPath();c.moveTo(M+c1,y);c.lineTo(M+c1,y+rh);c.moveTo(M+c1+c2,y);c.lineTo(M+c1+c2,y+rh);c.stroke();
+  c.fillStyle="#1f3a44";c.font="700 25px "+F;c.fillText(GUN[g.tarih.getDay()],M+12,y+12);c.font="500 22px "+F;c.fillText(tr(g.tarih),M+12,y+44);
+  let yy=y+12;bl.forEach(b=>{if(b.ders){c.fillStyle=b.ders.renk;c.fillRect(M+c1+4,yy,6,b.L.length*34-6)}
+   c.font=(b.ip?"italic ":"")+"500 24px "+F;c.fillStyle=b.ip?"#5b717a":"#1f3a44";b.L.forEach((l,j)=>{c.fillText(l,M+c1+18,yy+j*34)});yy+=b.L.length*34+8});
+  c.fillStyle="#1f3a44";c.font="500 22px "+F;c.fillText("Tamam ✓",M+c1+c2+14,y+12);y+=rh});
+ y+=26;c.fillStyle="#1f3a44";c.font="700 26px "+F;c.fillText("Haftalık değerlendirme",M,y);y+=44;c.font="500 23px "+F;
+ ["Bu hafta en çok zorlandığım konu:","Yanlış defterine eklediğim soru sayısı: ____    Haftalık deneme neti: ____","Veli / öğretmen notu:"].forEach(t=>{c.fillText(t,M,y);y+=38;c.strokeStyle="#aaa";c.lineWidth=1.5;c.beginPath();c.moveTo(M,y+8);c.lineTo(M+W,y+8);c.stroke();y+=18});
+ c.fillStyle="#5b717a";c.font="500 19px "+F;sar(c,"Bu program Claude tarafından hazırlanmış taslaktır; alan öğretmeni MEB 8. sınıf programıyla doğrulamalıdır. Sınav tarihi: "+trg(sch.sinav)+" (MEB).",0,W).forEach((l,j)=>c.fillText(l,M,1680+j*26));
+ return cv.toDataURL("image/jpeg",.88)}
+function pdfBayt(jpgler){const enc=new TextEncoder(),P=[],O=[];let n=0;const yaz=b=>{P.push(b);n+=b.length},nesne=[];
+ const b64=s=>{const a=atob(s.split(",")[1]),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u};
+ const N=jpgler.length;yaz(enc.encode("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));
+ const ofs=[];const obj=(id,ic)=>{ofs[id]=n;yaz(enc.encode(id+" 0 obj\n"));ic.forEach(x=>yaz(typeof x==="string"?enc.encode(x):x));yaz(enc.encode("\nendobj\n"))};
+ obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
+ obj(2,["<< /Type /Pages /Count "+N+" /Kids ["+jpgler.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>"]);
+ jpgler.forEach((j,i)=>{const pid=3+i*3,cid=pid+1,iid=pid+2,u=b64(j),ic="q 595 0 0 842 0 0 cm /Im0 Do Q";
+  obj(pid,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 "+iid+" 0 R >> >> /Contents "+cid+" 0 R >>"]);
+  obj(cid,["<< /Length "+ic.length+" >>\nstream\n"+ic+"\nendstream"]);
+  obj(iid,["<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+u.length+" >>\nstream\n",u,"\nendstream"])});
+ const xr=n,top=3+N*3;let x="xref\n0 "+top+"\n0000000000 65535 f \n";for(let i=1;i<top;i++)x+=String(ofs[i]).padStart(10,"0")+" 00000 n \n";
+ yaz(enc.encode(x+"trailer\n<< /Size "+top+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF"));
+ return new Blob(P,{type:"application/pdf"})}
+async function pdfIndir(sch,list,ad){const m=$("#msj");m.textContent="PDF hazırlanıyor…";await new Promise(r=>setTimeout(r,30));
+ try{const j=list.map(i=>sayfaCiz(sch,i)),bl=pdfBayt(j),dosya="LGS_Program_"+ST.P.ad.replace(/[^\wÇĞİÖŞÜçğıöşü-]+/g,"_")+"_"+ad+".pdf";
+  const f=new File([bl],dosya,{type:"application/pdf"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=dosya;document.body.appendChild(a);a.click();a.remove();
+  m.innerHTML="✅ PDF indirildi: <b>"+eh(dosya)+"</b> ("+list.length+" sayfa). "+(navigator.canShare&&navigator.canShare({files:[f]})?`<button class="b g" id="pay" style="padding:5px 10px;font-size:13px">Paylaş / WhatsApp</button>`:"");
+  const pb=$("#pay");if(pb)pb.onclick=()=>navigator.share({files:[f],title:dosya}).catch(()=>{})}
+ catch(e){m.textContent="PDF oluşturulamadı: "+e.message}}
+
+/* ---------- Yazıcıya gönder (isteğe bağlı) ---------- */
 function yazdir(sch,list){const P=ST.P,B=$("#baski");
  B.innerHTML=list.map(i=>{const h=sch.H[i];
   const rows=h.gunler.map(g=>{const its=g.items.length?g.items.map(x=>`<div>☐ ${x.ders?`<b>${eh(x.ders.ad)}:</b> `:""}${eh(x.konu.ad)}${x.konu.s?` <i>(${sa(x.konu.s)})</i>`:""}</div>`).join(""):"<i>"+(g.tur==="calis"?"Boş gün: eksikleri tamamla, yanlış defterine bak":"Dinlenme / serbest gün")+"</i>";return `<tr><td style="width:24%"><b>${GUN[g.tarih.getDay()]}</b><br>${tr(g.tarih)}</td><td>${its}</td><td style="width:14%">Tamam ✓<br>&nbsp;</td></tr>`}).join("");
