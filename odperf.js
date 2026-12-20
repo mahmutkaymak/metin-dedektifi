@@ -68,7 +68,7 @@ const ODP=(function(){
  const SEV=[[.85,1,"Çok iyi"],[.65,.75,"İyi"],[.4,.5,"Orta"],[0,.25,"Geliştirilmeli"]];
  const sev=f=>SEV.find(s=>f>=s[0])||SEV[3];
  const KRIT=[
-  ["tam","Tamamlama",20,"Ödevdeki etkinliklerin bitirilme oranı"],
+  ["tam","Tamamlama ve doğru yapma",20,"Etkinlikleri bitirme puanı, doğru yapma oranıyla orantılı verilir (yalnızca girmek yetmez)"],
   ["zam","Zamanında teslim",10,"Son teslim tarihine göre teslim zamanı"],
   ["dog","Doğruluk",20,"İlk denemedeki doğru oranı"],
   ["oku","Okuma-anlama ve çıkarım",15,"Okuma, yorum ve senaryo etkinliklerindeki ilk deneme başarısı"],
@@ -83,7 +83,7 @@ const ODP=(function(){
 
  function sonuc(kr,extra){let ka=0,ma=0;const L=kr.map(k=>{const [id,ad,max,ac]=KRIT.find(z=>z[0]===k.id);
    if(k.f==null)return{id,ad,max,ac,uyg:false,puan:0};
-   const s=sev(k.f);ka+=max*s[1];ma+=max;return{id,ad,max,ac,uyg:true,f:k.f,duzey:s[2],puan:Math.round(max*s[1]*10)/10,not:k.not||""}});
+   const s=sev(k.f);const kat=k.lin?k.f:s[1];ka+=max*kat;ma+=max;return{id,ad,max,ac,uyg:true,f:k.f,duzey:s[2],puan:Math.round(max*kat*10)/10,not:k.not||""}});
   return Object.assign({puan:ma?Math.round(ka/ma*100):0,kr:L,yok:false},extra||{})}
  const bos=(ek)=>Object.assign({puan:0,kr:[],yok:true},ek||{});
 
@@ -91,16 +91,16 @@ const ODP=(function(){
  function kismi(o,x){const oy=ayr(x.oyun,{}),a=anahtar(o.hedef);const pc=k=>{const v=oy[adAl(k)];return v&&v.pct!=null?+v.pct/100:null};
   const ps=a.map(pc).filter(v=>v!=null),po=a.filter(k=>["okuma","yorum","senaryo"].includes(tur(k))).map(pc).filter(v=>v!=null);
   const avg=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:null;
-  return sonuc([{id:"tam",f:1},{id:"dog",f:avg(ps)},{id:"oku",f:avg(po)}],{kismi:true})}
+  return sonuc([{id:"tam",f:avg(ps)==null?1:avg(ps),lin:true},{id:"dog",f:avg(ps)},{id:"oku",f:avg(po)}],{kismi:true})}
 
  function puanla(o,x){const tamam=odevlerX(x).includes(o.id),oy=ayr(x.oyun,{}),z=(oy._od||{})[o.id];
   if(!tamam)return bos({durum:z&&z.n?"Devam ediyor ("+z.d+"/"+z.n+")":"Yapılmadı"});
   if(!z||!z.s&&!z.i[1])return kismi(o,x);
   const kr=[];const f01=v=>Math.max(0,Math.min(1,v));
-  kr.push({id:"tam",f:1});
   /* zamanında teslim */
   if(z.e){const son=sonMs(o.son);let f=1;if(son&&z.e>son){const g=Math.ceil((z.e-son)/864e5);f=g<=0?1:g<=2?.75:g<=6?.5:.2}kr.push({id:"zam",f})}else kr.push({id:"zam",f:null});
-  const i=z.i||[0,0];
+  const i=z.i||[0,0],hb=z.hh||[0,0,0];
+  kr.push({id:"tam",f:i[1]?f01((i[0]+hb[0])/i[1]):1,lin:true});
   kr.push({id:"dog",f:i[1]?f01(i[0]/i[1]):null});
   const t=z.t||{},ok=["okuma","yorum","senaryo"].reduce((s,k)=>t[k]?[s[0]+t[k][0],s[1]+t[k][1]]:s,[0,0]);
   kr.push({id:"oku",f:ok[1]?f01(ok[0]/ok[1]):null});
@@ -115,14 +115,17 @@ const ODP=(function(){
  const duzeyAd=p=>p>=85?"Çok iyi":p>=70?"İyi":p>=50?"Orta":"Geliştirilmeli";
  const renk=p=>p<50?"#f8d7d7":p<70?"#fdeabf":"#cdeccd";
  const odevlerG=(x)=>(_pm.odevler||[]).filter(o=>o.grup===x.grup);
- function genel(x){const L=odevlerG(x).map(o=>({o,s:puanla(o,x)}));return{L,not:L.length?Math.round(L.reduce((a,v)=>a+v.s.puan,0)/L.length):null}}
+ const SURE_HEDEF=480,SURE_AG=10; /* etkin süre hedefi (dk) ve notun % ağırlığı */
+ function genel(x){const L=odevlerG(x).map(o=>({o,s:puanla(o,x)}));
+  const od=L.length?L.reduce((a,v)=>a+v.s.puan,0)/L.length:null,dk=+x.sureToplamDk||0,sp=Math.min(1,dk/SURE_HEDEF)*SURE_AG;
+  return{L,od:od==null?null:Math.round(od),dk,sp:Math.round(sp*10)/10,not:od==null?null:Math.round(od*(100-SURE_AG)/100+sp)}}
  const ad=x=>x.adSoyad||x.takma||"?";
 
  /* ---------- ekranlar ---------- */
  let K=null;
  const filtre=(rows,sube)=>rows.filter(x=>(!sube||x.sube===sube)&&(!_pg||(_pg==="-"?!x.grup:x.grup===_pg)));
  const geri=()=>ogretmenPanel(K.rows,K.kod,K.sube,K.sirala);
- const rubrikHTML=()=>`<div class="card"><b>📋 Puanlama anahtarı (100 puan)</b><div class="muted" style="margin:4px 0">Her ölçüt 4 düzeyde değerlendirilir: Çok iyi (tam puan), İyi (%75), Orta (%50), Geliştirilmeli (%25). Ödevde ölçülemeyen ölçüt puandan çıkarılır, kalanlar 100'e göre hesaplanır. Yapılmayan ödev 0 sayılır.</div>
+ const rubrikHTML=()=>`<div class="card"><b>📋 Puanlama anahtarı (100 puan)</b><div class="muted" style="margin:4px 0">Her ölçüt 4 düzeyde değerlendirilir: Çok iyi (tam puan), İyi (%75), Orta (%50), Geliştirilmeli (%25). Ödevde ölçülemeyen ölçüt puandan çıkarılır, kalanlar 100'e göre hesaplanır. Yapılmayan ödev 0 sayılır. “Tamamlama ve doğru yapma” ölçütünde etkinliği bitirmek tek başına yetmez; puan, etkinliklerin doğru yapılma oranıyla orantılı verilir.</div><div class="muted" style="margin:4px 0"><b>Performans notu</b> = ödev ortalamasının %90’ı + uygulamada geçirilen etkin sürenin %10’u. Süre puanı: ${SURE_HEDEF} dakikaya ulaşan öğrenci 10 puanın tamamını alır, altında orantılı verilir (kullanılmayan, boşta geçen süre sayılmaz).</div>
   ${KRIT.map(k=>`<div style="border-top:1px solid #eee;padding:6px 0"><b>${k[1]}</b> <span class="pill">${k[2]} p</span><div class="muted" style="font-size:13px">${k[3]}</div></div>`).join("")}</div>`;
  const detayHTML=s=>s.yok?`<div class="muted" style="padding:6px 0">${eh(s.durum||"Yapılmadı")} · 0 puan</div>`:`${s.kismi?`<div class="muted" style="font-size:13px">Ayrıntılı veri yok (eski ödev): yalnız tamamlama ve etkinlik başarısıyla tahmini puan.</div>`:""}
   ${s.kr.map(k=>`<div class="row" style="justify-content:space-between;gap:8px;border-top:1px solid #f0ece2;padding:4px 0;font-size:14px"><span>${k.ad}</span><span>${k.uyg?`<span class="pill" style="background:${renk(k.f*100)};color:#222">${k.duzey}</span> <b>${k.puan}/${k.max}</b>`:`<span class="muted">ölçülmedi</span>`}</span></div>`).join("")}`;
@@ -133,24 +136,24 @@ const ODP=(function(){
  function notEkran(rows,kod,sube,sirala){K={rows,kod,sube,sirala};const R=filtre(rows,sube);
   const G=R.map(x=>({x,g:genel(x)})).sort((a,b)=>(b.g.not==null?-1:b.g.not)-(a.g.not==null?-1:a.g.not)||ad(a.x).localeCompare(ad(b.x),"tr"));
   const dolu=G.filter(v=>v.g.not!=null),ort=dolu.length?Math.round(dolu.reduce((s,v)=>s+v.g.not,0)/dolu.length):0,nod=(_pm.odevler||[]).filter(o=>!_pg||_pg==="-"||o.grup===_pg).length;
-  app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>🏅 Performans Notu</h2><div class="muted">Tüm ödevlerin eşit ağırlıklı ortalaması · yapılmayan ödev 0</div>
+  app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>🏅 Performans Notu</h2><div class="muted">%90 ödev ortalaması (yapılmayan ödev 0) + %10 uygulamada geçirilen etkin süre</div>
   <div class="ozet"><div><b>${R.length}</b>öğrenci</div><div><b>${nod}</b>ödev</div><div><b>${dolu.length?ort:"-"}</b>sınıf ortalaması</div><div><b>${dolu.filter(v=>v.g.not>=70).length}</b>70 ve üstü</div></div>
   <div class="row"><button class="btn gold" id="ind">📥 Excel (.xlsx)</button><button class="btn ghost" id="rub">📋 Puanlama anahtarı</button></div><div id="rbk"></div>
   ${R.length?"":`<div class="card muted">Bu seçimde öğrenci yok.</div>`}${nod?"":`<div class="card muted">Henüz ödev verilmemiş. Ödev verince notlar burada görünür.</div>`}
   ${G.map((v,i)=>{const n=v.g.not;return`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;cursor:pointer" data-s="${i}"><span style="flex:1;min-width:0"><b>${eh(ad(v.x))}</b><br><small class="muted">${eh(v.x.sube||"")} · ${v.g.L.filter(z=>!z.s.yok).length}/${v.g.L.length} ödev yaptı</small></span><span style="text-align:center;min-width:76px;border-radius:12px;padding:6px 8px;background:${n==null?"#eee":renk(n)}"><b style="font-size:22px">${n==null?"-":n}</b><br><small>${n==null?"ödev yok":duzeyAd(n)}</small></span></div>
-   <div id="sd${i}" hidden style="margin-top:8px">${v.g.L.map(z=>`<div class="row" style="justify-content:space-between;gap:8px;border-top:1px solid #eee;padding:6px 0"><span style="flex:1;min-width:0;font-size:14px">${eh(z.o.ad)}</span><span class="pill" style="background:${renk(z.s.puan)};color:#222"><b>${z.s.puan}</b>${z.s.yok?" · "+eh(z.s.durum||"Yapılmadı"):z.s.kismi?" · tahmini":""}</span></div>`).join("")||`<div class="muted">Ödev yok.</div>`}</div></div>`}).join("")}`;
+   <div id="sd${i}" hidden style="margin-top:8px">${v.g.L.map(z=>`<div class="row" style="justify-content:space-between;gap:8px;border-top:1px solid #eee;padding:6px 0"><span style="flex:1;min-width:0;font-size:14px">${eh(z.o.ad)}</span><span class="pill" style="background:${renk(z.s.puan)};color:#222"><b>${z.s.puan}</b>${z.s.yok?" · "+eh(z.s.durum||"Yapılmadı"):z.s.kismi?" · tahmini":""}</span></div>`).join("")+`<div class="row" style="justify-content:space-between;gap:8px;border-top:1px solid #eee;padding:6px 0;font-size:14px"><span>⏱️ Uygulamada geçirilen süre: <b>${v.g.dk} dk</b></span><span class="pill"><b>${v.g.sp}</b>/${SURE_AG} p</span></div><div class="muted" style="font-size:13px">Ödev ortalaması ${v.g.od==null?"-":v.g.od} × %${100-SURE_AG} + süre puanı = ${v.g.not==null?"-":v.g.not}</div>`||`<div class="muted">Ödev yok.</div>`}</div></div>`}).join("")}`;
   document.getElementById("geri").onclick=geri;document.getElementById("rub").onclick=()=>{const e=document.getElementById("rbk");e.innerHTML=e.innerHTML?"":rubrikHTML()};
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const e=document.getElementById("sd"+b.dataset.s);e.hidden=!e.hidden});
   document.getElementById("ind").onclick=()=>{const OD=(_pm.odevler||[]).filter(o=>!_pg||_pg==="-"||o.grup===_pg);
    const ort=a=>a.length?Math.round(a.reduce((s,v)=>s+v,0)/a.length*10)/10:"";
-   const s1=[["Öğrenci","Şube"].concat(KRIT.map(k=>k[1]+" ("+k[2]+" p)"),["TOPLAM PUAN (Performans notu /100)","Düzey"])];
+   const s1=[["Öğrenci","Şube"].concat(KRIT.map(k=>k[1]+" ("+k[2]+" p)"),["Ödev ortalaması (/100)","Uygulamada geçirilen süre (dk)","Süre puanı (/"+SURE_AG+")","TOPLAM PUAN (Performans notu /100)","Düzey"])];
    G.forEach(v=>{const kp=KRIT.map(k=>{const a=[];v.g.L.forEach(z=>{if(z.s.yok)a.push(0);else{const q=z.s.kr.find(r=>r.id===k[0]);if(q&&q.uyg)a.push(q.puan)}});return ort(a)});
-    s1.push([ad(v.x),v.x.sube||""].concat(kp,[v.g.not==null?"":v.g.not,v.g.not==null?"":duzeyAd(v.g.not)]))});
-   const s2=[["Öğrenci","Şube"].concat(OD.map(o=>o.ad),["Ortalama (Performans notu)"])];
-   G.forEach(v=>{s2.push([ad(v.x),v.x.sube||""].concat(OD.map(o=>{const z=v.g.L.find(q=>q.o.id===o.id);return z?z.s.puan:""}),[v.g.not==null?"":v.g.not]))});
+    s1.push([ad(v.x),v.x.sube||""].concat(kp,[v.g.od==null?"":v.g.od,v.g.dk,v.g.sp,v.g.not==null?"":v.g.not,v.g.not==null?"":duzeyAd(v.g.not)]))});
+   const s2=[["Öğrenci","Şube"].concat(OD.map(o=>o.ad),["Ödev ortalaması","Süre puanı (/"+SURE_AG+")","Performans notu"])];
+   G.forEach(v=>{s2.push([ad(v.x),v.x.sube||""].concat(OD.map(o=>{const z=v.g.L.find(q=>q.o.id===o.id);return z?z.s.puan:""}),[v.g.od==null?"":v.g.od,v.g.sp,v.g.not==null?"":v.g.not]))});
    const s3=[["Öğrenci","Ödev"].concat(KRIT.map(k=>k[1]+" ("+k[2]+" p)"),["Ödev puanı (/100)"])];
    G.forEach(v=>v.g.L.forEach(z=>{s3.push([ad(v.x),z.o.ad].concat(KRIT.map(k=>{if(z.s.yok)return 0;const q=z.s.kr.find(r=>r.id===k[0]);return q&&q.uyg?q.puan:"-"}),[z.s.puan]))}));
-   const b=RAPOR.xlsxGenel([{ad:"Kriterlere göre",t:s1,w:[26,8].concat(KRIT.map(()=>14),[20,14]),pk:KRIT.length+2},{ad:"Ödev puanları",t:s2,w:[26,8].concat(OD.map(()=>16),[16]),pk:OD.length+2},{ad:"Ödev ayrıntısı",t:s3,w:[26,30].concat(KRIT.map(()=>14),[14]),pk:KRIT.length+2}]);
+   const b=RAPOR.xlsxGenel([{ad:"Kriterlere göre",t:s1,w:[26,8].concat(KRIT.map(()=>14),[16,16,14,20,14]),pk:KRIT.length+5},{ad:"Ödev puanları",t:s2,w:[26,8].concat(OD.map(()=>16),[16,14,16]),pk:OD.length+4},{ad:"Ödev ayrıntısı",t:s3,w:[26,30].concat(KRIT.map(()=>14),[14]),pk:KRIT.length+2}]);
    RAPOR.indir(b,"Performans_Notu_"+tr(_pg)+"_"+gunA()+".xlsx")};
   toTop()}
 
