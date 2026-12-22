@@ -142,6 +142,31 @@ const RAPOR=(function(){
   document.getElementById("rpk").onclick=()=>ov.remove();
   document.getElementById("rpr").onclick=()=>{try{window.print()}catch(e){}};
  }
- return{veri,xlsx,xlsxGenel,docx,pdf,indir,dosyaAd};
+ /* --- Veli özeti: tek öğrenci, tek sayfa (yazdır / PDF) --- */
+ function veli(x,meta,yorum){
+  let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}
+  const L=[];Object.keys(o).forEach(k=>{if(k[0]==="_"||k.indexOf("Yarışma")===0)return;const v=o[k],d=+v.d||0,y=+v.y||0;if(d+y>=3)L.push([k,Math.round(d/(d+y)*100),d+y])});
+  L.sort((a,b)=>b[1]-a[1]);const iyi=L.slice(0,3),zay=L.slice(-3).reverse().filter(a=>!iyi.includes(a)||L.length<4);
+  const s7=Array.isArray(x.sure7)?x.sure7.slice(0,7).reverse():[],mx=Math.max(10,...s7),gun=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+  const bugunG=new Date().getDay(),etk=i=>{const g=(bugunG+6-(s7.length-1-i)+7*2)%7;return gun[g]};
+  const bar=s7.length?`<svg viewBox="0 0 280 110" style="width:100%;max-width:420px">${s7.map((v,i)=>{const h=Math.round(v/mx*70);return `<rect x="${10+i*38}" y="${85-h}" width="26" height="${h}" rx="4" fill="#7A2B4A" opacity=".85"/><text x="${23+i*38}" y="${80-h}" font-size="10" text-anchor="middle" fill="#333">${v}</text><text x="${23+i*38}" y="100" font-size="10" text-anchor="middle" fill="#666">${etk(i)}</text>`}).join("")}</svg>`:"";
+  const ad=x.adSoyad||x.takma||"Öğrenci",b=+x.basariPct||0;
+  let ov=document.getElementById("raporov");if(ov)ov.remove();ov=document.createElement("div");ov.id="raporov";
+  const li=a=>a.length?a.map(z=>`<li>${esc(z[0])} — %${z[1]} <span style="color:#777">(${z[2]} soru)</span></li>`).join(""):"<li style='color:#777'>Henüz yeterli veri yok</li>";
+  ov.innerHTML=`<style>#raporov{position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;padding:16px;font-family:Calibri,Arial,sans-serif;color:#222;max-width:760px;margin:auto}
+  #raporov h1{margin:0;font-size:22px;color:#7A2B4A}#raporov .alt{color:#555;margin:2px 0 12px}#raporov .kt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#raporov .kt div{flex:1;min-width:110px;background:#f6eef2;border-radius:12px;padding:10px;text-align:center}#raporov .kt b{display:block;font-size:24px;color:#7A2B4A}
+  #raporov h2{font-size:15px;margin:14px 0 4px;color:#7A2B4A}#raporov .yr{background:#fff7e0;border-left:4px solid #e0a800;padding:10px;border-radius:8px;white-space:pre-wrap}#raporov .vbar{display:flex;gap:8px;margin-bottom:8px}#raporov .vbar button{padding:10px 14px;font-size:15px;border-radius:10px;border:2px solid #7A2B4A;background:#7A2B4A;color:#fff}#raporov .vbar button.g{background:#fff;color:#7A2B4A}
+  @media print{html,body{background:#fff!important}@page{size:A4 portrait;margin:12mm}body>*:not(#raporov){display:none!important}#raporov{position:static;overflow:visible;padding:0}#raporov .vbar{display:none}}</style>
+  <div class="vbar"><button id="vpr">🖨️ Yazdır / PDF kaydet</button><button class="g" id="vpk">Kapat</button></div>
+  <h1>Veli Bilgilendirme Özeti</h1><div class="alt">${esc([ad,x.sube?x.sube+" şubesi":"",meta&&meta.okul,tarih()].filter(Boolean).join(" · "))}</div>
+  <div class="kt"><div><b>%${b}</b>doğru oranı</div><div><b>%${+x.genelPct||0}</b>tamamlama</div><div><b>${+x.sure7Dk||0} dk</b>son 7 gün çalışma</div></div>
+  <h2>Günlük çalışma süresi (dakika)</h2>${bar||"<div style='color:#777'>Süre verisi yok.</div>"}
+  <h2>En güçlü olduğu alanlar</h2><ul>${li(iyi)}</ul><h2>Üzerinde çalışılacak alanlar</h2><ul>${li(zay)}</ul>
+  <h2>Öğretmen yorumu</h2><div class="yr">${esc(yorum||"—")}</div>
+  <div style="font-size:11px;color:#777;margin-top:12px">Bu özet Metin Dedektifi uygulamasındaki etkinlik verilerinden otomatik hazırlanmıştır.</div>`;
+  document.body.appendChild(ov);ov.scrollTop=0;
+  document.getElementById("vpk").onclick=()=>ov.remove();document.getElementById("vpr").onclick=()=>{try{window.print()}catch(e){}};
+ }
+ return{veri,xlsx,xlsxGenel,docx,pdf,veli,indir,dosyaAd};
 })();
 window.RAPOR=RAPOR;
