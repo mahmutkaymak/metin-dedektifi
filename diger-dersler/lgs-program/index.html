@@ -196,4 +196,5 @@ function yazdir(sch,list){const P=ST.P,B=$("#baski");
 /* ---------- başlangıç ---------- */
 (function(){const m=location.hash.match(/^#p=(.+)$/);if(m){try{const P=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(P&&P.bas&&P.sinav&&Array.isArray(P.dersler)){if(!ST.P||confirm("Bağlantıdaki programı bu cihaza yükleyeyim mi? Mevcut program ayarları değişir.")){ST.P=Object.assign({gun:6,dk:150,tampon:14,hic:[]},P);kaydet()}}}catch(e){}history.replaceState(null,"",location.pathname)}
  ST.P?ana():ilk()})();
-</script></body></html>
+</script><script src="../../erisim.js"></script>
+</body></html>
