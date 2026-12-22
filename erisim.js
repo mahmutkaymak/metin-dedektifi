@@ -39,4 +39,11 @@
  const basla=()=>{odak(document);mo.observe(document.body,{childList:true,subtree:true})};
  document.body?basla():document.addEventListener("DOMContentLoaded",basla);
  document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&!/^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();e.target.click()}});
+
+ /* uygulama içi tarayıcı (WhatsApp/Instagram vb.) uyarısı: ilerleme kaybolabilir */
+ try{const ua=navigator.userAgent||"";if(/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat|Twitter|; wv\)/i.test(ua)&&!sessionStorage.getItem("md-iab")){
+  const b=document.createElement("div");b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99998;background:#fff3c4;border-bottom:2px solid #e0a800;padding:8px 12px;font:600 13px system-ui,sans-serif;color:#442";
+  b.innerHTML="⚠️ Bu bağlantı uygulama içi tarayıcıda açık; ilerlemen kaybolabilir. Sağ üstteki ⋮ menüden <b>“Tarayıcıda aç”</b> ile Chrome/Safari'de aç. <button type=button style='margin-left:6px;padding:4px 10px'>Tamam</button>";
+  b.querySelector("button").onclick=()=>{try{sessionStorage.setItem("md-iab","1")}catch(e){}b.remove()};
+  const k=()=>document.body&&document.body.appendChild(b);document.body?k():document.addEventListener("DOMContentLoaded",k)}}catch(e){}
 })();

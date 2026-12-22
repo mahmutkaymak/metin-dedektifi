@@ -4,7 +4,7 @@ S.prof=S.prof||null;S.tel=S.tel||{};S.tel.sure=S.tel.sure||{};S.tel.oyun=S.tel.o
 if(!S.tel.id){S.tel.id=(Date.now().toString(36)+Math.random().toString(36).slice(2,8));}
 const CFG=()=>window.MD_CFG||{};
 const gunAnahtar=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-let _lastKey=null,_dirty=false,_sonGonder=0,_sonEtkin=Date.now();
+let _lastKey=null,_dirty=false,_sonGonder=0,_sonYedek=0,_sonEtkin=Date.now();
 (function(){const st=document.createElement("style");st.textContent=`
 .pf{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .pf input,.pf select{width:100%;padding:11px;font-size:16px;border-radius:10px;border:2px solid #d8d2c4;margin:4px 0 10px;box-sizing:border-box;background:#fff}
@@ -49,11 +49,26 @@ const TEL={
    sureToplamDk:Math.round(Object.values(S.tel.sure).reduce((a,c)=>a+c,0)/60),sureBugunDk:s7[0],sure7Dk:s7.reduce((a,c)=>a+c,0),sure7:s7,
    metinPct:tm.metin[1]?Math.round(tm.metin[0]/tm.metin[1]*100):0,kartPct:tm.kart[1]?Math.round(tm.kart[0]/tm.kart[1]*100):0,senaryoPct:tm.senaryo[1]?Math.round(tm.senaryo[0]/tm.senaryo[1]*100):0,genelPct:tm.genel,
    basariPct:b.genel,oyun:b.oyun}},
+ async _post(govde,keep){const c=CFG();
+  try{const r=await fetch(c.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:govde,keepalive:keep&&govde.length<60000});const v=await r.json();return !!(v&&v.ok)}
+  catch(e){try{await fetch(c.endpoint,{method:"POST",mode:"no-cors",keepalive:govde.length<60000,headers:{"Content-Type":"text/plain;charset=utf-8"},body:govde});return null}catch(e2){return false}}},
  gonder(zorla){
-  const c=CFG();if(!c.endpoint||!S.prof||!S.prof.takma)return;if(!_dirty&&!zorla)return;
-  const now=Date.now();if(!zorla&&now-_sonGonder<60000)return;_sonGonder=now;_dirty=false;
-  try{fetch(c.endpoint,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(this.payload())}).catch(()=>{_dirty=true})}catch(e){_dirty=true}
+  const c=CFG();if(!c.endpoint||!S.prof||!S.prof.takma)return;
+  const now=Date.now();if(!zorla&&!_dirty&&now-_sonGonder<240000)return;
+  if(!zorla&&now-_sonGonder<60000)return;_sonGonder=now;_dirty=false;
+  this._post(JSON.stringify(this.payload()),true).then(ok=>{if(ok===false){_dirty=true;_sonGonder=Date.now()-45000}});
+  if(zorla||now-_sonYedek>300000){_sonYedek=now;const v=this.snap();if(v)this._post(JSON.stringify({islem:"yedek",id:S.tel.id,takma:S.prof.takma,grup:S.prof.grup||"",veri:v}),true)}
  },
+ snap(){try{const o={};Object.keys(S).forEach(k=>{if(k==="prof"||k==="tel"||k==="sinif"||k[0]==="_")return;o[k]=S[k]});o.tel={sure:S.tel.sure||{},oyun:S.tel.oyun||{},odevYapildi:S.tel.odevYapildi||{}};let j=JSON.stringify(o);if(j.length>48000){o.tel.sure={};j=JSON.stringify(o)}return j.length>48000?null:j}catch(e){return null}},
+ birles(v){const mrg=(a,b)=>{if(typeof a==="number"&&typeof b==="number")return Math.max(a,b);
+   if(Array.isArray(a)&&Array.isArray(b)){return(a.concat(b).every(x=>x===null||typeof x!=="object"))?Array.from(new Set(a.concat(b))):a}
+   if(a&&b&&typeof a==="object"&&typeof b==="object"&&!Array.isArray(a)&&!Array.isArray(b)){for(const k in b){a[k]=(k in a)?mrg(a[k],b[k]):b[k]}return a}return a};
+  if(!v||typeof v!=="object")return;const t=v.tel||{};delete v.tel;
+  Object.keys(v).forEach(k=>{S[k]=(k in S)?mrg(S[k],v[k]):v[k]});
+  ["sure","oyun","odevYapildi"].forEach(k=>{if(t[k]){S.tel[k]=(k in S.tel&&S.tel[k])?mrg(S.tel[k],t[k]):t[k]}});
+  save();_dirty=true},
+ async esitle(){const c=CFG();if(!c.endpoint||!S.prof||!S.prof.takma)return;
+  try{const v=await this.oku("islem=ogryedek&id="+encodeURIComponent(S.tel.id));if(v&&v.ok&&v.veri){this.birles(JSON.parse(v.veri));this.gonder(true)}}catch(e){}},
  async oku(q){const c=CFG();if(!c.endpoint)throw new Error("Bağlantı yok");const u=c.endpoint+(c.endpoint.includes("?")?"&":"?")+q;const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
   try{const r=await fetch(u,{signal:ctl.signal});return await r.json()}finally{clearTimeout(t)}}
 };
@@ -74,6 +89,11 @@ function profilForm(geri){
   const gk=$("#gk").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(gk&&gk!==(P.grup||"")&&CFG().endpoint){$("#fb").textContent="Sınıf kodu kontrol ediliyor…";
    try{const v=await TEL.oku("islem=grupkontrol&grup="+gk);if(!v||!v.ok){$("#fb").innerHTML=`<div class="fb bad">Bu sınıf kodu bulunamadı. Öğretmenine sor ya da boş bırak.</div>`;return}}catch(e){}}
+  if(gk&&CFG().endpoint&&(!P.takma||gk!==(P.grup||"")||tk!==P.takma)){
+   try{$("#fb").textContent="Kayıtlı ilerleme aranıyor…";const v=await TEL.oku("islem=ogrbul&grup="+gk+"&takma="+encodeURIComponent(tk)+"&ad="+encodeURIComponent($("#as").value.trim()));
+    if(v&&v.ok&&v.ids&&v.ids.length&&v.ids[0]!==S.tel.id){
+     const ev=await new Promise(r=>{$("#fb").innerHTML=`<div class="fb ok">Bu takma ad ve sınıf koduyla kayıtlı ilerleme bulundu (önceki giriş ya da başka cihaz). Yüklensin mi?<div class="row" style="margin-top:6px"><button class="btn gold" id="byes">Evet, yükle</button><button class="btn ghost" id="bno">Hayır, yeni başla</button></div></div>`;$("#byes").onclick=()=>r(true);$("#bno").onclick=()=>r(false)});
+     if(ev){(v.veriler||[]).forEach(x=>{try{TEL.birles(JSON.parse(x))}catch(e){}});S.tel.id=v.ids[0]}}}catch(e){}}
   S.prof={takma:tk,adSoyad:$("#as").value.trim(),okul:$("#ok").value,sube:$("#sb").value.trim().toUpperCase(),grup:gk};save();_dirty=true;TEL.gonder(true);(geri||salon)()};
  if($("#sil"))$("#sil").onclick=()=>{S.prof=null;save();(geri||salon)()};
  toTop();
@@ -209,7 +229,16 @@ function tabloOd(OD,R){const o=OD.find(v=>v.id===_pt);if(!o||typeof ODP==="undef
  const L=R.filter(x=>x.grup===o.grup).map(x=>({x,s:ODP.puanla(o,x)})).sort((a,b)=>b.s.puan-a.s.puan||String(a.x.adSoyad||a.x.takma).localeCompare(String(b.x.adSoyad||b.x.takma),"tr"));
  const yap=L.filter(v=>!v.s.yok).length,ort=L.length?Math.round(L.reduce((t,v)=>t+v.s.puan,0)/L.length):0;
  return `<div class="muted" style="margin:6px 0"><b>${eh(o.ad)}</b> · ✅ ${yap}/${L.length} yaptı · ortalama ${ort}/100${o.kapat?" · ⛔ süre bitti":""}</div><div class="tbw"><table class="tb"><tr><th>Öğrenci</th><th>Şube</th><th>Durum</th><th>Puan</th><th>Doğru %</th><th>Teslim</th><th>Süre</th></tr>${L.map(v=>`<tr><td>${eh(v.x.adSoyad||v.x.takma||"?")}${v.x.adSoyad&&v.x.takma?`<br><small>${eh(v.x.takma)}</small>`:""}</td><td>${eh(v.x.sube||"")}</td><td>${v.s.yok?eh(v.s.durum||"Yapılmadı"):"✅ Yapıldı"}</td><td><b>${v.s.puan}</b></td>${["dog","zam","sure"].map(i=>{const k=(v.s.kr||[]).find(z=>z.id===i);return `<td>${!k||!k.uyg?"-":i==="dog"?Math.round(k.f*100):k.puan+"/"+k.max}</td>`}).join("")}</tr>`).join("")}</table></div><p class="muted">Yeni ödev verince tablodan o ödevi seçersin; her ödevin sonucu ayrı tutulur.</p>`}
-function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
+const _ak=s=>String(s||"").replace(/İ/g,"i").replace(/I/g,"ı").toLowerCase().replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]/g,"");
+function birlestirSatir(rows){const G={};rows.forEach(x=>{const k=(x.grup||"")+"|"+_ak(x.adSoyad||x.takma);(G[k]=G[k]||[]).push(x)});
+ return Object.values(G).map(L=>{if(L.length===1){L[0]._ids=[String(L[0].id)];return L[0]}
+  L.sort((a,b)=>String(b.sonGorulme).localeCompare(String(a.sonGorulme)));const m=Object.assign({},L[0]);m._ids=L.map(x=>String(x.id));
+  const oy={};L.forEach(x=>{let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}Object.keys(o).forEach(k=>{const v=o[k];if(!oy[k]||(+v.n||0)>(+oy[k].n||0))oy[k]=v})});m.oyun=JSON.stringify(oy);
+  const s7=[0,0,0,0,0,0,0];L.forEach(x=>{let a=x.sure7;try{if(typeof a==="string")a=JSON.parse(a||"[]")}catch(e){a=[]}(a||[]).forEach((v,i)=>{if(i<7)s7[i]=Math.max(s7[i],+v||0)})});m.sure7=s7;m.sure7Dk=s7.reduce((a,c)=>a+c,0);m.sureBugunDk=s7[0];
+  ["puan","xp","sureToplamDk","genelPct","metinPct","kartPct","senaryoPct"].forEach(f=>{m[f]=Math.max(...L.map(x=>+x[f]||0))});
+  let p=0,mx=0;Object.keys(oy).forEach(k=>{if(k.indexOf("Yarışma")===0)return;const v=oy[k];p+=+v.d||0;mx+=(+v.d||0)+(+v.y||0)});if(mx)m.basariPct=Math.round(p/mx*100);
+  const od=new Set();L.forEach(x=>odList(x).forEach(i=>od.add(i)));m.odev=JSON.stringify([...od]);return m})}
+function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){rows=birlestirSatir(rows);
  const fark=x=>{const s=new Date(x.sonGorulme);return isNaN(s)?999:Math.floor((Date.now()-s)/864e5)};
  const admin=_pm.rol==="admin",hoca=_pm.ogretmen,SN=admin?_pm.gruplar:(_pm.siniflar||[]),sAd=g=>((SN.find(c=>c.grup===g)||{}).ad||""),sEt=g=>{const c=SN.find(c=>c.grup===g);return c?(admin&&c.ogretmen?c.ogretmen+" · ":"")+c.ad:""};
  const sb=[...new Set(rows.map(x=>x.sube).filter(Boolean))].sort();
@@ -233,6 +262,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  ${admin?`<div class="card"><b>📥 Gelen talepler</b> <span class="muted">${(_pm.talepler||[]).filter(t=>t.durum==="Yeni").length} yeni</span>${(_pm.talepler||[]).length?(_pm.talepler||[]).slice(0,15).map(t=>`<div style="border-top:1px solid #eee;padding:8px 0"><div>${TD[t.durum]||""} <b>${eh(t.baslik)}</b> <small class="muted">· ${eh(t.tur)}</small></div><div class="muted" style="font-size:13px">${eh(t.ad)}${t.okul?" · "+eh(t.okul):""} · ${eh(odTarih(String(t.tarih).slice(0,10)))}</div><div style="margin:4px 0;white-space:pre-wrap">${eh(t.mesaj)}</div>${t.baglanti?`<div>${linkG(t.baglanti)}</div>`:""}${t.yanit?`<div class="muted">💬 ${eh(t.yanit)}</div>`:""}<div class="row" style="margin-top:6px"><button class="btn ghost" data-td="${eh(t.id)}|Bakılıyor">👀 Bakıyorum</button><button class="btn gold" data-td="${eh(t.id)}|Yapıldı">✅ Yapıldı</button><button class="btn ghost" data-ty="${eh(t.id)}">💬 Yanıtla</button></div></div>`).join(""):`<div class="muted" style="margin-top:6px">Henüz talep yok.</div>`}</div>`:""}
  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>📚 Ödevler</b>${admin?"":`<button class="btn gold" id="oa">➕ Ödev ver</button>`}</div>${odHTML||`<div class="muted" style="margin-top:6px">${admin?"Henüz ödev yok. Ödevi öğretmenler kendi hesabıyla verir.":"Henüz ödev vermedin. Metin, kavram kartı ya da senaryo seçip ödev verebilirsin; öğrenciler sınıf ekranında görür."}</div>`}</div>
  <div class="card"><b>📥 Öğrenci verilerini indir</b><div class="muted" style="margin:2px 0 8px">${R.length} öğrenci${sube?" · "+eh(sube):""}${admin?" · "+eh(gAd):""} için doğru/yanlış, başarı, süre ve ilerleme.</div><div class="row"><button class="btn gold" id="xl">📊 Excel</button><button class="btn gold" id="pd">📄 PDF</button><button class="btn gold" id="wd">📝 Word</button><button class="btn ghost" id="yd">💾 Yedekle (JSON)</button></div><div id="ifb"></div></div>
+ <div class="card"><b>🗂 Öğrenci kayıtları</b><div class="muted" style="margin:2px 0 6px">Aynı sınıf kodu ve aynı ad/takma adla gelen kayıtlar tek öğrenci olarak birleştirilip gösterilir (${R.filter(x=>x._ids.length>1).length} öğrencide birden fazla kayıt var). Fazla kayıtları buradan silebilirsin.</div>${R.some(x=>x._ids.length>1)?`<button class="btn gold" id="fsil">🧹 Fazla kayıtları sil (en yeni kalsın)</button>`:""}<details style="margin-top:6px"><summary>Öğrenciyi tamamen sil…</summary>${R.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;margin:6px 0"><span style="flex:1;min-width:0">${eh(x.adSoyad||x.takma||"?")} <small class="muted">${eh(x.sube||"")} · ${x._ids.length} kayıt</small></span><button class="btn ghost" data-ks="${eh(x._ids.join(","))}">🗑 Sil</button></div>`).join("")}</details><div id="ksf"></div></div>
  <div class="card"><b>💬 Öğrenciye geri bildirim</b><div class="muted" style="margin:2px 0 6px">Öğrenci seç, şablonu seç, düzenle ve kopyala / WhatsApp'tan gönder.</div><select id="gbo" class="sel"><option value="">Öğrenci seç…</option>${R.map((x,i)=>`<option value="${i}">${eh(x.adSoyad||x.takma||"?")}</option>`).join("")}</select><div class="row" style="margin:6px 0;flex-wrap:wrap" id="gbs"></div><textarea id="gbt" rows="4" style="width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #ccd;padding:8px;font:inherit" placeholder="Geri bildirim metni…"></textarea><div class="row" style="margin-top:6px"><button class="btn gold" id="gbk">📋 Kopyala</button><button class="btn ghost" id="gbw">💬 WhatsApp</button><button class="btn ghost" id="gbv">👪 Veli özeti (PDF)</button></div><div id="gbf"></div></div>
  <div class="ozet"><div><b>${R.length}</b>öğrenci</div><div><b>${bugun}</b>bugün aktif</div><div><b>${ort("sure7Dk")} dk</b>ort. 7 günlük süre</div><div><b>%${ort("genelPct")}</b>ort. tamamlama</div><div><b>%${ort("basariPct")}</b>ort. başarı</div><div><b>${ort("xp")}</b>ort. yarışma puanı</div></div>
  ${zor.length?`<div class="card"><b>⚠️ En çok zorlanılan etkinlikler</b><div>${zor.map(z=>`<span class="pill k">${eh(z[0])} · %${z[1]} (${z[2]})</span>`).join("")}</div></div>`:""}
@@ -281,6 +311,10 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){
  const meta={etiket:gAd,okul:hoca?hoca.okul:"",sube,odevler:OD};
  const ver=(uz,fn)=>()=>{if(!R.length){$("#ifb").innerHTML=`<div class="fb bad">İndirilecek öğrenci yok.</div>`;return}
   try{if(uz==="pdf"){RAPOR.pdf(R,meta);return}RAPOR.indir(fn(R,meta),RAPOR.dosyaAd(meta,uz));$("#ifb").innerHTML=`<div class="fb ok">✔ Hazırlandı (${uz==="xlsx"?"Excel":"Word"})</div>`}catch(e){$("#ifb").innerHTML=`<div class="fb bad">Dosya hazırlanamadı.</div>`}};
+ {const sil=async(ids,b)=>{if(b.dataset.on!=="1"){b.dataset.on="1";b.dataset.m=b.textContent;b.textContent="Emin misin? Tekrar dokun";setTimeout(()=>{b.dataset.on="";b.textContent=b.dataset.m},4000);return}
+   b.disabled=true;try{const v=await TEL.oku("islem=ogrsil&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&ids="+encodeURIComponent(ids.join(","))+_asq());if(v&&v.ok)paneleDon(kod);else{b.disabled=false;$("#ksf").innerHTML=`<div class="fb bad">${eh((v&&v.hata)||"Silinemedi. (Apps Script güncel sürümde mi?)")}</div>`}}catch(e){b.disabled=false;$("#ksf").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+  if($("#fsil"))$("#fsil").onclick=function(){sil(R.reduce((a,x)=>a.concat(x._ids.slice(1)),[]),this)};
+  app.querySelectorAll("[data-ks]").forEach(b=>b.onclick=function(){sil(this.dataset.ks.split(","),this)})}
  $("#yd").onclick=()=>{if(!R.length){$("#ifb").innerHTML=`<div class="fb bad">Yedeklenecek öğrenci yok.</div>`;return}
   try{const t=new Date().toISOString().slice(0,10);RAPOR.indir(new Blob([JSON.stringify({yedek:"Metin Dedektifi",tarih:new Date().toISOString(),etiket:gAd,sube,odevler:OD,ogrenciler:R},null,1)],{type:"application/json"}),"Yedek_"+String(gAd||"tum").replace(/[^\wÇĞİÖŞÜçğıöşü-]+/g,"_")+"_"+t+".json");$("#ifb").innerHTML=`<div class="fb ok">✔ Yedek indirildi (${R.length} öğrenci)</div>`}catch(e){$("#ifb").innerHTML=`<div class="fb bad">Yedek hazırlanamadı.</div>`}};
  {const SB=[["👍 Genel iyi","{ad}, düzenli çalışmanı görüyorum, böyle devam et. Doğruluk oranını biraz daha artırmak için yanlış yaptığın soruların açıklamalarını tekrar oku."],["⏱ Süre","{ad}, bu hafta çalışma süren düşük kaldı. Günde 15 dakikayı hedefleyelim; küçük ama düzenli çalışma daha etkili."],["🎯 Doğruluk","{ad}, etkinlikleri tamamlıyorsun ama doğruluk oranın düşük. Acele etmeden soruyu iki kez oku, sonra cevapla."],["🌟 Tebrik","Tebrikler {ad}! Bu haftaki başarın çok güzel. Şimdi bir üst zorluğa geçmeye hazırsın."],["📌 Eksik ödev","{ad}, teslim edilmemiş ödevin var. Uygulamadaki ödev kartından kaldığın yerden devam edebilirsin."]];
@@ -308,3 +342,8 @@ const _sinifSec0=sinifSec;sinifSec=function(){_sinifSec0();app.insertAdjacentHTM
 $("#snf").onclick=sinifSec;S.sinif?sinifHome():sinifSec();
 /* davet ekranı, bütün betikler ilk ekranı çizdikten sonra açılır (yoksa üzerine yazılabilir) */
 if(document.readyState==="complete")setTimeout(davetKontrol,0);else addEventListener("load",()=>setTimeout(davetKontrol,0));
+
+/* açılışta ve düzenli aralıklarla cihazlar arası ilerleme eşitleme */
+setTimeout(()=>{try{TEL.esitle()}catch(e){}},4000);
+setInterval(()=>{if(!document.hidden){try{TEL.esitle()}catch(e){}}},600000);
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
