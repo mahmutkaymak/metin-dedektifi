@@ -10,7 +10,7 @@
 .erisim-kutu button{min-width:40px;height:40px;border-radius:20px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#223;font:700 15px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;padding:0 10px}
 .erisim-kutu button:active{transform:scale(.95)}.erisim-kutu button.ac{background:#ffe9a8}
 :focus-visible{outline:3px solid #2d6cdf!important;outline-offset:2px}
-@media print{.erisim-kutu{display:none}}`;
+@media print{.erisim-kutu{display:none}body::after{content:"METİN DEDEKTİFİ\\A Mahmut Kaymak";white-space:pre;text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);font:800 38pt/1.3 system-ui,Arial,sans-serif;color:rgba(110,110,110,.13);z-index:2147483647;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
  document.head.appendChild(st);
  const kutu=document.createElement("div");kutu.className="erisim-kutu";
  const bA=document.createElement("button"),bS=document.createElement("button");
