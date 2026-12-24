@@ -86,8 +86,8 @@ function ogrt(s){return`<div class="bzs2"><h1>ÖĞRETMEN ANAHTARI · Senaryo ${s
  ${s.q.map((q,i)=>`<div class="q"><b>${i+1}.</b> ${q.k} · ${q.b} (${q.p} puan)${q.a.map((a,j)=>`<div style="margin:6px 0"><b>${no(i,j)}.</b> ${a.s} <b>(${a.p}p)</b><ul style="margin:3px 0 3px 18px;padding:0">${a.kr.map(k=>`<li>${k[0]} — <b>${k[1]} p</b></li>`).join("")}</ul><div class="tm"><b>Örnek yanıt:</b> ${a.o}</div></div>`).join("")}</div>`).join("")}</div>`}
 function pdf(mod,hangi){css();const sel=hangi==="*"?window.YZ:window.YZ.filter(x=>x.id===hangi);
  const old=document.getElementById("bzp");if(old)old.remove();
- document.body.insertAdjacentHTML("beforeend",`<div id="bzp"><div class="pbar"><button id="bzr" style="background:#F0B032">🖨 Yazdır / PDF kaydet</button><button id="bzx" style="background:#fff">Kapat</button></div>${sel.map(mod==="anahtar"?ogrt:kagit).join("")}</div>`);
- $("#bzx").onclick=()=>document.getElementById("bzp").remove();$("#bzr").onclick=()=>window.print()}
+ document.body.insertAdjacentHTML("beforeend",`<div id="bzp"><div class="pbar"><button id="bzr" style="background:#F0B032">🖨 Yazdır</button><button id="bzd" style="background:#fff">📥 PDF kaydet</button><button id="bzx" style="background:#fff">Kapat</button></div>${sel.map(mod==="anahtar"?ogrt:kagit).join("")}</div>`);
+ $("#bzx").onclick=()=>document.getElementById("bzp").remove();$("#bzr").onclick=()=>window.mdYazdir();$("#bzd").onclick=()=>window.mdPdf()}
 
 const _ana=window.ana;
 window.ana=function(){_ana();css();

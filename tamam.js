@@ -226,10 +226,10 @@ function pdfYazi(list,baslik){
  let ov=document.getElementById("yzov");if(ov)ov.remove();ov=document.createElement("div");ov.id="yzov";
  const tr=t=>new Date(t).toLocaleDateString("tr-TR");
  ov.innerHTML=`<style>#yzov{position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;padding:14px;font-family:Georgia,serif;color:#222}#yzov .bar{position:sticky;top:0;background:#fff;padding:6px 0;display:flex;gap:8px}#yzov .bar button{padding:10px 14px;font-size:15px;border-radius:10px;border:2px solid #4a2a63;background:#4a2a63;color:#fff}#yzov .bar button.g{background:#fff;color:#4a2a63}#yzov h1{font-size:20px;margin:4px 0;color:#4a2a63}#yzov .y{page-break-after:always;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid #ccc}#yzov .y:last-child{page-break-after:auto}#yzov .m{font:12px Arial;color:#555;margin:2px 0 8px}#yzov .b{background:#f6f1e6;border-left:4px solid #c9922b;padding:8px 10px;margin:6px 0;white-space:pre-wrap}#yzov .t{font-size:16px;line-height:1.7;white-space:pre-wrap;margin-top:8px}@media print{@page{size:A4 portrait;margin:15mm}body>*:not(#yzov){display:none!important}#yzov{position:static;overflow:visible;padding:0}#yzov .bar{display:none}}</style>
- <div class="bar"><button id="yzp">🖨️ Yazdır / PDF kaydet</button><button class="g" id="yzk">Kapat</button></div>
+ <div class="bar"><button id="yzp">🖨️ Yazdır</button><button id="yzd">📥 PDF kaydet</button><button class="g" id="yzk">Kapat</button></div>
  ${list.map(r=>`<div class="y"><h1>${E(r.baslik||"Yazarlık etkinliği")}</h1><div class="m">${E(r.adSoyad||r.takma||"Öğrenci")}${r.sube?" · "+E(r.sube):""} · ${r.kelime||""} sözcük · ${tr(r.zaman||r.tarih)}</div>${r.bas?`<div class="b"><i>Verilen başlangıç:</i><br>${E(r.bas)}</div>`:""}<div class="t">${E(r.metin||"")}</div></div>`).join("")}
  <div class="m" style="margin-top:6px">${E(baslik||"")} · Metin Dedektifi · Yazarlık Atölyesi</div>`;
- document.body.appendChild(ov);ov.scrollTop=0;$("#yzk").onclick=()=>ov.remove();$("#yzp").onclick=()=>{try{window.print()}catch(e){}}}
+ document.body.appendChild(ov);ov.scrollTop=0;$("#yzk").onclick=()=>ov.remove();$("#yzp").onclick=()=>window.mdYazdir();$("#yzd").onclick=()=>window.mdPdf()}
 async function ogrYazilar(kod){
  app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>✍️ Öğrenci yazıları</h2><div class="card">Yükleniyor…</div>`;
  $("#geri").onclick=()=>paneleDon(kod);

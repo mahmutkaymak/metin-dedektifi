@@ -47,3 +47,6 @@
   b.querySelector("button").onclick=()=>{try{sessionStorage.setItem("md-iab","1")}catch(e){}b.remove()};
   const k=()=>document.body&&document.body.appendChild(b);document.body?k():document.addEventListener("DOMContentLoaded",k)}}catch(e){}
 })();
+
+window.mdYazdir=()=>{try{window.print()}catch(e){}};
+window.mdPdf=()=>{const t=document.createElement("div");t.textContent="PDF için: açılan pencerede üstteki yazıcı adına dokun → “PDF olarak kaydet”i seç → sağdaki PDF düğmesine bas.";t.style.cssText="position:fixed;left:12px;right:12px;bottom:90px;z-index:2147483647;background:#222;color:#fff;padding:12px 14px;border-radius:12px;font:600 14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.4)";document.body.appendChild(t);setTimeout(()=>t.remove(),4500);setTimeout(()=>{try{window.print()}catch(e){}},1500)};

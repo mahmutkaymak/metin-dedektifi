@@ -133,14 +133,14 @@ const RAPOR=(function(){
   #raporov .not{font-size:11px;color:#666;margin-top:8px}
   @media print{html,body{background:#fff!important}@page{size:A4 landscape;margin:10mm}body>*:not(#raporov){display:none!important}#raporov{position:static;overflow:visible;padding:0}#raporov .bar{display:none}#raporov .tw{overflow:visible}#raporov .rt{font-size:10px}#raporov tr{page-break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   </style>
-  <div class="bar"><button id="rpr">🖨️ Yazdır / PDF kaydet</button><button class="g" id="rpk">Kapat</button></div>
+  <div class="bar"><button id="rpr">🖨️ Yazdır</button><button id="rpd">📥 PDF kaydet</button><button class="g" id="rpk">Kapat</button></div>
   <h1>Metin Dedektifi — Öğrenci Raporu</h1><div class="alt">${esc([meta.etiket,meta.okul,meta.sube?meta.sube+" şubesi":"",tarih()].filter(Boolean).join(" · "))}<br><b>${V.n}</b> öğrenci · genel doğru oranı <b>%${V.ort}</b></div>
   <h2>1. Öğrenci özeti</h2><div class="tw">${t(V.oz,6)}</div>
   <h2>2. Etkinliklere göre doğru / yanlış (en zayıf önce)</h2><div class="tw">${t(V.det,6)}</div>
   <div class="not">Renkler: kırmızı %50 altı, sarı %50–79, yeşil %80 ve üzeri. Yarışma etkinlikleri başarı toplamına dahil edilmez.</div>`;
   document.body.appendChild(ov);ov.scrollTop=0;
   document.getElementById("rpk").onclick=()=>ov.remove();
-  document.getElementById("rpr").onclick=()=>{try{window.print()}catch(e){}};
+  document.getElementById("rpr").onclick=()=>window.mdYazdir();document.getElementById("rpd").onclick=()=>window.mdPdf();
  }
  /* --- Veli özeti: tek öğrenci, tek sayfa (yazdır / PDF) --- */
  function veli(x,meta,yorum){
@@ -157,7 +157,7 @@ const RAPOR=(function(){
   #raporov h1{margin:0;font-size:22px;color:#7A2B4A}#raporov .alt{color:#555;margin:2px 0 12px}#raporov .kt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#raporov .kt div{flex:1;min-width:110px;background:#f6eef2;border-radius:12px;padding:10px;text-align:center}#raporov .kt b{display:block;font-size:24px;color:#7A2B4A}
   #raporov h2{font-size:15px;margin:14px 0 4px;color:#7A2B4A}#raporov .yr{background:#fff7e0;border-left:4px solid #e0a800;padding:10px;border-radius:8px;white-space:pre-wrap}#raporov .vbar{display:flex;gap:8px;margin-bottom:8px}#raporov .vbar button{padding:10px 14px;font-size:15px;border-radius:10px;border:2px solid #7A2B4A;background:#7A2B4A;color:#fff}#raporov .vbar button.g{background:#fff;color:#7A2B4A}
   @media print{html,body{background:#fff!important}@page{size:A4 portrait;margin:12mm}body>*:not(#raporov){display:none!important}#raporov{position:static;overflow:visible;padding:0}#raporov .vbar{display:none}}</style>
-  <div class="vbar"><button id="vpr">🖨️ Yazdır / PDF kaydet</button><button class="g" id="vpk">Kapat</button></div>
+  <div class="vbar"><button id="vpr">🖨️ Yazdır</button><button id="vpd">📥 PDF kaydet</button><button class="g" id="vpk">Kapat</button></div>
   <h1>Veli Bilgilendirme Özeti</h1><div class="alt">${esc([ad,x.sube?x.sube+" şubesi":"",meta&&meta.okul,tarih()].filter(Boolean).join(" · "))}</div>
   <div class="kt"><div><b>%${b}</b>doğru oranı</div><div><b>%${+x.genelPct||0}</b>tamamlama</div><div><b>${+x.sure7Dk||0} dk</b>son 7 gün çalışma</div></div>
   <h2>Günlük çalışma süresi (dakika)</h2>${bar||"<div style='color:#777'>Süre verisi yok.</div>"}
@@ -165,7 +165,7 @@ const RAPOR=(function(){
   <h2>Öğretmen yorumu</h2><div class="yr">${esc(yorum||"—")}</div>
   <div style="font-size:11px;color:#777;margin-top:12px">Bu özet Metin Dedektifi uygulamasındaki etkinlik verilerinden otomatik hazırlanmıştır.</div>`;
   document.body.appendChild(ov);ov.scrollTop=0;
-  document.getElementById("vpk").onclick=()=>ov.remove();document.getElementById("vpr").onclick=()=>{try{window.print()}catch(e){}};
+  document.getElementById("vpk").onclick=()=>ov.remove();document.getElementById("vpr").onclick=()=>window.mdYazdir();document.getElementById("vpd").onclick=()=>window.mdPdf();
  }
  return{veri,xlsx,xlsxGenel,docx,pdf,veli,indir,dosyaAd};
 })();
