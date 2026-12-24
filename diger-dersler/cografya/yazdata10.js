@@ -213,6 +213,154 @@ p=>U("10.4.2","Yerleşmelerin fonksiyonları (4)",`<p>Bir köy, balıkçılık v
  ["Köyün fonksiyonunu belirlemede kullanılacak üç veri nedir?","Meslek dağılımı, işyeri türleri ve gelir kaynakları.","İki veri","Üçüncü"]])
 ];
 })();
+(function(){"use strict";const G=window.YZG;
+const X=(kod,ad,metin,subs,ek)=>p=>G.U(kod,ad,`<p>${metin}</p>${ek||""}${G.NOT}`,p,subs);
+const BT=window.YZH.BT;
+/* T: 10.3.1 */
+G.T.push(
+X("10.3.1","Kuzey Anadolu Fay Hattı","Kuzey Anadolu Fayı, Karlıova'dan Marmara Denizi'ne uzanan ve sağ yönde yanal atım gösteren etkin bir fay hattıdır. 1999'da İzmit (Kocaeli) ve Düzce depremleri bu hat üzerinde olmuştur.",[
+ ["Bu fayın atım türünü yazınız.","Sağ yanal atımlı (doğrultu atımlı) faydır.","Atım yönü","Tür"],
+ ["Fay hattının geçtiği iki bölge veya ili yazınız.","Erzincan, Bolu, Sakarya, Kocaeli gibi.","Birinci","İkinci"],
+ ["Bu hat üzerinde deprem riskinin yüksek olmasının nedenini yazınız.","Anadolu levhası ile Avrasya levhası arasındaki sürekli hareket enerji biriktirir ve kırılmalara yol açar.","Levha hareketi","Enerji birikimi"]]),
+X("10.3.1","Doğu Anadolu Fay Hattı","Doğu Anadolu Fayı, Karlıova'dan Hatay yönüne uzanan sol yanal atımlı bir faydır. 6 Şubat 2023'te Kahramanmaraş merkezli depremler bu bölgede yaşanmıştır.",[
+ ["Fayın atım türünü yazınız.","Sol yanal atımlı faydır.","Atım yönü","Tür"],
+ ["Bu fay hangi levhaların hareketiyle ilgilidir?","Anadolu levhası ile Arap levhasının hareketiyle.","Birinci levha","İkinci levha"],
+ ["Fay hattındaki yerleşmeler için iki önlem yazınız.","Depreme dayanıklı yapı, zemin etüdü ve afet eğitimi.","Yapı önlemi","Hazırlık önlemi"]]),
+X("10.3.1","Depreme hazırlık","Bir okul, deprem öncesi alınacak önlemler için bir plan hazırlıyor. Plan; yapı güvenliği, toplanma alanı ve afet eğitimi başlıklarını içeriyor.",[
+ ["Deprem öncesinde yapılabilecek iki önlem yazınız.","Yapıları yönetmeliğe uygun yapmak, eşyaları sabitlemek, tatbikat yapmak.","Önlem 1","Önlem 2"],
+ ["Toplanma alanının neden önemli olduğunu yazınız.","Deprem sonrası güvenli, açık ve ulaşılabilir bir yer sağlar; kaybı azaltır.","Güvenlik","Düzen"],
+ ["Okulun yerleşim yeri seçiminde fay hattına uzaklık neden dikkate alınmalıdır?","Fay yakınında yer hareketi ve hasar riski daha yüksektir.","Risk","Gerekçe"]]),
+X("10.3.1","Kıvrım dağları","Alp–Himalaya kuşağında yer alan Toroslar, levhaların sıkışması sonucu oluşmuş kıvrım dağlarıdır.",[
+ ["Kıvrım dağlarının oluşumunu yazınız.","Levhaların yaklaşması ile tortul tabakalar sıkışıp kıvrılarak yükselir.","Sıkışma","Kıvrılma"],
+ ["Bu tür dağlarda sık görülen bir olayı yazınız.","Depremler (ve bazı alanlarda volkanizma).","Olay","Neden"],
+ ["Toros Dağları'nın iklim üzerindeki bir etkisini yazınız.","Akdeniz'den gelen nemi tutarak yağış farkı oluşturur; iç kesimlerde yağış azalır.","Etki","Gerekçe"]]),
+X("10.3.1","Okyanus ortası sırtlar","Atlas Okyanusu'nun ortasında kuzey–güney doğrultusunda uzanan sırt boyunca levhalar birbirinden uzaklaşır; İzlanda bu sırt üzerinde yer alır.",[
+ ["Bu sınırın türünü yazınız.","Uzaklaşan (ıraksayan) levha sınırı.","Tür","Hareket"],
+ ["Bu sınırda yeni okyanus tabanının nasıl oluştuğunu yazınız.","Levhalar açılırken magma yükselir, soğuyup katılaşarak yeni kabuk oluşturur.","Magma","Katılaşma"],
+ ["İzlanda'da volkanik olayların sık görülme nedenini yazınız.","Ada, uzaklaşan sınır üzerindedir; magma yüzeye yakın çıkar.","Konum","Magma"]]),
+X("10.3.1","Pasifik Ateş Çemberi","Pasifik Okyanusu çevresinde volkanların ve depremlerin yoğun olduğu kuşağa Pasifik Ateş Çemberi denir.",[
+ ["Bu kuşakta yoğun depremlerin nedenini yazınız.","Burada levhalar yaklaşır ve dalma-batma gerçekleşir; sürtünme depremlere neden olur.","Levha hareketi","Deprem"],
+ ["Bu kuşakta oluşan iki yeryüzü şekli yazınız.","Volkanik dağlar ve derin okyanus çukurları.","Birinci","İkinci"],
+ ["Japonya'nın bu kuşakta bulunmasının yaşamına etkisini yazınız.","Deprem ve tsunami riski yüksektir; yapılar depreme dayanıklı yapılır.","Risk","Önlem"]]),
+X("10.3.1","Volkanik şekiller","Erciyes ve Hasandağı sönmüş volkanik dağlardır; Nemrut ise krater gölü bulunan bir volkandır.",[
+ ["Volkan ve krater kavramlarını kısaca tanımlayınız.","Volkan, magmanın yeryüzüne çıktığı yerde oluşan şekildir; krater ağız çukurudur.","Volkan","Krater"],
+ ["Volkanik arazilerin tarıma etkisini yazınız.","Lav ve kül ayrışınca verimli toprak oluşur.","Olumlu etki","Gerekçe"],
+ ["Volkanik dağların turizme katkısını yazınız.","Kayak, doğa yürüyüşü ve göl turizmi gibi faaliyetlere olanak verir.","Faaliyet","Katkı"]]));
+/* S: 10.3.2 */
+G.S.push(
+X("10.3.2","Don olayı","Yüksek dağlarda gündüz kaya çatlaklarına giren su geceleri donarak genleşir.",[
+ ["Don olayının kayaçları parçalama biçimini yazınız.","Donan su hacmi artırarak çatlakları genişletir; kaya parçalanır.","Genleşme","Parçalanma"],
+ ["Bu olayın hangi iklim bölgelerinde etkili olduğunu yazınız.","Soğuk ve yüksek dağlık alanlarda; gece-gündüz sıcaklığı sıfır dolayında değişen yerlerde.","İklim","Gerekçe"],
+ ["Oluşan parçalanmış materyale ne ad verilir?","Mekanik ayrışma ürünü; kaya parçaları (moloz/ yamaç molozu).","Ad","Açıklama"]]),
+X("10.3.2","Soyulma","Çöllerde gündüz kayalar çok ısınır, gece hızla soğur.",[
+ ["Bu sıcaklık değişiminin kaya üzerindeki etkisini yazınız.","Isınma ve soğuma ile genleşip büzülen kaya kabuk kabuk soyulur.","Genleşme","Soyulma"],
+ ["Bu olayın etkili olduğu iklimi yazınız.","Kurak ve yarı kurak, günlük sıcaklık farkı yüksek iklimler.","İklim","Gerekçe"],
+ ["Nemli bölgelerde bu olay neden daha az etkilidir?","Nem sıcaklık farkını azaltır; kimyasal ayrışma öne çıkar.","Nem","Sonuç"]]),
+X("10.3.2","Granitin ayrışması","Nemli ve sıcak bölgelerde granit kimyasal ayrışmaya uğrar ve yüzeyi ufalanır.",[
+ ["Kimyasal ayrışmada suyun rolünü yazınız.","Su, mineralleri çözer ve tepkimeleri hızlandırır.","Çözme","Tepkime"],
+ ["Sıcaklığın etkisini yazınız.","Sıcaklık arttıkça kimyasal tepkimeler hızlanır.","Hız","Gerekçe"],
+ ["Bu süreçte oluşan ürünün toprak oluşumuna katkısını yazınız.","Ayrışmış materyal ana maddeyi oluşturur; organik maddeyle toprağa dönüşür.","Ana madde","Toprak"]]),
+X("10.3.2","Toprak oluşumu","Bir yamaçta ana kaya zamanla ayrışarak üstte ince bir toprak tabakasına dönüşmüştür.",[
+ ["Toprak oluşumunda etkili iki faktörü yazınız.","İklim, ana kaya, bitki örtüsü ve zaman.","Birinci","İkinci"],
+ ["Bitki örtüsünün toprak oluşumuna katkısını yazınız.","Organik madde (humus) sağlar; kökler kayayı çatlatır ve toprağı tutar.","Humus","Kök"],
+ ["Dik yamaçlarda toprak neden ince kalır?","Yağmur ve yerçekimi ile taşınma fazladır; birikim az olur.","Taşınma","Eğim"]]),
+X("10.3.2","Obruklar","Konya Ovası'nda yeraltı sularının kalkerli ve evaporitli tabakaları çözmesiyle çöken çukurlara obruk denir.",[
+ ["Obruğun oluşum sürecini yazınız.","Yeraltı suyu kayacı çözer, altta boşluk oluşur ve tavan çöker.","Çözünme","Çökme"],
+ ["Bu şekil hangi kayaç alanlarında oluşur?","Kalker, jips gibi çözünebilen kayaçlarda.","Kayaç","Gerekçe"],
+ ["Obruk oluşumunu hızlandıran insan etkisini yazınız.","Aşırı su çekimi ve yeraltı suyu seviyesinin düşmesi.","Etken","Sonuç"]]),
+X("10.3.2","Kayaçların su geçirimliliği","Kalker çatlaklıdır ve suyu geçirir; kil ise suyu geçirmez.",[
+ ["Kalkerli arazilerde yüzey suyunun az olmasının nedenini yazınız.","Su, çatlaklardan yeraltına sızar.","Sızma","Çatlak"],
+ ["Geçirimsiz arazide göl ve bataklıkların oluşmasını açıklayınız.","Su yeraltına inemez, yüzeyde birikir.","Birikim","Gerekçe"],
+ ["Bu özelliklerin tarım üzerindeki etkisini yazınız.","Geçirimli arazide sulama gerekir; geçirimsiz arazide su birikmesi tarımı zorlaştırabilir.","Etki 1","Etki 2"]]),
+X("10.3.2","Kaya türü ve aşınma direnci","Bir yamaçta sert bazalt tabakası, altındaki yumuşak tüf tabakasından daha geç aşınmıştır.",[
+ ["Bu durumun nedenini yazınız.","Sert kayaçlar aşınmaya dayanıklıdır; yumuşaklar hızla aşınır.","Dayanıklılık","Aşınma"],
+ ["Sonuçta ortaya çıkan yeryüzü şeklini yazınız.","Sert tabakanın korunduğu çıkıntılar ve basamaklı şekiller (ör. mesa/peribacası).","Şekil","Gerekçe"],
+ ["Bu şekillerin turizme katkısını yazınız.","Doğal güzellik oluşturur; gezi ve fotoğraf turizmini artırır.","Katkı","Örnek"]]));
+})();
+(function(){"use strict";const G=window.YZG;
+const X=(kod,ad,metin,subs)=>p=>G.U(kod,ad,`<p>${metin}</p>${G.NOT}`,p,subs);
+/* V: 10.3.3 */
+G.V.push(
+X("10.3.3","Kıyı kumulları","Rüzgârın kıyıda kuru kumları taşıyıp biriktirmesiyle kum tepecikleri (kumul) oluşur.",[
+ ["Kumulların oluşumunu açıklayınız.","Rüzgâr kumu taşır, engel veya hız kesilen yerde biriktirir.","Taşıma","Birikim"],
+ ["Kumulların kıyıda koruyucu bir görevini yazınız.","Dalga ve fırtınaya karşı doğal set görevi görür.","Görev","Gerekçe"],
+ ["Kumulların korunması için bir önlem yazınız.","Üzerinde yapılaşmayı sınırlamak ve bitkilendirme.","Önlem","Gerekçe"]]),
+X("10.3.3","Dalga aşındırması","Falez, kıyıda dalgaların kayalık yamacı aşındırması sonucu oluşan dik basamaktır.",[
+ ["Falezin oluşumunu yazınız.","Dalgalar yamacın dibini oyar; üst kısım çöker ve dik yamaç oluşur.","Aşındırma","Çökme"],
+ ["Falezli kıyıların yerleşmeye etkisini yazınız.","Dik yamaç yapılaşmayı ve limancılığı zorlaştırır.","Etki","Gerekçe"],
+ ["Falez gerilemesini yavaşlatmak için bir önlem yazınız.","Dalgakıran, yamaç ağaçlandırma ve yapılaşmayı geriye çekme.","Önlem","Gerekçe"]]),
+X("10.3.3","Delta ovaları","Çukurova, Bafra ve Çarşamba gibi ovalar akarsuların denize taşıdığı materyalle oluşmuştur.",[
+ ["Delta ovalarının oluşumunu yazınız.","Akarsu ağızda hızını kaybeder, getirdiği alüvyonu biriktirir.","Hız","Birikim"],
+ ["Bu ovaların tarıma elverişli olma nedenini yazınız.","Alüvyonlu, verimli ve düz arazidir; su kolay sağlanır.","Toprak","Eğim"],
+ ["Deltaların taşkın riski taşımasının nedenini yazınız.","Düz, alçak ve akarsu ağzında olduğu için su kolay taşar.","Eğim","Konum"]]),
+X("10.3.3","Buzul vadileri","Yüksek dağlarda kar sınırı üstünde buzullar oluşur; Kaçkarlar ve Erciyes'te geçmiş buzul izleri vardır.",[
+ ["Buzul aşındırmasıyla oluşan bir şeklin adını ve özelliğini yazınız.","Sirk veya U biçimli vadi; buzulun tabanı ve yanları oymasıyla oluşur.","Ad","Özellik"],
+ ["Buzulların taşıdığı materyalin biriktiği şekli yazınız.","Moren (buzul çökeli) yığınları.","Şekil","Gerekçe"],
+ ["Buzul göllerinin turizme katkısını yazınız.","Doğa yürüyüşü ve yayla turizmini çeker.","Katkı","Örnek"]]),
+X("10.3.3","Heyelanlar","Yağışlı mevsimde eğimli ve gevşek materyalli bir yamaçta toprak kayması yaşanmıştır.",[
+ ["Heyelanı hazırlayan iki doğal etken yazınız.","Eğim, bol yağış, gevşek zemin ve bitki örtüsünün azlığı.","Etken 1","Etken 2"],
+ ["İnsanın heyelanı artıran bir faaliyetini yazınız.","Ormanı yok etme, yamacı kazma, yoğun yapılaşma.","Faaliyet","Etki"],
+ ["Heyelanı azaltmak için iki önlem yazınız.","Ağaçlandırma, istinat duvarı ve drenaj.","Önlem 1","Önlem 2"]]),
+X("10.3.3","Taşkın ovaları","Akarsuyun taşma döneminde yatağın çevresine getirdiği alüvyonla düz taşkın ovaları oluşur.",[
+ ["Taşkın ovasının oluşumunu yazınız.","Taşan su materyali bırakır ve ova zamanla yükselir.","Taşma","Birikim"],
+ ["Taşkın ovalarında tarım avantajını yazınız.","Alüvyonlu verimli toprak ve su bulunur.","Toprak","Su"],
+ ["Taşkın ovasında yerleşimin riskini yazınız.","Taşkın baskınları ve ürün-mal kaybı.","Risk","Önlem"]]),
+X("10.3.3","Rüzgâr aşındırması","Kurak bölgelerde rüzgâr, kum taneleriyle kayaları aşındırır.",[
+ ["Rüzgâr aşındırmasında rol oynayan iki süreci yazınız.","Savurma (deflasyon) ve kum taneleriyle sürtünme (aşındırma).","Savurma","Sürtünme"],
+ ["Bu aşındırmanın en etkili olduğu alanları yazınız.","Bitki örtüsünün az olduğu çöller ve kurak bölgeler.","Alan","Gerekçe"],
+ ["Bitki örtüsünün rüzgâr aşınmasına etkisini yazınız.","Kökler toprağı tutar ve rüzgâr hızını keser; aşınmayı azaltır.","Kök","Hız"]]),
+X("10.3.3","Karstik ovalar","Kalkerli arazide çözünmeyle oluşan büyük çukurlara polye denir; tabanı verimli ve düzdür.",[
+ ["Polyenin oluşumunu yazınız.","Kalker çözünür, çukur genişler ve düz tabanlı ova oluşur.","Çözünme","Genişleme"],
+ ["Polye tabanında tarımın yapılabilmesinin nedenini yazınız.","Toprak birikir, taban düzdür ve su bulunur.","Toprak","Eğim"],
+ ["Polyede kış taşkınlarının nedenini yazınız.","Yağış fazlasını ponorlar çabuk boşaltamaz.","Yağış","Ponor"]]));
+/* F: 10.3.4 */
+G.F.push(
+X("10.3.4","Saha gözlem planı: akarsu","Bir grup, yakındaki akarsuyun debisini, vadi biçimini ve taşıdığı materyali incelemek için saha çalışması yapacaktır.",[
+ ["Saha çalışması öncesi yapılacak iki hazırlığı yazınız.","Amaç belirleme, harita ve araç gereç hazırlama, izin alma.","Hazırlık 1","Hazırlık 2"],
+ ["Gözlem sırasında toplanacak iki veri türünü yazınız.","Fotoğraf, ölçüm, not ve örnek alma.","Veri 1","Veri 2"],
+ ["Verilerin raporlanmasında kullanılabilecek iki araç yazınız.","Tablo, grafik, harita ve fotoğraf.","Araç 1","Araç 2"]]),
+X("10.3.4","Saha çalışmasında güvenlik","Öğrenciler eğimli ve kayalık bir alanda saha çalışması yapacaktır.",[
+ ["Alınması gereken iki güvenlik önlemini yazınız.","Uygun kıyafet ve ayakkabı, grupla hareket, hava durumu kontrolü.","Önlem 1","Önlem 2"],
+ ["Çevreye zarar vermemek için yapılacak bir davranışı yazınız.","Çöp bırakmamak, bitki ve kayaçlara zarar vermemek.","Davranış","Gerekçe"],
+ ["Saha çalışması neden planlı olmalıdır?","Zaman, güvenlik ve veri doğruluğunu sağlar.","Zaman","Doğruluk"]]),
+X("10.3.4","Sanal saha: volkanik arazi","Bir sınıf, çevrim içi harita ve uydu görüntüleriyle Nemrut Krater Gölü bölgesini inceleyecektir.",[
+ ["Sanal saha çalışmasının bir avantajını yazınız.","Zaman ve maliyet tasarrufu; ulaşılması zor alanlar görülebilir.","Avantaj","Gerekçe"],
+ ["Sanal sahada bir sınırlılığı yazınız.","Yerinde ölçüm ve doğrudan gözlem yapılamaz.","Sınırlılık","Gerekçe"],
+ ["Uydu görüntüsünden hangi veriler okunabilir?","Yer şekli, göl, bitki örtüsü ve yerleşme dağılışı.","Veri 1","Veri 2"]]));
+/* B: 10.3.5 */
+G.B.push(
+X("10.3.5","Yaylacılık","Doğu Karadeniz'de yaz aylarında insanlar ve hayvanlar yüksek düzlüklere (yaylalara) çıkar.",[
+ ["Yaylacılığın yer şekilleriyle ilişkisini yazınız.","Yüksek, düz ve otlak alanlar hayvancılığa elverişlidir.","Yer şekli","Otlak"],
+ ["Yaylacılığın bir ekonomik ve bir kültürel yönünü yazınız.","Ekonomik: hayvancılık; kültürel: şenlik ve gelenekler.","Ekonomik","Kültürel"],
+ ["Yayla turizminin olası bir çevre etkisini yazınız.","Yapılaşma ve kalabalık otlak ve doğayı bozar.","Etki","Önlem"]]),
+X("10.3.5","Sulama ve ova tarımı","Düz ve alüvyonlu ovalarda pamuk, mısır ve sebze yetiştirilir; sulama yaygındır.",[
+ ["Düz arazinin tarıma sağladığı iki kolaylığı yazınız.","Makine kullanımı ve sulama kolaylığı.","Kolaylık 1","Kolaylık 2"],
+ ["Aşırı sulamanın bir olumsuz etkisini yazınız.","Tuzlanma ve yeraltı suyunun azalması.","Etki","Gerekçe"],
+ ["Verimli ovalarda yapılaşmanın tarıma etkisini yazınız.","Tarım alanı daralır; gıda üretimi azalır.","Etki","Gerekçe"]]),
+X("10.3.5","Dağ geçitleri ve ulaşım","Toros ve Kuzey Anadolu dağları arasındaki geçitlerden karayolu ve demiryolu geçer.",[
+ ["Dağ geçitlerinin ulaşım için önemini yazınız.","Dağları aşmayı kolaylaştırır; ticareti ve yerleşmeyi destekler.","Önem","Gerekçe"],
+ ["Dağlık arazide ulaşım zorluğunun iki nedenini yazınız.","Eğim, kış koşulları, heyelan ve yapım maliyeti.","Neden 1","Neden 2"],
+ ["Tünel ve viyadüklerin sağladığı faydayı yazınız.","Mesafe ve süreyi kısaltır, güvenliği artırır.","Mesafe","Güvenlik"]]),
+X("10.3.5","Kıyı ovaları ve limanlar","Akdeniz kıyısındaki alçak ve korunaklı koylar liman kenti gelişimini destekler.",[
+ ["Limanlar için elverişli iki kıyı özelliğini yazınız.","Korunaklı koy ve yeterli deniz derinliği.","Özellik 1","Özellik 2"],
+ ["Liman kentinin ekonomiye bir katkısını yazınız.","Ticaret ve ulaşım merkezi olur; iş imkânı sağlar.","Katkı","Gerekçe"],
+ ["Kıyı turizminin çevreye bir olumsuz etkisini yazınız.","Kıyı kirliliği ve doğal alanların yapılaşması.","Etki","Önlem"]]));
+/* Y: 10.4.1 */
+G.Y.push(
+X("10.4.1","Kuruluş yeri: kıyı","Bir kıyı kenti hem liman hem ticaret için uygundur.",[
+ ["Kıyı yerleşmesinin iki avantajını yazınız.","Ulaşım ve ticaret, balıkçılık ve ılıman iklim.","Avantaj 1","Avantaj 2"],
+ ["Kıyı yerleşmesinin bir riskini yazınız.","Deniz seviyesi artışı, tsunami ve fırtına.","Risk","Gerekçe"],
+ ["Bu kentin gelişiminde liman neden etkilidir?","Ticareti ve göçü artırır; kent büyür.","Ticaret","Nüfus"]]),
+X("10.4.1","Kuruluş yeri: yamaç","Eğimli bir yamaçta kurulan köyün evleri güney yönünde sıralanmıştır.",[
+ ["Evlerin güneye bakmasının nedenini yazınız.","Güneş ışığı fazla alır; kışın ısınma kolaylaşır.","Işık","Isınma"],
+ ["Yamaç yerleşmesinin bir zorluğunu yazınız.","Ulaşım ve yapılaşma maliyeti, heyelan riski.","Zorluk","Gerekçe"],
+ ["Köy için bir tarım alanı yönetimi önerisi yazınız.","Basamaklandırma ile tarım yapma.","Öneri","Gerekçe"]]),
+X("10.4.1","Kuruluş yeri: dağ yamacı ve su","Kaynak suyunun yakınında kurulan eski bir köy günümüzde yol kenarına doğru büyümüştür.",[
+ ["Köyün kaynak yakınında kurulmasının nedenini yazınız.","Su ihtiyacının karşılanması.","Su","Gerekçe"],
+ ["Köyün yol kenarına doğru büyümesinin nedenini yazınız.","Ulaşım ve ticaret kolaylığı.","Ulaşım","Ticaret"],
+ ["Büyüme sırasında dikkat edilmesi gereken iki doğal etken yazınız.","Taşkın ve heyelan riski.","Etken 1","Etken 2"]]));
+
+})();
 (function(){"use strict";const G=window.YZG,{PUSH}=G;
 const PT={6:[17,17,17,17,16,16],7:[15,15,14,14,14,14,14],8:[13,13,13,13,12,12,12,12],9:[12,12,11,11,11,11,11,11,10]};
 /* senaryo tanımları: [kod, varyant indeksi] */
@@ -228,7 +376,8 @@ const DEF=[
 [9,"Gözlemci Coğrafyacılar","Tektonik, aşınma, birikim, saha ve insan",[["T",2],["S",6],["V",6],["V",3],["F",1],["B",3],["B",4]]],
 [10,"Yer Şekillerinin İzinde","Tektonik, aşınma, birikim ve saha",[["T",1],["T",5],["S",7],["S",4],["V",0],["V",1],["F",2]]]
 ];
+const USED={};
 DEF.forEach(([i,ad,tema,L])=>{const pts=PT[L.length];if(!pts){console.error("PT yok",i,L.length);return}
- const q=L.map(([k,v],j)=>{const arr=G[k];const f=Array.isArray(arr)?arr[v%arr.length]:(v===0?arr.a:arr.b);return f(pts[j])});
+ const q=L.map(([k,v],j)=>{const arr=G[k];let f;if(Array.isArray(arr)){const u=(USED[k]=USED[k]||0);USED[k]=u+1;if(u>=arr.length)console.error('VARYANT YETMIYOR',k,u);f=arr[u%arr.length]}else f=(v===0?arr.a:arr.b);return f(pts[j])});
  PUSH(i,ad,tema,"Bu senaryoda yeryüzünün yapısını, şekillerini ve insanla ilişkisini haritalar ve verilerle yorumlayacaksınız.",q)});
 })();

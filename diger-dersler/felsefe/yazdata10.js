@@ -129,6 +129,47 @@ p=>U("10.4.1","Bilginin sınırları",`${R("Bilim insanları evrenin tamamını 
  ["Bilgi felsefesinin bu konuyla ilgili sorusunu yazınız.","Bilginin sınırı nerede başlar ve biter?","Soru","Gerekçe"]])
 ];
 })();
+(function(){"use strict";const {U,R}=window.YZF;const F=window.YZF;
+const X=(kod,ad,metin,subs)=>p=>U(kod,ad,R(metin),p,subs);
+F.A21.push(
+X("10.2.1","Tümevarım","Ali, gördüğü beş kuşun da kanatlı olduğunu fark etmiş ve \"bütün kuşlar kanatlıdır\" sonucuna varmıştır.",[
+ ["Ali'nin akıl yürütmesinin türünü yazınız.","Tümevarım; tek tek gözlemlerden genel sonuca gider.","Tür","Gerekçe"],
+ ["Bu akıl yürütmenin sonucunun neden kesin olmadığını yazınız.","Gözlemlenmeyen bir karşıt örnek çıkabilir.","Neden","Açıklama"],
+ ["Tümevarımın bilimde nasıl kullanıldığını yazınız.","Gözlem ve deneylerden genel yasa ve hipotezler çıkarılır.","Kullanım","Örnek"]]),
+X("10.2.1","Kıyas","P1: Bütün filozoflar düşünürdür. P2: Sokrates bir filozoftur. S: Sokrates düşünürdür.",[
+ ["Bu argümanın geçerli olduğunu gerekçesiyle yazınız.","Öncüller doğruysa sonuç zorunlu olarak doğrudur; çıkarım biçimi tutarlıdır.","Geçerlilik","Gerekçe"],
+ ["Geçerli bir argümanın her zaman doğru sonuç vermeyeceği durumu yazınız.","Öncüllerden biri yanlışsa sonuç yanlış olabilir.","Durum","Gerekçe"],
+ ["Mantıkta tutarlılığın önemini yazınız.","Düşüncelerin birbiriyle çelişmemesini sağlar ve ikna gücünü artırır.","Önem","Gerekçe"]]),
+X("10.2.1","Çelişkisizlik ve özdeşlik","\"Bu masa hem yuvarlaktır hem yuvarlak değildir.\" cümlesi, aynı anda ve aynı bakımdan düşünüldüğünde kabul edilemez.",[
+ ["Bu cümlenin hangi mantık ilkesiyle çeliştiğini yazınız.","Çelişmezlik ilkesiyle.","İlke","Gerekçe"],
+ ["Özdeşlik ilkesini kısaca açıklayınız.","Bir şey kendisine eşittir; A, A'dır.","İlke","Açıklama"],
+ ["Üçüncü halin imkânsızlığı ilkesini yazınız.","Bir önerme ya doğrudur ya yanlıştır; üçüncü bir durum yoktur.","İlke","Açıklama"]]));
+F.A31.push(
+X("10.3.1","Varlık: Sokrates öncesi","Herakleitos \"Aynı ırmakta iki kez yıkanılmaz\" derken, Parmenides değişimin yanılsama olduğunu savunmuştur.",[
+ ["İki filozofun varlık anlayışındaki farkı yazınız.","Herakleitos değişimi, Parmenides değişmezliği savunur.","Herakleitos","Parmenides"],
+ ["Herakleitos'un sözünün anlamını yazınız.","Her şey sürekli akış hâlindedir; ırmak ve insan sürekli değişir.","Anlam","Gerekçe"],
+ ["Varlığın değişip değişmediği sorusunun felsefedeki yerini yazınız.","Varlık felsefesinin (ontolojinin) temel sorunlarındandır.","Soru","Alan"]]),
+X("10.3.1","Töz ve araz","Bir elmanın rengi, tadı ve biçimi değişse de \"elma\" olmaya devam eder.",[
+ ["Değişen özellikler ile değişmeyen taşıyıcıyı ayırarak yazınız.","Renk ve tat değişir (araz); elmayı taşıyan öz (töz) değişmez.","Araz","Töz"],
+ ["Varlığın özü ile görünüşünün ayrımını yazınız.","Öz kalıcı olandır; görünüş duyularımıza yansıyandır.","Öz","Görünüş"],
+ ["Bu ayrımın bilgi felsefesine bir yansımasını yazınız.","Duyularla görünüşe ulaşırız; özü bilmek ise tartışmalıdır.","Yansıma","Gerekçe"]]),
+X("10.3.1","Varlık: Tek madde, çok madde","Thales su, Anaksimenes hava, Empedokles dört kök (toprak, su, hava, ateş) ilkesini ileri sürmüştür.",[
+ ["Monizm ve plüralizm kavramlarını bu örneklerle eşleştiriniz.","Thales ve Anaksimenes tek ilkeyi (monizm), Empedokles çok ilkeyi (plüralizm) savunur.","Monizm","Plüralizm"],
+ ["Arkhe araştırmasının amacını yazınız.","Varlığın temel kaynağını bulmak.","Amaç","Açıklama"],
+ ["Bu görüşlerin ortak yönünü yazınız.","Hepsi doğayı mitolojiden bağımsız, akılla açıklamaya çalışır.","Ortak yön","Gerekçe"]]),
+X("10.3.1","Özgürlük ve belirlenimcilik","Bir öğrenci sınava hazırlanmayı seçmiş, ancak çevresinin ve geçmişinin bu seçimi etkilediğini fark etmiştir.",[
+ ["Belirlenimci görüşün bu duruma bakışını yazınız.","Olaylar nedenlere bağlıdır; seçimler de önceki koşullarca belirlenir.","Görüş","Gerekçe"],
+ ["Özgür iradeci görüşün bu duruma bakışını yazınız.","İnsan koşullara rağmen seçim yapabilir ve sorumludur.","Görüş","Gerekçe"],
+ ["Sorumluluk kavramının hangi görüşte daha çok vurgulandığını yazınız.","Özgür iradeci görüşte; seçimin kişiye ait olması sorumluluğu doğurur.","Görüş","Gerekçe"]]),
+X("10.3.1","Maddeci ve ruhçu görüş","Bazı filozoflar her şeyin maddeden, bazıları ise ruh ve düşünceden oluştuğunu savunur.",[
+ ["Materyalizm ile idealizmi karşılaştırınız.","Materyalizm maddeyi, idealizm ruhu/fikri temel alır.","Materyalizm","İdealizm"],
+ ["Zihin olaylarının bu iki görüşte nasıl açıklandığını yazınız.","Materyalizmde beyin faaliyeti; idealizmde bağımsız ruhsal öz olarak.","Materyalizm","İdealizm"],
+ ["Bu tartışmanın felsefedeki yerini yazınız.","Varlığın doğası sorusuna verilen temel cevaplardandır.","Yer","Gerekçe"]]),
+X("10.3.1","Sanal gerçeklik ve varlık","Sanal gerçeklik gözlüğüyle gerçekmiş gibi görünen bir ortamda gezinen kişi, gördüklerinin gerçek olmadığını bilmektedir.",[
+ ["Gerçeklik ile görünüş ayrımını bu örnekle açıklayınız.","Görünen ortam gerçek değildir; algı gerçekliği yansıtmayabilir.","Gerçeklik","Görünüş"],
+ ["Bu durumun varlık sorusuyla ilgisini yazınız.","Neyin gerçekten var olduğunu ölçütle belirleme sorununu doğurur.","İlgi","Gerekçe"],
+ ["Duyularla edinilen bilginin sınırını yazınız.","Duyular yanıltabilir; bu yüzden bilgi sorgulanmalıdır.","Sınır","Gerekçe"]]));
+})();
 (function(){"use strict";const F=window.YZF;
 const pts=n=>{const b=Math.floor(100/n),r=100-b*n;return Array.from({length:n},(_,i)=>b+(i>=n-r?1:0))};
 // senaryo: [ders çıktısı sayıları] bankadan sırayla
@@ -140,6 +181,7 @@ const S=[
  {b:"Felsefenin Özellikleri, Mantık ve Varlık",t:"1.2, 2.1×2, 3.1×2",l:[["A12",4],["A21",1],["A21",0],["A31",4],["A31",5]]},
  {b:"Mantık, Varlık ve Bilgi",t:"2.1, 3.1, 4.1",l:[["A21",2],["A31",6],["A41",3]]}
 ];
-S.forEach((s,i)=>{const P=pts(s.l.length);const q=s.l.map(([bk,k],j)=>F[bk][k](P[j]));q.forEach((x,j)=>x.n=j+1);
+const USED={};
+S.forEach((s,i)=>{const P=pts(s.l.length);const q=s.l.map(([bk,k],j)=>{const u=(USED[bk]=USED[bk]||0);USED[bk]=u+1;if(u>=F[bk].length)console.error('VARYANT YETMIYOR',bk);return F[bk][u%F[bk].length](P[j])});q.forEach((x,j)=>x.n=j+1);
  F.PUSH(i+1,"Senaryo "+(i+1),s.b,"10. sınıf Felsefe · "+s.l.length+" soru · Ders çıktıları: "+s.t+".",q)});
 })();
