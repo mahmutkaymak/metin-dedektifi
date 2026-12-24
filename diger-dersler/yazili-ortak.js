@@ -31,10 +31,10 @@ const CSS=`<style id="bzcss">
 .bztop{position:sticky;top:6px;z-index:5;background:color-mix(in srgb,var(--gun) 30%,var(--kart));border:2px solid var(--gun);border-radius:12px;padding:8px 12px;font-weight:700}
 .bzc{display:flex;flex-direction:column;text-align:left;width:100%;border-radius:16px;padding:12px 14px;gap:4px;background:color-mix(in srgb,var(--c) 14%,var(--kart));border:1.5px solid color-mix(in srgb,var(--c) 50%,var(--cizgi))}
 .bzc h3{font-size:19px}.bzr{display:inline-block;font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--c);color:var(--c);border-radius:5px;padding:2px 6px;margin:0 4px 2px 0;background:var(--kart)}
-#bzp{position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;color:#111}#bzp .bar{position:sticky;top:0;background:#2E7A52;padding:calc(env(safe-area-inset-top,0px) + 34px) 8px 10px;display:flex;gap:8px;z-index:2}#bzp .bar button{padding:10px 14px;border-radius:10px;border:0;font-weight:700;font-size:15px}
+#bzp{position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;color:#111}#bzp .pbar{position:sticky;top:0;background:#2E7A52;padding:calc(env(safe-area-inset-top,0px) + 34px) 8px 10px;display:flex;gap:8px;z-index:2}#bzp .pbar button{padding:10px 14px;border-radius:10px;border:0;font-weight:700;font-size:15px}
 .bzs2{font-family:Georgia,serif;font-size:11.5pt;max-width:780px;margin:0 auto;padding:18px;page-break-after:always}.bzs2 h1{font-size:15pt;margin:0 0 4px;text-align:center}.bzs2 .hd{border:1.5px solid #333;padding:6px 10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:10.5pt}
 .bzs2 .q{margin:12px 0;page-break-inside:avoid}.bzs2 .ln{border-bottom:1px dotted #555;height:22px}.bzs2 table{border-collapse:collapse;width:100%;margin:8px 0}.bzs2 td,.bzs2 th{border:1px solid #333;padding:4px 6px;font-size:10.5pt;text-align:left;vertical-align:top}.bzs2 svg{max-width:420px;display:block;margin:6px auto}.bzs2 .tm{background:#f6f1e6;border:1px solid #bbb;padding:6px 10px;margin:6px 0;line-height:1.5}
-@media print{body>*:not(#bzp){display:none!important}#bzp{position:static;overflow:visible}#bzp .bar{display:none}.bzs2{padding:0;max-width:none}@page{size:A4;margin:14mm}}</style>`;
+@media print{body>*:not(#bzp){display:none!important}#bzp{position:static;overflow:visible}#bzp .pbar{display:none}.bzs2{padding:0;max-width:none}@page{size:A4;margin:14mm}}</style>`;
 const css=()=>{if(!document.getElementById("bzcss"))document.head.insertAdjacentHTML("beforeend",CSS)};
 const Y=()=>(S.yaz=S.yaz||{}),K=id=>(Y()[id]=Y()[id]||{a:{},k:{},pt:null});
 const V=id=>window.YZ.find(x=>x.id===id),L="abcdefgh";
@@ -86,7 +86,7 @@ function ogrt(s){return`<div class="bzs2"><h1>ÖĞRETMEN ANAHTARI · Senaryo ${s
  ${s.q.map((q,i)=>`<div class="q"><b>${i+1}.</b> ${q.k} · ${q.b} (${q.p} puan)${q.a.map((a,j)=>`<div style="margin:6px 0"><b>${no(i,j)}.</b> ${a.s} <b>(${a.p}p)</b><ul style="margin:3px 0 3px 18px;padding:0">${a.kr.map(k=>`<li>${k[0]} — <b>${k[1]} p</b></li>`).join("")}</ul><div class="tm"><b>Örnek yanıt:</b> ${a.o}</div></div>`).join("")}</div>`).join("")}</div>`}
 function pdf(mod,hangi){css();const sel=hangi==="*"?window.YZ:window.YZ.filter(x=>x.id===hangi);
  const old=document.getElementById("bzp");if(old)old.remove();
- document.body.insertAdjacentHTML("beforeend",`<div id="bzp"><div class="bar"><button id="bzr" style="background:#F0B032">🖨 Yazdır / PDF kaydet</button><button id="bzx" style="background:#fff">Kapat</button></div>${sel.map(mod==="anahtar"?ogrt:kagit).join("")}</div>`);
+ document.body.insertAdjacentHTML("beforeend",`<div id="bzp"><div class="pbar"><button id="bzr" style="background:#F0B032">🖨 Yazdır / PDF kaydet</button><button id="bzx" style="background:#fff">Kapat</button></div>${sel.map(mod==="anahtar"?ogrt:kagit).join("")}</div>`);
  $("#bzx").onclick=()=>document.getElementById("bzp").remove();$("#bzr").onclick=()=>window.print()}
 
 const _ana=window.ana;

@@ -17,10 +17,10 @@ const CSS=`<style id="y2css">.y2m{background:#fffaf0;border:2px solid #e8d9b5;bo
 .y2k{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:15px}.y2k input{width:22px;height:22px;flex:none;margin-top:2px}.y2o{background:#e9f7ee;border-radius:10px;padding:8px;margin-top:6px;font-size:15px}.y2a{background:#f3f0e8;border-radius:10px;padding:8px;margin:6px 0;white-space:pre-wrap;font-size:15px}
 .y2top{position:sticky;top:50px;z-index:5;background:#fff8e1;border:2px solid #e0a100;border-radius:12px;padding:8px 12px;font-weight:700;margin:8px 0}
 .y2cd{border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;background:linear-gradient(120deg,#fbeaf0,#fdf6e3);border:2px solid #e6c9d4}
-#y2p{position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;color:#111}#y2p .bar{position:sticky;top:0;background:#7a2b4a;padding:calc(env(safe-area-inset-top,0px) + 34px) 8px 10px;display:flex;gap:8px;z-index:2}#y2p .bar button{padding:10px 14px;border-radius:10px;border:0;font-weight:700;font-size:15px}
+#y2p{position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;color:#111}#y2p .pbar{position:sticky;top:0;background:#7a2b4a;padding:calc(env(safe-area-inset-top,0px) + 34px) 8px 10px;display:flex;gap:8px;z-index:2}#y2p .pbar button{padding:10px 14px;border-radius:10px;border:0;font-weight:700;font-size:15px}
 .y2s{font-family:Georgia,serif;font-size:11.5pt;max-width:780px;margin:0 auto;padding:18px;page-break-after:always}.y2s h1{font-size:15pt;margin:0 0 4px;text-align:center}.y2s .hd{border:1.5px solid #333;padding:6px 10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:10.5pt}
 .y2s .q{margin:12px 0;page-break-inside:avoid}.y2s .ln{border-bottom:1px dotted #555;height:22px}.y2s table{border-collapse:collapse;width:100%;margin:8px 0}.y2s td,.y2s th{border:1px solid #333;padding:4px 6px;font-size:10.5pt;text-align:left;vertical-align:top}.y2s .tm{background:#f6f1e6;border:1px solid #bbb;padding:6px 10px;margin:6px 0;line-height:1.5}
-@media print{body>*:not(#y2p){display:none!important}#y2p{position:static;overflow:visible}#y2p .bar{display:none}.y2s{padding:0;max-width:none}@page{size:A4;margin:14mm}}</style>`;
+@media print{body>*:not(#y2p){display:none!important}#y2p{position:static;overflow:visible}#y2p .pbar{display:none}.y2s{padding:0;max-width:none}@page{size:A4;margin:14mm}}</style>`;
 function css(){if(!document.getElementById("y2css"))document.head.insertAdjacentHTML("beforeend",CSS)}
 const don=()=>{try{return window.yazili()}catch(e){return window.sinifHome()}};
 const sk=id=>S.done["z|"+id];
@@ -82,7 +82,7 @@ function ogrtAnahtar(v,i){const tab=`<table><tr>${v.sorular.map(q=>"<th>"+q.no+"
 function yaz2PDF(g,mod,hangi){css();const L=G(g),sel=hangi==="*"||!hangi?L:L.filter(x=>x.id===hangi);
  const body=sel.map(v=>{const i=L.indexOf(v);return mod==="anahtar"?ogrtAnahtar(v,i):ogrKagit(v,i)}).join("");
  const old=document.getElementById("y2p");if(old)old.remove();
- document.body.insertAdjacentHTML("beforeend",`<div id="y2p"><div class="bar"><button id="y2pr" style="background:#e0a100">🖨 Yazdır / PDF kaydet</button><button id="y2x" style="background:#fff">Kapat</button></div>${body||"<p style='padding:20px'>İçerik yok.</p>"}</div>`);
+ document.body.insertAdjacentHTML("beforeend",`<div id="y2p"><div class="pbar"><button id="y2pr" style="background:#e0a100">🖨 Yazdır / PDF kaydet</button><button id="y2x" style="background:#fff">Kapat</button></div>${body||"<p style='padding:20px'>İçerik yok.</p>"}</div>`);
  $("#y2x").onclick=()=>document.getElementById("y2p").remove();$("#y2pr").onclick=()=>window.print()}
 
 window.yaz2Liste=yaz2Liste;window.yaz2Cevap=yaz2Cevap;window.yaz2Anahtar=yaz2Anahtar;window.yaz2Test=yaz2Test;window.yaz2Giris=yaz2Giris;window.yaz2PDF=yaz2PDF;window.yaz2Var=g=>G(g).length;
