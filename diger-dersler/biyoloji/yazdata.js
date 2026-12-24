@@ -1,19 +1,7 @@
 (function(){"use strict";
-/* helpers */
-const BT=(h,r)=>`<table class="bzt"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
-const BB=(t,lab,val,u,col)=>{const W=330,H=170,m=Math.max(...val)*1.15,bw=Math.min(54,(W-50)/lab.length-14);
- return`<svg viewBox="0 0 ${W} ${H+34}" class="bzg" role="img" aria-label="${t}"><text x="${W/2}" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#10303B">${t}</text>`+
- [0,.25,.5,.75,1].map(f=>{const y=24+H-f*(H-20);return`<line x1="38" x2="${W-6}" y1="${y}" y2="${y}" stroke="#C3D4D2"/><text x="34" y="${y+3}" text-anchor="end" font-size="9" fill="#4C6970">${Math.round(m*f)}</text>`}).join("")+
- val.map((v,i)=>{const x=44+i*((W-50)/lab.length)+((W-50)/lab.length-bw)/2,h=v/m*(H-20),y=24+H-h;return`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${(col||["#2A7F9E","#D8452B","#2E7A52","#F0B032"])[i%4]}"/><text x="${x+bw/2}" y="${y-3}" text-anchor="middle" font-size="10" font-weight="700" fill="#10303B">${v}</text><text x="${x+bw/2}" y="${H+38}" text-anchor="middle" font-size="9" fill="#10303B">${lab[i]}</text>`}).join("")+
- `<text x="10" y="${H/2+24}" font-size="9" fill="#4C6970" transform="rotate(-90 10 ${H/2+24})" text-anchor="middle">${u}</text></svg>`};
-const BL=(t,xs,ys,xl,yl,lines)=>{const W=330,H=170,Ls=lines||[{y:ys,c:"#2A7F9E"}],m=Math.max(...Ls.flatMap(l=>l.y))*1.15,px=i=>48+i*((W-64)/(xs.length-1)),py=v=>24+H-v/m*(H-20);
- return`<svg viewBox="0 0 ${W} ${H+34}" class="bzg" role="img" aria-label="${t}"><text x="${W/2}" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#10303B">${t}</text>`+
- [0,.25,.5,.75,1].map(f=>`<line x1="40" x2="${W-6}" y1="${py(m*f)}" y2="${py(m*f)}" stroke="#C3D4D2"/><text x="36" y="${py(m*f)+3}" text-anchor="end" font-size="9" fill="#4C6970">${Math.round(m*f)}</text>`).join("")+
- Ls.map(l=>`<polyline fill="none" stroke="${l.c}" stroke-width="2.5" points="${l.y.map((v,i)=>px(i)+","+py(v)).join(" ")}"/>`+l.y.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="3.5" fill="${l.c}"/><text x="${px(i)}" y="${py(v)-6}" text-anchor="middle" font-size="9" font-weight="700" fill="#10303B">${v}</text>`).join("")).join("")+
- xs.map((x,i)=>`<text x="${px(i)}" y="${H+36}" text-anchor="middle" font-size="9" fill="#10303B">${x}</text>`).join("")+
- `<text x="${W/2}" y="${H+30}" font-size="0"> </text><text x="${W/2}" y="${H+48}" text-anchor="middle" font-size="9" fill="#4C6970">${xl}</text><text x="10" y="${H/2+24}" font-size="9" fill="#4C6970" transform="rotate(-90 10 ${H/2+24})" text-anchor="middle">${yl}</text></svg>`};
-const BTEM="Grafik ve sayısal değerler temsilî (öğretim amaçlı) veridir.";
-const BYZ=window.BYZ=[];
+const {BT,BB,BL,BTEM}=window.YZH;
+const BYZ=window.YZ=[];
+window.YZCFG={ders:"BİYOLOJİ",kisa:"Biyoloji",sinif:9,kod:"BİY.9",sure:40,anaAd:"ana"};
 const Q=(k,b,c,p,a)=>({k,b,c,p,a});
 const A=(s,p,kr,o)=>({s,p,kr,o});
 BYZ.push({id:"b1",baslik:"Bahçedeki Mikro Dünya",tema:"Okul bahçesinde mikroskopla keşif",renk:"#2E7A52",
