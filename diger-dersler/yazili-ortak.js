@@ -39,21 +39,21 @@ const css=()=>{if(!document.getElementById("bzcss"))document.head.insertAdjacent
 const Y=()=>(S.yaz=S.yaz||{}),K=id=>(Y()[id]=Y()[id]||{a:{},k:{},pt:null});
 const V=id=>window.YZ.find(x=>x.id===id),L="abcdefgh";
 const no=(i,j)=>(i+1)+"."+(j+1);
-const KOD="Sorular; BİY.9.1.1–9.1.6 öğrenme çıktılarına, MEB “Yazılıya Hazırlanıyorum” örneğinin biçimine göre Claude tarafından yazıldı.";
+const KODF=()=>`Sorular; ${CF().kod} öğrenme çıktılarına, MEB “Yazılıya Hazırlanıyorum” örneğinin biçimine göre Claude tarafından yazıldı.`;
 const esc=s=>String(s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const kisaCtx=h=>h;
 
 function liste(){css();bas(true);yukari();
- E.innerHTML=`<button class="btn sol" id="geri">← Ana ekran</button><h1 class="bsl">📝 1. Dönem 2. Yazılı Paketi</h1><div class="soluk mono">9. SINIF ${CF().kisa.toUpperCase()} · ${window.YZ.length} SENARYO · AÇIK UÇLU</div>
+ E.innerHTML=`<button class="btn sol" id="geri">← Ana ekran</button><h1 class="bsl">📝 1. Dönem 2. Yazılı Paketi</h1><div class="soluk mono">${CF().sinif}. SINIF ${CF().kisa.toUpperCase()} · ${window.YZ.length} SENARYO · AÇIK UÇLU</div>
  <section class="kart"><b>Ne yapacaksın?</b><div class="soluk">Bir senaryo seç. Okuyup bağlamdan yararlanarak sorulara <b>kendi cümlelerinle</b> yaz. Bitirince örnek cevaplara ve ölçütlere bakıp kendini puanla. Gerçek sınavda her senaryo 100 puandır; sorular tam, kısmi ve sıfır puan ölçütleriyle değerlendirilir.</div></section>
- ${window.YZ.map(s=>{const r=Y()[s.id];return`<button class="bzc" style="--c:${s.renk}" data-i="${s.id}"><div class="soluk mono">SENARYO ${s.id.slice(1)} · ${s.q.length} SORU · 100 PUAN</div><h3>${s.baslik}</h3><span class="soluk">${s.tema}</span><div>${[...new Set(s.q.map(q=>q.k))].map(k=>`<span class="bzr">${k}</span>`).join("")}</div><div class="soluk">${r&&r.pt!=null?"✓ Son puanın: <b>"+r.pt+"/100</b>":"Yapılmadı"}</div></button>`}).join("")}
+ ${window.YZ.map(s=>{const r=Y()[s.id];return`<button class="bzc" style="--c:${s.renk}" data-i="${s.id}"><div class="soluk mono">SENARYO ${s.no||s.id.slice(1)} · ${s.q.length} SORU · 100 PUAN</div><h3>${s.baslik}</h3><span class="soluk">${s.tema}</span><div>${[...new Set(s.q.map(q=>q.k))].map(k=>`<span class="bzr">${k}</span>`).join("")}</div><div class="soluk">${r&&r.pt!=null?"✓ Son puanın: <b>"+r.pt+"/100</b>":"Yapılmadı"}</div></button>`}).join("")}
  <section class="kart"><b>📄 PDF olarak al</b><div class="soluk">Öğrenciye göndermek için öğrenci kâğıdı, kendin için puanlama anahtarı.</div><div class="sat"><button class="btn mini" id="po">Öğrenci kâğıtları (${window.YZ.length})</button><button class="btn mini" id="pa">Öğretmen anahtarı (${window.YZ.length})</button></div></section>
- <div class="not"><b>Taslak sürüm.</b> ${KOD} Sınavda kullanmadan önce bir alan öğretmeni içeriği, grafik değerlerini ve puanlama ölçütlerini kontrol etmelidir.</div>`;
+ <div class="not"><b>Taslak sürüm.</b> ${KODF()} Sınavda kullanmadan önce bir alan öğretmeni içeriği, grafik değerlerini ve puanlama ölçütlerini kontrol etmelidir.</div>`;
  $("#geri").onclick=ana;$("#po").onclick=()=>pdf("ogrenci","*");$("#pa").onclick=()=>pdf("anahtar","*");
  E.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>giris(b.dataset.i))}
 
 function giris(id){css();const s=V(id);yukari();
- E.innerHTML=`<button class="btn sol" id="geri">← Paket</button><h1 class="bsl">${s.baslik}</h1><div class="soluk mono">SENARYO ${id.slice(1)} · ${s.q.length} SORU · 100 PUAN</div>
+ E.innerHTML=`<button class="btn sol" id="geri">← Paket</button><h1 class="bsl">${s.baslik}</h1><div class="soluk mono">SENARYO ${s.no||id.slice(1)} · ${s.q.length} SORU · 100 PUAN</div>
  <div class="gor"><div class="b">Senden istenen</div></div>
  <section class="kart" style="--c:${s.renk}"><div>${s.giris}</div><ol style="margin:4px 0 0 18px;padding:0;line-height:1.6"><li>Her soruda önce <b>bağlamı</b> (metin, tablo, grafik) dikkatle oku.</li><li>Soruyu istenen şekilde, <b>gerekçelerinle ve kendi cümlelerinle</b> yanıtla.</li><li>Bitirince anahtara bakıp her ölçütü işaretleyerek kendini puanla.</li></ol></section>
  <button class="btn ana" id="bas1" style="background:${s.renk};border-color:${s.renk};color:#fff">▶ Başla</button><button class="btn" id="pf">📄 Bu yazılıyı PDF yap (öğrenci kâğıdı)</button>`;
@@ -78,11 +78,11 @@ function anahtar(id){css();const s=V(id),r=K(id);yukari();
   E.innerHTML=`<button class="btn sol" id="g2">← Paket</button><section class="kart" style="--c:${s.renk};text-align:center"><div class="soluk mono">${s.baslik.toUpperCase()}</div><div class="say mono">${r.pt}<span style="font-size:22px;color:var(--soluk)">/100</span></div><div>${m}</div><div class="soluk">Bu puan senin kendi değerlendirmendir; resmî not değildir.</div></section><button class="btn" id="tk">Cevap anahtarına dön</button><button class="btn" id="ty">Cevaplarımı yeniden düzenle</button>`;
   $("#g2").onclick=liste;$("#tk").onclick=()=>anahtar(id);$("#ty").onclick=()=>cevap(id)}}
 
-function kagit(s){const n=s.id.slice(1);
- return`<div class="bzs2"><h1>9. SINIF ${CF().ders} · 1. DÖNEM 2. YAZILI</h1><div style="text-align:center">Senaryo ${n}: ${s.baslik}</div><div class="hd"><span>Adı Soyadı: ..............................</span><span>Sınıfı/No: ..........</span><span>Süre: 40 dk</span><span>Puan: ......... / 100</span></div>
+function kagit(s){const n=s.no||s.id.slice(1);
+ return`<div class="bzs2"><h1>${CF().sinif}. SINIF ${CF().ders} · 1. DÖNEM 2. YAZILI</h1><div style="text-align:center">Senaryo ${n}: ${s.baslik}</div><div class="hd"><span>Adı Soyadı: ..............................</span><span>Sınıfı/No: ..........</span><span>Süre: 40 dk</span><span>Puan: ......... / 100</span></div>
  ${s.q.map((q,i)=>`<div class="q"><b>${i+1}.</b> <small>(${q.k})</small><div class="tm">${q.c}</div>${q.a.map((a,j)=>`<div style="margin-top:6px"><b>${no(i,j)}.</b> ${a.s} <b>(${a.p} puan)</b></div>${Array.from({length:Math.max(3,Math.round(a.p/2))},()=>`<div class="ln"></div>`).join("")}`).join("")}</div>`).join("")}
  <table><tr>${s.q.flatMap((q,i)=>q.a.map((a,j)=>`<th>${no(i,j)}</th>`)).join("")}<th>TOPLAM</th></tr><tr>${s.q.flatMap(q=>q.a.map(a=>`<td>${a.p}</td>`)).join("")}<td>100</td></tr></table></div>`}
-function ogrt(s){return`<div class="bzs2"><h1>ÖĞRETMEN ANAHTARI · Senaryo ${s.id.slice(1)}: ${s.baslik}</h1><div class="tm">${KOD} Sınavda kullanmadan önce alan öğretmeni kontrol etmelidir. Her alt soruda ölçütler toplamı tam puandır; ölçütlerin bir kısmı karşılanırsa kısmi puan verilir; cevap yoksa veya tamamen yanlışsa 0 puan.</div>
+function ogrt(s){return`<div class="bzs2"><h1>ÖĞRETMEN ANAHTARI · Senaryo ${s.no||s.id.slice(1)}: ${s.baslik}</h1><div class="tm">${KODF()} Sınavda kullanmadan önce alan öğretmeni kontrol etmelidir. Her alt soruda ölçütler toplamı tam puandır; ölçütlerin bir kısmı karşılanırsa kısmi puan verilir; cevap yoksa veya tamamen yanlışsa 0 puan.</div>
  ${s.q.map((q,i)=>`<div class="q"><b>${i+1}.</b> ${q.k} · ${q.b} (${q.p} puan)${q.a.map((a,j)=>`<div style="margin:6px 0"><b>${no(i,j)}.</b> ${a.s} <b>(${a.p}p)</b><ul style="margin:3px 0 3px 18px;padding:0">${a.kr.map(k=>`<li>${k[0]} — <b>${k[1]} p</b></li>`).join("")}</ul><div class="tm"><b>Örnek yanıt:</b> ${a.o}</div></div>`).join("")}</div>`).join("")}</div>`}
 function pdf(mod,hangi){css();const sel=hangi==="*"?window.YZ:window.YZ.filter(x=>x.id===hangi);
  const old=document.getElementById("bzp");if(old)old.remove();
@@ -92,8 +92,8 @@ function pdf(mod,hangi){css();const sel=hangi==="*"?window.YZ:window.YZ.filter(x
 const _ana=window.ana;
 window.ana=function(){_ana();css();
  const b=[...E.querySelectorAll(".sinifk")].pop();if(!b)return;
- b.insertAdjacentHTML("afterend",`<button class="bzc" id="bzgit" style="--c:#2E7A52"><div class="soluk mono">YAZILIYA HAZIRLIK</div><h3>📝 1. Dönem 2. Yazılı Paketi</h3><span class="soluk">9. sınıf · ${window.YZ.length} senaryo · MEB biçiminde açık uçlu sorular · PDF olarak da alınabilir</span></button>`);
- $("#bzgit").onclick=liste};
+ const sets=(window.YZSET||[]).slice();if(window.YZ&&window.YZCFG)sets.unshift({cfg:window.YZCFG,list:window.YZ});
+ let at=b;sets.forEach((st,k)=>{at.insertAdjacentHTML("afterend",`<button class="bzc" id="bzgit${k?k:""}" style="--c:#2E7A52"><div class="soluk mono">YAZILIYA HAZIRLIK</div><h3>📝 ${st.cfg.sinif}. Sınıf · 1. Dönem 2. Yazılı Paketi</h3><span class="soluk">${st.cfg.sinif}. sınıf · ${st.list.length} senaryo · MEB biçiminde açık uçlu sorular · PDF olarak da alınabilir</span></button>`);at=$("#bzgit"+(k?k:""));at.onclick=()=>{window.YZ=st.list;window.YZCFG=st.cfg;liste()}})};
 }
 window.YZINIT=init;
 })();
