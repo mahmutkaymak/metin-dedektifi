@@ -83,7 +83,7 @@ function yaz2PDF(g,mod,hangi){css();const L=G(g),sel=hangi==="*"||!hangi?L:L.fil
  const body=sel.map(v=>{const i=L.indexOf(v);return mod==="anahtar"?ogrtAnahtar(v,i):ogrKagit(v,i)}).join("");
  const old=document.getElementById("y2p");if(old)old.remove();
  document.body.insertAdjacentHTML("beforeend",`<div id="y2p"><div class="pbar"><button id="y2pr" style="background:#e0a100">🖨 Yazdır</button><button id="y2pd" style="background:#fff">📥 PDF kaydet</button><button id="y2x" style="background:#fff">Kapat</button></div>${body||"<p style='padding:20px'>İçerik yok.</p>"}</div>`);
- $("#y2x").onclick=()=>document.getElementById("y2p").remove();$("#y2pr").onclick=()=>window.mdYazdir();$("#y2pd").onclick=()=>window.mdPdf()}
+ $("#y2x").onclick=()=>document.getElementById("y2p").remove();$("#y2pr").onclick=()=>window.mdYazdir();$("#y2pd").onclick=()=>window.mdPdf(document.getElementById("y2p"),"Metin-Dedektifi-yazili.pdf")}
 
 window.yaz2Liste=yaz2Liste;window.yaz2Cevap=yaz2Cevap;window.yaz2Anahtar=yaz2Anahtar;window.yaz2Test=yaz2Test;window.yaz2Giris=yaz2Giris;window.yaz2PDF=yaz2PDF;window.yaz2Var=g=>G(g).length;
 })();

@@ -87,7 +87,7 @@ function ogrt(s){return`<div class="bzs2"><h1>ÖĞRETMEN ANAHTARI · Senaryo ${s
 function pdf(mod,hangi){css();const sel=hangi==="*"?window.YZ:window.YZ.filter(x=>x.id===hangi);
  const old=document.getElementById("bzp");if(old)old.remove();
  document.body.insertAdjacentHTML("beforeend",`<div id="bzp"><div class="pbar"><button id="bzr" style="background:#F0B032">🖨 Yazdır</button><button id="bzd" style="background:#fff">📥 PDF kaydet</button><button id="bzx" style="background:#fff">Kapat</button></div>${sel.map(mod==="anahtar"?ogrt:kagit).join("")}</div>`);
- $("#bzx").onclick=()=>document.getElementById("bzp").remove();$("#bzr").onclick=()=>window.mdYazdir();$("#bzd").onclick=()=>window.mdPdf()}
+ $("#bzx").onclick=()=>document.getElementById("bzp").remove();$("#bzr").onclick=()=>window.mdYazdir();$("#bzd").onclick=()=>window.mdPdf(document.getElementById("bzp"),"Metin-Dedektifi-yazili.pdf")}
 
 const _ana=window.ana;
 window.ana=function(){_ana();css();
