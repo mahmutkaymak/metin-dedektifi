@@ -6,7 +6,7 @@
  try{i=Math.min(ADIM.length-1,Math.max(0,+localStorage.getItem(K)||0))}catch(e){}
  const uygula=()=>{document.documentElement.style.zoom=ADIM[i]===1?"":ADIM[i]};
  const st=document.createElement("style");
- st.textContent=`.erisim-kutu{position:fixed;left:8px;bottom:8px;z-index:9999;display:flex;gap:6px;opacity:.88}
+ st.textContent=`.erisim-kutu{position:fixed;left:8px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;gap:6px;opacity:.88}
 .erisim-kutu button{min-width:40px;height:40px;border-radius:20px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#223;font:700 15px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;padding:0 10px}
 .erisim-kutu button:active{transform:scale(.95)}.erisim-kutu button.ac{background:#ffe9a8}
 :focus-visible{outline:3px solid #2d6cdf!important;outline-offset:2px}
