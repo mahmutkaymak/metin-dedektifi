@@ -117,8 +117,9 @@ function yazili(){
  <div class="y-door" id="z3"><span class="ik">🎤</span><div><b>Konuşma Sınavı Hazırlığı (%15)</b><span>Konu çek, planını yap, 2 dakika konuş, kendini puanla</span></div></div>
  <div class="y-door" id="z4"><span class="ik">🎧</span><div><b>Dinleme Sınavı Hazırlığı (%15)</b><span>Metni dinle, soruları cevapla</span></div></div>
  <div class="y-door" id="z5"><span class="ik">🧮</span><div><b>Ders Notu Hesaplayıcı</b><span>Yazılı, konuşma, dinleme → ders notu; hedef nota kaç gerek?</span></div></div>
+ ${window.yaz2Var&&yaz2Var(S.sinif)?`<div class="y-door" id="z7"><span class="ik">📄</span><div><b>1. Dönem 2. Yazılı Paketi</b><span>Gerçek sınav biçiminde, açık uçlu ${yaz2Var(S.sinif)} yazılı + puanlama anahtarı + PDF</span></div></div>`:""}
  <div class="y-door" id="z6"><span class="ik">📚</span><div><b>Konu Rehberi</b><span>Bütün konuları gözden geçir</span></div></div>`;
- $("#geri").onclick=sinifHome;$("#z1").onclick=denemeBas;$("#z2").onclick=()=>temaSec();$("#z3").onclick=konusma;$("#z4").onclick=dinleme;$("#z5").onclick=hesap;$("#z6").onclick=()=>rehber();toTop();
+ $("#geri").onclick=sinifHome;$("#z1").onclick=denemeBas;$("#z2").onclick=()=>temaSec();$("#z3").onclick=konusma;$("#z4").onclick=dinleme;$("#z5").onclick=hesap;$("#z6").onclick=()=>rehber();{const z7=$("#z7");if(z7)z7.onclick=yaz2Liste}toTop();
 }
 window.yazili=yazili;
 /* --- Yazılı denemesi --- */

@@ -7,12 +7,14 @@ const odParca=h=>String(h).startsWith("p|")?String(h).slice(2).split("~").filter
 function odYapildi(h){if(String(h).startsWith("p|"))return odParca(h).every(odYapildi);const p=String(h).split("|");
  if(p[0]==="m"&&p.length===2){const m=METINLER.find(x=>x.id===p[1]);if(!m)return false;const l=oyl(m);return l.length>0&&l.every(o=>isDone(dkey(m,o.k)))}
  if(p[0]==="s"&&/^y\d+$/.test(p[1])){const l=SENARYOLAR.filter(x=>x.sinif===+p[1].slice(1));return l.length>0&&l.every(x=>isDone("s|"+x.id))}
+ if(p[0]==="z"&&/^g\d+$/.test(p[1])){const l=(window.YAZ2||[]).filter(x=>x.sinif===+p[1].slice(1));return l.length>0&&l.every(x=>isDone("z|"+x.id))}
  return isDone(h)}
 function odAc(h){const p=String(h).split("|");
  try{
   if(p[0]==="p")return window.paketEkran&&window.paketEkran(h);
   if(p[0]==="w"){S.sinif=9;save();try{applyTheme()}catch(e){}return window.tamamEtkinlik&&window.tamamEtkinlik(p[1])}
   if(p[0]==="c")return kart(p[1]);
+  if(p[0]==="z"){if(/^g\d+$/.test(p[1])){S.sinif=+p[1].slice(1);save();try{applyTheme()}catch(e){}return yaz2Liste()}const v=(window.YAZ2||[]).find(x=>x.id===p[1]);if(v){S.sinif=v.sinif;save();try{applyTheme()}catch(e){}return yaz2Giris(v.id)}return}
   if(p[0]==="s"&&/^y\d+$/.test(p[1])){S.sinif=+p[1].slice(1);save();try{applyTheme()}catch(e){}return senaryoListe()}
   if(p[0]==="s")return senaryo(p[1]);
   const m=METINLER.find(x=>x.id===p[1]);if(!m)return;
@@ -57,6 +59,7 @@ function odSecenek(tur,g){
  if(tur==="w")return g===9&&window.TAMAM_VERI?window.TAMAM_VERI.TAM.map(x=>({id:x.id,ad:x.tur+" tamamlama · "+(x.ip.t==="gorsel"?"görselden":x.ip.t==="atasozu"?"atasözünden":"konudan")})):[];
  if(tur==="m")return METINLER.filter(m=>m.sinif===g).map(m=>({id:m.id,ad:m.baslik}));
  if(tur==="c")return KARTLAR.filter(k=>!k.sinif||k.sinif.includes(g)).map(k=>({id:k.id,ad:k.baslik}));
+ if(tur==="z"){const l=(window.YAZ2||[]).filter(x=>x.sinif===g);return l.length?[{id:"*",ad:"Tüm paket ("+l.length+" yazılı)"},...l.map(x=>({id:x.id,ad:x.baslik}))]:[]}
  const sl=SENARYOLAR.filter(s=>s.sinif===g).map(s=>({id:s.id,ad:s.baslik}));
  if(tur==="y")return sl.length?[{id:"*",ad:"Tüm senaryolar ("+sl.length+")"},...sl]:[];
  return sl}
@@ -79,7 +82,7 @@ function odOneri(grup,g){
 function odevForm(kod){
  app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>📚 Ödev ver</h2><div class="pf">
  <div id="oner"></div>
- <label>Ödev türü</label><select id="ot"><option value="m">Metin / metin etkinliği</option><option value="c">Kavram kartı</option><option value="s">Senaryo</option><option value="y">Yazılıya hazırlık</option><option value="w">Yazarlık: metin tamamlama (9. sınıf)</option></select>
+ <label>Ödev türü</label><select id="ot"><option value="m">Metin / metin etkinliği</option><option value="c">Kavram kartı</option><option value="s">Senaryo</option><option value="y">Yazılıya hazırlık</option><option value="z">1. Dönem 2. Yazılı paketi (açık uçlu)</option><option value="w">Yazarlık: metin tamamlama (9. sınıf)</option></select>
  <label>Sınıf düzeyi</label><select id="og"><option>9</option><option>10</option><option>11</option></select>
  <label>Konu</label><select id="oi"></select>
  <div id="oek"></div>
@@ -105,7 +108,8 @@ function odevForm(kod){
  app.querySelectorAll(".osc").forEach(c=>c.onchange=onerCiz);onerCiz();
  $("#geri").onclick=()=>paneleDon(kod);
  $("#ov").onclick=async()=>{const t=$("#ot").value,id=$("#oi").value,f=$("#fb");if(!id){f.innerHTML=`<div class="fb bad">Bir konu seç.</div>`;return}
-  const adlar={m:"Metin",c:"Kart",w:"Yazarlık (metin tamamlama)",s:"Senaryo",y:"Yazılıya hazırlık"},sec=odSecenek(t,+$("#og").value).find(x=>x.id===id);let hedef=t+"|"+id,ad=adlar[t]+": "+(sec?sec.ad:id);
+  const adlar={m:"Metin",c:"Kart",w:"Yazarlık (metin tamamlama)",s:"Senaryo",y:"Yazılıya hazırlık",z:"Yazılı paketi"},sec=odSecenek(t,+$("#og").value).find(x=>x.id===id);let hedef=t+"|"+id,ad=adlar[t]+": "+(sec?sec.ad:id);
+  if(t==="z"){const g=+$("#og").value;if(id==="*"){hedef="z|g"+g;ad="1. Dönem 2. Yazılı paketi: "+g+". sınıf"}else hedef="z|"+id}
   if(t==="y"){const g=+$("#og").value;if(id==="*"){hedef="s|y"+g;ad="Yazılıya hazırlık: "+g+". sınıf senaryo sınavları"}else hedef="s|"+id}
   if(t==="m"&&$("#oe")&&$("#oe").value){const m=METINLER.find(x=>x.id===id),o=oyl(m).find(x=>x.k===$("#oe").value);hedef+="|"+$("#oe").value;ad+=" — "+(o?o.ad:"")}
   const kodlar=[...app.querySelectorAll(".osc:checked")].map(x=>x.value);if(!kodlar.length){f.innerHTML=`<div class="fb bad">En az bir sınıf seç.</div>`;return}
