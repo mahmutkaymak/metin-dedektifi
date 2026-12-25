@@ -7,7 +7,7 @@ const KR=(p,...l)=>{const n=l.length,b=Math.floor(p/n);return l.map((t,i)=>[t,i<
 const dist=(p,n)=>{const b=Math.floor(p/n),r=p-b*n;return Array.from({length:n},(_,i)=>b+(i<r?1:0))};
 const U=(k,b,c,p,a)=>{const P=dist(p,a.length);const al=a.map((t,i)=>({s:t[0],p:P[i],kr:KR(P[i],...t.slice(2)),o:t[1]}));return{k:"MAT."+k,b,c,p:sum(al),a:al}};
 const RENK=["#2A7F9E","#7A5BA8","#2E7A52","#C2603B","#B8860B"];
-const PUSH=(i,baslik,tema,giris,q)=>{const s=q.reduce((x,y)=>x+y.p,0);if(s!==100)console.error("PUAN HATASI 11",baslik,s);q.forEach(x=>x.a.forEach(y=>{const t=y.kr.reduce((u,v)=>u+v[1],0);if(t!==y.p)console.error("KRITER HATASI 11",baslik,x.k,y.s.slice(0,30),t,y.p)}));LST.push({id:"t11_"+i,no:i,baslik,tema,renk:RENK[i-1],giris,q})};
+const PUSH=(i,baslik,tema,giris,q)=>{const s=q.reduce((x,y)=>x+y.p,0);if(s!==100)console.error("PUAN HATASI 11",baslik,s);q.forEach(x=>x.a.forEach(y=>{const t=y.kr.reduce((u,v)=>u+v[1],0);if(t!==y.p)console.error("KRITER HATASI 11",baslik,x.k,y.s.slice(0,30),t,y.p)}));LST.push({id:"t11_"+i,no:i,baslik,tema,renk:RENK[(i-1)%RENK.length],giris,q})};
 const BLU="#2A7F9E",RED="#C2603B",GRN="#2E7A52";
 const FG=o=>`<div class="hrk">${MG(o)}</div>`;
 const GG=o=>`<div class="hrk">${Vgeo(o)}</div>`;
@@ -181,6 +181,142 @@ p=>U("11.3.1.1","Fonksiyon ve tablo: sıcaklık değişimi",`<p>Bir şehirde bir
  ["En yüksek sıcaklığı ve ölçüldüğü saati yazınız.","20 °C; saat 12.","Değer","Saat"],
  ["6–12 saatleri arasında ortalama değişim hızını hesaplayınız.","(20 − 8)/(12 − 6) = 2 °C/saat.","Bağıntı","Sonuç"]])];
 })();
+(function(){"use strict";const {U,BT,FG,GG,NT,BLU,RED,GRN,B}=window.YM11;const PIX=Math.PI;
+const AX=(t,xr,yr,o)=>FG(Object.assign({t,xr,yr,sx:1,sy:1,w:300,h:220},o||{}));
+const PFX=x=>{const k=Math.round(x/(PIX/2));return k?(k===1?"π/2":k===2?"π":k===3?"3π/2":"2π"):"0"};
+/* ---- Fen Lisesi programı için ek varyantlar ---- */
+B.T2.push(
+p=>U("11.1.2.2","Kosinüs teoremi: uçurtma",`<p>Üçgen biçimli bir uçurtmanın iki kenarı |AB| = 5 dm ve |AC| = 8 dm'dir. Bu kenarlar arasındaki açı 60°'dir.</p>${NT}`,p,[
+ ["|BC| kenarının uzunluğunu kosinüs teoremiyle bulunuz.","|BC|² = 25 + 64 − 2·5·8·cos 60° = 89 − 40 = 49 → |BC| = 7 dm.","Teoremi yazma","Yerine koyma","Sonuç"],
+ ["Kenarları 3, 5 ve 7 olan bir üçgenin en büyük açısının kaç derece olduğunu bulunuz.","cos θ = (9 + 25 − 49)/(2·3·5) = −15/30 = −1/2 → θ = 120°.","cos θ ifadesi","Açı değeri"]]),
+p=>U("11.1.2.2","Kosinüs teoremi: yelkenliler",`<p>Aynı limandan aynı anda ayrılan iki yelkenli, aralarında 120° açı olacak biçimde sırasıyla 6 km ve 10 km yol alıyor.</p>${NT}`,p,[
+ ["Yelkenliler arasındaki uzaklığı bulunuz.","d² = 36 + 100 − 2·6·10·cos 120° = 136 + 60 = 196 → d = 14 km.","cos 120° = −1/2","Yerine koyma","Sonuç"],
+ ["Aradaki açı 60° olsaydı uzaklık ne olurdu?","d² = 136 − 2·6·10·(1/2) = 136 − 60 = 76 → d = 2√19 km.","Yerine koyma","Sonuç"]]),
+p=>U("11.1.2.2","Kosinüs teoremi: 13-14-15 üçgeni",`<p>Kenar uzunlukları 13 m, 14 m ve 15 m olan üçgen biçimli bir arsa vardır.</p>${NT}`,p,[
+ ["13 m'lik kenarın karşısındaki açının kosinüsünü bulunuz.","cos θ = (14² + 15² − 13²)/(2·14·15) = (196 + 225 − 169)/420 = 252/420 = 3/5.","Teoremi yazma","Sonuç"],
+ ["Bu açının sinüsünü ve arsanın alanını (½·14·15·sin θ) hesaplayınız.","sin θ = 4/5; alan = ½·14·15·(4/5) = 84 m².","sin θ değeri","Alan"]]));
+B.T3.push(
+p=>U("11.1.2.3","Sinüs teoremi: iki işaret",`<p>ABC üçgeninde A = 30°, B = 45° ve |BC| = 10 birimdir.</p>${NT}`,p,[
+ ["|AC| kenarının uzunluğunu sinüs teoremiyle bulunuz.","|BC|/sin A = |AC|/sin B → 10/(1/2) = |AC|/(√2/2) → |AC| = 10√2.","Teoremi yazma","Yerine koyma","Sonuç"],
+ ["Üçgenin çevrel çemberinin yarıçapını bulunuz.","2R = |BC|/sin A = 20 → R = 10.","2R bağıntısı","Sonuç"]]),
+p=>U("11.1.2.3","Sinüs teoremi: uydu anteni",`<p>Bir üçgende A = 150° ve |BC| = 12 birimdir.</p>${NT}`,p,[
+ ["Çevrel çemberin yarıçapını bulunuz.","2R = 12/sin 150° = 12/(1/2) = 24 → R = 12.","2R bağıntısı","Sonuç"],
+ ["B = 30° ise |AC| kenarının uzunluğunu bulunuz.","|AC| = 2R·sin B = 24·(1/2) = 12.","Bağıntıyı yazma","Sonuç"]]));
+B.TP=[
+p=>U("11.1.2.4","Periyot: farklı fonksiyonlar",`<p>Üç öğrenci, f(x) = 3 sin 2x + 1, g(x) = cos (x/3) ve h(x) = tan 2x fonksiyonlarının periyotlarını bulacaktır.</p>${NT}`,p,[
+ ["f, g ve h fonksiyonlarının periyotlarını bulunuz.","f: 2π/2 = π; g: 2π/(1/3) = 6π; h: π/2.","f'nin periyodu","g'nin periyodu","h'nin periyodu"],
+ ["y = sin (ax) fonksiyonunun periyodu 4π ise a'nın pozitif değerini bulunuz.","2π/a = 4π → a = 1/2.","Bağıntı","Sonuç"],
+ ["f(x) = sin 2x fonksiyonu, [0, 2π] aralığında kaç tam periyot tamamlar?","Periyot π; 2π/π = 2 tam periyot.","Periyodu kullanma","Sonuç"]]),
+p=>U("11.1.2.4","Periyot: gel-git",`<p>Bir limandaki su yüksekliği, h(t) = 2 cos (πt/6) + 5 (metre, t saat) fonksiyonuyla modellenmiştir.</p>${NT}`,p,[
+ ["Fonksiyonun periyodunu bulunuz ve yorumlayınız.","2π/(π/6) = 12; su seviyesi 12 saatte bir kendini tekrarlar.","Periyot","Yorum"],
+ ["Suyun en yüksek ve en alçak seviyelerini bulunuz.","En yüksek 2 + 5 = 7 m; en düşük −2 + 5 = 3 m.","En yüksek","En düşük"],
+ ["36 saat içinde kaç tam salınım olur?","36/12 = 3 tam salınım.","Bağıntı","Sonuç"]])];
+B.TY=[
+p=>U("11.1.2.5","Grafik yorumlama: f(x) = 2sin x − 1",`<p>Bir sensörün değişimi f(x) = 2 sin x − 1 ile modellenmiştir. [0, 2π] aralığındaki grafiği verilmiştir.</p>${FG({t:"f(x) = 2 sin x − 1",xr:[0,2*PIX],yr:[-4,2],sx:PIX/2,sy:1,fx:PFX,f:[{fn:x=>2*Math.sin(x)-1,c:BLU,l:"f",lx:PIX/2+.2}]})}${NT}`,p,[
+ ["Fonksiyonun en büyük ve en küçük değerlerini ve bunlara ulaştığı x değerlerini grafikten yorumlayınız.","En büyük 1 (x = π/2); en küçük −3 (x = 3π/2).","En büyük değer","En küçük değer"],
+ ["f'nin artan ve azalan olduğu aralıkları yazınız.","[0, π/2] ve [3π/2, 2π] aralıklarında artan; [π/2, 3π/2] aralığında azalan.","Artan aralıklar","Azalan aralık"],
+ ["f(x) = 0 denkleminin [0, 2π] aralığındaki çözümlerini yazınız.","sin x = 1/2 → x = π/6 ve x = 5π/6.","Denklem","Çözümler"]]),
+p=>U("11.1.2.5","Grafik yorumlama: sin x ve cos x",`<p>Aynı eksen takımında y = sin x ve y = cos x fonksiyonlarının [0, 2π] aralığındaki grafikleri çizilmiştir.</p>${FG({t:"sin x ve cos x",xr:[0,2*PIX],yr:[-2,2],sx:PIX/2,sy:1,fx:PFX,f:[{fn:x=>Math.sin(x),c:BLU,l:"sin",lx:PIX/2+.15},{fn:x=>Math.cos(x),c:RED,l:"cos",lx:.4}]})}${NT}`,p,[
+ ["İki grafiğin kesiştiği noktaların x değerlerini yazınız.","sin x = cos x → x = π/4 ve x = 5π/4.","Denklem","Çözümler"],
+ ["cos x > sin x olduğu aralıkları grafiğe bakarak yazınız.","[0, π/4) ve (5π/4, 2π] aralıklarında cosinüs eğrisi sinüs eğrisinin üstündedir.","Birinci aralık","İkinci aralık"]]),
+p=>U("11.1.2.5","Grafik yorumlama: tanjant",`<p>Bir eğim ölçerin verileri y = tan x fonksiyonuyla modellenmiştir. (−π/2 < x < π/2)</p>${BT(["x","−π/4","0","π/4","π/3"],[["tan x","−1","0","1","√3"]])}${NT}`,p,[
+ ["Tabloya göre fonksiyonun artan mı azalan mı olduğunu gerekçelendiriniz.","x arttıkça tan x değerleri −1, 0, 1, √3 olarak artar; fonksiyon artandır.","Tabloyu okuma","Yorum"],
+ ["x = ±π/2 doğrularının grafikteki anlamını yazınız.","Tanjant bu noktalarda tanımsızdır; grafik bu doğrulara yaklaşır (dikey asimptot).","Tanımsızlık","Asimptot"],
+ ["tan x = √3 denkleminin bu aralıktaki çözümünü yazınız.","x = π/3.","Tablodan okuma","Sonuç"]])];
+B.TS=[
+p=>U("11.1.2.6","Ters trigonometrik fonksiyonlar: değerler",`<p>Bir öğrenci aşağıdaki ifadelerin değerlerini bulacaktır.</p><p>a) arcsin (1/2)&nbsp;&nbsp; b) arccos (−1/2)&nbsp;&nbsp; c) arctan 1</p>${NT}`,p,[
+ ["a, b ve c ifadelerinin radyan cinsinden değerlerini bulunuz.","a) π/6; b) 2π/3; c) π/4.","a","b","c"],
+ ["sin (arccos (3/5)) ifadesinin değerini bulunuz.","θ = arccos (3/5) → cos θ = 3/5, sin θ = 4/5.","cos değerini kullanma","Sonuç"],
+ ["tan (arcsin (3/5)) ifadesinin değerini bulunuz.","sin θ = 3/5 → cos θ = 4/5 → tan θ = 3/4.","cos değerini bulma","Sonuç"]]),
+p=>U("11.1.2.6","Ters tanjant: rampa",`<p>Bir engelli rampası 4 m yatay mesafede 3 m yükselmektedir. Rampanın yatayla yaptığı açı θ'dır.</p>${NT}`,p,[
+ ["θ açısını ters trigonometrik fonksiyonla ifade ediniz.","tan θ = 3/4 → θ = arctan (3/4).","tan θ = 3/4","Ters fonksiyon"],
+ ["sin θ ve cos θ değerlerini ve rampa uzunluğunu bulunuz.","Rampa uzunluğu √(16 + 9) = 5 m; sin θ = 3/5, cos θ = 4/5.","Rampa uzunluğu","sin ve cos"]]),
+p=>U("11.1.2.6","Ters fonksiyonlar: tanım ve görüntü kümeleri",`<p>Bir ders çalışma kâğıdında arcsin, arccos ve arctan fonksiyonlarının tanım ve görüntü kümeleri istenmiştir.</p>${NT}`,p,[
+ ["arcsin x, arccos x ve arctan x fonksiyonlarının tanım ve görüntü kümelerini yazınız.","arcsin: [−1, 1] → [−π/2, π/2]; arccos: [−1, 1] → [0, π]; arctan: R → (−π/2, π/2).","arcsin","arccos","arctan"],
+ ["arcsin (sin (7π/6)) ifadesinin değerini bulunuz.","sin (7π/6) = −1/2 → arcsin (−1/2) = −π/6.","sin değeri","Sonuç"],
+ ["arccos (cos (5π/3)) ifadesinin değerini bulunuz.","cos (5π/3) = 1/2 → arccos (1/2) = π/3.","cos değeri","Sonuç"]]),
+p=>U("11.1.2.6","Ters fonksiyonlar: özel değerler",`<p>Bir mühendis, bir sinyalin faz açılarını ters trigonometrik fonksiyonlarla hesaplayacaktır.</p>${NT}`,p,[
+ ["arcsin (√3/2), arccos (√2/2) ve arctan (−1/√3) değerlerini bulunuz.","π/3; π/4; −π/6.","arcsin","arccos","arctan"],
+ ["cos (arcsin (5/13)) ifadesinin değerini bulunuz.","sin θ = 5/13 → cos θ = 12/13.","cos değerini bulma","Sonuç"],
+ ["arcsin (3/5) + arccos (3/5) ifadesinin değerini bulunuz ve nedenini yazınız.","π/2; arcsin x + arccos x = π/2 özelliği.","Özellik","Sonuç"]])];
+B.A1.push(
+p=>U("11.2.1.1","İki nokta arası uzaklık: drone kargo",`<p>Bir kargo deposu D(2, 1) noktasında, müşteri M(10, 7) noktasındadır. Haritada bir birim 1 km'dir.</p>${AX("Depo ve müşteri",[0,12],[0,9],{pt:[{x:2,y:1,l:"D"},{x:10,y:7,l:"M",c:RED}],sg:[[2,1,10,7,RED,1]]})}${NT}`,p,[
+ ["Depo ile müşteri arasındaki uzaklığı bulunuz.","√(8² + 6²) = 10 km.","Bağıntı","Yerine koyma","Sonuç"],
+ ["Drone 40 km/sa hızla gidiyorsa teslimat süresi kaç dakikadır?","10/40 = 1/4 saat = 15 dakika.","Süre bağıntısı","Sonuç"]]),
+p=>U("11.2.1.1","İki nokta arası uzaklık: ikizkenar üçgen",`<p>Bir bahçe planında köşeler A(1, 1), B(5, 1) ve C(3, 5) noktalarıdır.</p>${AX("Bahçe planı",[0,7],[0,7],{pt:[{x:1,y:1,l:"A"},{x:5,y:1,l:"B"},{x:3,y:5,l:"C",c:RED}],sg:[[1,1,5,1],[5,1,3,5],[3,5,1,1]]})}${NT}`,p,[
+ ["Üçgenin kenar uzunluklarını bulunuz.","|AB| = 4; |AC| = √(4 + 16) = 2√5; |BC| = √(4 + 16) = 2√5.","|AB|","|AC| ve |BC|"],
+ ["Üçgenin türünü gerekçelendirip çevresini hesaplayınız.","|AC| = |BC| olduğundan ikizkenardır; çevre = 4 + 4√5.","Tür gerekçesi","Çevre"]]),
+p=>U("11.2.1.1","İki nokta arası uzaklık: dik üçgen",`<p>Üç sensör A(−1, 2), B(3, 5) ve C(6, 1) noktalarına yerleştirilmiştir.</p>${AX("Sensörler",[-2,8],[0,7],{pt:[{x:-1,y:2,l:"A"},{x:3,y:5,l:"B"},{x:6,y:1,l:"C",c:RED}],sg:[[-1,2,3,5],[3,5,6,1],[6,1,-1,2]]})}${NT}`,p,[
+ ["|AB|, |BC| ve |AC| uzunluklarını bulunuz.","|AB| = 5; |BC| = 5; |AC| = √50 = 5√2.","|AB| ve |BC|","|AC|"],
+ ["ABC üçgeninin özelliğini Pisagor bağıntısıyla belirleyiniz.","5² + 5² = 50 = (√50)² → B'de dik açılı ve ikizkenar üçgendir.","Pisagor kontrolü","Sonuç"]]),
+p=>U("11.2.1.1","İki nokta arası uzaklık: çember",`<p>Merkezi O(2, −1) olan bir çember A(5, 3) noktasından geçmektedir.</p>${NT}`,p,[
+ ["Çemberin yarıçapını bulunuz.","r = |OA| = √(3² + 4²) = 5.","Bağıntı","Sonuç"],
+ ["B(−2, 2) ve D(7, 2) noktalarının çembere göre konumunu belirleyiniz.","|OB| = √(16 + 9) = 5 → çember üzerinde; |OD| = √(25 + 9) = √34 > 5 → çemberin dışında.","B noktası","D noktası"]]),
+p=>U("11.2.1.1","İki nokta arası uzaklık: y ekseni üzerinde eşit uzaklık",`<p>A(3, 1) ve B(−1, 5) noktalarına eşit uzaklıkta, y ekseni üzerinde bir P(0, y) noktası aranıyor.</p>${NT}`,p,[
+ ["|AB| uzaklığını bulunuz.","√(16 + 16) = 4√2.","Bağıntı","Sonuç"],
+ ["|PA| = |PB| eşitliğini kurarak P noktasını bulunuz.","9 + (y − 1)² = 1 + (y − 5)² → 10 − 2y = 26 − 10y → y = 2; P(0, 2).","Eşitlik","Düzenleme","Sonuç"]]));
+B.A2.push(
+p=>U("11.2.1.2","Doğru parçasını bölen nokta: 2:3 içten",`<p>A(−2, 1) ve B(8, 6) noktalarını birleştiren doğru parçası üzerinde, |AC| : |CB| = 2 : 3 olacak biçimde bir C noktası alınıyor.</p>${NT}`,p,[
+ ["C noktasının koordinatlarını bulunuz.","C = ((3·(−2) + 2·8)/5, (3·1 + 2·6)/5) = (2, 3).","Bölme formülü","Sonuç"],
+ ["|AC| uzunluğunu hesaplayınız.","|AC| = √(16 + 4) = 2√5.","Bağıntı","Sonuç"]]),
+p=>U("11.2.1.2","Doğru parçasını bölen nokta: dıştan",`<p>A(1, 2) ve B(5, 4) noktaları veriliyor. C noktası, doğru parçasının dışında olup |AC| : |CB| = 3 : 1 oranını sağlıyor.</p>${NT}`,p,[
+ ["C noktasının koordinatlarını bulunuz.","C = (3B − A)/2 = ((15 − 1)/2, (12 − 2)/2) = (7, 5).","Dıştan bölme formülü","Sonuç"],
+ ["Sonucu AC = 3·CB vektör eşitliğiyle doğrulayınız.","AC = (6, 3); CB = (−2, −1); AC = −3·CB olduğundan uzunluk oranı 3 : 1 ve C dıştadır.","Vektörleri bulma","Doğrulama"]]),
+p=>U("11.2.1.2","Orta nokta ve ağırlık merkezi: üçgen arsa",`<p>Köşeleri A(0, 0), B(6, 0) ve C(3, 9) olan üçgen biçimli bir arsanın ağırlık merkezi G'dir.</p>${AX("Arsa",[-1,8],[-1,10],{pt:[{x:0,y:0,l:"A"},{x:6,y:0,l:"B"},{x:3,y:9,l:"C"}],sg:[[0,0,6,0],[6,0,3,9],[3,9,0,0]]})}${NT}`,p,[
+ ["Ağırlık merkezi G'nin koordinatlarını bulunuz.","G = ((0 + 6 + 3)/3, (0 + 0 + 9)/3) = (3, 3).","Formül","Sonuç"],
+ ["[BC] kenarının orta noktasını ve |AG| uzunluğunu bulunuz.","Orta nokta (4,5; 4,5); |AG| = √(9 + 9) = 3√2.","Orta nokta","|AG|"]]),
+p=>U("11.2.1.2","Orta nokta: simetrik nokta",`<p>Bir A(−3, 4) noktasının M(1, 2) noktasına göre simetriği B noktasıdır.</p>${NT}`,p,[
+ ["M'nin [AB] doğru parçasının orta noktası olduğunu kullanarak B noktasını bulunuz.","(−3 + x)/2 = 1 → x = 5; (4 + y)/2 = 2 → y = 0; B(5, 0).","Orta nokta bağıntısı","Sonuç"],
+ ["|AB| uzunluğunu hesaplayınız.","√(8² + 4²) = √80 = 4√5.","Bağıntı","Sonuç"]]),
+p=>U("11.2.1.2","Doğru parçasını eşit parçalara bölme",`<p>A(1, −2) ve B(10, 7) noktaları arasındaki yol, P ve Q noktalarıyla üç eşit parçaya bölünecektir.</p>${NT}`,p,[
+ ["P ve Q noktalarının koordinatlarını bulunuz.","Bir parça vektörü (9/3, 9/3) = (3, 3); P(4, 1) ve Q(7, 4).","Bir parça vektörü","P ve Q"],
+ ["|PQ| uzunluğunu hesaplayınız ve |AB| ile ilişkisini yazınız.","|PQ| = 3√2; |AB| = 9√2 olduğundan |PQ| = |AB|/3.","|PQ|","İlişki"]]));
+B.A3.push(
+p=>U("11.2.1.3","Doğruların konumu: paralel ve dik",`<p>Üç yol, d₁: 2x − 3y + 6 = 0, d₂: 4x − 6y − 5 = 0 ve d₃: 3x + 2y − 1 = 0 doğrularıyla modellenmiştir.</p>${NT}`,p,[
+ ["d₁, d₂ ve d₃ doğrularının eğimlerini bulunuz.","m₁ = 2/3; m₂ = 2/3; m₃ = −3/2.","m₁ ve m₂","m₃"],
+ ["Hangi yolların paralel, hangilerinin dik olduğunu gerekçelendiriniz.","m₁ = m₂ → d₁ ∥ d₂; m₁·m₃ = −1 → d₁ ⊥ d₃ (ve d₂ ⊥ d₃).","Paralellik","Diklik"]]),
+p=>U("11.2.1.3","Doğruların kesişimi",`<p>Bir şehirde iki cadde d₁: x + y = 5 ve d₂: 2x − y = 1 doğrularıyla modellenmiştir.</p>${NT}`,p,[
+ ["İki caddenin kesiştiği noktayı bulunuz.","Taraf tarafa toplanırsa 3x = 6 → x = 2, y = 3; kesişim (2, 3).","Denklem sistemi","Sonuç"],
+ ["Bu noktadan geçen ve eğimi −1/2 olan doğrunun denklemini yazınız.","y − 3 = −(1/2)(x − 2) → x + 2y − 8 = 0.","Nokta-eğim denklemi","Sonuç"]]),
+p=>U("11.2.1.3","Doğru ve koordinat eksenleri",`<p>Bir kanal 3x + 4y = 12 doğrusu üzerinde uzanmakta ve eksenlerle bir üçgen oluşturmaktadır.</p>${AX("Kanal",[-1,6],[-1,5],{f:[{fn:x=>(12-3*x)/4,c:BLU,l:"d",lx:3.2}],pt:[{x:4,y:0,l:"A"},{x:0,y:3,l:"B"}]})}${NT}`,p,[
+ ["Doğrunun eksenleri kestiği A ve B noktalarını bulunuz.","y = 0 → x = 4: A(4, 0); x = 0 → y = 3: B(0, 3).","A noktası","B noktası"],
+ ["Oluşan üçgenin alanını ve çevresini hesaplayınız.","Alan = ½·4·3 = 6; hipotenüs 5; çevre = 4 + 3 + 5 = 12.","Alan","Çevre"]]),
+p=>U("11.2.1.3","Orta dikme",`<p>Bir çocuk parkı için iki kulüp binası A(0, 0) ve B(4, 2) noktalarındadır. Parkın girişi iki binaya eşit uzaklıktaki bir doğru boyunca açılacaktır.</p>${NT}`,p,[
+ ["[AB]'nin orta noktasını ve AB doğrusunun eğimini bulunuz.","Orta nokta (2, 1); m_AB = 2/4 = 1/2.","Orta nokta","Eğim"],
+ ["Orta dikmenin denklemini yazınız.","Dik eğim −2; y − 1 = −2(x − 2) → 2x + y − 5 = 0.","Dik eğim","Denklem"]]),
+p=>U("11.2.1.3","İki noktadan geçen doğru",`<p>Bir uçurtma ipi A(1, 2) ve B(4, 8) noktalarından geçen doğru boyunca gerilmiştir.</p>${NT}`,p,[
+ ["Doğrunun denklemini yazınız.","m = (8 − 2)/(4 − 1) = 2; y − 2 = 2(x − 1) → y = 2x.","Eğim","Denklem"],
+ ["C(5, 10) ve D(3, 5) noktalarının doğru üzerinde olup olmadığını belirleyiniz.","C: 10 = 2·5 ✓ doğru üzerindedir; D: 5 ≠ 6 → doğru üzerinde değildir.","C noktası","D noktası"]]));
+B.A4.push(
+p=>U("11.2.1.4","Noktanın doğruya uzaklığı: anten",`<p>Bir anten P(1, 2) noktasındadır. Bir hat, 3x + 4y − 5 = 0 doğrusu boyunca uzanmaktadır.</p>${NT}`,p,[
+ ["P noktasının hatta uzaklığını bulunuz.","|3·1 + 4·2 − 5|/√(9 + 16) = 6/5 = 1,2 birim.","Bağıntı","Yerine koyma","Sonuç"],
+ ["Q(−2, 1) noktasının aynı doğruya uzaklığını bulunuz.","|−6 + 4 − 5|/5 = 7/5 = 1,4 birim.","Yerine koyma","Sonuç"]]),
+p=>U("11.2.1.4","Noktanın doğruya uzaklığı: okul ve yol",`<p>Okul binası O(0, 0) noktasındadır. Bir yol 5x − 12y + 26 = 0 doğrusuyla modellenmiştir.</p>${NT}`,p,[
+ ["Okulun yola olan en kısa uzaklığını bulunuz.","|26|/√(25 + 144) = 26/13 = 2 birim.","Bağıntı","Sonuç"],
+ ["Merkezi O ve yarıçapı 2 birim olan çemberle yolun konumunu yorumlayınız.","Uzaklık yarıçapa eşit olduğundan yol çembere teğettir.","Karşılaştırma","Yorum"]]),
+p=>U("11.2.1.4","Paralel doğrular arası uzaklık",`<p>İki paralel hat, 2x + y − 3 = 0 ve 2x + y + 7 = 0 doğrularıyla modellenmiştir.</p>${NT}`,p,[
+ ["Hatların paralel olduğunu gerekçelendiriniz.","Eğimler eşit (−2).","Eğimler","Sonuç"],
+ ["Hatlar arasındaki uzaklığı bulunuz.","|7 − (−3)|/√5 = 10/√5 = 2√5 birim.","Bağıntı","Sonuç"]]),
+p=>U("11.2.1.4","Üçgenin yüksekliği",`<p>Köşeleri A(0, 0), B(4, 0) ve C(1, 3) olan üçgen biçimli bir arsa vardır.</p>${AX("Arsa",[-1,5],[-1,4],{pt:[{x:0,y:0,l:"A"},{x:4,y:0,l:"B"},{x:1,y:3,l:"C"}],sg:[[0,0,4,0],[4,0,1,3],[1,3,0,0]]})}${NT}`,p,[
+ ["BC doğrusunun denklemini yazınız.","m = (3 − 0)/(1 − 4) = −1; y = −(x − 4) → x + y − 4 = 0.","Eğim","Denklem"],
+ ["A noktasının BC doğrusuna uzaklığını ve üçgenin alanını bulunuz.","d = 4/√2 = 2√2; |BC| = 3√2; alan = ½·3√2·2√2 = 6.","Uzaklık","Alan"]]),
+p=>U("11.2.1.4","Teğet çember",`<p>Merkezi M(2, 1) olan bir çember, d: 4x − 3y + 3 = 0 doğrusuna teğettir.</p>${NT}`,p,[
+ ["Çemberin yarıçapını bulunuz.","r = |8 − 3 + 3|/5 = 8/5 birim.","Bağıntı","Sonuç"],
+ ["Çemberin alanını hesaplayınız.","A = πr² = 64π/25 birim².","Bağıntı","Sonuç"]]));
+B.F.push(
+p=>U("11.3.1.1","Fonksiyon ve tablo: kargo ücreti",`<p>Bir kargo firması ilk 1 kg için 20 TL, sonraki her kg için 6 TL almaktadır. Ücret tablosu verilmiştir.</p>${BT(["Ağırlık x (kg)","1","2","3","4"],[["Ücret f(x) (TL)","20","26","32","38"]])}${NT}`,p,[
+ ["Tabloya göre f(x) fonksiyonunu yazınız.","Her ek kg için 6 TL artış: f(x) = 20 + 6(x − 1) = 6x + 14.","Artış miktarı","Fonksiyon"],
+ ["8 kg'lık paketin ücretini bulunuz.","f(8) = 62 TL.","Bağıntı","Sonuç"],
+ ["98 TL ödeyen müşterinin paketi kaç kg'dır?","6x + 14 = 98 → x = 14 kg.","Denklem","Sonuç"]]),
+p=>U("11.3.1.1","Fonksiyon ve tablo: yükseklik ve sıcaklık",`<p>Bir dağda deniz seviyesinde sıcaklık 20 °C'dir ve her 1 km yükseklikte 6 °C düşmektedir. Tablo verilmiştir.</p>${BT(["Yükseklik h (km)","0","1","2","3"],[["Sıcaklık T(h) (°C)","20","14","8","2"]])}${NT}`,p,[
+ ["T(h) fonksiyonunu yazınız.","T(h) = 20 − 6h.","Eğim","Sabit terim"],
+ ["5 km yükseklikteki sıcaklığı bulunuz.","T(5) = −10 °C.","Bağıntı","Sonuç"],
+ ["Sıcaklığın −4 °C olduğu yüksekliği bulunuz.","20 − 6h = −4 → h = 4 km.","Denklem","Sonuç"]]),
+p=>U("11.3.1.1","Fonksiyon ve tablo: nüfus değişimi",`<p>Bir köyün nüfusu yıllara göre doğrusal artış göstermektedir. Tablo verilmiştir.</p>${BT(["Yıl t","0","2","4","6"],[["Nüfus f(t)","100","110","120","130"]])}${NT}`,p,[
+ ["f(t) fonksiyonunu yazınız.","Yılda 5 kişi artış: f(t) = 5t + 100.","Eğim","Sabit terim"],
+ ["15. yıldaki nüfusu bulunuz.","f(15) = 175.","Bağıntı","Sonuç"],
+ ["Nüfus kaç yıl sonra 200'e ulaşır?","5t + 100 = 200 → t = 20 yıl.","Denklem","Sonuç"]]));
+})();
 (function(){"use strict";const {PUSH,B}=window.YM11;
 const used={};
 const dist=(n)=>{const b=Math.floor(100/n),r=100-b*n;return Array.from({length:n},(_,i)=>b+(i<r?1:0))};
@@ -189,7 +325,12 @@ const DEF=[
 [2,"Açılardan Doğrulara","Sinüs teoremi, ters trigonometri, analitik geometri ve fonksiyon yorumu","T3 T5*2 A1 A2 A3 A4 F"],
 [3,"Üçgenler ve Koordinatlar","Teoremler, grafik çizimi, analitik düzlem ve fonksiyon","T2 T3 T4 A1 A2 A34 F"],
 [4,"Birim Çemberden Doğruya","Birim çember, sinüs teoremi, grafikler ve analitik geometri","T1 T3 T4 T5 A2 A34"],
-[5,"Radyandan Düzleme","Açı ölçüleri, grafikler, ters fonksiyonlar ve analitik geometri","Y T4 T5 A1*2 A2 A3*2 A4"]];
+[5,"Radyandan Düzleme","Açı ölçüleri, grafikler, ters fonksiyonlar ve analitik geometri","Y T4 T5 A1*2 A2 A3*2 A4"],
+[6,"Fen Lisesi 1: Teorem, Periyot ve Doğru","Kosinüs teoremi, periyot, ters fonksiyonlar, analitik geometri ve fonksiyonlar","T2 TP TS A1 A2 A3 A4 F"],
+[7,"Fen Lisesi 2: Grafik ve Koordinat","Sinüs teoremi, grafik yorumlama, ters fonksiyonlar ve analitik geometri","T3 TY TS A1 A2 A3 A4"],
+[8,"Fen Lisesi 3: Açı, Doğru ve Tablo","Kosinüs teoremi, grafik yorumlama, analitik geometri ve fonksiyonlar","T2 TY A1 A2 A3 A4 F"],
+[9,"Fen Lisesi 4: Sinüs, Ters Fonksiyon ve Düzlem","Sinüs teoremi, ters fonksiyonlar, analitik geometri ve fonksiyonlar","T3 TS A1 A3 A4 F"],
+[10,"Fen Lisesi 5: Dalga, Doğru ve Uzaklık","Kosinüs teoremi, periyot, grafik yorumlama, ters fonksiyonlar ve analitik geometri","T2 TP TY TS A1 A2*2 A3 A4"]];
 DEF.forEach(([i,ad,tema,sp])=>{const L=[];sp.split(" ").forEach(t=>{const[k,n]=t.split("*");for(let j=0;j<(+n||1);j++){const a=B[k];if(!a){console.error("Banka yok",k);return}const u=used[k]||0;used[k]=u+1;if(u>=a.length)console.error("Varyant yetmiyor",k);L.push(a[u%a.length])}});
  const P=dist(L.length);PUSH(i,ad,tema,"Bu yazılıda gerçek yaşam durumlarını şekil, tablo ve grafiklerle modelleyip işlem basamaklarını göstererek çözeceksin.",L.map((f,j)=>f(P[j])))});
 })();
