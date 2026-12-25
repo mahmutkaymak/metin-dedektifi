@@ -7,7 +7,7 @@ const KR=(p,...l)=>{const n=l.length,b=Math.floor(p/n);return l.map((t,i)=>[t,i<
 const dist=(p,n)=>{const b=Math.floor(p/n),r=p-b*n;return Array.from({length:n},(_,i)=>b+(i<r?1:0))};
 const U=(k,b,c,p,a)=>{const P=dist(p,a.length);const al=a.map((t,i)=>({s:t[0],p:P[i],kr:KR(P[i],...t.slice(2)),o:t[1]}));return{k:"KİM."+k,b,c,p:sum(al),a:al}};
 const RENK=["#2A7F9E","#7A5BA8","#2E7A52","#C2603B","#B8860B","#C0506B","#3F7CAC","#8A6D4B"];
-const PUSH=(i,baslik,tema,giris,q)=>{const s=q.reduce((x,y)=>x+y.p,0);if(s!==100)console.error("PUAN HATASI 11",baslik,s);q.forEach(x=>x.a.forEach(y=>{const t=y.kr.reduce((u,v)=>u+v[1],0);if(t!==y.p)console.error("KRITER HATASI 11",baslik,x.k,y.s)}));LST.push({id:"x11_"+i,no:i,baslik,tema,renk:RENK[i-1],giris,q})};
+const PUSH=(i,baslik,tema,giris,q)=>{const s=q.reduce((x,y)=>x+y.p,0);if(s!==100)console.error("PUAN HATASI 11",baslik,s);q.forEach(x=>x.a.forEach(y=>{const t=y.kr.reduce((u,v)=>u+v[1],0);if(t!==y.p)console.error("KRITER HATASI 11",baslik,x.k,y.s)}));LST.push({id:"x11_"+i,no:i,baslik,tema,renk:RENK[(i-1)%RENK.length],giris,q})};
 const H=s=>`<div class="hrk">${s}</div>`;
 const AM=`<p class="bzn">R = 0,082 L·atm/mol·K; 0 °C = 273 K; STP'de 1 mol gaz = 22,4 L. Atom kütleleri (g/mol): H=1, C=12, N=14, O=16, Na=23, Cl=35,5. Sayısal değerler temsilîdir.</p>`;
 window.YK11={U,PUSH,BT,BL,BB,H,AM,B:{}};
@@ -273,6 +273,160 @@ B.C12=[p=>U("11.3.1.1+11.3.2.1","Tuzlu su çözeltisi",`<p>5,85 g NaCl suda çö
  ["Çözeltinin molaritesini hesaplayınız.","n = 5,85/58,5 = 0,1 mol; M = 0,1/0,25 = 0,4 M.","Mol sayısı","Molarite"],
  ["Çözelti 250 mL daha su ile seyreltilirse derişim ne olur?","M₁V₁ = M₂V₂ → 0,4×250 = M₂×500 → M₂ = 0,2 M.","Bağıntı","Sonuç"]])];
 })();
+(function(){"use strict";const G=window.YK11,{U,BT,BL,BB,H,AM,B}=G;
+const Q=(k,b,c,s)=>p=>U(k,b,c,p,s);
+/* ---- Fen Lisesi programı için ek varyantlar ---- */
+B.A1.push(Q("11.1.2.1","Magnezyumun elektron dizilimi ve yeri",`<p>Atom numarası 12 olan nötr X atomunun periyodik sistemdeki yeri belirlenecektir.</p>`,[
+ ["X atomunun elektron dizilimini yazınız.","1s² 2s² 2p⁶ 3s².","Doğru dizilim","Orbital sırası"],
+ ["Elementin periyot ve grup numarasını yazınız.","3. periyot, 2A (2. grup).","Periyot","Grup"],
+ ["Değerlik elektron sayısını ve elementin sınıfını yazınız.","2 değerlik elektronu; toprak alkali metal.","Değerlik elektronu","Sınıf"]]));
+B.A2.push(Q("11.1.1.1+11.1.2.1","Klorun kuantum sayıları ve yeri",`<p>₁₇Cl atomunun elektron dizilimi ve orbitalleri incelenecektir.</p>`,[
+ ["₁₇Cl atomunun elektron dizilimini yazınız.","1s² 2s² 2p⁶ 3s² 3p⁵.","Dizilim"],
+ ["Son elektronun bulunduğu alt kabuğun n ve ℓ değerlerini yazınız.","3p alt kabuğu: n = 3, ℓ = 1.","n değeri","ℓ değeri"],
+ ["3p alt kabuğundaki eşleşmemiş elektron sayısını yazınız; periyot ve grubunu belirtiniz.","1 eşleşmemiş elektron; 3. periyot, 7A (17. grup).","Eşleşmemiş elektron","Periyot ve grup"]]));
+B.A2.push(Q("11.1.1.1+11.1.2.1","Fosforun orbital dolumu ve yeri",`<p>Atom numarası 15 olan fosfor atomunun 3p alt kabuğu incelenecektir.</p>`,[
+ ["Fosforun elektron dizilimini yazınız.","1s² 2s² 2p⁶ 3s² 3p³.","Dizilim"],
+ ["Hund kuralına göre 3p orbitallerindeki elektronların dağılımını açıklayınız.","Üç elektron üç ayrı 3p orbitaline paralel spinle yerleşir; 3 eşleşmemiş elektron vardır.","Hund kuralı","Eşleşmemiş sayısı"],
+ ["Fosforun periyodunu ve grubunu yazınız.","3. periyot, 5A (15. grup).","Periyot","Grup"]]));
+B.B2.push(Q("11.1.3.1+11.1.4.1","3. periyotta atom yarıçapı",`<p>3. periyot elementlerinin atom yarıçapları (pm, yaklaşık) verilmiştir.</p>${H(BT(["Element","Na","Mg","Al","Si","P","S","Cl"],[["Yarıçap","186","160","143","118","110","103","99"]]))}`,[
+ ["Soldan sağa atom yarıçapındaki değişimi ve nedenini yazınız.","Azalır; çekirdek yükü artar, katman sayısı aynı kalır, çekim artar.","Eğilim","Neden"],
+ ["Na ve Cl'nin metal/ametal sınıfını ve yarıçap farkının sebebini belirtiniz.","Na metal, Cl ametal; Cl'nin çekirdek yükü daha büyüktür, yarıçap küçüktür.","Sınıflar","Gerekçe"]]));
+B.B2.push(Q("11.1.3.1+11.1.4.1","Halojenlerde elektronegatiflik",`<p>Halojenlerin elektronegatiflik değerleri (Pauling) verilmiştir.</p>${H(BT(["Element","F","Cl","Br","I"],[["Elektronegatiflik","4,0","3,0","2,8","2,5"]]))}`,[
+ ["Grupta yukarıdan aşağıya elektronegatifliğin değişimini ve nedenini yazınız.","Azalır; atom yarıçapı büyür, çekirdeğin bağ elektronlarını çekmesi zayıflar.","Eğilim","Neden"],
+ ["Halojenlerin ortak özelliğini ve en aktif ametali belirtiniz.","7 değerlik elektronu; en aktif ametal F'dir.","Ortak özellik","En aktif"]]));
+B.B2.push(Q("11.1.3.1+11.1.4.1","1A grubunda iyonlaşma enerjisi ve aktiflik",`<p>1A grubu elementlerinin birinci iyonlaşma enerjileri (kJ/mol, yaklaşık) verilmiştir.</p>${H(BT(["Element","Li","Na","K","Rb"],[["IE₁","520","496","419","403"]]))}`,[
+ ["Gruptan aşağı IE₁ değişimini ve nedenini yazınız.","Azalır; yarıçap büyür, değerlik elektronu çekirdekten uzaklaşır.","Eğilim","Neden"],
+ ["Bu elementlerin metalik aktifliğini yorumlayınız.","IE₁ azaldıkça elektron vermek kolaylaşır; aktiflik Li'dan Rb'ye artar.","IE ilişkisi","Aktiflik sonucu"]]));
+B.C.push(Q("11.1.5.1","Manganın yükseltgenme basamakları",`<p>Mangan (₂₅Mn) KMnO₄, MnO₂ ve MnSO₄ bileşiklerinde bulunur.</p>`,[
+ ["₂₅Mn'nin elektron dizilimini yazınız ve alabileceği en yüksek yükseltgenme basamağını belirtiniz.","[Ar] 4s² 3d⁵; 7 değerlik elektronu nedeniyle en yüksek +7.","Dizilim","En yüksek basamak"],
+ ["KMnO₄ bileşiğinde Mn'nin yükseltgenme basamağını hesaplayınız.","+1 + x + 4(−2) = 0 → x = +7.","Denklem","Sonuç"],
+ ["MnO₂ bileşiğinde Mn'nin yükseltgenme basamağını bulunuz.","x + 2(−2) = 0 → x = +4.","Denklem","Sonuç"]]));
+B.GY.push(Q("11.2.1.2","Gaz yasaları karşılaştırma tablosu",`<p>Bir gaz örneği için dört yasanın sabit tuttuğu nicelikler incelenecektir.</p>${H(BT(["Yasa","Sabit nicelik","Orantı"],[["Boyle","T ve n","P ∝ 1/V"],["Charles","P ve n","V ∝ T"],["Gay-Lussac","V ve n","P ∝ T"],["Avogadro","P ve T","V ∝ n"]]))}`,[
+ ["Tabloda hangi yasada basınç ile hacim ters orantılıdır? Gerekçesini yazınız.","Boyle yasası; T ve n sabitken P·V sabittir.","Yasa","Gerekçe"],
+ ["Sabit basınçta 300 K'deki 6 L gaz 450 K'e ısıtılırsa hacmi kaç L olur?","V₂ = 6 × 450/300 = 9 L.","Bağıntı","Sonuç"],
+ ["Sabit hacimde sıcaklık artarsa basınç neden artar?","Tanecik hızı artar, duvara çarpma sıklığı ve şiddeti artar.","Hız artışı","Çarpışma etkisi"]]));
+B.GI.push(Q("11.2.2.1","Tüpteki oksijenin basıncı",`<p>0,82 L hacimli bir tüpte 6,4 g O₂ gazı 27 °C'tedir (O: 16 g/mol).</p>${AM}`,[
+ ["O₂ gazının mol sayısını hesaplayınız.","n = 6,4/32 = 0,2 mol.","Bağıntı","Sonuç"],
+ ["Sıcaklığı Kelvin'e çeviriniz.","T = 27 + 273 = 300 K.","Dönüşüm"],
+ ["Tüpteki basıncı hesaplayınız.","P = nRT/V = 0,2 × 0,082 × 300 / 0,82 = 6 atm.","Bağıntı","Yerine koyma","Sonuç"]]));
+B.GI.push(Q("11.2.2.1","Piston altındaki gazın hacmi",`<p>2 mol ideal gaz 2 atm basınç ve 127 °C sıcaklıktadır.</p>${AM}`,[
+ ["Sıcaklığı Kelvin'e çeviriniz.","T = 127 + 273 = 400 K.","Dönüşüm"],
+ ["Gazın hacmini hesaplayınız.","V = nRT/P = 2 × 0,082 × 400 / 2 = 32,8 L.","Bağıntı","Yerine koyma","Sonuç"],
+ ["Sıcaklık sabit tutulup basınç 4 atm'e çıkarılırsa hacim kaç L olur?","P₁V₁ = P₂V₂ → V₂ = 16,4 L.","Bağıntı","Sonuç"]]));
+B.GI.push(Q("11.2.2.1","Kapalı kaptaki helyum",`<p>3 L'lik kapalı bir kapta 0,25 mol He gazı vardır. Sıcaklık 27 °C'tir.</p>${AM}`,[
+ ["Gazın basıncını hesaplayınız.","P = 0,25 × 0,082 × 300 / 3 = 2,05 atm.","Bağıntı","Yerine koyma","Sonuç"],
+ ["Aynı kaba aynı sıcaklıkta 0,25 mol daha He eklenirse basınç kaç atm olur?","n iki katına çıkar, P iki katına çıkar: 4,1 atm.","İlişki","Sonuç"]]));
+B.GI.push(Q("11.2.2.1","Gaz örneğinin mol sayısı",`<p>12,3 L hacimli bir kapta 2 atm basınçta ve 27 °C'ta CO₂ gazı bulunmaktadır (C: 12, O: 16).</p>${AM}`,[
+ ["Gazın mol sayısını hesaplayınız.","n = PV/RT = 2 × 12,3 / (0,082 × 300) = 1 mol.","Bağıntı","Yerine koyma","Sonuç"],
+ ["Gazın kütlesini bulunuz.","m = 1 × 44 = 44 g.","Mol kütlesi","Sonuç"]]));
+B.GYI.push(Q("11.2.1.2+11.2.2.1","Avogadro yasası ve ideal gaz denklemi",`<p>Normal koşullarda (STP) 11,2 L hacim kaplayan bir gaz örneği verilmiştir.</p>${AM}`,[
+ ["Avogadro yasasını yazınız.","Aynı sıcaklık ve basınçta eşit hacimli gazlar eşit sayıda tanecik (mol) içerir.","Yasa ifadesi"],
+ ["Gazın mol sayısını hesaplayınız.","n = 11,2 / 22,4 = 0,5 mol.","Bağıntı","Sonuç"],
+ ["PV = nRT bağıntısından sabit P ve T'de V ile n arasındaki ilişkiyi yazınız.","V = nRT/P; V ∝ n (doğru orantılı).","Düzenleme","İlişki"]]));
+B.GYI.push(Q("11.2.1.2+11.2.2.1","Gay-Lussac yasasından PV=nRT'ye",`<p>Hacmi sabit kapalı bir kapta gaz 300 K'de 1,5 atm basınçtadır; sıcaklık 450 K'e çıkarılıyor.</p>${AM}`,[
+ ["Bu olayda geçerli gaz yasasını ve sabit nicelikleri yazınız.","Gay-Lussac yasası; V ve n sabit, P/T sabit.","Yasa adı","Sabit nicelikler"],
+ ["Son basıncı hesaplayınız.","P₂ = 1,5 × 450/300 = 2,25 atm.","Bağıntı","Sonuç"],
+ ["PV = nRT bağıntısından P/T oranının neden sabit olduğunu açıklayınız.","P/T = nR/V; n, V ve R sabit olduğundan oran sabittir.","Düzenleme","Gerekçe"]]));
+B.F.push(Q("11.2.3.1","Maxwell hız dağılımı grafiği",`<p>Aynı gazın iki sıcaklıktaki molekül hız dağılımı (şematik) verilmiştir.</p>${H(BL("Hız dağılımı",["0","200","400","600","800","1000","1200"],[0,6,9,5,2,0.5,0],"Hız (m/s)","Tanecik oranı",[{y:[0,6,9,5,2,0.5,0],c:"#2A7F9E"},{y:[0,3,6,6,4,2,0.8],c:"#C2603B"}]))}<p>Mavi eğri 300 K, turuncu eğri 600 K'e aittir.</p>`,[
+ ["Sıcaklık artınca dağılım eğrisindeki değişimi yazınız.","Eğrinin tepesi sağa kayar ve alçalır; hızlı tanecik oranı artar.","Kayma yönü","Tepe yüksekliği"],
+ ["Ortalama kinetik enerjinin sıcaklıkla ilişkisini belirtiniz.","Ortalama kinetik enerji mutlak sıcaklıkla doğru orantılıdır.","İlişki"],
+ ["600 K'deki ortalama kinetik enerji 300 K'dekinin kaç katıdır?","2 katı (600/300).","Oran","Sonuç"]]));
+B.F.push(Q("11.2.3.1","Sıcaklık ve ortalama kinetik enerji",`<p>Kapalı bir kaptaki ideal gaz 27 °C'tan 327 °C'a ısıtılıyor.</p>`,[
+ ["İki sıcaklığı Kelvin'e çeviriniz.","300 K ve 600 K.","İlk sıcaklık","Son sıcaklık"],
+ ["Ortalama kinetik enerji kaç katına çıkar?","600/300 = 2 katına çıkar.","Oran","Sonuç"],
+ ["Sabit hacimde basınç neden artar?","Tanecikler daha hızlı çarpar; çarpma sıklığı ve şiddeti artar.","Hız","Çarpma etkisi"]]));
+B.F.push(Q("11.2.3.1","Graham yasası ile difüzyon hızı",`<p>Aynı sıcaklıkta He (4 g/mol) ve CH₄ (16 g/mol) gazlarının difüzyon hızları karşılaştırılacaktır.</p>`,[
+ ["Hangi gaz daha hızlı yayılır? Nedenini yazınız.","He; mol kütlesi küçük olduğundan aynı sıcaklıkta taneciği daha hızlıdır.","Gaz","Neden"],
+ ["Hızlar oranını (He/CH₄) hesaplayınız.","√(16/4) = 2; He iki kat hızlıdır.","Bağıntı","Sonuç"],
+ ["Bu gazların ortalama kinetik enerjileri hakkında ne söylenebilir?","Aynı sıcaklıkta ortalama kinetik enerjileri eşittir.","Karşılaştırma"]]));
+B.F.push(Q("11.2.3.1","Mol sayısı ve gaz basıncı",`<p>Aynı sıcaklıkta eşit hacimli iki kaptan birinde 1 mol, diğerinde 2 mol He bulunmaktadır.</p>`,[
+ ["Hangi kapta basınç daha büyüktür? Kinetik teoriyle açıklayınız.","2 mollü kapta; tanecik sayısı fazla olduğundan duvara çarpma sıklığı yüksektir.","Kap","Gerekçe"],
+ ["Basınçlar oranı nedir?","P₂/P₁ = 2.","Oran"],
+ ["İki kaptaki taneciklerin ortalama kinetik enerjilerini karşılaştırınız.","Eşittir; sıcaklık aynıdır.","Sonuç","Gerekçe"]]));
+B.F.push(Q("11.2.3.1","Piston ve çarpışma sıklığı",`<p>Sabit sıcaklıkta pistonlu kapta bir gazın hacmi yarıya indiriliyor.</p>`,[
+ ["Duvara birim zamandaki çarpışma sıklığı nasıl değişir?","Artar; tanecikler daha dar hacimde daha sık çarpar.","Yön","Neden"],
+ ["Basınç nasıl değişir? Boyle yasasıyla belirtiniz.","İki katına çıkar (P·V sabit).","Sonuç","Yasa"],
+ ["Taneciklerin ortalama kinetik enerjisi değişir mi?","Değişmez; sıcaklık sabittir.","Sonuç","Gerekçe"]]));
+B.F.push(Q("11.2.3.1","H₂ ve N₂ taneciklerinin hızı",`<p>Aynı sıcaklıkta bulunan H₂ (2 g/mol) ve N₂ (28 g/mol) gazları karşılaştırılacaktır.</p>`,[
+ ["Hangi gazın tanecikleri ortalama olarak daha hızlıdır?","H₂; mol kütlesi küçüktür.","Gaz","Gerekçe"],
+ ["Ortalama kinetik enerjileri nasıl karşılaştırılır?","Eşittir; sıcaklık aynıdır.","Sonuç"],
+ ["Bu durum difüzyon hızını nasıl etkiler?","H₂ daha hızlı yayılır.","Sonuç","Bağlantı"]]));
+B.F.push(Q("11.2.3.1","Lastik basıncı ve hava sıcaklığı",`<p>Bir araç lastiği kışın 2,0 atm'e şişirilmiş, yazın sıcak havada basıncı yükselmiştir. Lastik hacmi sabit kabul edilir.</p>`,[
+ ["Basıncın yükselme nedenini kinetik teoriyle açıklayınız.","Sıcaklık artınca tanecik hızı artar; çarpma sıklığı ve şiddeti artar.","Hız artışı","Çarpma etkisi"],
+ ["Lastikteki gazın mol sayısı değişir mi?","Değişmez; kapalı sistemdir.","Sonuç"],
+ ["Hangi gaz yasası bu olayı açıklar?","Gay-Lussac yasası (P ∝ T).","Yasa adı"]]));
+B.G.push(Q("11.2.4.1","N₂ ve O₂ karışımı",`<p>10 L'lik kapta 2 mol N₂ ve 3 mol O₂ vardır; toplam basınç 5 atm'dir.</p>`,[
+ ["Toplam mol sayısını ve N₂'nin mol kesrini bulunuz.","5 mol; X(N₂) = 2/5 = 0,4.","Toplam mol","Mol kesri"],
+ ["N₂ ve O₂'nin kısmi basınçlarını hesaplayınız.","P(N₂) = 0,4×5 = 2 atm; P(O₂) = 0,6×5 = 3 atm.","N₂","O₂"],
+ ["Kısmi basınçların toplamı neye eşittir?","Toplam basınca (5 atm); Dalton yasası.","Toplam","Yasa"]]));
+B.G.push(Q("11.2.4.1","H₂ ve CO₂ karışımı",`<p>Kapalı bir kapta 1 mol H₂ ve 4 mol CO₂ gazı vardır; toplam basınç 2 atm'dir.</p>`,[
+ ["Gazların mol kesirlerini yazınız.","X(H₂) = 0,2; X(CO₂) = 0,8.","H₂","CO₂"],
+ ["Kısmi basınçları hesaplayınız.","P(H₂) = 0,4 atm; P(CO₂) = 1,6 atm.","H₂","CO₂"],
+ ["Kısmi basıncı en büyük gazı ve nedenini belirtiniz.","CO₂; mol sayısı en fazladır.","Gaz","Neden"]]));
+B.G.push(Q("11.2.4.1","Ar ve He karışımının toplam basıncı",`<p>8,2 L'lik kapta 27 °C'ta 0,1 mol Ar ve 0,2 mol He bulunmaktadır.</p>${AM}`,[
+ ["Toplam mol sayısını yazınız ve toplam basıncı hesaplayınız.","0,3 mol; P = 0,3×0,082×300/8,2 = 0,9 atm.","Toplam mol","Toplam basınç"],
+ ["Ar ve He'un kısmi basınçlarını bulunuz.","P(Ar) = 0,3 atm; P(He) = 0,6 atm.","Ar","He"]]));
+B.G.push(Q("11.2.4.1","Kütle verili gaz karışımı",`<p>Bir kapta 16 g O₂ ve 14 g N₂ gazı bulunmaktadır; toplam basınç 2 atm'dir (O: 16, N: 14).</p>`,[
+ ["Gazların mol sayılarını hesaplayınız.","n(O₂) = 16/32 = 0,5; n(N₂) = 14/28 = 0,5.","O₂","N₂"],
+ ["Mol kesirlerini yazınız.","Her biri 0,5.","Mol kesri"],
+ ["Kısmi basınçları bulunuz.","Her biri 0,5 × 2 = 1 atm.","O₂","N₂"]]));
+B.G.push(Q("11.2.4.1","Kısmi basınç tablosu",`<p>Bir gaz karışımındaki gazların kısmi basınçları verilmiştir.</p>${H(BT(["Gaz","A","B","C"],[["Kısmi basınç (atm)","0,5","1,0","1,5"]]))}`,[
+ ["Toplam basıncı hesaplayınız.","0,5 + 1,0 + 1,5 = 3 atm.","Dalton yasası","Sonuç"],
+ ["B gazının mol kesrini bulunuz.","X(B) = 1,0/3 ≈ 0,33.","Bağıntı","Sonuç"],
+ ["Hangi gazın mol sayısı en fazladır?","C; kısmi basıncı en büyüktür.","Gaz","Gerekçe"]]));
+B.G.push(Q("11.2.4.1","Karışıma gaz eklenmesi",`<p>Sabit hacimli kapta 2 mol He 2 atm basınç yapmaktadır. Sıcaklık sabit tutularak kaba 3 mol Ar eklenir.</p>`,[
+ ["Toplam basıncı hesaplayınız.","P ∝ n; 5 mol için 5 atm.","Orantı","Sonuç"],
+ ["Ar'un kısmi basıncını bulunuz.","3 atm.","Hesap"],
+ ["He'un kısmi basıncı değişir mi? Açıklayınız.","Değişmez (2 atm); kendi mol sayısı ve koşulları aynıdır.","Sonuç","Gerekçe"]]));
+B.G.push(Q("11.2.4.1","Kapalı odada karbondioksit",`<p>1 atm basınçlı kapalı bir odada havadaki CO₂ hacimce %0,04'tür. Kalabalık ortamda oran %2'ye çıkmıştır.</p>`,[
+ ["Başlangıçta CO₂'nin kısmi basıncını yazınız.","0,0004 atm.","Hesap"],
+ ["%2 olduğunda CO₂'nin kısmi basıncını yazınız (toplam 1 atm).","0,02 atm.","Hesap"],
+ ["Hacimce yüzde ile mol yüzdesi arasındaki ilişkiyi belirtiniz.","Aynı sıcaklık ve basınçta ikisi eşittir (Avogadro).","İlişki"]]));
+B.H.push(Q("11.2.5.1","H₂ ve NH₃'ün ideallikten sapması",`<p>Aynı sıcaklık ve yüksek basınçta H₂ ve NH₃ gazlarının ideal davranıştan sapması karşılaştırılacaktır.</p>`,[
+ ["Hangi gaz ideale daha yakındır? Gerekçesini yazınız.","H₂; küçük, apolar, tanecikler arası çekim çok zayıftır.","Gaz","Gerekçe"],
+ ["NH₃'ün ideallikten sapmasının nedenini yazınız.","Hidrojen bağı nedeniyle tanecikler arası çekim büyüktür.","Etkileşim","Sonuç"],
+ ["Gerçek gazlar hangi koşullarda ideale yaklaşır?","Yüksek sıcaklık ve düşük basınçta.","Sıcaklık","Basınç"]]));
+B.H.push(Q("11.2.5.1","Z–P grafiği: He ve CO₂",`<p>300 K'de He ve CO₂ gazlarının Z (PV/nRT) değerleri basınçla verilmiştir.</p>${H(BL("Z değişimi",["1","100","200","300","400"],[1,1.05,1.1,1.15,1.2],"P (atm)","Z",[{y:[1,1,1,1,1],c:"#999999"},{y:[1,1.05,1.1,1.15,1.2],c:"#2A7F9E"},{y:[1,0.8,0.7,0.8,1],c:"#C2603B"}]))}<p>Mavi: He, turuncu: CO₂, gri: ideal gaz.</p>`,[
+ ["Hangi eğri CO₂'e aittir? Nedenini yazınız.","Turuncu; çekim kuvvetleri nedeniyle Z önce 1'in altına iner.","Eğri","Gerekçe"],
+ ["He'un yüksek basınçta Z > 1 olmasının nedenini yazınız.","Tanecik hacmi ihmal edilemez hâle gelir.","Etken","Sonuç"],
+ ["Hangi gaz ideale daha yakındır?","He; çekim kuvvetleri çok zayıftır.","Gaz","Gerekçe"]]));
+B.H.push(Q("11.2.5.1","Yüksek sıcaklık ve gerçek gaz",`<p>Bir gerçek gazın PV/nRT oranı 200 K, 400 K ve 800 K'de aynı yüksek basınçta ölçülmüştür.</p>${H(BT(["T (K)","200","400","800"],[["Z","0,70","0,95","1,05"]]))}`,[
+ ["Sıcaklık arttıkça gerçek gazın davranışı nasıl değişir?","Z, 1'e yaklaşır; gaz ideale yaklaşır.","Eğilim","Yorum"],
+ ["200 K'de Z'nin 1'den küçük olmasının nedenini yazınız.","Çekim kuvvetleri baskındır; gaz daha çok sıkışır.","Etkileşim","Sonuç"],
+ ["800 K'de Z > 1 olmasını açıklayınız.","Yüksek hızlı taneciklerde çekim önemsizleşir, tanecik hacmi etkili olur.","Çekim","Hacim"]]));
+B.C1.push(Q("11.3.1.1","Etanolün suda çözünmesi",`<p>Etanol (C₂H₅OH) suda her oranda karışır.</p>`,[
+ ["Etanol ve su arasındaki baskın etkileşimi yazınız.","Hidrojen bağı.","Etkileşim türü"],
+ ["Çözünme sürecini tanecik düzeyinde açıklayınız.","Etanol–su H-bağları, saf maddelerdeki etkileşimlerin yerini tutar; moleküller karışır.","Etkileşimlerin kopması","Yeni etkileşim"],
+ ["Etanolün özelliklerinden hangisi bu çözünürlüğü sağlar?","–OH grubu polar ve H-bağı yapabilir.","Özellik"]]));
+B.C1.push(Q("11.3.1.1","İyodun çözücülerdeki çözünmesi",`<p>Apolar I₂ katısı suda çok az, CCl₄'te iyi çözünür.</p>`,[
+ ["I₂ ve CCl₄ arasındaki etkileşimi yazınız.","London kuvvetleri.","Etkileşim türü"],
+ ["I₂'un suda az çözünmesinin nedenini açıklayınız.","Su polar; I₂ apolardır, aralarındaki etkileşim zayıftır; su–su H-bağları ayrılmaz.","Polarlık","Gerekçe"],
+ ["Çözünme için hangi genel ilkeyi kullanırsınız?","Benzer benzeri çözer.","İlke"]]));
+B.C1.push(Q("11.3.1.1","Benzer benzeri çözer",`<p>NH₃, CH₄ ve NaCl maddelerinin suda çözünürlükleri karşılaştırılacaktır.</p>${H(BT(["Madde","Çözünürlük"],[["NH₃","İyi çözünür"],["CH₄","Çok az çözünür"],["NaCl","İyi çözünür"]]))}`,[
+ ["NH₃'ün suda iyi çözünmesinin nedenini yazınız.","Polar; su ile hidrojen bağı yapar.","Polarlık","Etkileşim"],
+ ["CH₄'ın suda az çözünmesini açıklayınız.","Apolar; su ile güçlü etkileşim kuramaz.","Polarlık","Sonuç"],
+ ["NaCl'nin suda çözünmesindeki etkileşim türü nedir?","İyon–dipol etkileşimi.","Etkileşim"]]));
+B.C1.push(Q("11.3.1.1","Çözünmenin basamakları",`<p>Katı CaCl₂ suda çözünürken çözünen–çözünen, çözücü–çözücü ve çözünen–çözücü etkileşimleri rol oynar.</p>`,[
+ ["Çözünürken kopan etkileşimleri yazınız.","Çözünen taneciklerinin birbirine (iyonik) ve su moleküllerinin birbirine (H-bağı) bağları.","Çözünen","Çözücü"],
+ ["Oluşan yeni etkileşimi yazınız.","İyon–dipol etkileşimi (hidratasyon).","Etkileşim"],
+ ["Çözünmenin gerçekleşmesi için yeni etkileşimlerin durumu nasıl olmalıdır?","Yeni etkileşimler kopanlara yakın veya daha güçlü olmalıdır.","Karşılaştırma"]]));
+B.A1.push(Q("11.1.2.1","Silisyumun elektron dizilimi ve yeri",`<p>Nötr bir Y atomunun elektron dizilimi 1s² 2s² 2p⁶ 3s² 3p² biçimindedir.</p>`,[
+ ["Y atomunun atom numarasını ve element sembolünü yazınız.","Elektron sayısı 14; atom numarası 14, element Si.","Atom numarası","Sembol"],
+ ["Elementin periyot ve grup numarasını yazınız.","3. periyot, 4A (14. grup).","Periyot","Grup"],
+ ["Değerlik elektron sayısını ve elementin sınıfını yazınız.","4 değerlik elektronu; yarı metal.","Değerlik elektronu","Sınıf"]]));
+B.GY.push(Q("11.2.1.2","Sabit hacimde basınç–sıcaklık grafiği",`<p>Sabit hacimli kapalı kapta bir gazın basıncı sıcaklıkla ölçülmüştür.</p>${H(BL("P - T grafiği (sabit V)",["200","300","400","500"],[1,1.5,2,2.5],"T (K)","P (atm)",[{y:[1,1.5,2,2.5],c:"#2E7A52"}]))}`,[
+ ["Basınç ile mutlak sıcaklık arasındaki ilişkiyi ve yasa adını yazınız.","Doğru orantılı; Gay-Lussac yasası.","İlişki","Yasa adı"],
+ ["P/T oranını hesaplayınız.","1/200 = 1,5/300 = 0,005 atm/K (sabit).","Hesaplama","Sabitlik"],
+ ["600 K'de basınç kaç atm olur?","P = 0,005 × 600 = 3 atm.","Bağıntı","Sonuç"]]));
+B.GYI.push(Q("11.2.1.2+11.2.2.1","Boyle yasasından PV=nRT'ye",`<p>Sabit sıcaklıkta 4 L hacimli bir gaz 1 atm basınçtadır; hacmi 2 L'ye düşürülüyor.</p>${AM}`,[
+ ["Yeni basıncı hesaplayınız.","P₂ = 1×4/2 = 2 atm.","Bağıntı","Sonuç"],
+ ["PV = nRT bağıntısından Boyle yasasını türetiniz.","n, R, T sabit ise PV = sabit olur.","Sabit nicelikler","Sonuç"],
+ ["T = 300 K ise gazın mol sayısını bulunuz.","n = 1×4/(0,082×300) ≈ 0,16 mol.","Bağıntı","Sonuç"]]));
+B.AB=[Q("11.1.2.1+11.1.3.1","Elektron dizilimi ve atom yarıçapı",`<p>₁₁Na ve ₁₇Cl atomları karşılaştırılacaktır.</p>`,[
+ ["İki atomun elektron dizilimini yazınız.","Na: 1s² 2s² 2p⁶ 3s¹; Cl: 1s² 2s² 2p⁶ 3s² 3p⁵.","Na","Cl"],
+ ["Her ikisinin periyot ve grubunu yazınız.","İkisi de 3. periyot; Na 1A, Cl 7A.","Periyot","Grup"],
+ ["Hangisinin atom yarıçapı büyüktür? Gerekçesini yazınız.","Na; aynı katmanda çekirdek yükü küçük, çekim zayıftır.","Atom","Gerekçe"]])];
+})();
 (function(){"use strict";const G=window.YK11,{PUSH,B}=G;
 const used={};
 const dist=(n)=>{const b=Math.floor(100/n),r=100-b*n;return Array.from({length:n},(_,i)=>b+(i<r?1:0))};
@@ -284,7 +438,12 @@ const DEF=[
 [5,"Elektronlardan Basınca","Atom yapısı, periyodik özellikler, ideal gaz ve kısmi basınç","A2 B2 GYI F G"],
 [6,"Konum ve Basınç","Atom, periyodik özellikler, ideal gaz ve gerçek gazlar","A2 B2 GI*2 F G H"],
 [7,"Elementten Çözeltiye","Atom yapısı, gazlar ve çözeltiler","A1 B1 C GY GI F G C12"],
-[8,"Gazlardan Çözeltilere","Atom, gaz davranışı, çözünme ve derişim","A2 B2 GI*2 F G H C1 C2"]];
+[8,"Gazlardan Çözeltilere","Atom, gaz davranışı, çözünme ve derişim","A2 B2 GI*2 F G H C1 C2"],
+[9,"Fen Lisesi 1: Atomdan Çözünmeye","Kuantum modeli, periyodik özellikler, gaz yasaları, kinetik teori ve çözünme (Fen Lisesi programı)","A2 B2 GYI*2 F G H C1"],
+[10,"Fen Lisesi 2: Yükseltgenme ve Gazlar","Elektron dizilimi, yükseltgenme basamağı ve gaz davranışı (Fen Lisesi programı)","A1 C GY GI F G H"],
+[11,"Fen Lisesi 3: Periyodik Özellikten Kısmi Basınca","Atom yapısı, periyodik özellikler, gazlar ve çözünme (Fen Lisesi programı)","A1 B2 GY GI F*2 G*2 C1"],
+[12,"Fen Lisesi 4: Kuantumdan Gerçek Gaza","Kuantum modeli, periyodik özellikler, ideal gaz, kısmi basınç ve çözünme (Fen Lisesi programı)","A2 B2 GI*2 F*2 G*2 H C1"],
+[13,"Fen Lisesi 5: Kısa Sınav","Atom yarıçapı, gaz yasaları, kinetik teori, kısmi basınç ve çözünme (Fen Lisesi programı)","AB GYI F G C1"]];
 DEF.forEach(([i,ad,tema,sp])=>{const L=[];sp.split(" ").forEach(t=>{const[k,n]=t.split("*");for(let j=0;j<(+n||1);j++){const a=B[k];if(!a){console.error("Banka yok",k);return}const u=used[k]||0;used[k]=u+1;if(u>=a.length)console.error("Varyant yetmiyor",k);L.push(a[u%a.length])}});
  const P=dist(L.length);PUSH(i,ad,tema,"Bu yazılıda verilen tablo, grafik ve şekilleri yorumlayıp gerekli hesaplamaları işlem basamaklarıyla yapacaksın.",L.map((f,j)=>f(P[j])))});
 })();
