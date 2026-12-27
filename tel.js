@@ -169,14 +169,14 @@ async function paneleDon(kod){try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok
 const _url=()=>location.origin+location.pathname.replace(/index\.html$/,"");
 const _pq=(u,k)=>"islem=panel&u="+encodeURIComponent(u)+"&kod="+encodeURIComponent(k)+(_pas?"&as="+encodeURIComponent(_pas):"");
 const _asq=()=>_pas?"&as="+encodeURIComponent(_pas):"";
-const _kayitOku=()=>{let v="";try{v=localStorage.getItem("md_ok")||""}catch(e){}if(!v)return null;const i=v.indexOf("\n");return i<0?{u:"yonetici",k:v}:{u:v.slice(0,i),k:v.slice(i+1)}};
+const _kayitOku=()=>{let v="";try{v=localStorage.getItem("md_ok")||localStorage.getItem("md_ok2")||""}catch(e){}if(!v)return null;const i=v.indexOf("\n");return i<0?{u:"yonetici",k:v}:{u:v.slice(0,i),k:v.slice(i+1)}};
 async function _gonderMetin(m,btn){try{if(navigator.share){await navigator.share({title:"Metin Dedektifi",text:m});return}}catch(e){if(e&&e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(m);if(btn)btn.textContent="✔ Kopyalandı"}catch(e){prompt("Kopyala:",m)}}
 function ogretmenGiris(atla){
  const kayit=_kayitOku();
  const gir=async(u,k,hatirla,sessiz)=>{u=u.trim().toLowerCase();$("#fb").innerHTML="Yükleniyor…";try{const v=await TEL.oku(_pq(u,k));
-  if(!v||!v.ok){try{if(sessiz&&v&&v.hata)localStorage.removeItem("md_ok")}catch(e){}$("#fb").innerHTML=sessiz?"":`<div class="fb bad">${eh((v&&v.hata)||"Kullanıcı adı veya şifre yanlış.")}</div>`;return}
-  try{if(hatirla)localStorage.setItem("md_ok",u+"\n"+k)}catch(e){}_pu=u;_pas="";_pmSet(v);_pg="";ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
+  if(!v||!v.ok){try{if(sessiz&&v&&v.hata&&/yanlış/i.test(String(v.hata))){localStorage.removeItem("md_ok");localStorage.removeItem("md_ok2")}}catch(e){}$("#fb").innerHTML=sessiz?`<div class="fb bad">Otomatik giriş yapılamadı${v&&v.hata?": "+eh(v.hata):" (bağlantı)"}. Şifreni yeniden yazabilirsin.</div>`:`<div class="fb bad">${eh((v&&v.hata)||"Kullanıcı adı veya şifre yanlış.")}</div>`;return}
+  try{if(hatirla){localStorage.setItem("md_ok",u+"\n"+k);localStorage.setItem("md_ok2",u+"\n"+k);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}}catch(e){}_pu=u;_pas="";_pmSet(v);_pg="";ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
  app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>👩‍🏫 Öğretmen girişi</h2><div class="pf"><label>Kullanıcı adı</label><input id="kul" autocomplete="username" autocapitalize="none" value="${eh(kayit?kayit.u:"")}"><label>Şifre</label><input id="kod" type="password" autocomplete="current-password"><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="hat" checked style="width:auto;margin:0"> Bu cihazda hatırla</label><button class="btn gold" id="gir">Giriş</button></div><div id="fb"></div>
  <div class="card muted">Hesabın yoksa kullanıcı adı ve şifreni uygulamanın yöneticisinden iste.</div>`;
  $("#geri").onclick=sinifSec;$("#gir").onclick=()=>gir($("#kul").value,$("#kod").value,$("#hat").checked,false);
@@ -285,7 +285,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){rows=birlestirSatir(ro
  if($("#tsec"))$("#tsec").onchange=e=>{_pt=e.target.value;ogretmenPanel(rows,kod,sube,sirala)};
  $("#geri").onclick=()=>{if(_pas){_pas="";paneleDon(kod)}else sinifSec()};$("#sf").onchange=e=>ogretmenPanel(rows,kod,e.target.value,sirala);
  if($("#gf"))$("#gf").onchange=e=>{_pg=e.target.value;ogretmenPanel(rows,kod,sube,sirala)};
- $("#ku").onclick=()=>{try{localStorage.removeItem("md_ok")}catch(e){}$("#ku").textContent="✔ Silindi"};
+ $("#ku").onclick=()=>{try{localStorage.removeItem("md_ok");localStorage.removeItem("md_ok2")}catch(e){}$("#ku").textContent="✔ Silindi"};
  $("#yn").onclick=async()=>{try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);ogretmenPanel(v.rows||[],kod,sube,sirala)}}catch(e){}};
  if($("#yh"))$("#yh").onclick=()=>hesapForm(kod);
  if($("#oa"))$("#oa").onclick=()=>odevForm(kod);
@@ -308,7 +308,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){rows=birlestirSatir(ro
   try{const v=await TEL.oku("islem=sifreyenile&kod="+encodeURIComponent(kod)+"&kullanici="+encodeURIComponent(u));if(v&&v.ok)hesapSonuc(v,kod,"🔑 Yeni şifre");else b.textContent="Olmadı"}catch(e){b.textContent="Bağlantı yok"}});
  if($("#sd"))$("#sd").onclick=async()=>{const y=prompt("Yeni şifre (en az 6 karakter):");if(!y)return;
   try{const v=await TEL.oku("islem=sifredegistir&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&yeni="+encodeURIComponent(y));
-   if(v&&v.ok){try{if(_kayitOku())localStorage.setItem("md_ok",_pu+"\n"+y)}catch(e){}$("#sd").textContent="✔ Değişti";ogretmenPanel(rows,y,sube,sirala)}else alert((v&&v.hata)||"Değiştirilemedi.")}catch(e){alert("Bağlantı kurulamadı.")}};
+   if(v&&v.ok){try{if(_kayitOku()){localStorage.setItem("md_ok",_pu+"\n"+y);localStorage.setItem("md_ok2",_pu+"\n"+y)}}catch(e){}$("#sd").textContent="✔ Değişti";ogretmenPanel(rows,y,sube,sirala)}else alert((v&&v.hata)||"Değiştirilemedi.")}catch(e){alert("Bağlantı kurulamadı.")}};
  if($("#tf"))$("#tf").onclick=()=>talepForm(kod);
  app.querySelectorAll("[data-td]").forEach(b=>b.onclick=async()=>{const [id,d]=b.dataset.td.split("|");try{const v=await TEL.oku("islem=talepdurum&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(id)+"&durum="+encodeURIComponent(d));if(v&&v.ok)paneleDon(kod);else b.textContent="!"}catch(e){b.textContent="!"}});
 app.querySelectorAll("[data-tsil]").forEach(b=>b.onclick=async()=>{if(!confirm("Bu talep silinsin mi?"))return;const id=b.dataset.tsil;let sunucu=false;try{const v=await TEL.oku("islem=talepsil&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(id));sunucu=!!(v&&v.ok)}catch(e){}

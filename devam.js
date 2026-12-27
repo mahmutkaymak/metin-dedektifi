@@ -14,7 +14,7 @@ window.__yz=yaz;
 /* geri dönüşte (uygulama arka plandayken öldürüldüyse) kaldığı yere git */
 if(son&&Date.now()-son.t<SURE){
  setTimeout(()=>{try{
-  if(son.k==="panel"&&localStorage.getItem("md_ok")&&typeof ogretmenGiris==="function")ogretmenGiris();
+  if(son.k==="panel"&&(localStorage.getItem("md_ok")||localStorage.getItem("md_ok2"))&&typeof ogretmenGiris==="function")ogretmenGiris();
   else if(son.k==="metin"&&S.sinif&&typeof metin==="function"&&METINLER.some(m=>m.id===son.id))metin(son.id);
  }catch(e){}},50);
 }
