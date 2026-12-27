@@ -165,7 +165,10 @@ const _tgiz=()=>{try{return JSON.parse(localStorage.getItem("md_tgiz")||"[]")}ca
 let _pm={rol:"",ogretmen:null,gruplar:[],odevler:[],siniflar:[],ogretmenler:[],talepler:[]},_pg="",_pu="",_pas="",_pt="";
 const _pmSet=v=>{_pm={rol:v.rol||"",ogretmen:v.ogretmen||null,gruplar:v.gruplar||[],odevler:v.odevler||[],siniflar:v.siniflar||[],ogretmenler:v.ogretmenler||[],talepler:v.talepler||[]}};
 const odList=x=>{try{const a=typeof x.odev==="string"?JSON.parse(x.odev||"[]"):(x.odev||[]);return Array.isArray(a)?a:[]}catch(e){return[]}};
-async function paneleDon(kod){try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);ogretmenPanel(v.rows||[],kod);return}}catch(e){}ogretmenGiris()}
+async function paneleDon(kod){const A=window._admSon;
+ if(A&&A.kod===kod){_pm=A.pm;_pu=A.u;_pg="";ogretmenPanel(A.rows,kod);
+  try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok&&!_pas&&document.getElementById("yn")){_pmSet(v);ogretmenPanel(v.rows||[],kod)}}catch(e){}return}
+ try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);ogretmenPanel(v.rows||[],kod);return}}catch(e){}ogretmenGiris()}
 const _url=()=>location.origin+location.pathname.replace(/index\.html$/,"");
 const _pq=(u,k)=>"islem=panel&u="+encodeURIComponent(u)+"&kod="+encodeURIComponent(k)+(_pas?"&as="+encodeURIComponent(_pas):"");
 const _asq=()=>_pas?"&as="+encodeURIComponent(_pas):"";
@@ -248,7 +251,7 @@ function birlestirSatir(rows){const G={};rows.forEach(x=>{const k=(x.grup||"")+"
   ["puan","xp","sureToplamDk","genelPct","metinPct","kartPct","senaryoPct"].forEach(f=>{m[f]=Math.max(...L.map(x=>+x[f]||0))});
   let p=0,mx=0;Object.keys(oy).forEach(k=>{if(k.indexOf("Yarışma")===0)return;const v=oy[k];p+=+v.d||0;mx+=(+v.d||0)+(+v.y||0)});if(mx)m.basariPct=Math.round(p/mx*100);
   const od=new Set();L.forEach(x=>odList(x).forEach(i=>od.add(i)));m.odev=JSON.stringify([...od]);return m})}
-function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){rows=birlestirSatir(rows);
+function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){if(!_pas&&_pm.rol==="admin")window._admSon={rows:rows,pm:_pm,u:_pu,kod:kod};rows=birlestirSatir(rows);
  const fark=x=>{const s=new Date(x.sonGorulme);return isNaN(s)?999:Math.floor((Date.now()-s)/864e5)};
  const admin=_pm.rol==="admin",hoca=_pm.ogretmen,SN=admin?_pm.gruplar:(_pm.siniflar||[]),sAd=g=>((SN.find(c=>c.grup===g)||{}).ad||""),sEt=g=>{const c=SN.find(c=>c.grup===g);return c?(admin&&c.ogretmen?c.ogretmen+" · ":"")+c.ad:""};
  const sb=[...new Set(rows.map(x=>x.sube).filter(Boolean))].sort();
@@ -259,7 +262,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){rows=birlestirSatir(ro
  const gelmeyen=R.filter(x=>fark(x)>=3);
 
  const OD=(_pm.odevler||[]).filter(o=>!_pg||_pg==="-"?(!_pg||false):o.grup===_pg),bitti=o=>!!o.kapat||(!!o.son&&o.son<new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)),odSat=o=>{const og=rows.filter(x=>x.grup===o.grup),yap=og.filter(x=>odList(x).includes(o.id)),yok=og.filter(x=>!odList(x).includes(o.id)),hg=sEt(o.grup);
-  return `<div style="border-top:1px solid #eee;padding:8px 0"><div style="display:flex;flex-direction:column;gap:6px"><span style="min-width:0"><b>${eh(o.ad)}</b><br><small class="muted">${hg?eh(hg)+" · ":""}${o.son?"Son: "+odTarih(o.son)+" · ":""}${o.kapat?"⛔ Süre bitti · ":""}✅ ${yap.length}/${og.length} yaptı</small></span><span style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn ghost" data-oy="${eh(o.id)}">Kim yapmadı?</button> <button class="btn ghost" data-ok="${eh(o.id)}"${o.kapat?' data-ac="1"':""}>${o.kapat?"🔓 Yeniden aç":"⏹ Süreyi bitir"}</button> <button class="btn ghost" data-os="${eh(o.id)}">🗑</button></span></div><div class="muted" id="oy_${eh(o.id)}" hidden style="margin-top:4px">${yok.length?"Yapmayanlar: "+yok.map(x=>eh(x.adSoyad||x.takma)).join(", "):"Herkes yaptı 🎉"}</div></div>`},odA=OD.filter(o=>!bitti(o)),odB=OD.filter(bitti),odHTML=odA.map(odSat).join(""),odArs=odB.length?`<details id="odarsiv" ${window._arAcik?"open":""} style="margin-top:8px"><summary class="btn gold" style="display:block;list-style:none;text-align:center;cursor:pointer">🗄 Arşiv (${odB.length} biten ödev) — aç / kapat</summary><div class="muted" style="margin-top:4px"><small>Son tarihi geçen veya süresi bitirilen ödevler burada durur.</small></div>${odB.map(odSat).join("")}</details>`:"";
+  return `<div style="border-top:1px solid #eee;padding:8px 0"><div style="display:flex;flex-direction:column;gap:6px"><span style="min-width:0"><b>${eh(o.ad)}</b><br><small class="muted">${hg?eh(hg)+" · ":""}${o.son?"Son: "+odTarih(o.son)+" · ":""}${o.kapat?"⛔ Süre bitti · ":""}✅ ${yap.length}/${og.length} yaptı</small></span><span style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn ghost" data-oy="${eh(o.id)}">Kim yapmadı?</button> <button class="btn ghost" data-ok="${eh(o.id)}"${o.kapat?' data-oac="1"':""}>${o.kapat?"🔓 Yeniden aç":"⏹ Süreyi bitir"}</button> <button class="btn ghost" data-os="${eh(o.id)}">🗑</button></span></div><div class="muted" id="oy_${eh(o.id)}" hidden style="margin-top:4px">${yok.length?"Yapmayanlar: "+yok.map(x=>eh(x.adSoyad||x.takma)).join(", "):"Herkes yaptı 🎉"}</div></div>`},odA=OD.filter(o=>!bitti(o)),odB=OD.filter(bitti),odHTML=odA.map(odSat).join(""),odArs=odB.length?`<details id="odarsiv" ${window._arAcik?"open":""} style="margin-top:8px"><summary class="btn gold" style="display:block;list-style:none;text-align:center;cursor:pointer">🗄 Arşiv (${odB.length} biten ödev) — aç / kapat</summary><div class="muted" style="margin-top:4px"><small>Son tarihi geçen veya süresi bitirilen ödevler burada durur.</small></div>${odB.map(odSat).join("")}</details>`:"";
  const th=(k,ad)=>`<th data-o="${k}" style="cursor:pointer">${ad}${sirala===k?" ▼":""}</th>`;
  const gAd=admin?(_pg===""?"Tüm gruplar":_pg==="-"?"Grupsuz öğrenciler":(sEt(_pg)||_pg)):(hoca?hoca.ad+(_pg?" · "+sAd(_pg):""):"");
  app.innerHTML=`<button class="btn ghost" id="geri">${_pas?"← Yönetici paneline dön":"← Çıkış"}</button><h2>👩‍🏫 ${admin?"Yönetici paneli":"Öğretmen paneli"}</h2>${_pas?`<div class="card muted">Yönetici olarak <b>${eh(hoca?hoca.ad:_pas)}</b> öğretmenin panelini görüntülüyorsun. Buradan ödev verebilir, verileri indirebilirsin.</div>`:""}
@@ -293,7 +296,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){rows=birlestirSatir(ro
  if($("#oa"))$("#oa").onclick=()=>odevForm(kod);
  app.querySelectorAll("[data-ac]").forEach(b=>b.onclick=async()=>{const u=b.dataset.ac;if(!u)return;_pas=u;try{const v=await TEL.oku(_pq(_pu,kod));if(v&&v.ok){_pmSet(v);_pg="";ogretmenPanel(v.rows||[],kod);return}}catch(e){}_pas="";b.textContent="Açılamadı"});
  app.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{
-  const id=b.dataset.ok,ac=!!b.dataset.ac,kap=b.closest("div[style*='border-top']");if(!kap||kap.querySelector(".okc"))return;
+  const id=b.dataset.ok,ac=!!b.dataset.oac,kap=b.closest("div[style*='border-top']");if(!kap||kap.querySelector(".okc"))return;
   const kt=document.createElement("div");kt.className="okc card";kt.style.cssText="margin-top:8px;background:#fff4e0;border:2px solid #e0a030";
   kt.innerHTML=`<b>${ac?"Ödev yeniden açılsın mı?":"Ödevin süresi bitirilsin mi?"}</b><div class="muted" style="margin:4px 0">${ac?"Süre kapanışı kaldırılır; sonradan yapanlar da puan alır.":"Bundan sonra bu ödevi yapan öğrenci puan alamaz. Önceden yapanların puanı korunur."}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" data-ev>${ac?"Evet, aç":"Evet, bitir"}</button><button class="btn ghost" data-vz>Vazgeç</button></div><div class="muted okm" style="margin-top:6px"></div>`;
   kap.appendChild(kt);
