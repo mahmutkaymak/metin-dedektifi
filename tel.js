@@ -75,9 +75,12 @@ const TEL={
 window.TEL=TEL;
 
 /* --- profil formu --- */
+const _aktKod=P=>{try{return "AKT"+btoa(unescape(encodeURIComponent(JSON.stringify([P.takma||"",P.adSoyad||"",P.okul||"",P.sube||"",P.grup||""])))).replace(/=+$/,"")}catch(e){return""}},
+ _aktOku=k=>{try{k=String(k||"").trim().replace(/\s+/g,"");if(!/^AKT/i.test(k))return null;let b=k.slice(3);while(b.length%4)b+="=";const a=JSON.parse(decodeURIComponent(escape(atob(b))));return Array.isArray(a)&&a.length>=5?a:null}catch(e){return null}};
 function profilForm(geri){
  const c=CFG(),P=S.prof||{},ok=(c.okullar||[]);
  app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>🏅 Profilim</h2><div class="card">Sıralamada <b>yalnızca takma adın</b> görünür. Süre, başarı ve ilerleme bilgilerin öğretmenine gönderilir. İstersen gerçek adını da yazabilirsin; onu yalnızca öğretmen görür.</div>
+ ${P.takma&&P.grup?`<div class="card"><b>📲 Başka cihaza / uygulamaya aktar</b><div class="muted" style="font-size:13px;margin:4px 0">Tarayıcıda girdiğin profili indirdiğin uygulamaya taşımak için bu kodu kopyala, uygulamada Profil ekranındaki “Aktarma kodu” kutusuna yapıştır.</div><div class="row"><input id="akk" readonly value="${eh(_aktKod(P))}" style="flex:1;min-width:0"><button class="btn gold" id="akc">Kopyala</button></div></div>`:`<div class="card"><b>📲 Aktarma kodum var</b><div class="muted" style="font-size:13px;margin:4px 0">Daha önce tarayıcıda giriş yaptıysan oradaki Profil ekranından aktarma kodunu kopyala ve buraya yapıştır.</div><input id="akg" placeholder="AKT…" autocomplete="off"><div id="akf"></div></div>`}
  <div class="pf"><label>Takma ad (zorunlu)</label><input id="tk" maxlength="20" value="${eh(P.takma||"")}" placeholder="örn. GeceKusu">
  <label>Ad soyad (isteğe bağlı, yalnız öğretmen görür)</label><input id="as" maxlength="40" value="${eh(P.adSoyad||"")}">
  <label>Okul</label><select id="ok">${ok.map(x=>`<option ${P.okul===x?"selected":""}>${eh(x)}</option>`).join("")}<option value="">Diğer / belirtmek istemiyorum</option></select>
@@ -85,6 +88,10 @@ function profilForm(geri){
  <label>Öğretmenimin sınıf kodu (varsa)</label><input id="gk" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="örn. H3XUNQ" value="${eh(P.grup||"")}"></div>
  <div class="row"><button class="btn gold" id="kyd">Kaydet</button>${P.takma?`<button class="btn ghost" id="sil">Profili sil</button>`:""}</div><div id="fb"></div>`;
  $("#geri").onclick=geri||salon;
+ if($("#akc"))$("#akc").onclick=async()=>{const t=$("#akk").value;try{await navigator.clipboard.writeText(t);$("#akc").textContent="✔ Kopyalandı"}catch(e){$("#akk").select();try{document.execCommand("copy");$("#akc").textContent="✔ Kopyalandı"}catch(x){$("#akc").textContent="Elle kopyala"}}};
+ if($("#akg"))$("#akg").oninput=()=>{const a=_aktOku($("#akg").value);if(!a){$("#akf").innerHTML=$("#akg").value.trim()?`<div class="fb bad">Kod geçersiz görünüyor. Baştan sona, “AKT” ile birlikte kopyala.</div>`:"";return}
+  $("#tk").value=a[0];$("#as").value=a[1];$("#sb").value=a[3];$("#gk").value=a[4];const o=[...$("#ok").options].find(x=>x.value===a[2]||x.text===a[2]);if(o)$("#ok").value=o.value;
+  $("#akf").innerHTML=`<div class="fb ok">✔ Bilgiler dolduruldu. Aşağıdan <b>Kaydet</b>’e bas; önceki ilerlemen ve ödevlerin gelecek.</div>`};
  $("#kyd").onclick=async()=>{const tk=$("#tk").value.trim();if(tk.length<2){$("#fb").innerHTML=`<div class="fb bad">Takma ad en az 2 karakter olmalı.</div>`;return}
   const gk=$("#gk").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(gk&&gk!==(P.grup||"")&&CFG().endpoint){$("#fb").textContent="Sınıf kodu kontrol ediliyor…";
