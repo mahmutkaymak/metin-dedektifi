@@ -103,6 +103,15 @@ function paketKur(kod){
 {const f0=odevForm;odevForm=function(kod){f0.apply(this,arguments);try{paketKur(kod)}catch(e){}}}
 
 /* ---------- öğrenci: paket ekranı ---------- */
+/* paket bitince: konuyla ilgili isteğe bağlı ek çalışma önerileri */
+function ekstra(list){
+ const ids=[...new Set(list.map(h=>h.split("|")).filter(p=>p[0]==="m").map(p=>p[1]))],out=[];
+ ids.forEach(id=>{const m=METINLER.find(x=>x.id===id);if(!m)return;
+  oyl(m).forEach(o=>{const h="m|"+id+"|"+o.k;if(list.includes(h)||list.includes("m|"+id))return;
+   const tur=YAZ.includes(o.k)?"✍️ Yazma":OYN.includes(o.k)?"🎮 Oyun":"🔎 Soru çözme";out.push({h,ik:o.ikon,ad:o.ad,alt:m.baslik,tur})});
+  const sen=SENARYOLAR.filter(x=>x.sinif===m.sinif&&x.tema===m.tema);
+  sen.forEach(x=>{const h="s|"+x.id;if(!list.includes(h))out.push({h,ik:"🎯",ad:x.baslik,alt:"Senaryo sorusu",tur:"🔎 Soru çözme"})})});
+ return out.slice(0,10)}
 function paketEkran(h){
  const o=odListe().find(x=>x.hedef===h)||{ad:"Haftalık paket"},list=odParca(h),b=list.map(x=>({h:x,i:bilgi(x),d:odYapildi(x)})),bit=b.filter(x=>x.d).length,tp=b.reduce((t,x)=>t+x.i.dk,0),gp=gunPlan(list);
  window.__pk=h;
@@ -110,9 +119,12 @@ function paketEkran(h){
  <div class="card" style="background:linear-gradient(135deg,#e1ecfb,#e8d2f2)"><h2 style="margin:0">📅 ${E(o.ad)}</h2><div class="muted">${o.son?"Son teslim: "+odTarih(o.son)+" · ":""}Toplam ≈ ${tp} dk · günde yaklaşık ${Math.ceil(tp/Math.max(1,Math.min(gp.length,HAFTA_GUN)))} dk yeter</div>
   <div style="height:12px;border-radius:8px;background:#fff;margin-top:8px;overflow:hidden"><div style="width:${Math.round(bit/b.length*100)}%;height:100%;background:#43a047"></div></div><div class="muted" style="margin-top:4px">${bit}/${b.length} bölüm tamam</div></div>
  <div class="card"><b>🎯 Görevin</b><div style="margin-top:4px">Bölümleri sırayla yap. Önce konuyu öğren, sonra metinde uygula, ardından kendin üret. Her gün küçük bir parça yeterli; hepsini bir günde yapmak zorunda değilsin.</div></div>
- ${gp.map((d,i)=>`<div class="muted" style="margin:10px 2px 2px"><b>Gün ${i+1}</b> · ≈ ${d.reduce((t,x)=>t+bilgi(x).dk,0)} dk</div>`+d.map(x=>{const r=b.find(z=>z.h===x);return `<div class="ya-k" data-h="${E(x)}" style="${r.d?"background:#eef7ee":""}"><i>${r.d?"✅":"⏳"}</i><div><small class="muted">${r.i.rol}</small><b>${E(r.i.ad)}</b><span class="muted">≈ ${r.i.dk} dk</span></div></div>`}).join("")).join("")}`;
+ ${gp.map((d,i)=>`<div class="muted" style="margin:10px 2px 2px"><b>Gün ${i+1}</b> · ≈ ${d.reduce((t,x)=>t+bilgi(x).dk,0)} dk</div>`+d.map(x=>{const r=b.find(z=>z.h===x);return `<div class="ya-k" data-h="${E(x)}" style="${r.d?"background:#eef7ee":""}"><i>${r.d?"✅":"⏳"}</i><div><small class="muted">${r.i.rol}</small><b>${E(r.i.ad)}</b><span class="muted">≈ ${r.i.dk} dk</span></div></div>`}).join("")).join("")}${bit===b.length&&bit?ekHTML(list):""}`;
  $("#geri").onclick=sinifHome;
- app.querySelectorAll("[data-h]").forEach(e=>e.onclick=()=>odAc(e.dataset.h));toTop()}
+ app.querySelectorAll("[data-h],[data-x]").forEach(e=>e.onclick=()=>odAc(e.dataset.h||e.dataset.x));toTop()}
+function ekHTML(list){const L=ekstra(list);if(!L.length)return`<div class="card" style="background:#e8f6ea"><b>🎉 Paket tamam!</b><div class="muted">Bu paketteki her şeyi bitirdin. Aferin!</div></div>`;
+ return`<div class="card" style="background:linear-gradient(135deg,#e8f6ea,#fff3d6);border:2px solid #8fcf98"><h3 style="margin:0">🎉 Paketi bitirdin!</h3><div style="margin:4px 0 8px">İstersen bu konuyla ilgili fazladan çalışabilirsin. Zorunlu değil; sadece istersen.</div>
+ <details id="pkx"><summary class="btn gold" style="display:block;text-align:center;list-style:none;cursor:pointer">➕ Konuyla ilgili ek çalışma yap (${L.length})</summary>${L.map(x=>`<div class="ya-k" data-x="${E(x.h)}" style="margin-top:8px;${odYapildi(x.h)?"background:#eef7ee":""}"><i>${odYapildi(x.h)?"✅":x.ik}</i><div><small class="muted">${x.tur}</small><b>${E(x.ad)}</b><span class="muted">${E(x.alt)}</span></div></div>`).join("")}</details></div>`}
 window.paketEkran=paketEkran;
 /* bölüm bitince pakete dönüş düğmesi; ana ekrana çıkınca paketi bırak */
 {const b0=bitis;bitis=function(c){const r=b0.apply(this,arguments);try{if(window.__pk){const k=app.querySelector(".card");if(k)k.insertAdjacentHTML("beforeend",`<div class="row" style="margin-top:8px"><button class="btn gold" id="pkd">📅 Haftalık pakete dön</button></div>`);$("#pkd").onclick=()=>paketEkran(window.__pk)}}catch(e){}return r}}
