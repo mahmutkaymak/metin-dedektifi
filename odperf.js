@@ -180,9 +180,10 @@ const ODP=(function(){
   ${P.map((v,i)=>`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;cursor:pointer" data-s="${i}"><span style="flex:1;min-width:0"><b>${eh(ad(v.x))}</b><br><small class="muted">${eh(v.x.sube||"")}${v.s.yok?" · "+eh(v.s.durum||"Yapılmadı"):v.s.kismi?" · tahmini (eski ödev)":""}</small></span><span style="text-align:center;min-width:76px;border-radius:12px;padding:6px 8px;background:${renk(v.s.puan)}"><b style="font-size:22px">${v.s.puan}</b><br><small>${duzeyAd(v.s.puan)}</small></span></div><div id="sd${i}" hidden style="margin-top:8px">${detayHTML(v.s)}</div></div>`).join("")}`;
   document.getElementById("geri").onclick=geri;document.getElementById("rub").onclick=()=>{const e=document.getElementById("rbk");e.innerHTML=e.innerHTML?"":rubrikHTML()};
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const e=document.getElementById("sd"+b.dataset.s);e.hidden=!e.hidden});
-  document.getElementById("ind").onclick=()=>{const s=[["Öğrenci","Şube","Not","Düzey","Durum"].concat(KRIT.map(k=>k[1]+" ("+k[2]+")"))];
-   P.forEach(v=>s.push([ad(v.x),v.x.sube||"",v.s.puan,v.s.yok?"":duzeyAd(v.s.puan),v.s.yok?(v.s.durum||"Yapılmadı"):v.s.kismi?"Tahmini":"Tamam"].concat(KRIT.map(k=>{const z=v.s.kr.find(q=>q.id===k[0]);return z&&z.uyg?z.puan:""}))));
-   csv("Odev_Puanlari_"+tr(o.ad).slice(0,40)+"_"+gunA()+".csv",s)};
+  document.getElementById("ind").onclick=()=>{const s=[["Öğrenci","Şube","Durum","Puan","Düzey"].concat(KRIT.map(k=>k[1]+" ("+k[2]+")"))];
+   P.forEach(v=>s.push([ad(v.x),v.x.sube||"",v.s.yok?(v.s.durum||"Yapılmadı"):v.s.kismi?"Tahmini":"Tamam",v.s.puan,v.s.yok?"":duzeyAd(v.s.puan)].concat(KRIT.map(k=>{const z=v.s.kr.find(q=>q.id===k[0]);return z&&z.uyg?z.puan:""}))));
+   const N=s.map((r,i)=>i?r.map(c=>typeof c==="number"||c===""||isNaN(+c)?c:+c):r);
+   RAPOR.indir(RAPOR.xlsxGenel([{ad:"Ödev puanları",t:N,w:[28,8,14,8,12].concat(KRIT.map(()=>16)),pk:3}]),"Odev_Puanlari_"+tr(o.ad).slice(0,40)+"_"+gunA()+".xlsx")};
   toTop()}
 
  /* öğretmen paneline düğmeleri ekle */
