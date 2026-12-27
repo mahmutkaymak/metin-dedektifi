@@ -172,20 +172,32 @@ async function paneleDon(kod){const A=window._admSon;
 const _url=()=>location.origin+location.pathname.replace(/index\.html$/,"");
 const _pq=(u,k)=>"islem=panel&u="+encodeURIComponent(u)+"&kod="+encodeURIComponent(k)+(_pas?"&as="+encodeURIComponent(_pas):"");
 const _asq=()=>_pas?"&as="+encodeURIComponent(_pas):"";
-const _BOSTA=30*864e5;
+const _BOSTA=3*36e5;
 const _kayitOku=()=>{try{const t=+localStorage.getItem("md_ok_t")||0;if(t&&Date.now()-t>_BOSTA){["md_ok","md_ok2","md_ok_t"].forEach(k=>localStorage.removeItem(k));return null}}catch(e){}return _kayitOku0()};
 const _kayitOku0=()=>{let v="";try{v=localStorage.getItem("md_ok")||localStorage.getItem("md_ok2")||""}catch(e){}if(!v)return null;const i=v.indexOf("\n");return i<0?{u:"yonetici",k:v}:{u:v.slice(0,i),k:v.slice(i+1)}};
 async function _gonderMetin(m,btn){try{if(navigator.share){await navigator.share({title:"Metin Dedektifi",text:m});return}}catch(e){if(e&&e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(m);if(btn)btn.textContent="✔ Kopyalandı"}catch(e){prompt("Kopyala:",m)}}
-function ogretmenGiris(atla){
+function ogretmenGiris(atla,msg){
  const kayit=_kayitOku();
+ if(kayit&&!atla){
+  app.innerHTML=`<h2>👩‍🏫 Öğretmen paneli</h2><div class="card">Giriş yapılıyor…<div class="muted" style="margin-top:6px">Birkaç saniye sürebilir.</div></div>`;
+  (async()=>{let hata="";
+   for(let i=0;i<4;i++){
+    try{const v=await TEL.oku(_pq(kayit.u,kayit.k));
+     if(v&&v.ok){try{localStorage.setItem("md_ok_t",String(Date.now()))}catch(e){}_pu=kayit.u;_pas="";_pmSet(v);_pg="";ogretmenPanel(v.rows||[],kayit.k);return}
+     if(v&&v.hata&&/yanlış/i.test(String(v.hata))){try{["md_ok","md_ok2","md_ok_t"].forEach(x=>localStorage.removeItem(x))}catch(e){}ogretmenGiris(true,"Şifre değişmiş olabilir; yeniden yaz.");return}
+     hata=(v&&v.hata)||"bağlantı"}catch(e){hata="bağlantı"}
+    await new Promise(r=>setTimeout(r,1200*(i+1)))}
+   ogretmenGiris(true,"Sunucuya ulaşılamadı ("+hata+"). Kayıtlı girişin duruyor; tekrar dene.",1)})();
+  return}
  const gir=async(u,k,hatirla,sessiz)=>{u=u.trim().toLowerCase();$("#fb").innerHTML="Yükleniyor…";try{const v=await TEL.oku(_pq(u,k));
   if(!v||!v.ok){try{if(sessiz&&v&&v.hata&&/yanlış/i.test(String(v.hata))){localStorage.removeItem("md_ok");localStorage.removeItem("md_ok2");localStorage.removeItem("md_ok_t")}}catch(e){}$("#fb").innerHTML=sessiz?`<div class="fb bad">Otomatik giriş yapılamadı${v&&v.hata?": "+eh(v.hata):" (bağlantı)"}. Şifreni yeniden yazabilirsin.</div>`:`<div class="fb bad">${eh((v&&v.hata)||"Kullanıcı adı veya şifre yanlış.")}</div>`;return}
   try{if(hatirla){localStorage.setItem("md_ok",u+"\n"+k);localStorage.setItem("md_ok2",u+"\n"+k);localStorage.setItem("md_ok_t",String(Date.now()));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}}catch(e){}try{if(hatirla)localStorage.setItem("md_ok_t",String(Date.now()))}catch(e){}_pu=u;_pas="";_pmSet(v);_pg="";ogretmenPanel(v.rows||[],k)}catch(e){$("#fb").innerHTML=`<div class="fb bad">Bağlantı kurulamadı.</div>`}};
  app.innerHTML=`<button class="btn ghost" id="geri">← Geri</button><h2>👩‍🏫 Öğretmen girişi</h2><div class="pf"><label>Kullanıcı adı</label><input id="kul" autocomplete="username" autocapitalize="none" value="${eh(kayit?kayit.u:"")}"><label>Şifre</label><input id="kod" type="password" autocomplete="current-password"><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="hat" checked style="width:auto;margin:0"> Bu cihazda hatırla</label><button class="btn gold" id="gir">Giriş</button></div><div id="fb"></div>
  <div class="card muted">Hesabın yoksa kullanıcı adı ve şifreni uygulamanın yöneticisinden iste.</div>`;
  $("#geri").onclick=sinifSec;$("#gir").onclick=()=>gir($("#kul").value,$("#kod").value,$("#hat").checked,false);
- if(kayit&&!atla)gir(kayit.u,kayit.k,true,true);
+ if(msg)$("#fb").innerHTML=`<div class="fb bad">${eh(msg)}</div>`+(kayit?`<button class="btn gold" id="td" style="margin-top:6px">↻ Kayıtlı girişle tekrar dene</button>`:"");
+ if($("#td"))$("#td").onclick=()=>ogretmenGiris();
 }
 function hesapSonuc(v,kod,baslik){
  const m=`Metin Dedektifi — öğretmen girişi\nAdres: ${_url()}\nKullanıcı adı: ${v.kullanici}\nŞifre: ${v.sifre}\nSınıf kodun (öğrencilerine ver): ${v.grup}`;
@@ -367,3 +379,9 @@ if(document.readyState==="complete")setTimeout(davetKontrol,0);else addEventList
 setTimeout(()=>{try{TEL.esitle()}catch(e){}},4000);
 setInterval(()=>{if(!document.hidden){try{TEL.esitle()}catch(e){}}},600000);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+
+_kayitOku();
+/* etkinlik oldukça oturum süresi uzar; yalnızca birkaç saat hiç kullanılmazsa şifre yeniden istenir */
+(function(){let son=0;const yenile=()=>{const n=Date.now();if(n-son<30000)return;son=n;try{if(localStorage.getItem("md_ok")||localStorage.getItem("md_ok2"))localStorage.setItem("md_ok_t",String(n))}catch(e){}};
+ ["pointerdown","keydown","touchstart","scroll"].forEach(t=>addEventListener(t,yenile,{passive:true,capture:true}));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)return;yenile()});})();
