@@ -10,7 +10,7 @@ const $=s=>document.querySelector(s),E=$("#ekran");
 const DATA={};            /* DATA[sinif]={u:[{n,ad,saat,d:[durak]}]} */
 const BEC=[{id:"mek",ad:"Vocabulary · Sözcük",k:"Sözcük",kod:"Kelime bilgisi"},{id:"har",ad:"Görsel çözümleme",k:"Görsel",kod:"Görsel okuma"},{id:"sor",ad:"Reading · Okuma",k:"Okuma",kod:"Metin tarama"},{id:"gra",ad:"Grammar · Dil bilgisi",k:"Dil bilgisi",kod:"Yapı kullanımı"},{id:"deg",ad:"Reflecting · Yorumlama",k:"Yorum",kod:"Karşılaştırma"},{id:"kav",ad:"Writing · Yazma",k:"Yazma",kod:"Paragraf yazma"}];
 const SEVAD=["Başlamadı","Keşfediyor","Gelişiyor","Yetkin","Usta"];
-const UADs={9:{1:"School Life"},10:{},11:{}};
+const UADs={9:{1:"School Life",2:"Classroom Life",3:"Personal Life: Appearance & Personality",4:"Family Life"},10:{},11:{}};
 const sev=(n,pct)=>!n?0:(n>=6&&pct>=80)?4:(n>=4&&pct>=65)?3:(n>=2&&pct>=50)?2:1;
 const UREN={1:"#B8892A",2:"#2A7F9E",3:"#8E6BBF",4:"#D9822B",5:"#4E8F5C",6:"#D8452B",7:"#2B8A8A",8:"#B8892A",9:"#D8452B"},SREN={9:"#2A7F9E",10:"#8E6BBF",11:"#2B8A8A"};
 const yukari=()=>window.scrollTo({top:0});
