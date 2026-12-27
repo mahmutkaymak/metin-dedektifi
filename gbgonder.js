@@ -16,6 +16,7 @@ function metin(x,imza){
  if(L.length>=2){const e=L[0],z=L[L.length-1];S.push("En iyi olduğun etkinlik: "+e[0]+" (%"+e[1]+").");if(z[1]<70&&z[0]!==e[0])S.push("Biraz daha çalışılabilecek etkinlik: "+z[0]+" (%"+z[1]+").")}
  const OD=(_pm.odevler||[]).filter(v=>v.grup===x.grup);
  if(OD.length){const l=odList(x),yap=OD.filter(v=>l.includes(v.id)).length;S.push("Ödevlerden "+yap+"/"+OD.length+" tanesini yaptın."+(yap<OD.length?" Kalanları tamamlamayı unutma.":" Hepsini tamamladın, tebrikler!"))}
+ try{const ek=window.EKCAL?EKCAL.n7(x):0;if(ek)S.push("Bu hafta paketlerin dışında "+ek+" ek etkinlik de yaptın, tebrikler!")}catch(er){}
  S.push("— "+imza);
  return S.join(" ")}
 function kur(rows,kod,sube){
