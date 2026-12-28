@@ -91,7 +91,7 @@ css+=P(".tk .nt{margin-top:14px;background:#fff3a8;border-radius:2px;padding:12p
 css+=P(".okn{list-style:none;margin:8px 0;padding:0;display:grid;gap:7px}.okn li{display:flex;gap:9px;align-items:flex-start;border-radius:4px 12px 4px 12px;padding:8px 10px;border:1.5px solid rgba(0,0,0,.1);line-height:1.4}.okn li::before{content:'●';flex:none;font-size:11px;margin-top:5px}");
 PAS.forEach((c,i)=>{css+=P(".okn li:nth-child("+PAS.length+"n+"+(i+1)+")","background:"+c[0]+";border-color:"+c[1]+"55");css+=P(".okn li:nth-child("+PAS.length+"n+"+(i+1)+")::before","color:"+c[1])});
 css+=P(".okn li.lead","font-weight:700;font-size:1.04em");
-const st=document.createElement("style");st.id="mektep-css";st.textContent=css;document.head.appendChild(st);
+const st=document.createElement("style");st.id="mektep-css";st.textContent="@media screen{"+css+"}";document.head.appendChild(st);
 /* şık harfleri: ardışık .opt kardeşlerinde A, B, C … */
 function harf(){document.querySelectorAll(".opt:not([data-h])").forEach(o=>{let n=0,e=o.previousElementSibling;while(e&&e.classList.contains("opt")){n++;e=e.previousElementSibling}
  o.setAttribute("data-h","ABCDEFGH"[n]||String(n+1))})}
