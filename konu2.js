@@ -3,7 +3,8 @@
 S.konu=S.konu||{};
 function turKutu(tur,acik){
  const t=KONU.TUR[tur];if(!t)return"";
- return `<details class="card konu" ${acik?"open":""}><summary><b>📖 Önce oku: ${eh(t.b)}</b> <span class="muted">tür bilgisi</span></summary><p>${eh(t.t)}</p><div class="muted"><b>Ayırt edici özellikler</b></div><ul>${t.m.map(x=>`<li>${eh(x)}</li>`).join("")}</ul><div class="exb">🔎 <b>Okurken dikkat et:</b> ${eh(t.o)}</div></details>`;
+ const c=String(t.t).split(/(?<=[.!?])\s+/),ilk=c.shift(),ik=(typeof TURIKON!=="undefined"&&(TURIKON[t.b]||TURIKON[tur]))||"📖";
+ return `<details class="card konu tk" ${acik?"open":""}><summary><span class="mhr">${ik}</span><span class="bs"><b>${eh(t.b)}</b><small>tür bilgisi · önce oku</small></span></summary><div class="ic"><div class="tn"><small>📌 Tanım</small><b>${eh(ilk)}</b></div>${c.length?`<div class="dt">${eh(c.join(" "))}</div>`:""}<div class="bh">Ayırt edici özellikler</div><div class="og">${t.m.map((x,i)=>`<div><i>${i+1}</i><span>${eh(x)}</span></div>`).join("")}</div><div class="nt"><b>🔎 Okurken dikkat et</b>${eh(t.o)}</div></div></details>`;
 }
 const _tema=tema;
 tema=function(id){
