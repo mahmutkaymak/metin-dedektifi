@@ -713,6 +713,409 @@ const VID=[
 "w": "Kayanın yapısı değişmez, yalnız parçalanır."
 }
 ]
+},
+{
+"id": "izohips",
+"kaz": "9.2.1",
+"b": "Animasyon: İzohips (eş yükselti) eğrileri",
+"m": "Aynı yükseltideki noktaları birleştiren eğrilere izohips denir. Tepeyi belli aralıklarla yatay kesen düzlemlerin planda çizilmesiyle oluşur. Eğriler sıklaşırsa eğim dik, seyrekleşirse eğim hafiftir.",
+"k": "Sık izohips → dik eğim. Seyrek izohips → hafif eğim.",
+"steps": [
+[
+0,
+4.5,
+"Tepeyi belirli aralıklarla yatay düzlemlerle kestiğimizi düşünelim."
+],
+[
+4.5,
+12.0,
+"Aynı yükseltideki noktaları birleştiren eğriler izohipstir (eş yükselti eğrisi)."
+],
+[
+12.0,
+17.5,
+"İzohipsler sıklaştıkça yamaç diktir; seyrekleştikçe eğim azalır."
+],
+[
+17.5,
+22.5,
+"Eğri üzerindeki rakam yüksekliği gösterir; en içteki halka zirvedir."
+]
+],
+"q": [
+{
+"q": "Eş yükselti eğrilerinin sıklaştığı yerde eğim nasıldır?",
+"o": [
+"Dik",
+"Hafif",
+"Düz",
+"Eğimsiz"
+],
+"w": "İzohipsler arası mesafe azaldıkça yükselti kısa mesafede çok değişir, eğim artar."
+},
+{
+"q": "İzohips nedir?",
+"o": [
+"Aynı yükseltideki noktaları birleştiren eğri",
+"Aynı sıcaklıktaki noktaları birleştiren eğri",
+"Aynı basınçtaki noktaları birleştiren eğri",
+"Aynı yağıştaki noktaları birleştiren eğri"
+],
+"w": "İzohips, haritada yükseltiyi gösteren eş yükselti eğrisidir."
+}
+]
+},
+{
+"id": "yerel-saat",
+"kaz": "9.2.2",
+"b": "Animasyon: Yerel saat ve boylam farkı",
+"m": "Dünya batıdan doğuya döndüğü için doğudaki yerlere Güneş daha erken doğar; doğudaki yerin saati ileridir. Her boylam derecesi 4 dakikalık, 15 derecelik boylam farkı 1 saatlik yerel saat farkı yaratır.",
+"k": "1° boylam = 4 dakika. 15° boylam = 1 saat. Doğu ileridir.",
+"steps": [
+[
+0,
+5.5,
+"Dünya batıdan doğuya döner; Güneş'in tam tepede olduğu meridyende yerel saat 12.00'dir."
+],
+[
+5.5,
+11.5,
+"Dünya 24 saatte 360° döner: her 15° boylam 1 saatlik yerel saat farkı yaratır."
+],
+[
+11.5,
+17.5,
+"Doğuya gidildikçe saat ileri, batıya gidildikçe geri olur."
+],
+[
+17.5,
+24.5,
+"Türkiye 45° doğu meridyeninin saatini kullanır: Greenwich'ten 3 saat ileridir."
+]
+],
+"q": [
+{
+"q": "Boylam 1° arttığında yerel saat farkı kaç dakikadır?",
+"o": [
+"4 dakika",
+"1 dakika",
+"15 dakika",
+"60 dakika"
+],
+"w": "Dünya 24 saatte 360° döner; 24×60/360 = 4 dakika."
+},
+{
+"q": "Greenwich'te saat 12.00 iken 30° doğudaki yerde saat kaçtır?",
+"o": [
+"14.00",
+"10.00",
+"13.00",
+"12.30"
+],
+"w": "30° boylam farkı 2 saat eder ve doğu ileridir."
+}
+]
+},
+{
+"id": "mevsimler",
+"kaz": "9.3.2",
+"b": "Animasyon: Mevsimlerin oluşumu",
+"m": "Dünya'nın dönüş ekseni yörünge düzlemine eğiktir (23° 27′) ve eksen eğikliği Güneş etrafında dolanırken yönünü korur. Bu yüzden yarım kürelere gelen ışın açısı ve gün süresi yıl boyunca değişir; mevsimler oluşur.",
+"k": "Eksen eğikliği + yörüngede dolanma = mevsimler.",
+"steps": [
+[
+0,
+6.5,
+"Dünya, Güneş çevresinde dolanırken ekseni 23° 27′ eğik ve yönü sabit kalır."
+],
+[
+6.5,
+13.0,
+"21 Haziran: Kuzey Yarım Küre Güneş'e dönüktür, ışınlar dik gelir; yaz başlar."
+],
+[
+13.0,
+19.5,
+"21 Aralık: Güney Yarım Küre Güneş'e dönüktür; Kuzey'de kış başlar."
+],
+[
+19.5,
+26.5,
+"21 Mart ve 23 Eylül: Güneş ışınları Ekvator'a diktir; gece ile gündüz eşittir."
+]
+],
+"q": [
+{
+"q": "Mevsimlerin oluşmasının temel nedeni nedir?",
+"o": [
+"Dünya'nın eksen eğikliği ve Güneş etrafında dolanması",
+"Dünya'nın Güneş'e uzaklığının değişmesi",
+"Dünya'nın kendi ekseni etrafında dönmesi",
+"Ay'ın çekim etkisi"
+],
+"w": "Mevsimler eksen eğikliğinin sonucudur; uzaklık farkı asıl neden değildir."
+},
+{
+"q": "Kuzey Yarım Küre'de yaz mevsiminde Güneş ışınları nasıl gelir?",
+"o": [
+"Dike yakın açıyla, gündüz uzundur",
+"Eğik açıyla, gündüz kısadır",
+"Hiç gelmez",
+"Gece-gündüz eşittir"
+],
+"w": "Işınlar dike yakın geldiğinde birim alana düşen ısı artar ve gündüz uzar."
+}
+]
+},
+{
+"id": "nufus-piramidi",
+"kaz": "9.4.3",
+"b": "Animasyon: Nüfus piramidi ve gelişmişlik evreleri",
+"m": "Nüfus piramidi, nüfusun yaş ve cinsiyete göre dağılımını gösterir. Doğum ve ölüm hızı değiştikçe piramit biçimi de değişir: geniş tabanlı genç nüfustan, dar tabanlı yaşlı nüfusa doğru evrim yaşanır.",
+"k": "Geniş taban: genç nüfus. Dar taban, geniş orta-üst: yaşlı nüfus.",
+"steps": [
+[
+0,
+6.5,
+"1. aşama: doğum ve ölüm hızı yüksektir; taban geniş, piramit sivridir."
+],
+[
+6.5,
+13.0,
+"2. aşama: ölümler azalır, doğumlar yüksek kalır; nüfus hızla artar."
+],
+[
+13.0,
+19.5,
+"3. aşama: doğum hızı da düşer; taban daralır, artış yavaşlar."
+],
+[
+19.5,
+27.0,
+"4. aşama: doğum ve ölüm düşüktür; nüfus yaşlanır, piramit sütuna benzer."
+]
+],
+"q": [
+{
+"q": "Tabanı geniş, üstü sivri piramit neyi gösterir?",
+"o": [
+"Doğum hızı yüksek, genç nüfus",
+"Yaşlı nüfus oranı yüksek",
+"Ölüm hızı çok düşük",
+"Nüfus azalıyor"
+],
+"w": "Geniş taban, çocuk nüfusunun çok olduğunu gösterir."
+},
+{
+"q": "Doğum hızı düşüp yaşam süresi uzarsa piramit nasıl değişir?",
+"o": [
+"Taban daralır, üst kısımlar genişler",
+"Taban daha da genişler",
+"Hiç değişmez",
+"Piramit ters döner"
+],
+"w": "Yaşlı nüfus arttıkça piramit urna (sütun) biçimine yaklaşır."
+}
+]
+},
+{
+"id": "heyelan-sel-cig",
+"kaz": "9.6.1",
+"b": "Animasyon: Heyelan, sel ve çığ",
+"m": "Heyelan: yağışla suya doymuş, eğimli ve bitki örtüsü zayıf yamaçta toprak kayar. Sel: kısa sürede çok yağış akarsu yatağını aşar. Çığ: dik yamaçta biriken kar kütlesi dengesini yitirip hızla kayar.",
+"k": "Heyelan = toprak, sel = su, çığ = kar kütlesi.",
+"steps": [
+[
+0,
+9.0,
+"Heyelan: yağışla suya doymuş, eğimli ve bitki örtüsü zayıf yamaçta toprak kayar."
+],
+[
+9.0,
+18.0,
+"Sel: kısa sürede çok yağış, akarsu yatağına sığmaz ve taşkın alanını basar."
+],
+[
+18.0,
+28.5,
+"Çığ: dik yamaçta biriken kar kütlesi dengesini yitirip hızla aşağı kayar."
+]
+],
+"q": [
+{
+"q": "Heyelan için hangi koşul uygundur?",
+"o": [
+"Eğimli yamaç, aşırı yağış ve zayıf bitki örtüsü",
+"Düz ova ve kurak iklim",
+"Yoğun orman ve hafif eğim",
+"Çöl ortamı"
+],
+"w": "Su, toprağı ağırlaştırıp kayma yüzeyini yağlar; bitki kökleri tutmazsa kütle kayar."
+},
+{
+"q": "Dik yamaçta biriken kar kütlesinin kayması hangi afettir?",
+"o": [
+"Çığ",
+"Sel",
+"Heyelan",
+"Kuraklık"
+],
+"w": "Çığ, kar kütlesinin dengesini yitirip aşağı akmasıdır."
+}
+]
+},
+{
+"id": "afet-yonetimi",
+"kaz": "9.6.3",
+"b": "Animasyon: Bütünleşik afet yönetimi döngüsü",
+"m": "Afet yönetimi dört aşamalı döngüdür: zarar azaltma, hazırlık, müdahale, iyileştirme. İlk ikisi afetten önce, müdahale afet sırasında, iyileştirme afetten sonra yapılır.",
+"k": "Zarar azaltma → Hazırlık → Müdahale → İyileştirme.",
+"steps": [
+[
+0,
+7.0,
+"Zarar azaltma (önlem): afet olmadan önce risk analizi, imar planı ve dayanıklı yapı."
+],
+[
+7.0,
+14.0,
+"Hazırlık: acil durum planı, tatbikat, afet çantası ve toplanma alanları."
+],
+[
+14.0,
+21.0,
+"Müdahale: arama-kurtarma, ilk yardım ve barınma afet sırasında ve hemen sonrasında yapılır."
+],
+[
+21.0,
+28.5,
+"İyileştirme: yaralar sarılır, yapılar onarılır; süreç yeniden risk analiziyle başlar."
+]
+],
+"q": [
+{
+"q": "Afet olmadan önce yapılan çalışmalar hangi aşamadadır?",
+"o": [
+"Zarar azaltma ve hazırlık",
+"Müdahale",
+"İyileştirme",
+"Yeniden inşa"
+],
+"w": "Risk analizi, imar ve eğitim afetten önce yapılır."
+},
+{
+"q": "Arama-kurtarma ve ilk yardım hangi aşamadır?",
+"o": [
+"Müdahale",
+"Zarar azaltma",
+"Hazırlık",
+"İyileştirme"
+],
+"w": "Müdahale, afet sırasında ve hemen sonrasında yürütülür."
+}
+]
+},
+{
+"id": "su-dongusu",
+"kaz": "11.3.1",
+"b": "Animasyon: Su döngüsü",
+"m": "Güneş ısısıyla su buharlaşır, yükselen buhar yoğunlaşıp bulut olur, bulutlardan yağış düşer. Yağışın bir kısmı akışa geçer, bir kısmı sızarak yer altı suyuna karışır; sular denize ulaşır ve döngü sürer.",
+"k": "Buharlaşma → yoğunlaşma → yağış → akış/sızma → deniz.",
+"steps": [
+[
+0,
+6.5,
+"Güneş ısısıyla deniz, göl ve akarsulardan su buharlaşır; bitkilerden terleme olur."
+],
+[
+6.5,
+13.0,
+"Yükselen su buharı soğuyarak yoğunlaşır ve bulutları oluşturur."
+],
+[
+13.0,
+19.5,
+"Bulutlardaki su yağış olarak yeryüzüne düşer; bir kısmı akışa geçer, bir kısmı sızar."
+],
+[
+19.5,
+26.5,
+"Akarsular denize ulaşır, yer altı suları da denize boşalır; döngü yeniden başlar."
+]
+],
+"q": [
+{
+"q": "Su döngüsünü başlatan enerji kaynağı nedir?",
+"o": [
+"Güneş",
+"Rüzgâr",
+"Yer altı ısısı",
+"Ay"
+],
+"w": "Güneş ısısı suyun buharlaşmasını sağlar."
+},
+{
+"q": "Su buharının soğuyarak bulut oluşturmasına ne denir?",
+"o": [
+"Yoğunlaşma",
+"Buharlaşma",
+"Sızma",
+"Terleme"
+],
+"w": "Gaz halindeki su, soğuyunca sıvı damlacıklara dönüşür."
+}
+]
+},
+{
+"id": "yer-alti-suyu",
+"kaz": "11.3.1",
+"b": "Animasyon: Yer altı suyu, akifer ve artezyen",
+"m": "Yağış geçirimli tabakadan sızar ve geçirimsiz tabakada birikir; suya doygun tabaka akiferdir. Akifer iki geçirimsiz tabaka arasında basınç altındaysa açılan kuyudan su kendiliğinden fışkırır: artezyen.",
+"k": "Geçirimli + geçirimsiz tabaka = akifer. Basınçlı akifer = artezyen.",
+"steps": [
+[
+0,
+6.0,
+"Yağmur ve kar suyu, geçirimli tabakadan (kum, çakıl) yer altına sızar."
+],
+[
+6.0,
+12.0,
+"Su geçirimsiz tabakaya (kil) ulaşınca birikir; suya doygun tabaka akiferdir."
+],
+[
+12.0,
+18.0,
+"Yer altı su seviyesine inen bir kuyudan su pompayla çıkarılır."
+],
+[
+18.0,
+25.5,
+"Akifer iki geçirimsiz tabaka arasında kalırsa su basınç altındadır; kuyu açılınca fışkırır: artezyen."
+]
+],
+"q": [
+{
+"q": "Suya doygun, su veren tabakaya ne ad verilir?",
+"o": [
+"Akifer",
+"Moren",
+"Lagün",
+"Sirk"
+],
+"w": "Akifer, yer altı suyunu depolayan geçirimli tabakadır."
+},
+{
+"q": "Artezyen kuyusunda su neden kendiliğinden fışkırır?",
+"o": [
+"Akifer iki geçirimsiz tabaka arasında basınç altındadır",
+"Pompa çalışır",
+"Su kaynar",
+"Rüzgâr iter"
+],
+"w": "Basınç, suyu yüzeye doğru iter."
+}
+]
 }
 ];
 (function(){
@@ -736,17 +1139,17 @@ function baslat(box){const o=ac(box),v=VID.find(x=>x.id===o.id);let sesAcik=TTS;
  box.innerHTML=`<div style="border-radius:14px;overflow:hidden;background:#000"><video playsinline preload="auto" src="video/${v.id}.mp4" style="display:block;width:100%;height:auto" controls controlslist="nodownload"></video></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${TTS?`<button type="button" class="btn mini vid-ses">🔊 Sesli anlatım: Açık</button>`:""}<button type="button" class="btn mini vid-bas2">↻ Baştan izle</button></div>
  <div class="vid-nt soluk" style="font-size:12px;margin-top:6px">${TTS?"Ses gelmiyorsa telefonun ses düzeyini ve Metin okuma (Türkçe) ayarını kontrol et.":"Bu cihazda sesli anlatım desteklenmiyor; altyazıyı oku."}</div>`;
- const V=box.querySelector("video");let spoken=-1,bekle=false,rf=0,devam=false;
+ const V=box.querySelector("video");let spoken=-1,bekle=false,rf=0;
  const sustur=()=>{try{speechSynthesis.cancel()}catch(e){}};
  const idx=t=>{for(let i=o.steps.length-1;i>=0;i--)if(t>=o.steps[i][0]-0.02)return i;return 0};
  const soyle=i=>{if(!sesAcik||!TTS)return;sustur();const u=new SpeechSynthesisUtterance(duz(o.steps[i][2]));u.lang="tr-TR";u.rate=0.95;const s=ses();if(s)u.voice=s;
-  u.onend=u.onerror=()=>{if(spoken===i&&bekle){bekle=false;devam=true;V.play().catch(()=>{})}};speechSynthesis.speak(u)};
+  u.onend=u.onerror=()=>{if(spoken===i&&bekle){bekle=false;V.play().catch(()=>{})}};speechSynthesis.speak(u)};
  const dongu=()=>{if(V.paused&&!bekle){rf=0;return}const t=V.currentTime,i=idx(t);
   if(i!==spoken){spoken=i;soyle(i)}
   if(sesAcik&&TTS&&speechSynthesis.speaking&&i<o.steps.length-1&&t>=o.steps[i][1]-0.05){bekle=true;V.pause()}
   rf=requestAnimationFrame(dongu)};
  const git=()=>{if(!rf)rf=requestAnimationFrame(dongu)};
- V.addEventListener("play",()=>{if(devam){devam=false}else if(!bekle){spoken=-1}git()});
+ V.addEventListener("play",()=>{if(!bekle){spoken=-1}git()});
  V.addEventListener("pause",()=>{if(!bekle){sustur();spoken=-1}});
  V.addEventListener("seeked",()=>{if(!bekle){sustur();spoken=-1}});
  V.addEventListener("ended",()=>{});
