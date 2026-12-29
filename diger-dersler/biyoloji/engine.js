@@ -16,7 +16,7 @@ const fn=x=>typeof x==="function"?x():x;
 function shuf(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 const ALL=()=>{const L=[];Object.keys(DATA).forEach(g=>DATA[g].u.forEach(u=>u.d.forEach(d=>{d.g=+g;d.un=u.n;L.push(d)})));return L};
 const dBul=id=>ALL().find(d=>d.id===id);
-const smax=st=>({mc:()=>st.q.length,sec:()=>st.oge.filter(o=>o.ok).length,sinif:()=>st.oge.length,harita:()=>st.hedef.length,sirala:()=>st.adim.length,esle:()=>st.cift.length,kur:()=>3})[st.t]();
+const smax=st=>(({mc:()=>st.q.length,sec:()=>st.oge.filter(o=>o.ok).length,sinif:()=>st.oge.length,harita:()=>st.hedef.length,sirala:()=>st.adim.length,esle:()=>st.cift.length,kur:()=>3})[st.t]||(()=>PZ.max(st)))();
 const dmax=d=>d.d.reduce((a,s)=>a+smax(s),0)+d.o.length;
 function bDuzey(id,ek){let n=0,pt=0,mx=0;const t=S.att[id];if(t){n=t.n;pt=t.pt;mx=t.max}if(ek){n++;pt+=ek.pt;mx+=ek.max}const pct=mx?Math.round(pt/mx*100):0;return{n,pct,s:sev(n,pct)}}
 const puan=()=>Object.values(S.best).reduce((a,b)=>a+b*10,0);

@@ -4,6 +4,7 @@
 (function(){
 const PZ=window.PZ={C:{al:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",lang:"en",say:null},cache:{}};
 PZ.cfg=o=>Object.assign(PZ.C,o);
+const lw=s=>s.toLocaleLowerCase(PZ.C.lang==="tr"?"tr":"en");
 const up=s=>s.toLocaleUpperCase(PZ.C.lang==="tr"?"tr":"en");
 function rng(seed){let a=0;for(const c of String(seed))a=(a*31+c.charCodeAt(0))>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 PZ.rng=rng;
@@ -49,7 +50,7 @@ css.textContent=`
 document.head.appendChild(css);
 const sayB=w=>PZ.C.say?` <button class="pzsp" data-say="${w}" aria-label="Dinle">🔊</button>`:"";
 const bindSay=()=>{E.querySelectorAll("[data-say]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();PZ.C.say(b.dataset.say)})};
-const cwOf=(cols,max)=>Math.max(17,Math.min(max||34,Math.floor((Math.min(window.innerWidth,520)-44)/cols)));
+const cwOf=(cols,max)=>Math.max(15,Math.min(max||34,Math.floor((Math.min(window.innerWidth,520)-56)/cols)-2));
 
 /* ---------- çapraz bulmaca yerleşimi (deterministik) ---------- */
 function layout(words){
@@ -132,20 +133,20 @@ function caprazRun(d,st,cb){yukari();const L=lay(st),cw=cwOf(L.cols,36);
    if(ok)pt++;else for(let i=0;i<w.e.length;i++){bad.add((w.r+(w.dir==="D"?i:0))+","+(w.c+(w.dir==="A"?i:0)))}});
   E.querySelectorAll(".pzc.l input").forEach(i=>{const r=+i.dataset.r,c=+i.dataset.c,box=i.parentNode,right=up(i.value)===L.cells[r][c];
    i.disabled=true;if(right&&!bad.has(r+","+c))box.classList.add("ok");else if(right)box.classList.add("ok");else{box.classList.add("no2");if(!i.value||!right){i.value=L.cells[r][c];box.classList.add("rv")}}});
-  $("#geb").innerHTML=geb(pt===L.words.length,`${pt}/${L.words.length} sözcük doğru.`,pt===L.words.length?"Bulmacayı tamamladın.":"Kırmızı kutularda doğru harfler gösterildi.")+L.words.map(w=>`<span class="soluk" style="font-size:13px">${w.e.toLowerCase()}${sayB(w.e.toLowerCase())} · </span>`).join("")+`<button class="btn ana" id="ilr" style="margin-top:10px">Devam</button>`;
+  $("#geb").innerHTML=geb(pt===L.words.length,`${pt}/${L.words.length} sözcük doğru.`,pt===L.words.length?"Bulmacayı tamamladın.":"Kırmızı kutularda doğru harfler gösterildi.")+L.words.map(w=>`<span class="soluk" style="font-size:13px">${lw(w.e)}${sayB(lw(w.e))} · </span>`).join("")+`<button class="btn ana" id="ilr" style="margin-top:10px">Devam</button>`;
   $("#kt").parentNode.remove();bindSay();done(cb,pt)};
  const f=E.querySelector(".pzc.l input");if(f&&innerWidth>700)f.focus()}
 
 /* ---------- KELİME AVI ---------- */
 function avlaRun(d,st,cb){yukari();const A=avlaLay(st),cw=cwOf(A.size,34);let first=null,bulundu=new Set(),sel=[];
  const cellHTML=A.g.map((row,r)=>row.map((ch,c)=>`<button data-r="${r}" data-c="${c}">${ch}</button>`).join("")).join("");
- const lst=()=>A.words.map((w,i)=>`<div class="it ${bulundu.has(i)?"bit":""}"><b>${bulundu.has(i)?"✓":(i+1)+"."}</b>${bulundu.has(i)?`<b style="color:var(--dogru)">${w.e.toLowerCase()}</b> · `:""}<span class="${bulundu.has(i)?"cz":""}">${w.t}</span> <span class="soluk">(${w.e.length} harf)</span></div>`).join("");
+ const lst=()=>A.words.map((w,i)=>`<div class="it ${bulundu.has(i)?"bit":""}"><b>${bulundu.has(i)?"✓":(i+1)+"."}</b>${bulundu.has(i)?`<b style="color:var(--dogru)">${lw(w.e)}</b> · `:""}<span class="${bulundu.has(i)?"cz":""}">${w.t}</span> <span class="soluk">(${w.e.length} harf)</span></div>`).join("");
  E.innerHTML=hdr(d,st.g,st.alt)+`<section class="kart"><div class="not">Izgarada saklı sözcükleri bul: <b>önce ilk harfe, sonra son harfe</b> dokun. Sözcükler yatay, dikey veya çapraz olabilir.</div><div class="pza" style="grid-template-columns:repeat(${A.size},var(--cw));--cw:${cw}px">${cellHTML}</div><div class="pzh">BULUNACAK SÖZCÜKLER (ipucu)</div><div class="pzl" id="pl">${lst()}</div><div id="geb"></div><div class="altb"><span class="soluk mono" id="say">0/${A.words.length}</span><button class="btn ana" id="kt">Bitir</button></div></section>`;
  geriBagla(d);
  const btn=(r,c)=>E.querySelector(`.pza button[data-r="${r}"][data-c="${c}"]`);
  const bitir=()=>{const pt=bulundu.size;E.querySelectorAll(".pza button").forEach(b=>b.disabled=true);
   A.words.forEach((w,i)=>{if(!bulundu.has(i)){for(let k=0;k<w.L;k++)btn(w.r+w.dr*k,w.c+w.dc*k).style.outline="2px dashed var(--yanlis)"}});
-  $("#geb").innerHTML=geb(pt===A.words.length,`${pt}/${A.words.length} sözcük bulundu.`,pt===A.words.length?"Hepsini buldun.":"Bulamadıkların kesik çizgiyle gösterildi: "+A.words.filter((w,i)=>!bulundu.has(i)).map(w=>w.e.toLowerCase()).join(", ")+".")+`<button class="btn ana" id="ilr" style="margin-top:10px">Devam</button>`;
+  $("#geb").innerHTML=geb(pt===A.words.length,`${pt}/${A.words.length} sözcük bulundu.`,pt===A.words.length?"Hepsini buldun.":"Bulamadıkların kesik çizgiyle gösterildi: "+A.words.filter((w,i)=>!bulundu.has(i)).map(w=>lw(w.e)).join(", ")+".")+`<button class="btn ana" id="ilr" style="margin-top:10px">Devam</button>`;
   $("#kt").parentNode.remove();done(cb,pt)};
  E.querySelectorAll(".pza button").forEach(b=>b.onclick=()=>{const r=+b.dataset.r,c=+b.dataset.c;
   if(!first){first=[r,c];b.classList.add("sel");return}
@@ -156,7 +157,7 @@ function avlaRun(d,st,cb){yukari();const A=avlaLay(st),cw=cwOf(A.size,34);let fi
   const wi=A.words.findIndex((w,i)=>!bulundu.has(i)&&(w.e===s||w.e===[...s].reverse().join("")));
   if(wi<0){b.classList.add("pzsal");setTimeout(()=>b.classList.remove("pzsal"),400);return}
   bulundu.add(wi);for(let k=0;k<n;k++)btn(r0+dr*k,c0+dc*k).classList.add("f"+(wi%8));
-  $("#pl").innerHTML=lst();$("#say").textContent=bulundu.size+"/"+A.words.length;if(PZ.C.say)PZ.C.say(A.words[wi].e.toLowerCase());
+  $("#pl").innerHTML=lst();$("#say").textContent=bulundu.size+"/"+A.words.length;if(PZ.C.say)PZ.C.say(lw(A.words[wi].e));
   if(bulundu.size===A.words.length)bitir()});
  $("#kt").onclick=bitir}
 
@@ -168,13 +169,13 @@ function harfRun(d,st,cb){let n=0,pt=0;const W=st.w,R=rng("h"+st.id);
    $("#tl").innerHTML=tl.map((ch,i)=>`<button data-i="${i}" ${used.has(i)?"disabled":""}>${ch}</button>`).join("");
    $("#tl").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(bitti)return;const i=+b.dataset.i;cur.push(i);used.add(i);ciz();if(cur.length===e.length)kontrol()})};
   const kontrol=()=>{const s=cur.map(i=>tl[i]).join("");
-   if(s===e){bitti=true;if(!hint)pt++;$("#geb").innerHTML=geb(true,"Doğru: "+e.toLowerCase()+sayB(e.toLowerCase()),hint?"İpucu kullandığın için puan yok.":"")+`<button class="btn ana" id="ilr" style="margin-top:10px">${n+1<W.length?"Sonraki":"Devam"}</button>`;bindSay();if(PZ.C.say)PZ.C.say(e.toLowerCase());$("#tl").style.display="none";$("#ac").style.display="none";$("#ilr").onclick=()=>{n++;n<W.length?sor():cb(pt)};$("#ilr").scrollIntoView({block:"nearest"})}
+   if(s===e){bitti=true;if(!hint)pt++;$("#geb").innerHTML=geb(true,"Doğru: "+lw(e)+sayB(lw(e)),hint?"İpucu kullandığın için puan yok.":"")+`<button class="btn ana" id="ilr" style="margin-top:10px">${n+1<W.length?"Sonraki":"Devam"}</button>`;bindSay();if(PZ.C.say)PZ.C.say(lw(e));$("#tl").style.display="none";$("#ac").style.display="none";$("#ilr").onclick=()=>{n++;n<W.length?sor():cb(pt)};$("#ilr").scrollIntoView({block:"nearest"})}
    else{const sl=$("#sl");sl.classList.add("pzsal");setTimeout(()=>{sl.classList.remove("pzsal");cur=[];used=new Set();ciz()},450)}};
   E.innerHTML=hdr(d,st.g,st.alt)+`<section class="kart"><div class="sat"><span class="soluk mono">SÖZCÜK ${n+1}/${W.length}</span>${dots(W.length,n)}</div><div class="pzcl">Harfleri doğru sıraya diz: <b>${w.t}</b> <span class="soluk">(${e.length} harf)</span></div><div class="pzt" id="sl"></div><div class="pzt" id="tl"></div><div id="geb"></div><div class="altb" id="ac"><button class="btn" id="gr">⌫ Geri al</button><button class="btn" id="ip">💡 İpucu</button><button class="btn" id="gc">Geç</button></div></section>`;
   geriBagla(d);ciz();
   $("#gr").onclick=()=>{if(bitti||!cur.length)return;used.delete(cur.pop());ciz()};
   $("#ip").onclick=()=>{if(bitti)return;hint++;cur=[];used=new Set();const k=Math.min(hint,e.length-1);for(let q=0;q<k;q++){const i=tl.findIndex((c,ix)=>c===e[q]&&!used.has(ix));cur.push(i);used.add(i)}ciz()};
-  $("#gc").onclick=()=>{if(bitti)return;bitti=true;$("#sl").innerHTML=[...e].map(c=>`<div class="s dolu">${c}</div>`).join("");$("#tl").style.display="none";$("#ac").style.display="none";$("#geb").innerHTML=geb(false,"Doğrusu: "+e.toLowerCase()+sayB(e.toLowerCase()),"")+`<button class="btn ana" id="ilr" style="margin-top:10px">${n+1<W.length?"Sonraki":"Devam"}</button>`;bindSay();$("#ilr").onclick=()=>{n++;n<W.length?sor():cb(pt)}}};
+  $("#gc").onclick=()=>{if(bitti)return;bitti=true;$("#sl").innerHTML=[...e].map(c=>`<div class="s dolu">${c}</div>`).join("");$("#tl").style.display="none";$("#ac").style.display="none";$("#geb").innerHTML=geb(false,"Doğrusu: "+lw(e)+sayB(lw(e)),"")+`<button class="btn ana" id="ilr" style="margin-top:10px">${n+1<W.length?"Sonraki":"Devam"}</button>`;bindSay();$("#ilr").onclick=()=>{n++;n<W.length?sor():cb(pt)}}};
  sor()}
 
 /* ---------- ADAM ASMACA ---------- */
@@ -193,7 +194,7 @@ function adamRun(d,st,cb){let n=0,pt=0;const W=st.w,al=[...PZ.C.al];
   E.innerHTML=hdr(d,st.g,st.alt)+`<section class="kart"><div class="sat"><span class="soluk mono">SÖZCÜK ${n+1}/${W.length}</span>${dots(W.length,n)}</div><div class="pzcl">İpucu: <b>${w.t}</b> <span class="soluk">(${e.length} harf)</span></div><div id="sv"></div><div class="pzw" id="kl"></div><div class="soluk" id="ca" style="text-align:center"></div><div class="pzk" id="kb">${al.map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div><div id="geb"></div></section>`;
   geriBagla(d);ciz();
   const son=ok=>{bitti=true;if(ok)pt++;E.querySelectorAll("#kb button").forEach(b=>b.disabled=true);$("#kl").textContent=[...e].join(" ");
-   $("#geb").innerHTML=geb(ok,ok?"Kurtardın: "+e.toLowerCase()+sayB(e.toLowerCase()):"Doğrusu: "+e.toLowerCase()+sayB(e.toLowerCase()),"")+`<button class="btn ana" id="ilr" style="margin-top:10px">${n+1<W.length?"Sonraki":"Devam"}</button>`;bindSay();if(ok&&PZ.C.say)PZ.C.say(e.toLowerCase());$("#ilr").onclick=()=>{n++;n<W.length?sor():cb(pt)};$("#ilr").scrollIntoView({block:"nearest"})};
+   $("#geb").innerHTML=geb(ok,ok?"Kurtardın: "+lw(e)+sayB(lw(e)):"Doğrusu: "+lw(e)+sayB(lw(e)),"")+`<button class="btn ana" id="ilr" style="margin-top:10px">${n+1<W.length?"Sonraki":"Devam"}</button>`;bindSay();if(ok&&PZ.C.say)PZ.C.say(lw(e));$("#ilr").onclick=()=>{n++;n<W.length?sor():cb(pt)};$("#ilr").scrollIntoView({block:"nearest"})};
   E.querySelectorAll("#kb button").forEach(b=>b.onclick=()=>{if(bitti)return;const c=b.dataset.c;b.disabled=true;
    if(e.includes(c)){bulunan.add(c);b.classList.add("d");ciz();if([...e].every(x=>bulunan.has(x)))son(true)}
    else{b.classList.add("y");hata++;ciz();if(hata>=6)son(false)}})};
@@ -207,7 +208,7 @@ function eksikRun(d,st,cb){yukari();const W=st.w,R=rng("e"+st.id);
  const ins=[...E.querySelectorAll(".bx input")];
  ins.forEach((x,k)=>{x.oninput=()=>{x.value=up(x.value.replace(/[^\p{L}]/gu,"")).slice(-1);if(x.value&&ins[k+1])ins[k+1].focus()};x.onkeydown=ev=>{if(ev.key==="Backspace"&&!x.value&&ins[k-1])ins[k-1].focus()}});
  $("#kt").onclick=()=>{let pt=0;W.forEach((w,i)=>{let ok=true;ins.filter(x=>+x.dataset.i===i).forEach(x=>{const r=up(x.value)===w.e[+x.dataset.j];if(!r)ok=false;x.classList.add(r?"ok":"no2");if(!r)x.value=w.e[+x.dataset.j];x.disabled=true});if(ok)pt++});
-  $("#geb").innerHTML=geb(pt===W.length,`${pt}/${W.length} sözcük doğru.`,"Hatalı kutulara doğru harfler yazıldı.")+W.map(w=>`<span class="soluk" style="font-size:13px">${w.e.toLowerCase()}${sayB(w.e.toLowerCase())} · </span>`).join("")+`<button class="btn ana" id="ilr" style="margin-top:10px">Devam</button>`;
+  $("#geb").innerHTML=geb(pt===W.length,`${pt}/${W.length} sözcük doğru.`,"Hatalı kutulara doğru harfler yazıldı.")+W.map(w=>`<span class="soluk" style="font-size:13px">${lw(w.e)}${sayB(lw(w.e))} · </span>`).join("")+`<button class="btn ana" id="ilr" style="margin-top:10px">Devam</button>`;
   $("#kt").parentNode.remove();bindSay();done(cb,pt)}}
 
 Object.assign(RUN,{capraz:caprazRun,avla:avlaRun,harf:harfRun,adam:adamRun,eksik:eksikRun});
