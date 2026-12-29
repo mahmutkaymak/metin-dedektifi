@@ -1116,6 +1116,409 @@ const VID=[
 "w": "Basınç, suyu yüzeye doğru iter."
 }
 ]
+},
+{
+"id": "iklim-degisikligi",
+"kaz": "9.3.4",
+"b": "Animasyon: İklim değişikliği ve sonuçları",
+"m": "Sera gazları arttıkça atmosfer daha çok ısı tutar ve sıcaklık yükselir. Buzullar erir, ısınan deniz suyu genleşir; deniz seviyesi yükselir. Kıyı yerleşmeleri risk altına girer, iklim kuşakları ve yağış düzeni değişir.",
+"k": "Sera gazı ↑ → sıcaklık ↑ → buzul erir → deniz seviyesi ↑.",
+"steps": [
+[
+0,
+6,
+"Sera gazları arttıkça atmosfer daha çok ısı tutar ve sıcaklık yükselir."
+],
+[
+6,
+13,
+"Isınan havada dağ buzulları ve kutuplardaki kara buzulları erir."
+],
+[
+13,
+19,
+"Erime suyu denize karışır ve ısınan su genleştiği için deniz seviyesi yükselir."
+],
+[
+19,
+24.5,
+"Sonuç: kıyı alanları sular altında kalır, iklim kuşakları ve yağış düzeni değişir."
+]
+],
+"q": [
+{
+"q": "Deniz seviyesinin yükselmesinin nedenlerinden biri hangisidir?",
+"o": [
+"Buzulların erimesi ve suyun ısınıp genleşmesi",
+"Yağışın azalması",
+"Rüzgârın şiddetlenmesi",
+"Gelgitin durması"
+],
+"w": "Erime suyu denize karışır, ısınan su da hacmen genişler."
+},
+{
+"q": "Sera gazlarının artması neye yol açar?",
+"o": [
+"Atmosferde daha fazla ısı tutulur",
+"Sıcaklık düşer",
+"Işık artar",
+"Yağış kesilir"
+],
+"w": "Sera gazları yeryüzünden yayılan ısıyı tutar."
+}
+]
+},
+{
+"id": "afet-siniflandirma",
+"kaz": "9.6.2",
+"b": "Animasyon: Afetleri nedenlerine göre sınıflandırma",
+"m": "Afetler nedenlerine göre doğa kaynaklı ve insan kaynaklı olarak ayrılır. Doğa kaynaklılar jeolojik (deprem, volkan, heyelan, tsunami) ve meteorolojik-hidrolojik (sel, hortum, kuraklık, çığ) olarak sınıflanır. Sanayi kazası, kimyasal sızıntı ve ihmalle çıkan yangın insan kaynaklıdır.",
+"k": "Doğa kaynaklı: jeolojik + meteorolojik/hidrolojik. İnsan kaynaklı: kazalar, ihmal.",
+"steps": [
+[
+0,
+6,
+"Afetler nedenlerine göre sınıflandırılır: doğa kaynaklı ve insan kaynaklı."
+],
+[
+6,
+12,
+"Jeolojik afetler: deprem, volkan patlaması, heyelan, tsunami."
+],
+[
+12,
+18,
+"Meteorolojik ve hidrolojik afetler: sel, hortum, fırtına, kuraklık, çığ."
+],
+[
+18,
+24.5,
+"İnsan kaynaklı afetler: sanayi kazası, kimyasal sızıntı, orman yangınının ihmalle çıkması."
+]
+],
+"q": [
+{
+"q": "Aşağıdakilerden hangisi jeolojik kaynaklı afettir?",
+"o": [
+"Deprem",
+"Sel",
+"Kuraklık",
+"Hortum"
+],
+"w": "Deprem, yer kabuğundaki hareketten kaynaklanır."
+},
+{
+"q": "Kimyasal sızıntı hangi grupta yer alır?",
+"o": [
+"İnsan kaynaklı afet",
+"Jeolojik afet",
+"Meteorolojik afet",
+"Hidrolojik afet"
+],
+"w": "Nedeni insan faaliyetleridir."
+}
+]
+},
+{
+"id": "deprem-aninda-davranis",
+"kaz": "10.6.4",
+"b": "Animasyon: Deprem anında Çök – Kapan – Tutun",
+"m": "Sarsıntı anında panik yapmadan çök, kapan, tutun uygulanır: yere çök, başını ve boynunu koru, sağlam bir eşyanın altında ayağından tut. Pencere ve devrilebilecek eşyalardan uzak durulur. Sarsıntı bitince asansör kullanmadan binadan çıkıp toplanma alanına gidilir.",
+"k": "Çök – Kapan – Tutun, sonra toplanma alanı.",
+"steps": [
+[
+0,
+6.5,
+"Sarsıntı başlayınca paniğe kapılma: önce ÇÖK, bir sağlam şeyin yanına çök."
+],
+[
+6.5,
+13,
+"KAPAN: başını ve boynunu ellerinle koru, masa gibi sağlam bir eşyanın altına gir."
+],
+[
+13,
+18.5,
+"TUTUN: sarsıntı bitene kadar eşyanın ayağından tut; pencere ve devrilecek eşyadan uzak dur."
+],
+[
+18.5,
+26.5,
+"Sarsıntı bitince asansörü kullanmadan binadan çık ve açık alandaki toplanma alanına git."
+]
+],
+"q": [
+{
+"q": "Deprem anında doğru davranış sırası hangisidir?",
+"o": [
+"Çök, kapan, tutun",
+"Balkona koş",
+"Asansöre bin",
+"Pencereye yaklaş"
+],
+"w": "Sarsıntı bitene kadar korunaklı kalmak yaralanmayı azaltır."
+},
+{
+"q": "Sarsıntı bittikten sonra ne yapılmalıdır?",
+"o": [
+"Asansör kullanmadan toplanma alanına gidilir",
+"Binada beklenir",
+"Asansörle inilir",
+"Pencereden bakılır"
+],
+"w": "Binadan çıkış merdivenle yapılır ve açık alana gidilir."
+}
+]
+},
+{
+"id": "yerlesme-yeri",
+"kaz": "10.4.1",
+"b": "Animasyon: Yerleşme yeri seçimi ve gelişimi",
+"m": "Yerleşmeler su kaynağına yakın, düz ve verimli, sele karşı korunaklı yerlerde kurulur. Yol ve ulaşım kolaylığı büyümeyi hızlandırır. Zamanla nüfus, ticaret ve hizmetler artar; köy kasabaya, kasaba kente dönüşür.",
+"k": "Su + düz-verimli alan + güvenlik + ulaşım = yerleşme.",
+"steps": [
+[
+0,
+6,
+"Yerleşme yeri seçilirken önce su kaynağına yakınlık aranır."
+],
+[
+6,
+12,
+"Düz, verimli ve sele karşı korunaklı alanlar (taraça) tercih edilir."
+],
+[
+12,
+18.5,
+"Yol ve ulaşım kolaylığı yerleşmenin büyümesini sağlar."
+],
+[
+18.5,
+26.5,
+"Zamanla köy gelişir; nüfus, ticaret ve hizmetler arttıkça kasaba ve kent oluşur."
+]
+],
+"q": [
+{
+"q": "Yerleşme yeri seçiminde ilk aranan koşul genellikle nedir?",
+"o": [
+"Su kaynağına yakınlık",
+"Yüksek dağ zirvesi",
+"Yoğun orman",
+"Çöl ortamı"
+],
+"w": "Su, hem içme hem tarım için vazgeçilmezdir."
+},
+{
+"q": "Yerleşmenin büyümesini hızlandıran etken hangisidir?",
+"o": [
+"Ulaşım kolaylığı",
+"Yolun olmaması",
+"Dağın yüksekliği",
+"Suyun azlığı"
+],
+"w": "Yol kavşakları ticaretin ve nüfusun artmasını sağlar."
+}
+]
+},
+{
+"id": "kentin-islevleri",
+"kaz": "10.4.2",
+"b": "Animasyon: Kentin işlevsel bölgeleri",
+"m": "Kentte merkezde ticaret ve hizmet alanları, çevresinde konut alanları, kenarda sanayi bölgesi ve yeşil alanlar bulunur. Yerleşmeler baskın işlevine göre ticaret, sanayi, turizm, liman gibi sınıflandırılır.",
+"k": "Merkez: ticaret. Çevre: konut. Kenar: sanayi.",
+"steps": [
+[
+0,
+6,
+"Kentler yalnızca konut değildir; farklı işlevler için ayrılmış alanlar içerir."
+],
+[
+6,
+12,
+"Kent merkezi: ticaret, ofis ve hizmet binaları (çarşı, bankalar, kamu kurumları)."
+],
+[
+12,
+18,
+"Sanayi bölgesi kent çevresindedir; konut alanları ise merkezle sanayi arasında yer alır."
+],
+[
+18,
+24.5,
+"Yerleşmeler baskın işlevine göre sınıflanır: ticaret, sanayi, turizm, liman, tarım kenti gibi."
+]
+],
+"q": [
+{
+"q": "Kent merkezinde en çok hangi işlev görülür?",
+"o": [
+"Ticaret ve hizmet",
+"Tarım",
+"Madencilik",
+"Hayvancılık"
+],
+"w": "Çarşı, banka ve kamu kurumları merkezde toplanır."
+},
+{
+"q": "Kentlerde sanayi bölgesi genellikle nerede kurulur?",
+"o": [
+"Merkezin dışında, kent kenarında",
+"Tam merkezde",
+"Konut alanının ortasında",
+"Yoktur"
+],
+"w": "Hava ve ses kirliliğini azaltmak için kent kenarı seçilir."
+}
+]
+},
+{
+"id": "yenilenebilir-enerji",
+"kaz": "11.5.4",
+"b": "Animasyon: Yenilenebilir enerji nasıl elektrik üretir?",
+"m": "Hidroelektrikte suyun düşüşü türbini döndürür; rüzgârda kanatlar döner; güneşte paneller ışığı doğrudan elektriğe çevirir. Hidroelektrik, rüzgâr ve güneş yenilenebilir enerji kaynaklarıdır.",
+"k": "Su, rüzgâr ve güneş: tükenmeyen enerji kaynakları.",
+"steps": [
+[
+0,
+9,
+"Hidroelektrik: barajda biriken suyun düşüşü türbini döndürür, jeneratör elektrik üretir."
+],
+[
+9,
+18,
+"Rüzgâr enerjisi: rüzgâr kanatları döndürür, dönme hareketi elektriğe çevrilir."
+],
+[
+18,
+27.5,
+"Güneş enerjisi: güneş panelleri ışığı doğrudan elektriğe dönüştürür; üçü de yenilenebilir enerjidir."
+]
+],
+"q": [
+{
+"q": "Hidroelektrik santralde türbini ne döndürür?",
+"o": [
+"Yüksekten düşen su",
+"Rüzgâr",
+"Güneş ışığı",
+"Kömür"
+],
+"w": "Su türbini, türbin jeneratörü çalıştırır."
+},
+{
+"q": "Güneş panelleri ışığı neye çevirir?",
+"o": [
+"Doğrudan elektriğe",
+"Rüzgâra",
+"Suya",
+"Kömüre"
+],
+"w": "Fotovoltaik paneller ışık enerjisini elektrik enerjisine dönüştürür."
+}
+]
+},
+{
+"id": "karbon-dongusu",
+"kaz": "11.6.1",
+"b": "Animasyon: Karbon döngüsü ve insan etkisi",
+"m": "Bitkiler fotosentezle atmosferdeki CO₂'yi alır, canlılar solunum ve ayrışmayla geri verir. Fosil yakıt yakılınca yer altında depolanmış karbon atmosfere eklenir; döngü bozulur, sera etkisi güçlenir. Okyanus bir kısmını emer ama sınırsız değildir.",
+"k": "Fosil yakıt yanması karbon döngüsünü dengesizleştirir.",
+"steps": [
+[
+0,
+6.5,
+"Bitkiler fotosentezle atmosferdeki CO₂'yi alır ve karbonu bünyesinde depolar."
+],
+[
+6.5,
+13,
+"Canlılar solunum ve ayrışmayla, karbonu tekrar atmosfere CO₂ olarak verir."
+],
+[
+13,
+19.5,
+"Fosil yakıt yakan fabrika ve araçlar, yer altında depolanmış karbonu atmosfere ekler."
+],
+[
+19.5,
+26.5,
+"Atmosferde biriken CO₂ sera etkisini güçlendirir; okyanus bir kısmını emer ama sınırsız değildir."
+]
+],
+"q": [
+{
+"q": "Bitkiler atmosferdeki karbondioksiti hangi olayla alır?",
+"o": [
+"Fotosentez",
+"Solunum",
+"Ayrışma",
+"Buharlaşma"
+],
+"w": "Fotosentezde bitkiler CO₂ alıp besin ve oksijen üretir."
+},
+{
+"q": "İnsan faaliyetleri karbon döngüsünü nasıl bozar?",
+"o": [
+"Fosil yakıt yakarak atmosfere ek CO₂ verir",
+"Ağaç dikerek",
+"Rüzgâr santrali kurarak",
+"Su biriktirerek"
+],
+"w": "Yer altında depolanmış karbon atmosfere salınır."
+}
+]
+},
+{
+"id": "su-aritma",
+"kaz": "11.6.3",
+"b": "Animasyon: Su kirliliği ve arıtma",
+"m": "Evsel ve sanayi atıkları suları kirletir. Arıtma tesisinde ızgara ve çökeltme ile katılar ayrılır, biyolojik arıtmada mikroorganizmalar organik atığı parçalar, klorlamayla mikroplar yok edilir. Su tasarrufu ve kirliliği kaynağında önlemek de gereklidir.",
+"k": "Izgara → çökeltme → biyolojik arıtma → klorlama.",
+"steps": [
+[
+0,
+6,
+"Evsel ve sanayi atıkları akarsuyu kirletir; kirli su içme ve sulamada kullanılamaz."
+],
+[
+6,
+12,
+"Arıtma tesisinde önce ızgara ve çökeltme ile iri katı maddeler ayrılır."
+],
+[
+12,
+18.5,
+"Biyolojik arıtmada mikroorganizmalar organik atıkları parçalar; sonra su klorlanır."
+],
+[
+18.5,
+25.5,
+"Arıtılan su doğaya veya şebekeye verilir; su tasarrufu ve kirliliği önleme de aynı derecede önemlidir."
+]
+],
+"q": [
+{
+"q": "Arıtma tesisinde iri katı maddeler hangi aşamada ayrılır?",
+"o": [
+"Izgara ve çökeltme",
+"Klorlama",
+"Biyolojik arıtma",
+"Şebekeye verme"
+],
+"w": "İlk aşamada katı atıklar ayrılır."
+},
+{
+"q": "Biyolojik arıtmada atığı ne parçalar?",
+"o": [
+"Mikroorganizmalar",
+"Klor",
+"Rüzgâr",
+"Güneş"
+],
+"w": "Bakteri gibi mikroorganizmalar organik atığı ayrıştırır."
+}
+]
 }
 ];
 (function(){
@@ -1168,4 +1571,36 @@ VID.forEach(v=>{
   d.k.push({b:v.b,m:[v.m],k:v.k,g:()=>Vvideo(v.id)});
   d.d.push({t:"mc",ad:"Animasyonu yorumla: "+v.b.replace("Animasyon: ",""),g:"Az önce izlediğin animasyona göre cevapla.",q:v.q})
  })))});
+})();
+
+/* ===== Animasyonlu Videolar galerisi (ana ekran düğmesi) ===== */
+(function(){
+const ad=v=>v.b.replace("Animasyon: ","");
+const sinif=v=>+v.kaz.split(".")[0];
+function dur(v){let r=null;Object.keys(DATA).forEach(g=>DATA[g].u.forEach(u=>u.d.forEach(d=>{if(d.id===v.kaz)r={g:+g,n:u.n,d}})));return r}
+const sirali=()=>VID.slice().sort((a,b)=>{const x=a.kaz.split(".").map(Number),y=b.kaz.split(".").map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||a.b.localeCompare(b.b,"tr")});
+let SF=0;
+const RN={9:"#CFE8D5",10:"#F6DDB0",11:"#CFD9F2"};
+window.videoGaleri=function(){yukari();bas(true);
+ const L=sirali().filter(v=>!SF||sinif(v)===SF);
+ E.innerHTML=`<button class="btn sol" id="geri">← Ana ekran</button><h1 class="bsl">🎬 Animasyonlu Videolar</h1>
+ <div class="soluk">Tüm sınıfların animasyonları burada. Her video ayrıca kendi kazanımının bilgi kartları arasında da yer alır.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">${[[0,"Tümü"],[9,"9. sınıf"],[10,"10. sınıf"],[11,"11. sınıf"]].map(([g,n])=>`<button type="button" class="btn mini vg-f" data-f="${g}" style="${SF===g?"outline:3px solid var(--isaret);font-weight:700":""}">${n}</button>`).join("")}</div>
+ ${L.map(v=>{const q=dur(v);return`<button class="etk vg-v" data-id="${v.id}" style="--tn:${RN[sinif(v)]};gap:12px;align-items:center"><img src="video/${v.id}.jpg" alt="" loading="lazy" style="width:112px;height:63px;object-fit:cover;border-radius:10px;flex:none"><span class="g"><h3 style="font-size:16px;line-height:1.25">${ad(v)}</h3><span class="y">${sinif(v)}. SINIF · COĞ.${v.kaz}${q?" · "+q.d.ad:""}</span></span></button>`}).join("")}`;
+ $("#geri").onclick=ana;
+ E.querySelectorAll(".vg-f").forEach(b=>b.onclick=()=>{SF=+b.dataset.f;videoGaleri()});
+ E.querySelectorAll(".vg-v").forEach(b=>b.onclick=()=>videoAc(b.dataset.id))};
+function videoAc(id){yukari();bas(true);const v=VID.find(x=>x.id===id),q=dur(v);
+ E.innerHTML=`<button class="btn sol" id="geri">← Videolar</button><h1 class="bsl" style="font-size:22px">${ad(v)}</h1>
+ <div class="soluk mono">${sinif(v)}. SINIF · COĞ.${v.kaz}${q?" · "+q.d.ad:""}</div>
+ <div style="margin:12px 0">${Vvideo(v.id)}</div>
+ <section class="kart"><p style="margin:0 0 8px">${v.m}</p><p style="margin:0"><b>${v.k}</b></p></section>
+ ${q?`<button class="btn ana" id="vg-git" style="margin-top:12px">Bu kazanımın durağına git →</button>`:""}`;
+ $("#geri").onclick=videoGaleri;const gb=$("#vg-git");if(gb)gb.onclick=()=>unite(q.g,q.n)}
+const _ana=window.ana;
+window.ana=function(){_ana();if(!VID.length)return;
+ const bt=[...E.querySelectorAll(".sinifk")].pop();if(!bt)return;
+ const b=document.createElement("button");b.className="sinifk";b.style.setProperty("--tn","#E9C8F0");
+ b.innerHTML=`<div class="gno mono">▶</div><div class="gg"><h3>Animasyonlu Videolar</h3><span class="soluk">${VID.length} video · tüm sınıflar · sesli anlatımlı</span></div>`;
+ b.onclick=videoGaleri;bt.after(b)};
 })();
