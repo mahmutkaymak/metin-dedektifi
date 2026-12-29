@@ -217,21 +217,120 @@ p=>U("11.2.12","Tarımın ekonomideki yeri",`<p>Grafikte iki ülkenin tarım gö
  ["B ülkesinin verimi yüksek olmasının iki nedenini yazınız.","Makineleşme ve modern sulama/gübreleme ile bilimsel tarım uygulaması.","Birinci neden","İkinci neden"],
  ["A ülkesinde tarımın ekonomideki payını artırmak/verimini yükseltmek için önerilerinizi yazınız.","Sulama, makineleşme, kooperatifleşme, eğitim ve destek politikaları.","Öneri","Gerekçe"]])];
 })();
+(function(){"use strict";const G=window.YG11,{U,BT,H,MAP,WMAP,PIN,NOT,B}=G;
+const NB=n=>`<p class="bzn">Haritalar ve sayısal değerler öğretim amaçlıdır (temsilî).</p>`;
+/* 11.1.1 */
+B.N111=[
+p=>U("11.1.1","Taşkın sorunu ve coğrafi çözüm",`<p>Bir akarsu kıyısındaki mahalle, yağışlı mevsimde sık sık sel baskınına uğruyor. Belediye sorunu çözmek için coğrafya uzmanlarından yararlanıyor.</p>${H(BT(["Veri","Gözlem"],[["Mahallenin konumu","Akarsu taşkın ovasında, deniz seviyesinden 8 m yüksekte"],["Yağış","Kasım–Mart arası yoğun"],["Zemin","Geçirimsiz, asfaltlanmış alan fazla"],["Eski yatak","Akarsu kıyısı beton kanallarla daraltılmış"]]))}`,p,[
+ ["Sorunun çözümünde hangi coğrafi bilgi ve verilerden yararlanılır? İki örnek yazınız.","Yer şekilleri/topografya, yağış ve akarsu rejimi verileri, zemin özellikleri; CBS ve uzaktan algılama ile taşkın riskli alanların haritalanması.","Birinci veri","İkinci veri"],
+ ["Coğrafya biliminin bu soruna katkısını mekânsal dağılım ve insan–doğa etkileşimi kavramlarıyla açıklayınız.","Risk alanlarının nerede toplandığı mekânsal dağılımla belirlenir; kıyıdaki betonlaşma gibi insan etkinliklerinin doğal sürece etkisi insan–doğa etkileşimiyle yorumlanır.","Mekânsal dağılım","İnsan–doğa etkileşimi"],
+ ["Mahalle için uygulanabilir bir çözüm önerisini gerekçesiyle yazınız.","Taşkın alanında yapılaşmayı sınırlamak, yeşil alan/geçirimli zemin ve taşkın yatakları oluşturmak; böylece suyun yayılacağı alan sağlanır.","Çözüm önerisi","Coğrafi gerekçe"]]),
+p=>U("11.1.1","Okul yeri seçimi",`<p>Bir ilçede yeni bir lise yapılacaktır. Üç aday arazi için bilgiler verilmiştir.</p>${H(BT(["Özellik","Arazi A","Arazi B","Arazi C"],[["Çevre nüfus (7 km yarıçap)","12 000","30 000","8 000"],["Ana yola uzaklık","6 km","0,5 km","1 km"],["Heyelan riski","Yüksek","Düşük","Orta"],["Mevcut okullara uzaklık","9 km","5 km","2 km"]]))}`,p,[
+ ["Hangi arazinin seçilmesini önerirsiniz? İki coğrafi ölçütle gerekçelendiriniz.","B; nüfus yoğunluğu yüksek, ulaşımı kolay ve doğal afet riski düşük.","Doğru seçim","İki ölçüt"],
+ ["Bu seçimde mekânsal analiz için hangi coğrafi araç kullanılabilir?","Coğrafi Bilgi Sistemleri (CBS): nüfus, ulaşım ve risk katmanları üst üste bindirilerek analiz yapılır.","Araç","Kullanım biçimi"],
+ ["Seçilmeyen araziler için olası bir sakıncayı yazınız.","A'da yüksek heyelan riski ve az nüfus; C'de risk orta ve mevcut okula yakınlık nedeniyle gereksiz yoğunlaşma.","Bir sakınca","Gerekçe"]]),
+p=>U("11.1.1","Orman yangını ve yerleşme",`<p>Akdeniz kıyısındaki bir ilçede yazın orman yangınları artıyor. Yerleşmeler ormana doğru genişliyor.</p>${H(BT(["Yıl","Yangın sayısı","Yanan alan (ha)"],[["2018","12","180"],["2021","30","1 900"],["2024","24","1 100"]]))}`,p,[
+ ["Tablodaki verilerden çıkarım yapınız.","2018'den 2021'e yangın sayısı ve yanan alan keskin artmıştır; 2024'te bir miktar azalmış olsa da 2018'den yüksektir.","Değişimi okuma","Çıkarım"],
+ ["Yangın riskini artıran doğal ve beşerî etkenlerden birer tane yazınız.","Doğal: sıcak–kurak yaz, rüzgâr; beşerî: yerleşmelerin orman kenarına yayılması ve ihmal.","Doğal etken","Beşerî etken"],
+ ["Coğrafyacıların riski azaltmaya katkısı nedir?","Risk haritaları hazırlar, yerleşme planlamasına katkı sağlar, uzaktan algılama ile izleme ve erken uyarıya destek verir.","Haritalama","Planlama/izleme"]]),
+p=>U("11.1.1","Kuraklık ve tarım",`<p>İç Anadolu'da bir ovada son yıllarda yağışlar azalmış; çiftçiler yeraltı suyunu fazla kullanmaya başlamıştır.</p>${H(BT(["Yıl","Yıllık yağış (mm)","Kuyu derinliği (m)"],[["2005","380","40"],["2015","330","75"],["2025","290","120"]]))}`,p,[
+ ["Tablodan yağış ile kuyu derinliği arasındaki ilişkiyi yorumlayınız.","Yağış azaldıkça yeraltı su seviyesi düşmekte, kuyular derinleşmektedir.","Yağış eğilimi","Kuyu derinliği ilişkisi"],
+ ["Bu durumun insan faaliyetlerine ve doğal ortama iki etkisini yazınız.","Sulama maliyeti artar, ürün deseni değişir; yeraltı su kaynakları azalır, çöküntü/obruk riski artar.","İnsan etkisi","Doğal etki"],
+ ["Sorunu yönetmek için mekânsal bir çözüm öneriniz.","Havza bazlı su planlaması, az su isteyen ürünlere geçiş, damla sulama ve kuyu denetimi.","Öneri","Gerekçe"]])];
+/* 11.2.1 */
+B.N21=[
+p=>U("11.2.1","Web CBS'de katman analizi",`<p>Bir belediye, yeni bir park alanı için web tabanlı CBS'de üç katmanı açıyor: nüfus yoğunluğu, yeşil alanlar ve toplu taşıma durakları.</p>${MAP({pins:[PIN(39.7,41.0,"Yoğun konut","#C2603B"),PIN(39.75,40.98,"Durak","#2A7F9E","l"),PIN(39.9,40.95,"Mevcut park","#2E7A52")]})}`,p,[
+ ["Katman nedir? Bu çalışmada kullanılan katmanları ve veri türlerini (nokta, çizgi, alan) yazınız.","Katman, aynı tema veriyi gösteren harita tabakasıdır; nüfus yoğunluğu alan, duraklar nokta, yeşil alanlar alan verisidir.","Katman tanımı","Veri türleri"],
+ ["Park için en uygun yeri bulmak üzere katmanları nasıl kullanırsınız?","Nüfus yoğun, mevcut park azlığı olan ve durağa yakın alan seçilir; katmanlar üst üste bindirilir.","Katman birleştirme","Seçim ölçütü"],
+ ["Web CBS'de bu çalışmayı yapabilmek için hangi araçlardan yararlanırsınız (iki araç)?","Katman açma/kapama, ölçüm (uzaklık/alan), işaretleme/çizim, filtreleme ve paylaşım araçları.","Birinci araç","İkinci araç"]]),
+p=>U("11.2.1","Harita üzerinde ölçüm",`<p>Web CBS'de iki nokta arasındaki hat ölçülmüş: 1/100 000 ölçekli haritada 6 cm. Ayrıca bir gölün çevresi çizilerek alanı hesaplanmıştır.</p>`,p,[
+ ["İki nokta arasındaki gerçek uzaklığı hesaplayınız.","6 cm × 100 000 = 600 000 cm = 6 km","İşlem","Sonuç"],
+ ["Gölün alanını web CBS'de hesaplamak için hangi veri türünü ve aracı kullanırsınız?","Alan (çokgen) verisi çizilerek ölçüm aracıyla alan hesaplanır.","Veri türü","Araç"],
+ ["Web CBS'nin kâğıt haritaya göre iki avantajını yazınız.","Güncel veri, katman ekleme/çıkarma, ölçeği değiştirebilme, farklı veri kaynaklarını birleştirebilme, paylaşım.","Birinci avantaj","İkinci avantaj"]]),
+p=>U("11.2.1","Veri ve nitelik tablosu",`<p>Bir web haritasında depremzede toplanma alanları nokta olarak işaretlenmiştir. Nitelik tablosu aşağıdadır.</p>${H(BT(["Alan","Kapasite (kişi)","Su","Elektrik"],[["A","5 000","Var","Var"],["B","12 000","Yok","Var"],["C","8 000","Var","Yok"]]))}`,p,[
+ ["Nitelik tablosunun harita ile ilişkisini açıklayınız.","Her noktaya ait özellikler tabloda tutulur; tabloda seçilen kayıt haritada, haritada seçilen nokta tabloda görülür.","Tablo–harita bağı","Örnek"],
+ ["Su ve elektriği olan alanları bulmak için nasıl bir sorgu yaparsınız?","Su = Var ve Elektrik = Var filtresi uygulanır; sonuç A alanıdır.","Filtre","Sonuç"],
+ ["Harita yayınlanmadan önce hangi iki kontrolü yaparsınız?","Verilerin güncelliğini ve doğruluğunu kontrol eder, kişisel ya da gizli bilgileri paylaşmamaya dikkat ederim.","Veri doğruluğu","Etik/gizlilik"]])];
+/* 11.3.1 */
+B.N31=[
+p=>U("11.3.1","Dünyadaki suyun dağılımı",`<p>Dünyadaki toplam suyun yaklaşık %97,5'i tuzlu, %2,5'i tatlı sudur. Tatlı suyun dağılımı grafikte verilmiştir.</p>${H(Vbar({t:"Tatlı suyun dağılımı (%)",d:[["Buzul/kar",68.7,"#2A7F9E"],["Yer altı",30.1,"#7A5BA8"],["Yüzey ve diğer",1.2,"#2E7A52"]],max:80}))}`,p,[
+ ["Verilere göre su kaynaklarını tuzlu–tatlı ve yerleşimine göre sınıflandırınız.","Tuzlu: okyanus ve denizler; tatlı: buzullar, yer altı suları, göl ve akarsular (yüzey suları).","Tuzlu–tatlı ayrımı","Yer sınıflaması"],
+ ["Kullanıma en kolay ulaşılabilen kaynak hangisidir? Neden sorun olabilir?","Yüzey suları (göl, akarsu); oranı çok küçüktür (%1,2), kirlenme ve kuraklıktan etkilenir.","Kaynak","Sorun"],
+ ["Buzulların erimesi bu dağılımı hangi yönde değiştirir?","Buzul payı azalır, deniz suyu artar; tatlı su kaynakları azalacağı için erişilebilir tatlı su sorunu büyür.","Yön","Sonuç"]]),
+p=>U("11.3.1","Su kaynaklarını sınıflandırma",`<p>Tabloda bazı su kaynakları verilmiştir.</p>${H(BT(["Kaynak","Özellik"],[["Fırat","Karalar üzerinde sürekli akan su kütlesi"],["Van Gölü","Kapalı havzada bulunan tuzlu göl"],["Eğirdir Gölü","Tatlı su gölü"],["Pınarbaşı kaynağı","Karstik arazide yer altından çıkan su"],["Erciyes buzulu","Kar ve buz depolayan alan"]]))}`,p,[
+ ["Kaynakları yüzey suyu, yer altı suyu ve buzul olarak sınıflandırınız.","Yüzey: Fırat, Van Gölü, Eğirdir Gölü; yer altı: Pınarbaşı kaynağı; buzul: Erciyes buzulu.","Yüzey suları","Yer altı ve buzul"],
+ ["Van Gölü ile Eğirdir Gölü'nü tuzluluk bakımından karşılaştırınız.","Van Gölü kapalı havzada olduğu için tuzlu; Eğirdir Gölü tatlı sudur.","Van Gölü","Eğirdir Gölü"],
+ ["Yenilenebilir su kaynağı kavramını bir örnekle açıklayınız.","Yağışlarla yeniden dolan kaynaklardır; örneğin akarsu ve kaynak suları.","Tanım","Örnek"]]),
+p=>U("11.3.1","Fosil su ve yenilenebilir su",`<p>Bir çölde yer altı suyu binlerce yıl önce depolanmıştır ve yeniden dolması çok yavaştır. Başka bir bölgede akarsu yağışlarla sürekli beslenir.</p>`,p,[
+ ["Her iki su kaynağını yenilenebilirlik bakımından sınıflandırınız.","Çöldeki yer altı suyu fosil su (çok yavaş yenilenir); akarsu yenilenebilir su.","Fosil su","Yenilenebilir su"],
+ ["Fosil su kullanımında nelere dikkat edilmesi gerekir?","Kaynağın yeniden dolmayacağı unutulmadan planlı ve tasarruflu kullanılmalı; aşırı çekimden kaçınılmalıdır.","Dikkat edilecek nokta","Gerekçe"],
+ ["Akarsuların yenilenebilir olması sınırsız kullanılabileceği anlamına gelir mi? Neden?","Hayır; yağış değişkenliği, kuraklık ve kirlilik kullanılabilir miktarı sınırlar.","Yanıt","Gerekçe"]]),
+p=>U("11.3.1","Okyanus ve denizlerin sınıflandırılması",`<p>Tabloda bazı su kütleleri ve tuzluluk değerleri verilmiştir.</p>${H(BT(["Su kütlesi","Tuzluluk (‰)"],[["Atlas Okyanusu","35"],["Karadeniz","18"],["Akdeniz","38"],["Hazar Gölü","13"]]))}`,p,[
+ ["Tuzluluğu en yüksek ve en düşük su kütlesini belirleyiniz.","En yüksek: Akdeniz (38‰); en düşük: Hazar Gölü (13‰).","En yüksek","En düşük"],
+ ["Karadeniz'in tuzluluğunun okyanuslardan düşük olmasının iki nedenini yazınız.","Çok sayıda akarsudan tatlı su alması ve buharlaşmanın az olması.","Birinci neden","İkinci neden"],
+ ["Su kaynaklarını denizsel ve karasal olarak sınıflandırınız; tabloya uyarlayınız.","Denizsel: Atlas Okyanusu, Karadeniz, Akdeniz; karasal: Hazar Gölü (göl).","Denizsel","Karasal"]])];
+/* 11.3.2 */
+B.N32=[
+p=>U("11.3.2","Atatürk Barajı ve sınıraşan sular",`<p>Fırat Nehri üzerindeki Atatürk Barajı, elektrik üretimi ve sulama sağlar; ancak nehir birden fazla ülkenin topraklarından geçer.</p>${MAP({pins:[PIN(38.3,37.5,"Atatürk Barajı","#C2603B"),PIN(40.4,36.5,"Suriye sınırı","#2A7F9E","l")]})}`,p,[
+ ["Barajın ekonomik ve çevresel etkilerinden birer örnek yazınız.","Ekonomik: elektrik üretimi ve sulamayla tarımsal gelir; çevresel: akış rejiminin ve ekosistemin değişmesi, yerleşim ve tarım alanlarının sular altında kalması.","Ekonomik etki","Çevresel etki"],
+ ["Sınıraşan sular açısından barajın politik boyutunu açıklayınız.","Üst kıyıdaki ülke akışı düzenlediğinde alt kıyıdaki ülkelerin su miktarı etkilenir; paylaşım anlaşmazlıkları ve diplomasi gündeme gelir.","Politik etki","Gerekçe"],
+ ["Sosyokültürel bir etkiyi yazınız.","Baraj gölü altında kalan yerleşimlerden göç, yaşam tarzı ve tarihî alanların etkilenmesi.","Etki","Gerekçe"]]),
+p=>U("11.3.2","Konya Kapalı Havzası ve yer altı suyu",`<p>Konya Kapalı Havzası'nda sulu tarım yaygındır; yer altı suyu kullanımı yıllardır artıyor ve bölgede obruklar oluşuyor.</p>${MAP({pins:[PIN(32.5,37.9,"Konya","#C2603B"),PIN(33.5,38.1,"Tuz Gölü","#2A7F9E","l"),PIN(33.55,37.72,"Karapınar (obruk)","#2E7A52")]})}`,p,[
+ ["Yer altı suyunun aşırı kullanımının çevresel etkisini yazınız.","Su seviyesi düşer, obruk ve çökmeler oluşur, kaynaklar ve sulak alanlar kurur.","Çevresel etki","Örnek"],
+ ["Ekonomik açıdan çiftçiler nasıl etkilenir?","Kuyu derinleştikçe pompaj maliyeti artar, verim ve kâr düşer.","Maliyet","Gelir etkisi"],
+ ["Su yönetimine yönelik bir politika öneriniz.","Su tasarruflu sulama (damla), az su isteyen ürün deseni ve kuyu denetimi.","Politika","Gerekçe"]]),
+p=>U("11.3.2","Karadeniz'de HES projeleri",`<p>Doğu Karadeniz'deki derelerde çok sayıda küçük hidroelektrik santral (HES) kurulması planlanıyor. Yerel halk ve çevre örgütleri projelere itiraz ediyor.</p>${MAP({pins:[PIN(40.5,40.9,"Trabzon","#C2603B"),PIN(41.2,41.0,"Rize","#2A7F9E","l"),PIN(41.8,41.2,"Artvin","#2E7A52")]})}`,p,[
+ ["HES projelerinin enerji ve ekonomi açısından yararını yazınız.","Yerli ve yenilenebilir enerji üretimi, dışa bağımlılığın azalması ve bölgesel istihdam.","Enerji","Ekonomi"],
+ ["Çevresel ve sosyokültürel itirazlar neler olabilir?","Dere ekosisteminin ve balık yaşamının bozulması; yayla, tarım alanları ve yerel yaşam biçiminin etkilenmesi.","Çevresel","Sosyokültürel"],
+ ["Proje kararında hangi koşullar aranmalıdır?","Çevresel etki değerlendirmesi, halkın katılımı ve su hakkının korunması.","Birinci koşul","İkinci koşul"]]),
+p=>U("11.3.2","Sulak alanlar: Kızılırmak Deltası",`<p>Kızılırmak Deltası, kuşlar için önemli bir sulak alandır; aynı zamanda tarım ve turizm faaliyetleri sürmektedir.</p>${MAP({pins:[PIN(36.0,41.7,"Kızılırmak Deltası","#2E7A52"),PIN(36.33,41.29,"Samsun","#C2603B","l")]})}`,p,[
+ ["Sulak alanların çevresel işlevini yazınız.","Kuşlara yaşam alanı sağlar, taşkını dengeler, suyu süzer ve biyoçeşitliliği korur.","İşlev","Örnek"],
+ ["Sulak alanın ekonomik ve sosyokültürel katkısını yazınız.","Tarım ve balıkçılık, doğa turizmi; yerel kültür ve eğitim (kuş gözlemi).","Ekonomik","Sosyokültürel"],
+ ["Tarımsal sulama taleplerinin sulak alanı nasıl tehdit ettiğini yazınız.","Fazla su çekimi ve kimyasal girdiler su düzeyini düşürür, kirletir ve ekosistemi bozar.","Su çekimi","Kirlilik"]])];
+/* 11.5.1 */
+B.N51=[
+p=>U("11.5.1","Gıda güvencesinin boyutları",`<p>Bir ülkede buğday üretimi yeterli olmasına rağmen alt gelir grubunda bazı aileler yeterli gıdaya ulaşamıyor.</p>${H(BT(["Gösterge","Değer"],[["Kişi başı buğday üretimi","Yeterli"],["Gıda fiyatları (yıllık artış)","%60"],["Düşük gelirli aile oranı","%25"]]))}`,p,[
+ ["Gıda güvencesinin dört boyutundan hangisi bu örnekte sorun yaşıyor? Gerekçelendiriniz.","Erişim; üretim yeterli olsa da fiyat artışı ve düşük gelir yüzünden aileler gıdaya ulaşamıyor.","Boyut","Gerekçe"],
+ ["Gıda güvencesinin diğer üç boyutunu belirtiniz.","Bulunabilirlik (üretim/stok), kullanım (beslenme, güvenli gıda), istikrar (zaman içinde sürekli erişim).","Bulunabilirlik","Kullanım ve istikrar"],
+ ["Sorunu azaltmak için bir politika öneriniz.","Gıda desteği/sosyal yardım, fiyat istikrarı ve depolama kapasitesinin artırılması.","Politika","Gerekçe"]]),
+p=>U("11.5.1","Kuraklık ve gıda güvencesi",`<p>Bir ülkede iki yıl art arda kuraklık yaşandı.</p>${H(Vbar({t:"Buğday rekoltesi (milyon ton, temsilî)",d:[["1. yıl",20,"#2E7A52"],["2. yıl",13,"#C2603B"],["3. yıl",9,"#C2603B"]],max:25}))}`,p,[
+ ["Grafikten rekolte değişimini yorumlayınız.","Rekolte üç yılda 20'den 9 milyon tona gerilemiştir.","Düşüş","Oran/yorum"],
+ ["Gıda güvencesi boyutlarından hangisi etkilenmiştir ve nasıl?","Bulunabilirlik; üretim azaldığı için ülkede mevcut gıda miktarı düşmüştür; ithalata bağımlılık artar.","Boyut","Gerekçe"],
+ ["Ülke ithalata yöneldiğinde hangi risklerle karşılaşır?","Döviz yükü, dünya fiyatlarındaki dalgalanma, tedarik krizleri ve dışa bağımlılık.","Birinci risk","İkinci risk"]]),
+p=>U("11.5.1","Gıda kaybı ve israfı",`<p>Bir bölgede üretilen meyve ve sebzelerin yaklaşık %30'u tarladan sofraya gelinceye kadar kayboluyor.</p>${H(BT(["Aşama","Kayıp (%)"],[["Hasat","8"],["Depolama","10"],["Taşıma","6"],["Market ve evde israf","6"]]))}`,p,[
+ ["En çok kaybın yaşandığı aşamayı belirleyiniz ve olası nedenini yazınız.","Depolama (%10); uygun soğuk hava deposu yetersizliği nedeniyle bozulma.","Aşama","Neden"],
+ ["Gıda kaybı ve israfının gıda güvencesine etkisini yazınız.","Üretilen gıdanın bir kısmı tüketime ulaşmaz; bulunabilirlik azalır ve fiyatlar yükselir.","Etki","Gerekçe"],
+ ["Kaybı azaltmak için iki önlem yazınız.","Soğuk zincir ve depolama yatırımı, planlı hasat–taşıma, tüketici bilinci ve fazlaların bağışlanması.","Birinci önlem","İkinci önlem"]])];
+/* 11.5.2 */
+B.N52=[
+p=>U("11.5.2","Sulama yöntemleri",`<p>Bir çiftçi aynı ürün için iki sulama yöntemini karşılaştırıyor.</p>${H(BT(["Ölçüt","Vahşi (salma) sulama","Damla sulama"],[["Su kullanımı (m³/da)","900","350"],["Verim (kg/da)","700","800"],["Toprakta tuzlanma","Artar","Az"],["Kurulum maliyeti","Düşük","Yüksek"]]))}`,p,[
+ ["Sürdürülebilirlik ölçütlerine göre hangi yöntem daha uygundur? Gerekçelendiriniz.","Damla sulama; daha az su kullanır, verimi artırır ve tuzlanmayı azaltır.","Yöntem","Ölçütlerle gerekçe"],
+ ["Damla sulamanın ekonomik açıdan zayıf yönü nedir ve nasıl aşılabilir?","Kurulum maliyeti yüksektir; destek ve düşük faizli krediyle aşılabilir.","Zayıf yön","Çözüm"],
+ ["Sürdürülebilir tarımın üç boyutunu belirtiniz.","Çevresel (toprak, su, biyoçeşitlilik), ekonomik (verimlilik, gelir), sosyal (gıda erişimi, çiftçi refahı).","Çevresel","Ekonomik ve sosyal"]]),
+p=>U("11.5.2","Monokültür ve ürün çeşitliliği",`<p>Bir bölgede çiftçiler yıllardır aynı ürünü ekiyor; toprak verimi düşmüş ve zararlı sayısı artmıştır. Komşu bölgede ise nadas ve ürün dönüşümü uygulanıyor.</p>`,p,[
+ ["Monokültürün çevresel sakıncalarından ikisini yazınız.","Toprak besin maddelerinin tükenmesi, zararlı ve hastalık artışı ile kimyasal gübre/ilaç ihtiyacı.","Birinci sakınca","İkinci sakınca"],
+ ["Ürün dönüşümü ve nadasın sürdürülebilirliğe katkısını açıklayınız.","Toprağın dinlenmesini ve besin dengesini sağlar; zararlıları azaltır, kimyasal girdiyi düşürür.","Toprak sağlığı","Girdi azalması"],
+ ["Komşu bölge uygulamasını sürdürülebilirlik ölçütleriyle değerlendiriniz.","Çevresel boyutta daha iyi; uzun vadede verim ve gelir istikrarı sağlayarak ekonomik ve sosyal boyutu da destekler.","Çevresel","Ekonomik/sosyal"]]),
+p=>U("11.5.2","Organik ve geleneksel tarım",`<p>Aynı bölgede üretim yapan iki işletmenin verileri verilmiştir.</p>${H(BT(["Ölçüt","Geleneksel işletme","Organik işletme"],[["Kimyasal gübre/ilaç","Yoğun","Yok"],["Verim (ton/da)","1,2","0,8"],["Satış fiyatı (TL/kg)","10","18"],["Toprak organik madde","Azalıyor","Artıyor"]]))}`,p,[
+ ["Verimi ve satış fiyatını karşılaştırarak ekonomik değerlendirme yapınız.","Organik işletmede verim düşük (0,8 < 1,2) ama fiyat yüksek (18 > 10); gelir kıyaslaması yapılabilir: 14,4 > 12.","Verim–fiyat","Gelir"],
+ ["Çevresel açıdan hangi uygulama daha sürdürülebilirdir? Neden?","Organik; kimyasal girdi kullanılmaz, toprak organik maddesi artar.","Seçim","Gerekçe"],
+ ["Organik tarımın yaygınlaşmasının önündeki iki engeli yazınız.","Düşük verim, sertifikasyon maliyeti, pazar ve bilgi eksikliği.","Birinci engel","İkinci engel"]])];
+const rm=(a,k,ix)=>(ix?ix.map(i=>a[i]):a).map(f=>p=>{const r=f(p);r.k="COĞ."+k;return r});
+B.N41=rm(B.K23,"11.4.1").concat(rm(B.K25,"11.4.1"),rm(B.K26,"11.4.1"));
+B.N42=rm(B.K24,"11.4.2");
+B.N53=rm(B.K28,"11.5.3",[1,2,3]);
+})();
 (function(){"use strict";const G=window.YG11,{PUSH,B}=G;
 const used={};
 const dist=(n)=>{const b=Math.floor(100/n),r=100-b*n;return Array.from({length:n},(_,i)=>b+(i<r?1:0))};
 const DEF=[
-[1,"Şehirler, Ekonomi ve Tarım","Şehir fonksiyonları, üretim-tüketim, doğal kaynaklar, ekonomi politikaları ve tarım","K24 K25*2 K27*2 K28 K29 K210 K211 K212*2"],
-[2,"Kentten Köye Ekonomi","Şehirlerin etkisi, kır yerleşmeleri, ekonomi ve tarım","K24 K26 K27 K28 K29 K210 K211*2 K212"],
-[3,"Şehir, Üretim ve Kaynak","Şehir fonksiyonları, üretim zinciri, doğal kaynaklar ve politikalar","K24 K25*2 K27*2 K28 K29 K210"],
-[4,"Yerleşmeden Ekonomiye","Şehir, kır yerleşmesi, üretim ve ekonomi politikaları","K24 K25 K26 K27 K28 K29 K210"],
-[5,"Madde Döngüsü, Nüfus ve Ekonomi","Ekosistem, nüfus senaryoları, yerleşme, ekonomi ve tarım","K112 K22 K25 K26*2 K27 K28 K29*2 K210 K211"],
-[6,"Şehirlerden Tarlalara","Şehirler, kır yerleşmesi, ekonomi ve tarım","K23 K25 K26 K27 K28*2 K29 K210*2 K211*2"],
-[7,"Yayla, Şehir ve Enerji","Şehir etkisi, kır yerleşmeleri, doğal kaynaklar ve tarım","K24 K26*2 K27 K28*2 K29 K210 K211"],
-[8,"Nüfus, Şehir ve Tarım","Nüfus projeksiyonu, şehir ve kır yerleşmeleri, ekonomi ve tarım","K22 K25 K26 K27 K29 K210*2 K211*2"],
-[9,"Şehir Karşılaştırmaları","Şehir fonksiyonları, kır yerleşmeleri, ekonomi ve tarım","K23 K25 K26 K27 K28 K29 K210 K211"],
-[10,"Ekonomi Haritası","Şehirlerin etkisi, üretim, kaynaklar, politikalar ve tarım","K24 K27 K28 K29 K210 K211"]];
-DEF.forEach(([i,ad,tema,sp])=>{const L=[];sp.split(" ").forEach(t=>{const[k,n]=t.split("*");for(let j=0;j<(+n||1);j++){const a=B[k];const u=used[k]||0;used[k]=u+1;L.push([k,a[u%a.length]])}});
- const P=dist(L.length);const q=L.map(([k,f],j)=>f(P[j]));
- PUSH(i,ad,tema,"Bu senaryoda haritalar, grafikler ve metinlerden yararlanarak şehirleri, yerleşmeleri, ekonomiyi ve tarımı yorumlayacaksınız.",q)});
+[1,"Suyun ve Yerleşmenin Haritası","Coğrafyanın katkısı, web CBS, su kaynakları ve yerleşme","N111 N21 N31 N32 N41"],
+[2,"Mekânı Okumak","Coğrafi sorun çözme, web CBS, su ve yerleşme","N111 N21 N31 N32 N41*2"],
+[3,"Sudan Şehre","Su kaynakları, web CBS ve şehirlerin etkisi","N111 N21 N31 N32 N41 N42"],
+[4,"Şehirden Tarlaya","Yerleşme, etki alanı, gıda ve sürdürülebilir tarım, maden","N41 N42 N51 N52 N53 N32"],
+[5,"Gıda, Tarım ve Maden","Gıda güvencesi, tarım, stratejik madenler ve şehir etkisi","N42*2 N51 N52 N53*2"],
+[6,"Karma Coğrafya","Su, yerleşme, gıda ve tarım","N111 N31 N41 N42 N51 N52"]];
+DEF.forEach(([i,ad,tema,sp])=>{const L=[];sp.split(" ").forEach(t=>{const[k,n]=t.split("*");for(let j=0;j<(+n||1);j++){const a=B[k];if(!a){console.error("Banka yok",k);return}const u=used[k]||0;used[k]=u+1;if(u>=a.length)console.error("Varyant yetmiyor",k);L.push(a[u%a.length])}});
+ const P=dist(L.length);const q=L.map((f,j)=>f(P[j]));
+ PUSH(i,ad,tema,"Bu senaryoda haritalar, grafikler ve metinlerden yararlanarak 2026 programındaki konuları yorumlayacaksınız.",q)});
 })();
