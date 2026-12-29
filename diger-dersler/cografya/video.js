@@ -1542,19 +1542,26 @@ function baslat(box){const o=ac(box),v=VID.find(x=>x.id===o.id);let sesAcik=TTS;
  box.innerHTML=`<div style="border-radius:14px;overflow:hidden;background:#000"><video playsinline preload="auto" src="video/${v.id}.mp4" style="display:block;width:100%;height:auto" controls controlslist="nodownload"></video></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${TTS?`<button type="button" class="btn mini vid-ses">🔊 Sesli anlatım: Açık</button>`:""}<button type="button" class="btn mini vid-bas2">↻ Baştan izle</button></div>
  <div class="vid-nt soluk" style="font-size:12px;margin-top:6px">${TTS?"Ses gelmiyorsa telefonun ses düzeyini ve Metin okuma (Türkçe) ayarını kontrol et.":"Bu cihazda sesli anlatım desteklenmiyor; altyazıyı oku."}</div>`;
- const V=box.querySelector("video");let spoken=-1,rf=0;
- const sustur=()=>{try{speechSynthesis.cancel()}catch(e){}};
+ const V=box.querySelector("video");let spoken=-1,rf=0,done=true,waiting=-1,wt=0,skip={},tm=0,resum=false;
+ const sustur=()=>{try{speechSynthesis.cancel()}catch(e){}clearTimeout(tm)};
  const idx=t=>{for(let i=o.steps.length-1;i>=0;i--)if(t>=o.steps[i][0]-0.02)return i;return 0};
- const soyle=i=>{if(!sesAcik||!TTS)return;sustur();const m=duz(o.steps[i][2]),sure=Math.max(2,(o.steps[i][1]-o.steps[i][0])-0.4);
-  const u=new SpeechSynthesisUtterance(m);u.lang="tr-TR";u.rate=Math.min(1.35,Math.max(0.95,(m.length/13)/sure));const s=ses();if(s)u.voice=s;
-  setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},60)};
- const dongu=()=>{if(V.paused){rf=0;return}const i=idx(V.currentTime);if(i!==spoken){spoken=i;soyle(i)}rf=requestAnimationFrame(dongu)};
+ const bekleBirak=()=>{clearInterval(wt);waiting=-1};
+ const soyle=i=>{done=true;if(!sesAcik||!TTS)return;sustur();done=false;const m=duz(o.steps[i][2]);
+  const u=new SpeechSynthesisUtterance(m);u.lang="tr-TR";u.rate=1.0;const s=ses();if(s)u.voice=s;
+  u.onend=u.onerror=()=>{if(spoken===i)done=true};
+  tm=setTimeout(()=>{if(spoken===i)done=true},Math.max(3500,m.length*115));
+  setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){done=true}},60)};
+ const dongu=()=>{if(V.paused){rf=0;return}const t=V.currentTime,i=idx(t);
+  if(i!==spoken){spoken=i;soyle(i)}
+  if(sesAcik&&TTS&&!done&&i<o.steps.length-1&&!skip[i]&&t>=o.steps[i][1]-0.05){
+   waiting=i;V.pause();clearInterval(wt);wt=setInterval(()=>{if(done||!sesAcik){skip[waiting]=true;bekleBirak();resum=true;V.play().catch(()=>{resum=false})}},120);rf=0;return}
+  rf=requestAnimationFrame(dongu)};
  const git=()=>{if(!rf)rf=requestAnimationFrame(dongu)};
- V.addEventListener("play",()=>{spoken=-1;git()});
- V.addEventListener("pause",()=>{sustur();spoken=-1});
- V.addEventListener("seeked",()=>{sustur();spoken=-1});
- V.addEventListener("ended",()=>sustur());
- box.querySelector(".vid-bas2").onclick=()=>{sustur();spoken=-1;V.currentTime=0;V.play().catch(()=>{})};
+ V.addEventListener("play",()=>{if(waiting>=0){skip[waiting]=true;bekleBirak()}else if(resum){resum=false}else{spoken=-1;skip={}}git()});
+ V.addEventListener("pause",()=>{if(waiting<0){sustur();spoken=-1;done=true}});
+ V.addEventListener("seeked",()=>{bekleBirak();sustur();spoken=-1;done=true;skip={}});
+ V.addEventListener("ended",()=>{bekleBirak();sustur()});
+ box.querySelector(".vid-bas2").onclick=()=>{bekleBirak();sustur();spoken=-1;skip={};V.currentTime=0;V.play().catch(()=>{})};
  const sb=box.querySelector(".vid-ses");if(sb)sb.onclick=()=>{sesAcik=!sesAcik;sb.textContent="🔊 Sesli anlatım: "+(sesAcik?"Açık":"Kapalı");if(!sesAcik)sustur();else spoken=-1};
  V.play().catch(()=>{})}
 document.addEventListener("click",e=>{const b=e.target.closest(".vid-bas");if(!b)return;const box=b.closest(".vid");if(box)baslat(box)});
