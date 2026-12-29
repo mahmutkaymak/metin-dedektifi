@@ -20,41 +20,34 @@ const F={};window.YZF10={U,PUSH,BT,VT,FX,KY,F};
 })();
 (function(){"use strict";const {U,BT,KY,VT,F}=window.YZF10;
 F.A15=[
-p=>U("10.1.5","Serbest düşme: veri ve kanıt",`<p>Bir fizik öğretmeni, yer çekimi ivmesinin 10 m/s² alındığı laboratuvarda yüksek bir balkondan aynı taşı sürtünmesiz sayılabilecek şekilde bırakıp düşme süresini ve düşülen yolu ölçmüştür.</p>${BT(["Süre t (s)","Düşülen yol h (m)","Hız v (m/s)"],[["1","5","?"],["2","20","?"],["3","45","?"]])}`,p,[
- ["Tabloda boş bırakılan hız değerlerini hesaplayarak tabloya yazınız.","v = g·t: 10 m/s, 20 m/s, 30 m/s.","v = g·t bağıntısının kullanılması","Üç değerin doğru hesabı"],
- ["Düşülen yolların oranından (1 : 4 : 9) yola ilişkin hangi sonuca ulaşılır? Gerekçesiyle yazınız.","Yol zamanın karesiyle orantılıdır (h = ½gt²); sabit ivmeli (ilk hızsız) hareketin kanıtıdır.","Oranın bulunması (1:4:9)","Zamanın karesiyle orantı sonucu"]]),
-p=>U("10.1.5","Ay'da düşen cisimler",`<p>Bir astronot Ay'da (yer çekimi ivmesi 1,6 m/s²; atmosfer yok) bir çekici ve bir tüyü aynı yükseklikten aynı anda serbest bırakıyor. İkisi de aynı anda yere çarpıyor. Dünya'da (g = 10 m/s²) aynı deney havada yapıldığında tüy çok daha geç iner.</p>`,p,[
- ["Ay'daki deneyde cisimlerin aynı anda yere çarpmasını kütle ve ivme bakımından açıklayınız.","Atmosfer olmadığından yalnız yer çekimi etkir; serbest düşmede ivme kütleden bağımsızdır, ikisinde de 1,6 m/s²'dir.","Kütleden bağımsız ivme","Hava direncinin olmaması"],
- ["Çekicin 5 s sonraki hızını ve bu sürede aldığı yolu hesaplayınız.","v = 1,6·5 = 8 m/s; h = ½·1,6·25 = 20 m.","Hız hesabı","Yol hesabı"]])
-];
-})();
-(function(){"use strict";const {U,BT,KY,VT,F}=window.YZF10;
+p=>U("10.1.1","Sabit hızlı hareket: konum–zaman tablosu",`<p>Doğrusal yolda hareket eden bir bisikletlinin konumu zamanla ölçülmüştür.</p>${BT(["t (s)","0","2","4","6"],[["x (m)","10","30","50","70"]])}`,p,[
+ ["Tablodan bisikletlinin hızını bulunuz ve hareketin türünü belirtiniz.","v = Δx/Δt = 20/2 = 10 m/s; eşit zamanlarda eşit yer değiştirme olduğundan sabit hızlıdır.","Hız hesabı","Hareket türü"],
+ ["Konum–zaman bağıntısını yazınız ve t = 8 s'deki konumu bulunuz.","x = 10 + 10t; x(8) = 90 m","Bağıntı","Sonuç"]]),
+p=>U("10.1.2","İvme ve hız değişimi",`<p>Bir aracın hızı tabloda verilmiştir.</p>${BT(["t (s)","0","2","4","6"],[["v (m/s)","4","10","16","22"]])}`,p,[
+ ["Aracın ivmesini bulunuz.","a = Δv/Δt = 6/2 = 3 m/s²","Formül","Sonuç"],
+ ["Hız değişimi ile ivme arasındaki ilişkiyi tablodan çıkarım yaparak yazınız.","Eşit zaman aralıklarında hız eşit miktarda arttığından ivme sabittir; ivme hız değişiminin zamana oranıdır.","Çıkarım","Gerekçe"]])];
 F.A16=[
-p=>U("10.1.6","Yatay atış",`<p>Yerden 45 m yükseklikteki bir teras kenarından bir top, yatay doğrultuda 20 m/s hızla fırlatılıyor. (g = 10 m/s², sürtünmeler ihmal ediliyor.)</p>`,p,[
- ["Topun yere çarpma süresini ve atış noktasından yere çarptığı noktaya yatay uzaklığı hesaplayınız.","h = ½gt² → 45 = 5t² → t = 3 s; x = v₀·t = 20·3 = 60 m.","Süre (t = 3 s)","Yatay uzaklık (60 m)"],
- ["Topun yere çarpma anındaki düşey hızını ve hız büyüklüğünü bulunuz.","v_y = g·t = 30 m/s; v = √(20² + 30²) = √1300 ≈ 36 m/s.","Düşey hız (30 m/s)","Bileşke hız (√1300 ≈ 36 m/s)"]]),
-p=>U("10.1.6","Yatay atış: farklı hızlar",`<p>Bir öğrenci, 20 m yüksekliğindeki bir masadan aynı top için farklı yatay hızlar vererek uçuş süresini ve menzili ölçmüş ve aşağıdaki tabloyu oluşturmuştur. (g = 10 m/s²)</p>${BT(["Yatay atış hızı (m/s)","Uçuş süresi (s)","Menzil (m)"],[["10","2","20"],["20","?","?"],["30","?","?"]])}`,p,[
- ["Tablodaki boşlukları doldurunuz.","Süre aynıdır, 2 s; menzil 40 m ve 60 m.","Süre (2 s)","Menziller (40 m, 60 m)"],
- ["Uçuş süresinin yatay atış hızından bağımsız olmasının nedenini düşey ve yatay hareketleri karşılaştırarak yazınız.","Düşey hareket serbest düşmedir ve yatay hızdan etkilenmez; yatay hareket sabit hızlıdır.","Düşey hareketin bağımsızlığı","Yatay hareketin sabit hızlı olması"]]),
-p=>U("10.1.6","Eğik atış",`<p>Düz bir zeminden bir top, 50 m/s büyüklüğünde hızla yatayla 53° açı yapacak biçimde atılıyor. (sin 53° = 0,8; cos 53° = 0,6; g = 10 m/s²; sürtünmeler ihmal edilmektedir.)</p>`,p,[
- ["Topun hızının yatay ve düşey bileşenlerini bulunuz; maksimum yüksekliğe çıkış süresini hesaplayınız.","v_x = 30 m/s, v_y = 40 m/s; t = v_y/g = 4 s.","Bileşenler","Çıkış süresi"],
- ["Topun maksimum yüksekliğini ve menzilini hesaplayınız.","h = v_y²/2g = 80 m; toplam uçuş 8 s, menzil = 30·8 = 240 m.","Maksimum yükseklik","Menzil"]]),
-p=>U("10.1.6","Eğik atışta tepe noktası",`<p>Eğik atılan bir top yörüngesinin en yüksek noktasındayken şu iki öğrenci konuşmaktadır. Ali: "Tepe noktasında top durur, hızı sıfırdır." Ayşe: "Tepe noktasında top hareket eder, ivmesi vardır."</p>`,p,[
- ["Tepe noktasında topun hızı ve ivmesi hakkında hangi öğrencinin söylediğini gerekçesiyle belirtiniz.","Ayşe haklıdır: v_y = 0 ama v_x ≠ 0 olduğundan hız yataydır; ivme g (aşağı) olarak sürer.","Ayşe'nin seçilmesi","Hız ve ivme gerekçesi"],
- ["Tepe noktasında hızın büyüklüğünün atış hızının hangi bileşenine eşit olduğunu yazınız.","v_x = v₀·cosθ bileşenine eşittir.","Yatay bileşen","Gerekçe (v_y = 0)"]]),
-p=>U("10.1.6","İki cisim: yatay atılan ve bırakılan",`<p>80 m yükseklikteki bir köprüden K taşı serbest bırakılırken aynı anda L taşı yatay doğrultuda 15 m/s hızla atılıyor. İkisi de aynı yatay düzeyde nehre düşüyor. (g = 10 m/s²)</p>`,p,[
- ["İki taşın yere çarpma sürelerini karşılaştırarak hesaplayınız.","80 = 5t² → t = 4 s; ikisi için de aynıdır.","Süre hesabı","Karşılaştırma"],
- ["L taşının yere çarptığı noktanın köprünün alt noktasından yatay uzaklığını bulunuz ve K ile L'nin düşey hızlarını karşılaştırınız.","x = 15·4 = 60 m; her ikisi de v_y = 40 m/s.","Yatay uzaklık","Düşey hızların eşitliği"]]),
-p=>U("10.1.6","Tamamlayıcı açılar",`<p>Bir öğrenci, aynı büyüklükte hızla 30° ve 60° açılarla top atmakta ve menzillerini ölçmektedir. (g = 10 m/s², sürtünme ihmal)</p>${BT(["Atış açısı","Menzil (m)","Uçuş süresi"],[["30°","173","Kısa"],["45°","200","Orta"],["60°","173","Uzun"]])}`,p,[
- ["30° ve 60° açılarda menzillerin eşit çıkmasının nedenini açıklayınız.","İki açı birbirinin tümleyenidir; menzil ∝ sin 2θ olduğundan sin 60° = sin 120°.","Tümleyen açı","Menzil bağıntısı"],
- ["Aynı hızla en büyük menzilin hangi açıda elde edildiğini ve tablodan çıkarımınızı yazınız.","45°'de; tablo verileri en yüksek menzili 45° gösterir.","45° açısı","Tabloyla ilişkilendirme"]]),
-p=>U("10.1.6","İki boyutlu hareketin v–t grafikleri",`<p>Yerden eğik atılan bir topun hızının yatay ve düşey bileşenleri grafikte verilmiştir. (g = 10 m/s²)</p>${VT({t:"Eğik atış: v_x ve v_y",xr:[0,8],yr:[-40,40],sx:2,sy:20,L:[{p:[[0,30],[8,30]],c:"#2A7F9E",l:"v_x"},{p:[[0,40],[4,0],[8,-40]],c:"#C2603B",l:"v_y",dy:12}]})}`,p,[
- ["Grafikten topun uçuş süresini ve tepe noktasına çıkış süresini yazınız.","Uçuş süresi 8 s; çıkış süresi 4 s (v_y = 0).","Uçuş süresi","Çıkış süresi"],
- ["Grafikten menzili ve maksimum yüksekliği hesaplayınız.","Menzil = 30·8 = 240 m; maksimum yükseklik = ½·4·40 = 80 m.","Menzil","Maksimum yükseklik"]]),
-p=>U("10.1.6","Yatay atış: hedef",`<p>10 m/s ile yatay hareket eden bir kuş, 20 m yükseklikte uçarken gagasındaki dalı düşürüyor. Dal, kuşun anlık konumundan itibaren serbestçe düşüyor. (g = 10 m/s²; hava direnci ihmal)</p>`,p,[
- ["Dalın yere çarpma süresini ve çarpma noktasının, bırakıldığı noktanın hizasına yatay uzaklığını hesaplayınız.","t = 2 s; x = 10·2 = 20 m.","Süre","Yatay uzaklık"],
- ["Kuş aynı hızla uçmaya devam ederse dal yere çarptığında dalın kuşa göre konumunu açıklayınız.","Dalın yatay hızı kuşunkiyle aynı kalır; dal kuşun tam altındadır (yatay hizada).","Yatay hızın aynı olması","Konum yorumu"]])
-];
+p=>U("10.1.3","v–t verisi ve yol",`<p>İlk hızı 2 m/s olan bir cisim sabit ivmeli hareket yapıyor ve hızı her saniye 2 m/s artıyor.</p>${BT(["t (s)","0","1","2","3","4"],[["v (m/s)","2","4","6","8","10"]])}`,p,[
+ ["Hız–zaman bağıntısını yazınız.","v = 2 + 2t","Bağıntı","Değerlerle uyum"],
+ ["İlk 4 saniyede alınan yolu v–t grafiğinin altındaki alandan bulunuz.","Yamuk alanı: (2+10)/2·4 = 24 m","Alan yöntemi","Sonuç"]]),
+p=>U("10.1.1","Hız karşılaştırma",`<p>A aracı 72 km/h, B aracı 25 m/s sabit hızla aynı yolda hareket ediyor.</p>`,p,[
+ ["A aracının hızını m/s cinsinden bulunuz ve iki aracın hızını karşılaştırınız.","72 km/h = 20 m/s; B daha hızlıdır.","Birim dönüşümü","Karşılaştırma"],
+ ["10 s sonunda iki araç arasındaki yol farkı kaç m olur?","Δx = (25−20)·10 = 50 m","İşlem","Sonuç"]]),
+p=>U("10.1.2","Fren yapan araç",`<p>20 m/s hızla giden bir araç sabit ivmeyle yavaşlayarak 4 s sonra duruyor.</p>`,p,[
+ ["Aracın ivmesini işaretiyle birlikte bulunuz.","a = (0−20)/4 = −5 m/s²; hız yönüne zıt, yavaşlayan hareket.","İvme değeri","İşaret yorumu"],
+ ["Hız değişimi (Δv) ile ivme arasındaki ilişkiye göre aracın durana kadar aldığı yolu bulunuz.","x = v₀t/2 = 20·4/2 = 40 m","Yöntem","Sonuç"]]),
+p=>U("10.1.3","x–t verisinden hız–zaman modeli",`<p>Durgun hâlden harekete geçen bir cismin konumu zamanla ölçülmüştür.</p>${BT(["t (s)","0","1","2","3","4"],[["x (m)","0","2","8","18","32"]])}`,p,[
+ ["Konum–zaman bağıntısını ve ivmeyi bulunuz (x = ½at²).","x = 2t² → ½a = 2 → a = 4 m/s²","Bağıntı","İvme"],
+ ["Bu cismin hız–zaman bağıntısını yazınız ve t = 3 s'deki hızı bulunuz.","v = 4t; v(3) = 12 m/s","Bağıntı","Hız"]]),
+p=>U("10.1.2","İvmenin yönü",`<p>Bir tren doğrusal rayda ilerlerken hızı 30 m/s'den 10 m/s'ye 5 s'de düşüyor.</p>`,p,[
+ ["Hız değişimini ve ivmeyi bulunuz.","Δv = −20 m/s; a = −4 m/s²","Δv","İvme"],
+ ["İvmenin işaretinin hareket hakkında ne söylediğini yazınız.","Negatif ivme hızın yönüne zıt olduğundan cisim yavaşlıyor.","İşaretin anlamı","Gerekçe"]]),
+p=>U("10.1.1","Karşılaşma problemi",`<p>Aynı doğrultuda, birbirine doğru gelen iki araç arasındaki uzaklık 200 m'dir. Hızları 10 m/s ve 30 m/s'dir.</p>`,p,[
+ ["Araçların göreli hızını ve karşılaşma süresini bulunuz.","Göreli hız 40 m/s; t = 200/40 = 5 s","Göreli hız","Süre"],
+ ["Karşılaşma noktasının yavaş araçtan uzaklığını bulunuz.","x = 10·5 = 50 m","İşlem","Sonuç"]]),
+p=>U("10.1.3","Üç evreli hareket",`<p>Bir cismin hızı zamana göre tabloda verilmiştir.</p>${BT(["t (s)","0","5","10","15"],[["v (m/s)","0","10","10","0"]])}`,p,[
+ ["Her evredeki ivmeyi bulunuz.","0–5 s: +2 m/s²; 5–10 s: 0; 10–15 s: −2 m/s²","İlk evre","Diğer evreler"],
+ ["Toplam yolu v–t grafiğinin altındaki alandan bulunuz.","25 + 50 + 25 = 100 m (yamuk alanı: (15+5)/2·10)","Alan yöntemi","Sonuç"]])];
 })();
 (function(){"use strict";const {U,BT,KY,VT,FX,F}=window.YZF10;
 F.A21=[
@@ -157,11 +150,11 @@ p=>U("10.2.5","Yenilenebilir ve yenilenemeyen kaynaklar",`<p>Bir ilçe, jeoterma
 (function(){"use strict";const {PUSH,F}=window.YZF10;
 const pts=n=>{const b=Math.floor(100/n),r=100-b*n;return Array.from({length:n},(_,i)=>b+(i>=n-r?1:0))};
 const S=[
- {b:"Hareket ve Enerji Atölyesi",g:"Bir bilim lisesi fizik atölyesinde öğrenciler düşen cisimleri, iş–enerji ilişkilerini ve enerji kaynaklarını inceliyor.",t:"1.5×1, 1.6×2, 2.1, 2.2, 2.3, 2.4, 2.5",l:[["A15",0],["A16",0],["A16",1],["A21",0],["A22",0],["A23",0],["A24",0],["A25",0]]},
- {b:"Spor Salonunda Fizik",g:"Bir spor kompleksinde atışlar, kuvvet–yer değiştirme ilişkileri, güç ve enerji dönüşümleri inceleniyor.",t:"1.6×2, 2.1×2, 2.2×2, 2.3, 2.4",l:[["A16",2],["A16",3],["A21",1],["A21",2],["A22",1],["A22",2],["A23",1],["A24",1]]},
+ {b:"Hareket ve Enerji Atölyesi",g:"Bir bilim lisesi fizik atölyesinde öğrenciler hareket grafiklerini, iş–enerji ilişkilerini ve enerji kaynaklarını inceliyor.",t:"1.5×1, 1.6×2, 2.1, 2.2, 2.3, 2.4, 2.5",l:[["A15",0],["A16",0],["A16",1],["A21",0],["A22",0],["A23",0],["A24",0],["A25",0]]},
+ {b:"Spor Salonunda Fizik",g:"Bir spor kompleksinde hareket, kuvvet–yer değiştirme ilişkileri, güç ve enerji dönüşümleri inceleniyor.",t:"1.6×2, 2.1×2, 2.2×2, 2.3, 2.4",l:[["A16",2],["A16",3],["A21",1],["A21",2],["A22",1],["A22",2],["A23",1],["A24",1]]},
  {b:"Fabrika Gezisi",g:"Öğrenciler bir fabrikada iş ve enerji dönüşümlerini gözlemliyor.",t:"1.6, 2.1×2, 2.2, 2.3, 2.4",l:[["A16",4],["A21",3],["A21",4],["A22",3],["A23",2],["A24",2]]},
  {b:"Depo ve Enerji",g:"Bir depoda işlemler, kayıplar ve enerji kaynakları inceleniyor.",t:"1.6, 2.1, 2.2, 2.3, 2.4×2, 2.5",l:[["A16",5],["A21",5],["A22",4],["A23",3],["A24",3],["A24",4],["A25",1]]},
- {b:"Laboratuvar Gözlemleri",g:"Fizik laboratuvarında serbest düşme, atış ve enerji deneyleri yapılıyor.",t:"1.5, 1.6, 2.1, 2.2, 2.3, 2.4",l:[["A15",1],["A16",6],["A21",6],["A22",5],["A23",4],["A24",5]]}
+ {b:"Laboratuvar Gözlemleri",g:"Fizik laboratuvarında hareket ve enerji deneyleri yapılıyor.",t:"1.5, 1.6, 2.1, 2.2, 2.3, 2.4",l:[["A15",1],["A16",6],["A21",6],["A22",5],["A23",4],["A24",5]]}
 ];
-S.forEach((s,i)=>{const P=pts(s.l.length);PUSH(i+1,s.b,"Hareket, iş, enerji ve güç",s.g+" "+s.l.length+" soru · Ders çıktıları: FİZ.10 "+s.t+".",s.l.map(([bk,k],j)=>F[bk][k](P[j])))});
+S.forEach((s,i)=>{const P=pts(s.l.length);PUSH(i+1,s.b,"Hareket, iş, enerji ve güç",s.g+" "+s.l.length+" soru · Ders çıktıları: "+[...new Set(s.l.map(([bk,k])=>F[bk][k](1).k.replace("FİZ.","")))].sort().join(", ")+".",s.l.map(([bk,k],j)=>F[bk][k](P[j])))});
 })();

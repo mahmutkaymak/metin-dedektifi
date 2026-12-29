@@ -51,7 +51,7 @@ p=>U("10.1.2","Felsefi düşüncenin özellikleri",`${R("Sokrates, Atina'da insa
 })();
 (function(){"use strict";const {U,BT,R}=window.YZF;const F=window.YZF;
 F.A21=[
-p=>U("10.2.1","Argüman: öncül ve sonuç",`${R("P1: Bütün canlılar ölümlüdür.<br>P2: Kedi bir canlıdır.<br>S: Kedi ölümlüdür.")}`,p,[
+p=>U("10.2.2","Argüman: öncül ve sonuç",`${R("P1: Bütün canlılar ölümlüdür.<br>P2: Kedi bir canlıdır.<br>S: Kedi ölümlüdür.")}`,p,[
  ["Argümanın öncüllerini ve sonucunu göstererek argüman kavramını tanımlayınız.","Argüman, öncüllerden bir sonuca ulaşan akıl yürütmedir; P1 ve P2 öncül, S sonuçtur.","Öncül–sonuç ayrımı","Tanım"],
  ["Bu argümanın tümdengelimli olduğunu gerekçesiyle belirtiniz.","Genelden özele gider; öncüller doğruysa sonuç zorunlu olarak doğrudur.","Tür","Gerekçe"],
  ["Argümanı kendi cümlelerinizle farklı bir örnekle yeniden yazınız.","Öncül, öncül, sonuç yapısında mantıklı bir örnek.","Yapı","Tutarlılık"]]),
@@ -59,11 +59,11 @@ p=>U("10.2.1","Önerme ve doğruluk",`${BT(["Cümle","Önerme mi?"],[["Yarın ha
  ["Tablodaki cümlelerden hangilerinin önerme olduğunu yazınız.","1. ve 3. cümle önerme; soru ve istek cümlesi değildir.","Doğru ayırma","Gerekçe"],
  ["Önermenin doğru ya da yanlış olabilen ifade olduğunu örnekle açıklayınız.","Doğruluk değeri taşır; örnek: 'İstanbul Türkiye'dedir.' doğrudur.","Tanım","Örnek"],
  ["Önerme olmayan bir cümleyi önermeye dönüştürünüz.","Örn: 'Kapı kapalıdır.'","Dönüşüm","Doğruluk değeri"]]),
-p=>U("10.2.1","Geçerlilik ve doğruluk",`${R("P1: Bütün kuşlar uçar.<br>P2: Penguen bir kuştur.<br>S: Penguen uçar.")}`,p,[
+p=>U("10.2.2","Geçerlilik ve doğruluk",`${R("P1: Bütün kuşlar uçar.<br>P2: Penguen bir kuştur.<br>S: Penguen uçar.")}`,p,[
  ["Argümanın geçerli olup olmadığını belirtiniz.","Biçim olarak geçerlidir; sonuç öncüllerden zorunlu çıkar.","Geçerlilik","Gerekçe"],
  ["Argümanın neden sağlam olmadığını yazınız.","P1 yanlıştır; geçerli ama öncüllerden biri yanlış olduğu için sağlam değildir.","Yanlış öncül","Sağlamlık kavramı"],
  ["Geçerlilik ile doğruluk arasındaki farkı açıklayınız.","Geçerlilik biçimle ilgilidir; doğruluk içerikle ilgilidir.","Geçerlilik","Doğruluk"]]),
-p=>U("10.2.1","Mantık hataları",`${R("\"Bu ilacı doktor reklamda öneriyor, o hâlde en iyisi budur.\"")}`,p,[
+p=>U("10.2.2","Mantık hataları",`${R("\"Bu ilacı doktor reklamda öneriyor, o hâlde en iyisi budur.\"")}`,p,[
  ["Bu ifadedeki akıl yürütme hatasını adlandırınız.","Otoriteye başvurma (yanlış otorite).","Hata adı","Gerekçe"],
  ["Bu tür argümanın neden ikna edici göründüğünü yazınız.","Uzman kişiye duyulan güven; kanıt yerine kişi öne çıkar.","Neden","Açıklama"],
  ["Aynı iddiayı doğru gerekçelendirmek için ne gerekir?","Bilimsel kanıt, karşılaştırma ve deney sonuçları.","Kanıt","Gerekçe"]]),
@@ -71,7 +71,7 @@ p=>U("10.2.1","Düşünme ve dil ilişkisi",`${R("Yabancı bir ülkede bir kavra
  ["Düşünme ile dil arasındaki ilişkiyi yazınız.","Düşünce dille ifade edilir ve dille biçimlenir; birbirini besler.","İlişki","Gerekçe"],
  ["Düşüncenin açık anlatılmasında kavramların önemini yazınız.","Kavramlar düşünceyi belirgin ve paylaşılabilir hâle getirir.","Önem","Örnek"],
  ["Kavram ile terim arasındaki farkı örnekle yazınız.","Kavram genel zihinsel tasarım; terim bilimsel/özel alandaki karşılığıdır.","Fark","Örnek"]]),
-p=>U("10.2.1","İkna ve gerekçelendirme",`${R("İki öğrenci okulda telefon yasağını tartışıyor: Ali \"Yasak olmalı\", Zeynep \"Serbest olmalı\" diyor. İkisi de gerekçesini söylemiyor.")}`,p,[
+p=>U("10.2.2","İkna ve gerekçelendirme",`${R("İki öğrenci okulda telefon yasağını tartışıyor: Ali \"Yasak olmalı\", Zeynep \"Serbest olmalı\" diyor. İkisi de gerekçesini söylemiyor.")}`,p,[
  ["Tartışmanın neden verimsiz olduğunu argüman kavramıyla açıklayınız.","Gerekçe (öncül) yok; yalnız sonuç/iddia var.","Eksiklik","Kavram"],
  ["Ali için bir argüman yazınız.","Öncül–öncül–sonuç düzeninde, yasağı destekleyen gerekçeli argüman.","Öncüller","Sonuç"],
  ["Zeynep'in iddiasına karşı bir karşı argüman yazınız.","Dikkat dağıtma, sınıf düzeni vb. gerekçesiyle karşı görüş.","Karşı gerekçe","Tutarlılık"]])
@@ -132,15 +132,15 @@ p=>U("10.4.1","Bilginin sınırları",`${R("Bilim insanları evrenin tamamını 
 (function(){"use strict";const {U,R}=window.YZF;const F=window.YZF;
 const X=(kod,ad,metin,subs)=>p=>U(kod,ad,R(metin),p,subs);
 F.A21.push(
-X("10.2.1","Tümevarım","Ali, gördüğü beş kuşun da kanatlı olduğunu fark etmiş ve \"bütün kuşlar kanatlıdır\" sonucuna varmıştır.",[
+X("10.2.2","Tümevarım","Ali, gördüğü beş kuşun da kanatlı olduğunu fark etmiş ve \"bütün kuşlar kanatlıdır\" sonucuna varmıştır.",[
  ["Ali'nin akıl yürütmesinin türünü yazınız.","Tümevarım; tek tek gözlemlerden genel sonuca gider.","Tür","Gerekçe"],
  ["Bu akıl yürütmenin sonucunun neden kesin olmadığını yazınız.","Gözlemlenmeyen bir karşıt örnek çıkabilir.","Neden","Açıklama"],
  ["Tümevarımın bilimde nasıl kullanıldığını yazınız.","Gözlem ve deneylerden genel yasa ve hipotezler çıkarılır.","Kullanım","Örnek"]]),
-X("10.2.1","Kıyas","P1: Bütün filozoflar düşünürdür. P2: Sokrates bir filozoftur. S: Sokrates düşünürdür.",[
+X("10.2.2","Kıyas","P1: Bütün filozoflar düşünürdür. P2: Sokrates bir filozoftur. S: Sokrates düşünürdür.",[
  ["Bu argümanın geçerli olduğunu gerekçesiyle yazınız.","Öncüller doğruysa sonuç zorunlu olarak doğrudur; çıkarım biçimi tutarlıdır.","Geçerlilik","Gerekçe"],
  ["Geçerli bir argümanın her zaman doğru sonuç vermeyeceği durumu yazınız.","Öncüllerden biri yanlışsa sonuç yanlış olabilir.","Durum","Gerekçe"],
  ["Mantıkta tutarlılığın önemini yazınız.","Düşüncelerin birbiriyle çelişmemesini sağlar ve ikna gücünü artırır.","Önem","Gerekçe"]]),
-X("10.2.1","Çelişkisizlik ve özdeşlik","\"Bu masa hem yuvarlaktır hem yuvarlak değildir.\" cümlesi, aynı anda ve aynı bakımdan düşünüldüğünde kabul edilemez.",[
+X("10.2.2","Çelişkisizlik ve özdeşlik","\"Bu masa hem yuvarlaktır hem yuvarlak değildir.\" cümlesi, aynı anda ve aynı bakımdan düşünüldüğünde kabul edilemez.",[
  ["Bu cümlenin hangi mantık ilkesiyle çeliştiğini yazınız.","Çelişmezlik ilkesiyle.","İlke","Gerekçe"],
  ["Özdeşlik ilkesini kısaca açıklayınız.","Bir şey kendisine eşittir; A, A'dır.","İlke","Açıklama"],
  ["Üçüncü halin imkânsızlığı ilkesini yazınız.","Bir önerme ya doğrudur ya yanlıştır; üçüncü bir durum yoktur.","İlke","Açıklama"]]));
