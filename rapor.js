@@ -119,6 +119,25 @@ const RAPOR=(function(){
   return new Blob([zip(f)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
  }
 
+ /* --- Genel Word raporu: başlık, özet satırları, tek tablo (ödev raporu vb.) --- */
+ function docxGenel(baslik,alt,ozet,T,w,pctK,not){
+  const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${o.b?"<w:b/>":""}${o.c?`<w:color w:val="${o.c}"/>`:""}<w:sz w:val="${o.z||18}"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
+  const par=(t,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.sb||0}" w:after="${o.sa||60}"/></w:pPr>${run(t,o)}</w:p>`;
+  const kenar=`<w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>`).join("")}</w:tblBorders>`;
+  const top=w.reduce((a,b)=>a+b,0);
+  const tablo=`<w:tbl><w:tblPr><w:tblW w:w="${top}" w:type="dxa"/>${kenar}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>`+
+   T.map((r,i)=>`<w:tr>${i===0?"<w:trPr><w:tblHeader/></w:trPr>":""}`+r.map((v,j)=>{
+    const bg=i===0?"7A2B4A":(j===pctK&&v!==""&&!isNaN(+v)?renk(+v*(pctK===3?1:1)):"");
+    return`<w:tc><w:tcPr><w:tcW w:w="${w[j]}" w:type="dxa"/>${bg?`<w:shd w:val="clear" w:color="auto" w:fill="${bg}"/>`:""}</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>${run(v,{b:i===0,c:i===0?"FFFFFF":"",z:17})}</w:p></w:tc>`}).join("")+"</w:tr>").join("")+"</w:tbl>";
+  const body=par(baslik,{b:1,z:36,c:"7A2B4A"})+par(alt,{z:22,b:1,sa:40})+ozet.map(t=>par(t,{z:20})).join("")+par("",{sa:80})+tablo+(not?par(not,{z:16,c:"666666",sb:120}):"");
+  const f=[
+   ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
+   ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+   ["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`]
+  ];
+  return new Blob([zip(f)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+ }
+
  /* --- PDF: tam ekran rapor + yazdır (PDF olarak kaydet) --- */
  function pdf(rows,meta){
   const V=veri(rows,meta.odevler),t=(T,pk)=>`<table class="rt"><thead><tr>${T[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.slice(1).map(r=>`<tr>${r.map((v,j)=>`<td${j===pk?` style="background:#${renk(+v)}"`:""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
@@ -167,6 +186,6 @@ const RAPOR=(function(){
   document.body.appendChild(ov);ov.scrollTop=0;
   document.getElementById("vpk").onclick=()=>ov.remove();document.getElementById("vpr").onclick=()=>window.mdYazdir();document.getElementById("vpd").onclick=()=>window.mdPdf();
  }
- return{veri,xlsx,xlsxGenel,docx,pdf,veli,indir,dosyaAd};
+ return{veri,xlsx,xlsxGenel,docx,docxGenel,pdf,veli,indir,dosyaAd};
 })();
 window.RAPOR=RAPOR;

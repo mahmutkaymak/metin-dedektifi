@@ -176,23 +176,61 @@ const ODP=(function(){
   const P=R.map(x=>({x,s:puanla(o,x)})).sort((a,b)=>b.s.puan-a.s.puan||ad(a.x).localeCompare(ad(b.x),"tr")),yap=P.filter(v=>!v.s.yok),ort=P.length?Math.round(P.reduce((s,v)=>s+v.s.puan,0)/P.length):0,ortY=yap.length?Math.round(yap.reduce((s,v)=>s+v.s.puan,0)/yap.length):0;
   app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>🏅 Ödev puanları</h2><div class="muted"><b>${eh(o.ad)}</b>${o.son?" · Son: "+odTarih(o.son):""}</div>
   <div class="ozet"><div><b>${yap.length}/${P.length}</b>yaptı</div><div><b>${P.length?ort:"-"}</b>ortalama (yapmayan 0)</div><div><b>${yap.length?ortY:"-"}</b>yapanların ortalaması</div><div><b>${P.filter(v=>v.s.puan>=70).length}</b>70 ve üstü</div></div>
-  <div class="row"><button class="btn gold" id="ind">📥 Excel (.xlsx)</button><button class="btn ghost" id="rub">📋 Puanlama anahtarı</button></div><div id="rbk"></div>
+  <div class="row"><button class="btn gold" id="ind">📥 Excel (.xlsx)</button><button class="btn gold" id="odrp">📄 Word / PDF</button><button class="btn ghost" id="rub">📋 Puanlama anahtarı</button></div><div id="rbk"></div>
   ${P.map((v,i)=>`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;cursor:pointer" data-s="${i}"><span style="flex:1;min-width:0"><b>${eh(ad(v.x))}</b><br><small class="muted">${eh(v.x.sube||"")}${v.s.yok?" · "+eh(v.s.durum||"Yapılmadı"):v.s.kismi?" · tahmini (eski ödev)":""}</small></span><span style="text-align:center;min-width:76px;border-radius:12px;padding:6px 8px;background:${renk(v.s.puan)};color:#14201a"><b style="font-size:22px">${v.s.puan}</b><br><small>${duzeyAd(v.s.puan)}</small></span></div><div id="sd${i}" hidden style="margin-top:8px">${detayHTML(v.s)}</div></div>`).join("")}`;
   document.getElementById("geri").onclick=geri;document.getElementById("rub").onclick=()=>{const e=document.getElementById("rbk");e.innerHTML=e.innerHTML?"":rubrikHTML()};
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const e=document.getElementById("sd"+b.dataset.s);e.hidden=!e.hidden});
+  {const rb=document.getElementById("odrp");if(rb)rb.onclick=()=>odevRaporMenu(oid)}
   document.getElementById("ind").onclick=()=>{const s=[["Öğrenci","Şube","Durum","Puan","Düzey"].concat(KRIT.map(k=>k[1]+" ("+k[2]+")"))];
    P.forEach(v=>s.push([ad(v.x),v.x.sube||"",v.s.yok?(v.s.durum||"Yapılmadı"):v.s.kismi?"Tahmini":"Tamam",v.s.puan,v.s.yok?"":duzeyAd(v.s.puan)].concat(KRIT.map(k=>{const z=v.s.kr.find(q=>q.id===k[0]);return z&&z.uyg?z.puan:""}))));
    const N=s.map((r,i)=>i?r.map(c=>typeof c==="number"||c===""||isNaN(+c)?c:+c):r);
    RAPOR.indir(RAPOR.xlsxGenel([{ad:"Ödev puanları",t:N,w:[28,8,14,8,12].concat(KRIT.map(()=>16)),pk:3}]),"Odev_Puanlari_"+tr(o.ad).slice(0,40)+"_"+gunA()+".xlsx")};
   toTop()}
 
+ /* --- Tek ödev raporu: Word / PDF / Excel --- */
+ function odevVeri(oid){const o=(_pm.odevler||[]).find(z=>z.id===oid);if(!o||!K)return null;
+  const R=filtre(K.rows,K.sube).filter(x=>x.grup===o.grup);
+  const P=R.map(x=>({x,s:puanla(o,x)})).sort((a,b)=>b.s.puan-a.s.puan||ad(a.x).localeCompare(ad(b.x),"tr")),yap=P.filter(v=>!v.s.yok);
+  const ort=P.length?Math.round(P.reduce((s,v)=>s+v.s.puan,0)/P.length):0,ortY=yap.length?Math.round(yap.reduce((s,v)=>s+v.s.puan,0)/yap.length):0;
+  const hd=["Öğrenci","Şube","Durum","Puan","Düzey"].concat(KRIT.map(k=>k[1]+" ("+k[2]+")"));
+  const satir=P.map(v=>[ad(v.x),v.x.sube||"",v.s.yok?(v.s.durum||"Yapılmadı"):v.s.kismi?"Tahmini":"Tamam",v.s.puan,v.s.yok?"":duzeyAd(v.s.puan)].concat(KRIT.map(k=>{const z=v.s.kr.find(q=>q.id===k[0]);return z&&z.uyg?z.puan:""})));
+  const ozet=[yap.length+"/"+P.length+" öğrenci yaptı",
+   "Sınıf ortalaması (yapmayan 0): "+(P.length?ort:"-")+"   ·   Yapanların ortalaması: "+(yap.length?ortY:"-")+"   ·   70 ve üstü: "+P.filter(v=>v.s.puan>=70).length,
+   "Yapmayanlar: "+(P.filter(v=>v.s.yok).map(v=>ad(v.x)).join(", ")||"yok")];
+  const alt=o.ad+(o.son?" · Son: "+odTarih(o.son):"")+" · "+gunA();
+  return{o,P,yap,ort,ortY,hd,satir,ozet,alt,dosya:tr(o.ad).replace(/[^A-Za-z0-9]+/g,"_").slice(0,40)+"_"+gunA()}}
+ function odevRaporla(oid,tur){const V=odevVeri(oid);if(!V){toast("Rapor için önce paneli aç.");return}
+  const E=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const not="Yapmayan öğrenci 0 puan sayılır. Eski ödevlerde puan etkinlik verilerinden tahmin edilir.";
+  if(tur==="xlsx"){const N=[V.hd].concat(V.satir.map(r=>r.map(c=>typeof c==="number"||c===""||isNaN(+c)?c:+c)));
+   const oz=[["Ödev",V.o.ad],["Son tarih",V.o.son?odTarih(V.o.son):""],["Rapor tarihi",gunA()],["Yapan / toplam",V.yap.length+"/"+V.P.length],["Sınıf ortalaması (yapmayan 0)",V.P.length?V.ort:""],["Yapanların ortalaması",V.yap.length?V.ortY:""],["70 ve üstü",V.P.filter(v=>v.s.puan>=70).length]];
+   RAPOR.indir(RAPOR.xlsxGenel([{ad:"Özet",t:oz,w:[32,40],pk:0},{ad:"Öğrenciler",t:N,w:[28,8,14,8,12].concat(KRIT.map(()=>16)),pk:3}]),"Odev_Raporu_"+V.dosya+".xlsx");return}
+  if(tur==="docx"){RAPOR.indir(RAPOR.docxGenel("Metin Dedektifi — Ödev Raporu",V.alt,V.ozet,[V.hd].concat(V.satir),[2900,800,1200,800,1200].concat(KRIT.map(()=>1500)),3,not),"Odev_Raporu_"+V.dosya+".docx");return}
+  let ov=document.getElementById("raporov");if(ov)ov.remove();ov=document.createElement("div");ov.id="raporov";
+  ov.innerHTML=`<style>#raporov{position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;padding:14px;font-family:Calibri,Arial,sans-serif;color:#222}
+   #raporov h1{margin:0 0 4px;font-size:21px;color:#7A2B4A}#raporov .alt{color:#555;margin-bottom:8px}#raporov .rt{border-collapse:collapse;width:100%;font-size:12px}#raporov .rt th{background:#7A2B4A;color:#fff;text-align:left;padding:5px}#raporov .rt td{border:1px solid #ccc;padding:4px 5px}
+   #raporov .tw{overflow-x:auto}#raporov .bar{position:sticky;top:0;background:#fff;padding:6px 0;display:flex;gap:8px;z-index:2}#raporov .bar button{padding:10px 14px;font-size:15px;border-radius:10px;border:2px solid #7A2B4A;background:#7A2B4A;color:#fff}#raporov .bar button.g{background:#fff;color:#7A2B4A}
+   @media print{html,body{background:#fff!important}@page{size:A4 landscape;margin:10mm}body>*:not(#raporov){display:none!important}#raporov{position:static;overflow:visible;padding:0}#raporov .bar{display:none}#raporov .tw{overflow:visible}#raporov .rt{font-size:10px}#raporov tr{page-break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+   <div class="bar"><button id="orpr">🖨️ Yazdır</button><button id="orpd">📥 PDF kaydet</button><button class="g" id="orpk">Kapat</button></div>
+   <div id="orpc" style="background:#fff;padding:6px"><h1>Metin Dedektifi — Ödev Raporu</h1><div class="alt"><b>${E(V.o.ad)}</b>${V.o.son?" · Son: "+E(odTarih(V.o.son)):""} · ${E(gunA())}</div>
+   ${V.ozet.map(t=>`<div class="alt" style="margin:2px 0">${E(t)}</div>`).join("")}
+   <div class="tw"><table class="rt"><thead><tr>${V.hd.map(h=>"<th>"+E(h)+"</th>").join("")}</tr></thead><tbody>${V.satir.map(r=>"<tr>"+r.map((c,j)=>"<td"+(j===3?' style="background:'+renk(+c)+';color:#14201a;font-weight:700"':"")+">"+E(c)+"</td>").join("")+"</tr>").join("")}</tbody></table></div>
+   <div style="font-size:11px;color:#666;margin-top:8px">${E(not)}</div></div>`;
+  document.body.appendChild(ov);ov.scrollTop=0;document.getElementById("orpk").onclick=()=>ov.remove();document.getElementById("orpr").onclick=()=>window.mdYazdir();document.getElementById("orpd").onclick=()=>window.mdPdf(document.getElementById("orpc"),"Odev_Raporu_"+V.dosya+".pdf")}
+ function odevRaporMenu(oid){const V=odevVeri(oid);if(!V){toast("Rapor için önce paneli aç.");return}
+  let m=document.getElementById("ormenu");if(m)m.remove();m=document.createElement("div");m.id="ormenu";m.style.cssText="position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+  m.innerHTML=`<div style="background:#fffaf0;color:#222;border-radius:18px;padding:18px;max-width:420px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.4)"><b style="font-size:18px">📄 Ödev raporu</b><div style="margin:6px 0 12px;color:#555">${eh(V.o.ad)}<br><small>${V.yap.length}/${V.P.length} öğrenci yaptı · ortalama ${V.P.length?V.ort:"-"}</small></div>
+   <div style="display:flex;flex-direction:column;gap:8px"><button class="btn gold" data-rt="docx">📝 Word (.docx)</button><button class="btn gold" data-rt="pdf">📕 PDF</button><button class="btn gold" data-rt="xlsx">📊 Excel (.xlsx)</button><button class="btn ghost" data-rt="x">Vazgeç</button></div></div>`;
+  document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};
+  m.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{const t=b.dataset.rt;m.remove();if(t!=="x")odevRaporla(oid,t)})}
+
  /* öğretmen paneline düğmeleri ekle */
  function panelEkle(rows,kod,sube,sirala){K={rows,kod,sube,sirala};
   const kart=[...app.querySelectorAll(".card")].find(c=>c.querySelector("b")&&/Ödevler/.test(c.querySelector("b").textContent));if(!kart)return;
   kart.insertAdjacentHTML("afterend",`<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>🏅 Performans Notu</b><div class="muted" style="font-size:13px">Ödev puanları ve dönem notu, 100 üzerinden</div></span><button class="btn gold" id="pnb">Aç</button></div></div>`);
   document.getElementById("pnb").onclick=()=>notEkran(rows,kod,sube,sirala);
-  app.querySelectorAll("[data-oy]").forEach(b=>{b.insertAdjacentHTML("afterend",` <button class="btn ghost" data-op="${b.dataset.oy}">🏅 Puanlar</button>`)});
-  app.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>odevEkran(b.dataset.op))}
+  app.querySelectorAll("[data-oy]").forEach(b=>{b.insertAdjacentHTML("afterend",` <button class="btn ghost" data-op="${b.dataset.oy}">🏅 Puanlar</button> <button class="btn gold" data-orp="${b.dataset.oy}">📄 Rapor</button>`)});
+  app.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>odevEkran(b.dataset.op));app.querySelectorAll("[data-orp]").forEach(b=>b.onclick=()=>odevRaporMenu(b.dataset.orp))}
  try{const p0=ogretmenPanel;ogretmenPanel=function(rows,kod,sube,sirala){p0.apply(this,arguments);try{panelEkle(rows,kod,sube,sirala)}catch(e){}}}catch(e){}
 
  return{puanla,genel,anahtar,hedefSn,ozet,KRIT,_kayit:kayit};
