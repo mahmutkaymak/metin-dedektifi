@@ -79,19 +79,28 @@ function odOneri(grup,g){
  const yapildi=p=>ver.some(h=>h===p.hedef||h.startsWith(p.hedef+"|"));
  const kalan=dizi.filter(p=>!yapildi(p));
  return{dizi,kalan,biten:dizi.length-kalan.length}}
+function odDk(t,id,g,oe){
+ if(t==="c")return 4;if(t==="w")return 10;
+ if(t==="m"){const m=METINLER.find(x=>x.id===id);if(!m)return 15;if(oe)return 5;return Math.min(40,4+Math.round(oyl(m).length*3))}
+ if(t==="s")return 15;
+ if(t==="y"){if(id==="*")return SENARYOLAR.filter(x=>x.sinif===g).length*15;return 15}
+ if(t==="z"){if(id==="*")return (window.YAZ2||[]).filter(x=>x.sinif===g).length*25;return 25}
+ return 10}
 function odevForm(kod){
  app.innerHTML=`<button class="btn ghost" id="geri">← Panele dön</button><h2>📚 Ödev ver</h2><div class="pf">
  <div id="oner"></div>
  <label>Ödev türü</label><select id="ot"><option value="m">Metin / metin etkinliği</option><option value="c">Kavram kartı</option><option value="s">Senaryo</option><option value="y">Yazılıya hazırlık</option><option value="z">1. Dönem 2. Yazılı paketi (açık uçlu)</option><option value="w">Yazarlık: metin tamamlama (9. sınıf)</option></select>
  <label>Sınıf düzeyi</label><select id="og"><option>9</option><option>10</option><option>11</option></select>
- <label>Konu <small class="muted">(birden fazla seçebilirsin)</small></label><div id="oi" style="max-height:260px;overflow:auto;border:2px solid #d8cfb8;border-radius:12px;padding:6px 10px;background:#fff"></div><div class="row" style="margin:4px 0"><button type="button" class="btn ghost" id="otum">Tümünü seç</button><button type="button" class="btn ghost" id="otem">Temizle</button></div>
+ <label>Konu <small class="muted">(birden fazla seçebilirsin)</small></label><div id="oi" style="max-height:260px;overflow:auto;border:2px solid #d8cfb8;border-radius:12px;padding:6px 10px;background:#fff"></div><div id="osr" style="margin:6px 0;font-weight:700;color:#7a4a00"></div><div class="row" style="margin:4px 0"><button type="button" class="btn ghost" id="otum">Tümünü seç</button><button type="button" class="btn ghost" id="otem">Temizle</button></div>
  <div id="oek"></div>
  <label>Hangi sınıflara verilsin?</label><div id="osn" style="margin:4px 0 10px">${((_pm.siniflar)||[]).map(c=>`<label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#222;font-weight:500;margin:6px 0"><input type="checkbox" class="osc" value="${eh(c.grup)}" ${(!_pg||_pg===c.grup)?"checked":""} style="width:auto;margin:0"> ${eh(c.ad)}</label>`).join("")||`<div class="muted">Önce bir sınıf aç.</div>`}</div>
  <label>Son teslim tarihi (isteğe bağlı)</label><input id="os" type="date">
  <button class="btn gold" id="ov">Ödevi ver</button></div><div id="fb"></div>`;
- const dol=()=>{const t=$("#ot").value,g=+$("#og").value;$("#oi").innerHTML=odSecenek(t,g).map(x=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;color:#222;font-weight:500;margin:7px 0"><input type="checkbox" class="oik" value="${eh(x.id)}" style="width:auto;margin:3px 0 0"> <span>${eh(x.ad)}</span></label>`).join("")||`<div class="muted">(bu düzeyde yok)</div>`;app.querySelectorAll(".oik").forEach(c=>c.onchange=ek);ek()},
-  ek=()=>{const t=$("#ot").value;if(t!=="m"){$("#oek").innerHTML="";return}const sc=[...app.querySelectorAll(".oik:checked")];const m=sc.length===1?METINLER.find(x=>x.id===sc[0].value):null;
-   $("#oek").innerHTML=m?`<label>Hangi etkinlik?</label><select id="oe"><option value="">Tüm etkinlikler</option>${oyl(m).map(o=>`<option value="${eh(o.k)}">${eh(o.ad)}</option>`).join("")}</select>`:""};
+ const sure=()=>{const t=$("#ot").value,g=+$("#og").value,oe=$("#oe")?$("#oe").value:"",ch=[...app.querySelectorAll(".oik:checked")],tp=ch.reduce((a,c)=>a+odDk(t,c.value,g,ch.length===1?oe:""),0);
+  $("#osr").innerHTML=ch.length?`⏱ Tahmini yapma süresi: yaklaşık ${tp>=60?Math.floor(tp/60)+" sa "+(tp%60?tp%60+" dk":""):tp+" dk"} <small class="muted">(${ch.length} konu, öğrenci başına)</small>`:`<span class="muted" style="font-weight:400">Konu seçince tahmini süre burada görünür.</span>`};
+ const dol=()=>{const t=$("#ot").value,g=+$("#og").value;$("#oi").innerHTML=odSecenek(t,g).map(x=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;color:#222;font-weight:500;margin:7px 0"><input type="checkbox" class="oik" value="${eh(x.id)}" style="width:auto;margin:3px 0 0"> <span>${eh(x.ad)} <small class="muted">· ~${odDk(t,x.id,g,"")} dk</small></span></label>`).join("")||`<div class="muted">(bu düzeyde yok)</div>`;app.querySelectorAll(".oik").forEach(c=>c.onchange=ek);ek()},
+  ek=()=>{const t=$("#ot").value;if(t!=="m"){$("#oek").innerHTML="";sure();return}const sc=[...app.querySelectorAll(".oik:checked")];const m=sc.length===1?METINLER.find(x=>x.id===sc[0].value):null;
+   $("#oek").innerHTML=m?`<label>Hangi etkinlik?</label><select id="oe"><option value="">Tüm etkinlikler</option>${oyl(m).map(o=>`<option value="${eh(o.k)}">${eh(o.ad)}</option>`).join("")}</select>`:"";if($("#oe"))$("#oe").onchange=sure;sure()};
  $("#ot").onchange=dol;$("#og").onchange=dol;$("#otum").onclick=()=>{app.querySelectorAll(".oik").forEach(c=>c.checked=true);ek()};$("#otem").onclick=()=>{app.querySelectorAll(".oik").forEach(c=>c.checked=false);ek()};dol();
  const oGrade=()=>{const c=[...app.querySelectorAll(".osc:checked")][0];const gr=c?c.value:"";const sn=(_pm.siniflar||[]).find(x=>x.grup===gr);const m=sn&&String(sn.ad||"").match(/\b(9|10|11)\b/);return{grup:gr,g:m?+m[1]:+$("#og").value,ad:sn?sn.ad:""}};
  function onerCiz(){const k=oGrade(),R=odOneri(k.grup,k.g),box=$("#oner");if(!box)return;
