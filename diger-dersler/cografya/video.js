@@ -8,24 +8,34 @@ const VID=[
 "k": "Yaklaşan levhalar → sıkışma → kıvrım dağı.",
 "steps": [
 [
-0,
-3.5,
-"Denizde biriken tortul tabakalar yatay ve düzgündür."
+0.0,
+9.32,
+"Denizde biriken çökeller üst üste yatay tabakalar oluşturur. Alttaki tabakalar eski, üsttekiler gençtir."
 ],
 [
-3.5,
-6.0,
-"İki kıta levhası birbirine doğru yaklaşır."
+9.32,
+19.68,
+"Levhalar yaklaşınca tabakalar yanlardan sıkışır ve kırılmadan kıvrılır. Kıvrımların bombeleri yükselerek sudan çıkar."
 ],
 [
-6.0,
-11.0,
-"Sıkışan tabakalar kıvrılarak yükselir."
+19.68,
+29.56,
+"Yukarı bombeli kıvrıma antiklinal, çukur kıvrıma senklinal denir. Yükselen kütleler kıvrım dağlarını oluşturur."
 ],
 [
-11.0,
-15.5,
-"Kıvrım dağları oluşur: Alpler, Himalayalar, Toroslar."
+29.56,
+40.72,
+"Kıvrım dağlarının büyük kısmı Alp-Himalaya kuşağındadır. Türkiye'deki Toroslar ve Kuzey ile Doğu Anadolu dağları bu kuşaktadır."
+],
+[
+40.72,
+51.24,
+"Genç kıvrım dağları yüksek ve engebelidir, çoğu hâlâ yükselir. Yaşlı kıvrım dağları ise uzun süre aşınarak alçalmıştır."
+],
+[
+51.24,
+61.12,
+"Özet: Yatay tabakalar levhaların yaklaşmasıyla sıkışıp kıvrılır; yükselen kıvrımlar kıvrım dağlarını oluşturur."
 ]
 ],
 "q": [
@@ -60,23 +70,48 @@ const VID=[
 "steps": [
 [
 0,
-3.0,
-"Magma odasında gaz basıncı artar."
+8,
+"Yerin derinlerinde kayaçlar erir; 700 ile 1200 santigrat derece sıcaklıktaki bu kütleye magma denir. Magma hafif olduğu için yükselir."
 ],
 [
-3.0,
-5.5,
-"Magma, bacadan yukarı doğru yükselir."
+8,
+16,
+"Magma, yer kabuğundaki magma odasında birikir. İçindeki gazlar ayrışır ve odadaki basınç giderek artar."
 ],
 [
-5.5,
-12.0,
-"Püskürme: lav, kül ve gaz yüzeye atılır."
+16,
+24,
+"Basınç, kayaçların direncini aşınca magma bacadan yukarı itilir. Yüzeye çıkan magmaya lav denir."
 ],
 [
-12.0,
-17.5,
-"Soğuyan lav ve küller birikerek koniyi büyütür."
+24,
+34,
+"Püskürmede lav, kül ve gaz dışarı atılır. Lav yamaçtan aşağı akar; kül ve gaz bulutu kilometrelerce yükselebilir."
+],
+[
+34,
+42,
+"Soğuyan lav ve küller katman katman birikir. Koni her püskürmede biraz daha yükselir, tepede krater kalır."
+],
+[
+42,
+54,
+"Biçimlerine göre üç tür vardır: akıcı lavla geniş kalkan volkan, yapışkan lavla dik tabaka volkan ve küçük kül cüruf konisi."
+],
+[
+54,
+66,
+"Türkiye'de Ağrı, Süphan, Erciyes ve Nemrut gibi volkanik dağlar vardır. Ağrı, 5137 metreyle Türkiye'nin en yüksek dağıdır."
+],
+[
+66,
+76,
+"Dünyada yaklaşık 1350 volkan potansiyel olarak aktiftir. Çoğu levha sınırlarında, özellikle Pasifik Ateş Çemberi çevresindedir."
+],
+[
+76,
+84,
+"Özet: Magma gaz basıncıyla yükselir, püskürme koniyi büyütür; volkanlar çoğunlukla levha sınırlarında görülür."
 ]
 ],
 "q": [
@@ -110,24 +145,34 @@ const VID=[
 "k": "Dalga aşındırır → çentik → çökme → platform.",
 "steps": [
 [
-0,
-4.0,
-"Dalgalar falezin dibine sürekli çarpar."
+0.0,
+10.04,
+"Dalgalar kıyıdaki kayayı sürekli döver. En güçlü aşınma su hizasında olur ve falezin tabanında bir çentik açılır."
 ],
 [
-4.0,
-8.2,
-"Kayanın tabanı oyularak çentik açılır."
+10.04,
+20.32,
+"Çentik derinleştikçe üstte kalan kaya dengesini yitirir ve çöker. Düşen kayalar dalgalarca parçalanıp açığa taşınır."
 ],
 [
-8.2,
-12.0,
-"Üstte kalan kaya kütlesi dengesini yitirip çöker."
+20.32,
+30.92,
+"Bu olay tekrarlanınca falez karaya doğru geri çekilir; önünde dalgalarla düzleşmiş, yavaş eğimli aşınım platformu kalır."
 ],
 [
-12.0,
-17.5,
-"Falez geri çekilir; önünde aşınım platformu kalır."
+30.92,
+42.56,
+"Antalya ve Şile kıyılarında falezleri görebilirsin. Dünyada İngiltere'deki Dover kıyısı ile İrlanda'daki Moher falezleri çok ünlüdür."
+],
+[
+42.56,
+55.08,
+"Falezin geri çekilme hızı dalgaların gücüne, kayacın sertliğine ve çatlak sayısına göre değişir. Yumuşak ve çatlaklı kayalar daha hızlı geriler."
+],
+[
+55.08,
+63.76,
+"Özet: Dalga aşındırması çentik açar, kaya çöker, falez geriler ve önünde aşınım platformu kalır."
 ]
 ],
 "q": [
@@ -161,19 +206,34 @@ const VID=[
 "k": "Uzaklaşan: yeni kabuk. Yaklaşan: dalma-batma. Yanal: fay.",
 "steps": [
 [
-0,
-6.8,
-"Ayrılan levhalar: magma yükselir, yeni okyanus kabuğu oluşur."
+0.0,
+13.48,
+"Yer kabuğu, manto üzerinde çok yavaş hareket eden levhalara ayrılmıştır. Levhalar birbirinden uzaklaşabilir; bu sınırda magma yükselir ve yeni kabuk oluşur."
 ],
 [
-6.8,
-13.6,
-"Çarpışan levhalar: yoğun okyanus levhası kıtanın altına dalar."
+13.48,
+26.88,
+"Levhalar birbirine yaklaşınca yoğun okyanus kabuğu kıtanın altına dalar. Bu dalma-batma bölgesinde derin hendekler, volkanlar, dağlar ve depremler görülür."
 ],
 [
-13.6,
-20.9,
-"Yanal hareket: levhalar yan yana, zıt yönlerde kayar."
+26.88,
+37.56,
+"Levhalar yan yana zıt yönde kayarsa fay oluşur. Bu sınırda kabuk yok olmaz ama biriken gerilim büyük depremlere yol açar."
+],
+[
+37.56,
+49.2,
+"Türkiye, Avrasya, Afrika ve Arap levhaları arasında sıkışan Anadolu levhası üzerindedir. Kuzey ve Doğu Anadolu fayları deprem üretir."
+],
+[
+49.2,
+60.28,
+"Levha sınırlarında oluşan şekiller hareketin yönüne bağlıdır. Sınav için hareket yönü ile oluşan olayı eşleştirmen yeterlidir."
+],
+[
+60.28,
+70.48,
+"Özet: Levhalar uzaklaşır, yaklaşır ya da yan yana kayar; deprem, volkan ve dağlar çoğunlukla bu sınırlarda görülür."
 ]
 ],
 "q": [
@@ -207,24 +267,34 @@ const VID=[
 "k": "Dış kıyı aşınır, iç kıyı birikir; boyun kesilince göl kalır.",
 "steps": [
 [
-0,
-4.0,
-"Eğimin azaldığı ovada nehir kıvrılarak akmaya başlar."
+0.0,
+10.68,
+"Eğimi azalan akarsu ovada yan yana salınarak akar ve kıvrılır. Kıvrımların dış kıyısında su hızlıdır ve kıyıyı aşındırır."
 ],
 [
-4.0,
-9.0,
-"Dış kıyı aşınır, iç kıyıda alüvyon birikir."
+10.68,
+21.04,
+"İç kıyıda su yavaşlar ve alüvyon biriktirir. Böylece kıvrım yıllar içinde büyür ve akarsu giderek daha fazla dolanır."
 ],
 [
-9.0,
-13.0,
-"Kıvrımlar büyür, menderesin boynu daralır."
+21.04,
+32.6,
+"Taşkın sırasında nehir kıvrımın boynunu keser ve kestirme yoldan akar. Terk edilen eski kol su dolu kalır; buna menderes gölü denir."
 ],
 [
-13.0,
-19.5,
-"Nehir boynu keser; terk edilen kol menderes gölü olur."
+32.6,
+45.12,
+"Büyük ve Küçük Menderes ovaları menderesleriyle tanınır; sözcük, Büyük Menderes Nehri'nin eski adından gelir. Kızılırmak ve Sakarya da kıvrılır."
+],
+[
+45.12,
+55.48,
+"Menderesin dış kıyısında aşınma, iç kıyısında birikim olur. Aşınma ve birikim kıvrımı büyütür; sonunda boyun kesilir."
+],
+[
+55.48,
+64.0,
+"Özet: Dış kıyı aşınır, iç kıyı birikir; kıvrımlar büyür, boyun kesilince menderes gölü oluşur."
 ]
 ],
 "q": [
@@ -258,24 +328,34 @@ const VID=[
 "k": "Hız kesilir → alüvyon çöker → yelpaze biçimli delta.",
 "steps": [
 [
-0,
-4.5,
-"Akarsu denize ulaşınca hızı kesilir, taşıdığı alüvyon çökelir."
+0.0,
+9.88,
+"Akarsu, dağlık alanlarda çakıl, kum ve çamurdan oluşan alüvyon taşır. Denize ulaşınca eğim ve akış hızı azalır."
 ],
 [
-4.5,
-9.5,
-"Çökelen alüvyon birikerek denize doğru ilerleyen bir ova oluşturur."
+9.88,
+20.32,
+"Hızı kesilen akarsu taşıdığı alüvyonu ağzında bırakır. Dalga ve gelgit zayıfsa alüvyon dağılmaz, birikmeye devam eder."
 ],
 [
-9.5,
-14.0,
-"Akarsu kollara ayrılır; kollar yeni alüvyon taşıyıp ovayı genişletir."
+20.32,
+32.12,
+"Birikinti büyürken akarsu önüne çıkan malzemeyi aşmak için kollara ayrılır. Sonunda yelpaze biçimli verimli bir ova, yani delta oluşur."
 ],
 [
-14.0,
-18.5,
-"Yelpaze biçimli alüvyon ovası: delta. Dalga ve gelgit zayıf olmalı."
+32.12,
+44.64,
+"Türkiye'nin başlıca deltaları Çukurova, Bafra, Çarşamba, Gediz ve Büyük Menderes'tir. Bu verimli ovalar pamuk, mısır ve sebze tarımına uygundur."
+],
+[
+44.64,
+57.56,
+"Delta oluşması için akarsuyun bol alüvyon taşıması, denizin sığ ve dalgasız olması gerekir. Dalgası güçlü kıyılarda delta yerine haliç (ağız) oluşur."
+],
+[
+57.56,
+66.32,
+"Özet: Hızı kesilen akarsu alüvyonu ağzında bırakır; yelpaze biçimli verimli delta ovaları oluşur."
 ]
 ],
 "q": [
@@ -309,34 +389,34 @@ const VID=[
 "k": "V vadi → buzul → U vadi; zirvede sirk ve karlıng.",
 "steps": [
 [
-0,
-4.5,
-"Akarsu vadisi dar ve V biçimlidir; yüksek yerlerde kar birikir."
+0.0,
+7.0,
+"Akarsu vadiyi derine doğru aşındırır, bu yüzden akarsu vadisi V biçimlidir."
 ],
 [
-4.5,
-9.5,
-"Kar sıkışıp buza dönüşür; buzul vadiyi doldurup yavaşça aşağı akar."
+7.0,
+17.44,
+"Soğuk iklimde vadide buz birikir ve buzul oluşur. Buzul ağır ağır akarken vadiyi hem tabandan hem yanlardan aşındırır."
 ],
 [
-9.5,
-14.0,
-"Buzul vadiyi yanlardan ve tabandan aşındırarak genişletir."
+17.44,
+28.2,
+"Buz erince vadi U biçimini almış olur. Buzulun getirdiği kırıntılar moren olarak birikir; vadi tabanında göller kalabilir."
 ],
 [
-14.0,
-19.0,
-"Buz eriyince geniş tabanlı, dik yamaçlı U biçimli vadi ve moren kalır."
+28.2,
+40.96,
+"Zirve çevresinde buzun oyduğu çanak biçimli çukurlara sirk denir. Sirkler her yandan zirveyi oyunca sivri boynuz biçimli zirve, yani karlıng kalır."
 ],
 [
-19.0,
-24.0,
-"Zirvede buz, kayayı kopararak sirk denen çanak biçimli çukurlar oyar."
+40.96,
+54.68,
+"Türkiye'de buzul şekilleri Kaçkar, Cilo ve Erciyes gibi yüksek dağlarda görülür. Kaçkarlar'da sirk gölleri, Cilo'da ise Türkiye'nin en büyük buzulları bulunur."
 ],
 [
-24.0,
-28.5,
-"Sirkler zirveyi sivriltir: karlıng (boynuz). Buz erince sirk gölü kalır."
+54.68,
+65.36,
+"Özet: Akarsu V, buzul U biçimli vadi açar. Zirvede sirkler karlıngı oluşturur; buzulun bıraktığı kırıntılara moren denir."
 ]
 ],
 "q": [
@@ -370,24 +450,34 @@ const VID=[
 "k": "Kireçtaşı + asitli su → çözünme → karst şekilleri.",
 "steps": [
 [
-0,
-5.5,
-"Yağmur suyu havadaki karbondioksiti alır; hafif asitli su kireçtaşı çatlaklarına sızar."
+0.0,
+11.64,
+"Yağmur suyu havadaki ve topraktaki karbondioksiti alarak hafif asitli olur. Bu su kireçtaşını çözer; çözünme en çok çatlaklarda olur."
 ],
 [
-5.5,
-11.0,
-"Su kireçtaşını çözer: yüzeyde lapya, dolin ve düden oluşur."
+11.64,
+22.16,
+"Yüzeyde kireçtaşı oluklu lapya biçimini alır, huni biçimli çukurlar olan dolinler açılır ve suyu yutan düdenler oluşur."
 ],
 [
-11.0,
-16.5,
-"Yer altında çözünme boşlukları büyüyerek mağaraya dönüşür."
+22.16,
+33.88,
+"Su yer altına sızıp geniş mağaralar açar. Damlayan sudan kireç tavanda sarkıtı, tabanda dikiti oluşturur; ikisi birleşince sütun olur."
 ],
 [
-16.5,
-22.5,
-"Damlayan sudan sarkıt ve dikit oluşur; ikisi birleşince sütun olur."
+33.88,
+46.8,
+"Türkiye'de karst Toroslar'da yaygındır. Alanya'daki Dim, Seydişehir'deki Tınaztepe, Gümüşhane'deki Karaca mağaraları ile Konya Obruk platosu ünlüdür."
+],
+[
+46.8,
+58.2,
+"Karst şekilleri yüzeyde ve yer altında farklı adlar taşır. Yüzeydekiler çözünmeyle, yer altındakiler çözünme ve çökelmeyle oluşur."
+],
+[
+58.2,
+68.48,
+"Özet: Kireçtaşı asitli suda çözünür; yüzeyde lapya, dolin, düden; yer altında mağara, sarkıt, dikit ve sütun oluşur."
 ]
 ],
 "q": [
@@ -421,24 +511,34 @@ const VID=[
 "k": "Odak (hiposantr) → episantr; P hızlı, S yıkıcı.",
 "steps": [
 [
-0,
-5.0,
-"Fay hattında biriken gerilim aniden boşalır; kırılma noktası odaktır (hiposantr)."
+0.0,
+11.48,
+"Biriken gerilim fay hattında boşalınca kayaç kırılır. Kırılmanın başladığı yere odak, tam üstündeki yüzey noktasına episantr denir."
 ],
 [
-5.0,
-10.0,
-"Odağın tam üstündeki yüzey noktası merkez üssüdür (episantr)."
+11.48,
+22.56,
+"Deprem dalgaları odaktan her yöne yayılır. Önce hızlı P dalgası, sonra daha yavaş ama daha yıkıcı S dalgası sismografa ulaşır."
 ],
 [
-10.0,
-15.5,
-"P dalgaları (öncü) hızlıdır; S dalgaları (ikincil) daha yavaş ve yıkıcıdır."
+22.56,
+35.88,
+"Deniz tabanında olan ve tabanı yükseltip alçaltan depremler suyu da oynatır. Oluşan tsunami dalgası açık denizde alçaktır, sığ kıyıya yaklaşınca yükselir."
 ],
 [
-15.5,
-20.5,
-"Deniz tabanında olursa su kütlesi oynar ve tsunami dalgaları oluşur."
+35.88,
+48.72,
+"Türkiye'nin büyük depremleri Kuzey ve Doğu Anadolu faylarında olmuştur. 17 Ağustos 1999'da Gölcük, 6 Şubat 2023'te Kahramanmaraş depremleri yaşandı."
+],
+[
+48.72,
+60.52,
+"Depremde odak yerin derinindedir; episantr ise yüzeyde en çok hasarın görüldüğü noktadır. Büyüklük enerjiyi, şiddet ise hasarı anlatır."
+],
+[
+60.52,
+68.88,
+"Özet: Fay kırılır, odaktan dalgalar yayılır; deniz tabanındaki depremler tsunami üretebilir."
 ]
 ],
 "q": [
@@ -472,24 +572,34 @@ const VID=[
 "k": "Rüzgâr + kum: mantar kaya (aşınım), barkan (birikim).",
 "steps": [
 [
-0,
-5.5,
-"Çölde rüzgâr kum taşır; kayaya çarpan kum en çok tabanı aşındırır."
+0.0,
+10.68,
+"Bitki örtüsü az, kurak ve rüzgârlı bölgelerde rüzgâr gevşek kum ve toz taşır. Kum taneleri yere yakın sıçrayarak ilerler."
 ],
 [
-5.5,
-11.0,
-"Kaya tabandan oyulur: üstü geniş, sapı ince mantar kaya oluşur."
+10.68,
+21.84,
+"Zıplayan kum taneleri kayaya en çok taban kısmında çarpar ve orayı oyar. Üstü geniş, tabanı ince mantar biçimli kayalar oluşur."
 ],
 [
-11.0,
-16.0,
-"Rüzgârın hızı kesilince kum çöker; engelin gerisinde kum birikir."
+21.84,
+34.52,
+"Rüzgârın hızı kesilince taşıdığı kum birikir. Rüzgâr üstü yumuşak, rüzgâr altı dik yamaçlı kum tepeleri, yani barkanlar oluşur ve zamanla ilerler."
 ],
 [
-16.0,
-21.5,
-"Birikme sürer: yarım ay biçimli barkan (kum tepesi) rüzgârla ilerler."
+34.52,
+46.24,
+"Türkiye'de Konya'daki Karapınar çevresinde kum tepeleri görülür. Kıyılarda da rüzgârın oluşturduğu kum tepeleri, yani kumullar vardır."
+],
+[
+46.24,
+58.84,
+"Rüzgâr aşındırdığı yerde mantar kaya, biriktirdiği yerde barkan oluşturur. Bu şekiller en çok bitki örtüsünün az olduğu kurak bölgelerde görülür."
+],
+[
+58.84,
+67.12,
+"Özet: Rüzgâr kum taşır; aşındırdığı yerde mantar kaya, biriktirdiği yerde barkan oluşturur."
 ]
 ],
 "q": [
@@ -523,24 +633,34 @@ const VID=[
 "k": "Sera gazı artar → daha çok ısı tutulur → küresel ısınma.",
 "steps": [
 [
-0,
-5.5,
-"Güneş ışınları atmosferi geçer ve yeryüzünü ısıtır."
+0.0,
+12.68,
+"Güneş'ten gelen kısa dalgalı ışınlar atmosferden geçer ve yeryüzünü ısıtır. Isınan yeryüzü bu enerjiyi uzun dalgalı ısı ışınımı olarak geri verir."
 ],
 [
-5.5,
-11.0,
-"Yeryüzü ısıyı uzun dalga (kızılötesi) ışınım olarak geri verir."
+12.68,
+25.2,
+"Sera gazları bu ısının bir kısmını tutup yeryüzüne geri gönderir. Bu doğal sera etkisi sayesinde Dünya'nın ortalama sıcaklığı yaşamaya uygundur."
 ],
 [
-11.0,
-16.5,
-"Sera gazları ısının bir kısmını tutar: doğal sera etkisi."
+25.2,
+36.28,
+"Fosil yakıt yakılması ve ormanların azalması sera gazlarını artırır. Daha çok ısı tutulur, sıcaklık yükselir ve buzullar erir."
 ],
 [
-16.5,
-22.5,
-"Sera gazları artınca daha fazla ısı tutulur: küresel ısınma, buzullar erir."
+36.28,
+49.12,
+"Atmosferdeki karbondioksit miktarı sanayi devriminden beri belirgin biçimde artmıştır. Bu artış, ortalama sıcaklığın yükselmesiyle birlikte görülür."
+],
+[
+49.12,
+58.84,
+"Başlıca sera gazları karbondioksit, metan ve su buharıdır. İnsan etkisiyle en çok artan gaz karbondioksittir."
+],
+[
+58.84,
+68.08,
+"Özet: Sera gazları yeryüzünden yayılan ısıyı tutar. Gazlar arttıkça sıcaklık yükselir ve buzullar erir."
 ]
 ],
 "q": [
@@ -574,24 +694,34 @@ const VID=[
 "k": "Kıyı akıntısı → kıyı oku → lagün; ada + şerit = tombolo.",
 "steps": [
 [
-0,
-5.0,
-"Kıyıya eğik gelen dalgalar, kum ve çakılı kıyı boyunca taşır (kıyı akıntısı)."
+0.0,
+8.44,
+"Eğik gelen dalgalar kumu kıyı boyunca taşır. Kıyı çıkıntı yapınca hız kesilir, kıyı oku uzar."
 ],
 [
-5.0,
-11.0,
-"Akıntı yavaşlayınca malzeme çöker: kıyı oku uzar."
+8.44,
+16.24,
+"Kıyı oku bir körfezin ağzını kapatırsa arkada sığ bir göl kalır. Bu göle lagün denir."
 ],
 [
-11.0,
-16.0,
-"Ok uzayıp körfezi kapatırsa kıyı gerisinde lagün (set gölü) kalır."
+16.24,
+26.6,
+"Kıyıya yakın bir ada ile kıyı arasında malzeme birikirse ada, kum şeridiyle karaya bağlanır. Bu şeride tombolo denir."
 ],
 [
-16.0,
-21.5,
-"Ada ile kıyı kum şeridiyle birleşirse tombolo oluşur."
+26.6,
+43.44,
+"Kıyı oku ve lagünlere Çanakkale'nin Gelibolu yarımadası ile Karadeniz'deki Kızılırmak ve Yeşilırmak deltalarının yakınında rastlanır. Tombolo örneği Çanakkale'deki Kumkale ve Gelibolu çevresindedir."
+],
+[
+43.44,
+53.56,
+"Her üç şekil de kıyı akıntısının malzemeyi taşıyıp biriktirmesiyle oluşur. Aralarındaki fark birikimin yerindedir."
+],
+[
+53.56,
+62.16,
+"Özet: Kıyı akıntısı malzeme taşır, hız kesilince biriktirir; kıyı oku, lagün ve tombolo oluşur."
 ]
 ],
 "q": [
@@ -625,19 +755,34 @@ const VID=[
 "k": "Yağışın ortak nedeni: nemli havanın yükselip soğuması.",
 "steps": [
 [
-0,
-9.0,
-"Konvektif (yükselim) yağışı: ısınan hava yükselir, soğur, bulut ve sağanak oluşur."
+0.0,
+12.68,
+"Isınan yüzeyden yükselen hava soğur, içindeki su buharı yoğunlaşır ve kümülonimbus bulutu oluşur. Bu yağışa konvektif, yani yükselti yağışı denir."
 ],
 [
-9.0,
-18.0,
-"Yamaç (orografik) yağışı: nemli hava dağa çarpıp yükselir; rüzgâr üstü yamaç yağış alır."
+12.68,
+25.52,
+"Nemli hava bir dağın yamacında yükselmeye zorlanır. Soğuyan hava bulutlanır ve rüzgâr üstü yamaçta orografik yağış bırakır; arka yamaç daha kurudur."
 ],
 [
-18.0,
-27.5,
-"Cephe yağışı: sıcak ve soğuk hava kütleleri karşılaşınca sıcak hava yükselir, yağış olur."
+25.52,
+36.84,
+"Soğuk ve sıcak hava kütleleri karşılaşınca hafif sıcak hava, ağır soğuk havanın üzerine çıkar. Bu çıkış cephe yağışını oluşturur."
+],
+[
+36.84,
+50.08,
+"Türkiye'nin en çok yağış alan yeri Doğu Karadeniz kıyılarıdır; dağlar yağışı kıyıya toplar. İç Anadolu ise dağların arkasında kaldığı için daha kuraktır."
+],
+[
+50.08,
+59.8,
+"Üç yağış türünün de ortak noktası havanın yükselip soğumasıdır. Aralarındaki fark, havayı yükselten nedendir."
+],
+[
+59.8,
+68.88,
+"Özet: Yağış, havanın yükselip soğumasıyla oluşur. Yükselme nedeni yüzey ısınması, dağ ya da cephedir."
 ]
 ],
 "q": [
@@ -671,24 +816,34 @@ const VID=[
 "k": "Don-çözülme döngüsü kayayı fiziksel olarak parçalar.",
 "steps": [
 [
-0,
-5.0,
-"Gündüz sıcaklık sıfırın üstünde: kar ve yağmur suyu kayanın çatlağına sızar."
+0.0,
+7.8,
+"Gündüz sıcaklık sıfırın üzerine çıkınca yağmur ve kar suyu kayadaki çatlaklara dolar."
 ],
 [
-5.0,
-10.0,
-"Gece sıcaklık sıfırın altına düşer: su donar, hacmi artar ve çatlağı genişletir."
+7.8,
+18.8,
+"Gece sıcaklık sıfırın altına inince su donar. Buz, sudan yaklaşık yüzde dokuz daha fazla yer kaplar ve çatlağı iki yana iter."
 ],
 [
-10.0,
-16.0,
-"Gündüz buz erir, gece yeniden donar. Bu döngü (don-çözülme) çatlağı büyütür."
+18.8,
+29.72,
+"Bu döngü gün gün tekrarlanınca çatlak genişler, kaya parçalanır. Dağlık ve soğuk bölgelerde bu olaya fiziksel çözülme denir."
 ],
 [
-16.0,
-21.5,
-"Kaya parçalara ayrılır; parçalar yamaçta birikir (kırıntı yığını). Bu fiziksel ayrışmadır."
+29.72,
+43.2,
+"Türkiye'de don-çözülme, kışları soğuk geçen Doğu Anadolu ile yüksek dağlarda etkilidir. Yaz ortasında bile gece sıcaklığı sıfıra inen zirvelerde de görülür."
+],
+[
+43.2,
+53.16,
+"Don-çözülme kayayı küçük parçalara ayırır. Yamaç aşağı kayan parçalar eteğe birikerek moloz yığınları oluşturur."
+],
+[
+53.16,
+60.24,
+"Özet: Su çatlakta donunca genleşir; tekrarlayan don-çözülme kayayı parçalar."
 ]
 ],
 "q": [
@@ -722,24 +877,34 @@ const VID=[
 "k": "Sık izohips → dik eğim. Seyrek izohips → hafif eğim.",
 "steps": [
 [
-0,
-4.5,
-"Tepeyi belirli aralıklarla yatay düzlemlerle kestiğimizi düşünelim."
+0.0,
+12.36,
+"Bir tepeyi deniz seviyesine paralel kesitlerle kestiğimizi düşünelim. Her kesit, aynı yükseklikteki noktaların oluşturduğu kapalı bir eğridir."
 ],
 [
-4.5,
-12.0,
-"Aynı yükseltideki noktaları birleştiren eğriler izohipstir (eş yükselti eğrisi)."
+12.36,
+24.64,
+"Bu eğrileri yukarıdan bakıp haritaya çizince izohips (eş yükselti eğrileri) elde edilir. Her eğrinin üzerine yüksekliği metre olarak yazılır."
 ],
 [
-12.0,
-17.5,
-"İzohipsler sıklaştıkça yamaç diktir; seyrekleştikçe eğim azalır."
+24.64,
+35.4,
+"Eğriler birbirine yaklaşırsa eğim diktir; birbirinden uzaklaşırsa eğim hafiftir. Haritadan yamacın dikliğini böyle okuruz."
 ],
 [
-17.5,
-22.5,
-"Eğri üzerindeki rakam yüksekliği gösterir; en içteki halka zirvedir."
+35.4,
+46.0,
+"Türkiye haritasında yükselti renklerle de gösterilir. Doğu Anadolu ve Toroslar yüksek; Ege ve Marmara kıyıları alçaktır."
+],
+[
+46.0,
+57.32,
+"İzohips okumanın üç temel kuralı vardır: eğriler birbirini kesmez, kapalı eğri tepe ya da çukuru gösterir, sık eğri dik yamaçtır."
+],
+[
+57.32,
+65.52,
+"Özet: İzohips, aynı yükseklikteki noktaları birleştirir; eğrilerin sıklığı eğimi gösterir."
 ]
 ],
 "q": [
@@ -773,24 +938,34 @@ const VID=[
 "k": "1° boylam = 4 dakika. 15° boylam = 1 saat. Doğu ileridir.",
 "steps": [
 [
-0,
-5.5,
-"Dünya batıdan doğuya döner; Güneş'in tam tepede olduğu meridyende yerel saat 12.00'dir."
+0.0,
+12.84,
+"Dünya batıdan doğuya döndüğü için Güneş, aynı anda her yerde en yüksek noktada olmaz. Güneş'in tepede olduğu yerde saat yerel öğlen, yani 12.00'dir."
 ],
 [
-5.5,
-11.5,
-"Dünya 24 saatte 360° döner: her 15° boylam 1 saatlik yerel saat farkı yaratır."
+12.84,
+27.68,
+"Dünya bir turu 24 saatte attığı için her 15 derece boylam 1 saatlik, her 1 derece boylam 4 dakikalık fark yaratır. Doğuya gidildikçe saat ileri, batıya gidildikçe geri olur."
 ],
 [
-11.5,
-17.5,
-"Doğuya gidildikçe saat ileri, batıya gidildikçe geri olur."
+27.68,
+40.28,
+"Greenwich'in 30 derece doğusundaki yerlerde saat Greenwich'ten iki saat ileridir; Güneş batıya doğru kayarken saatler de sırayla öğleni gösterir."
 ],
 [
-17.5,
-24.5,
-"Türkiye 45° doğu meridyeninin saatini kullanır: Greenwich'ten 3 saat ileridir."
+40.28,
+54.64,
+"Türkiye'nin en batısı ile en doğusu arasında yaklaşık 18 derece boylam farkı vardır. Bu yüzden Güneş Edirne'de Iğdır'a göre yaklaşık bir saat yirmi dakika sonra doğar."
+],
+[
+54.64,
+64.76,
+"Yerel saat hesabı üç adımdır: boylam farkını bul, dakikaya çevir, doğuya gidiyorsan ekle, batıya gidiyorsan çıkar."
+],
+[
+64.76,
+72.56,
+"Özet: Yerel saat boylama bağlıdır; her 15° bir saat, her 1° dört dakika fark yaratır."
 ]
 ],
 "q": [
@@ -824,24 +999,39 @@ const VID=[
 "k": "Eksen eğikliği + yörüngede dolanma = mevsimler.",
 "steps": [
 [
-0,
-6.5,
-"Dünya, Güneş çevresinde dolanırken ekseni 23° 27′ eğik ve yönü sabit kalır."
+0.0,
+11.72,
+"Dünya Güneş çevresinde bir yılda döner ve ekseni yörünge düzlemine göre 23,5 derece eğiktir. Eksen, dönüş boyunca hep aynı yöne bakar."
 ],
 [
-6.5,
-13.0,
-"21 Haziran: Kuzey Yarım Küre Güneş'e dönüktür, ışınlar dik gelir; yaz başlar."
+11.72,
+24.0,
+"Haziranda Kuzey Yarımküre Güneş'e doğru eğiktir; ışınlar daha dik ve gündüz uzundur, yaz yaşanır. Eylülde ışınlar iki yarımküreye eşit düşer."
 ],
 [
-13.0,
-19.5,
-"21 Aralık: Güney Yarım Küre Güneş'e dönüktür; Kuzey'de kış başlar."
+24.0,
+35.32,
+"Aralıkta Kuzey Yarımküre Güneş'ten uzaklaşır; ışınlar eğik gelir, gündüz kısalır ve kış olur. Mart'ta gece gündüz yine eşit olur."
 ],
 [
-19.5,
-26.5,
-"21 Mart ve 23 Eylül: Güneş ışınları Ekvator'a diktir; gece ile gündüz eşittir."
+35.32,
+43.68,
+"Mevsimler Dünya'nın Güneş'e yakın ya da uzak olmasından değil, ekseninin eğikliğinden doğar."
+],
+[
+43.68,
+56.76,
+"Türkiye'nin bulunduğu orta enlemlerde gündüz süresi yaz ve kışın çok farklıdır. Yaz gündönümünde yaklaşık 15 saat, kış gündönümünde yaklaşık 9 saattir."
+],
+[
+56.76,
+67.36,
+"Yılda dört tarih mevsimlerin başlangıcını belirler. İkisinde gece-gündüz eşit, ikisinde gündüz en uzun ya da en kısadır."
+],
+[
+67.36,
+77.96,
+"Özet: Eksen eğik olduğu için Güneş ışınlarının geliş açısı ve gündüz süresi yıl boyunca değişir; mevsimler böyle oluşur."
 ]
 ],
 "q": [
@@ -875,24 +1065,34 @@ const VID=[
 "k": "Geniş taban: genç nüfus. Dar taban, geniş orta-üst: yaşlı nüfus.",
 "steps": [
 [
-0,
-6.5,
-"1. aşama: doğum ve ölüm hızı yüksektir; taban geniş, piramit sivridir."
+0.0,
+11.48,
+"Nüfus piramidi, bir ülkenin nüfusunu yaş ve cinsiyete göre gösteren grafiktir. Sol tarafta erkekler, sağ tarafta kadınlar yer alır."
 ],
 [
-6.5,
-13.0,
-"2. aşama: ölümler azalır, doğumlar yüksek kalır; nüfus hızla artar."
+11.48,
+21.04,
+"Tabanı geniş olan piramit, çok doğum yapılan ve genç nüfuslu ülkeleri gösterir. Üst kısımlar hızla daralır."
 ],
 [
-13.0,
-19.5,
-"3. aşama: doğum hızı da düşer; taban daralır, artış yavaşlar."
+21.04,
+31.56,
+"Doğum azalıp yaşam süresi uzadıkça taban daralır ve yaşlı nüfus payı artar. Piramit bir kule ya da urna biçimine döner."
 ],
 [
-19.5,
-27.0,
-"4. aşama: doğum ve ölüm düşüktür; nüfus yaşlanır, piramit sütuna benzer."
+31.56,
+44.48,
+"65 yaş ve üzeri nüfusun payı ülkeden ülkeye çok farklıdır. Japonya'da bu oran en yüksekler arasındayken Nijer'de çok düşüktür; Türkiye ise ortadadır."
+],
+[
+44.48,
+58.52,
+"Piramidin biçimi, ülkenin geçmişini ve geleceğini anlatır. Genç nüfuslu ülke eğitim ve istihdam, yaşlı nüfuslu ülke sağlık ve emeklilik planlamasına ihtiyaç duyar."
+],
+[
+58.52,
+69.12,
+"Özet: Nüfus piramidi yaş ve cinsiyet yapısını gösterir; taban genişliği doğurganlığı, üst kısım yaşam süresini yansıtır."
 ]
 ],
 "q": [
@@ -926,19 +1126,34 @@ const VID=[
 "k": "Heyelan = toprak, sel = su, çığ = kar kütlesi.",
 "steps": [
 [
-0,
-9.0,
-"Heyelan: yağışla suya doymuş, eğimli ve bitki örtüsü zayıf yamaçta toprak kayar."
+0.0,
+10.04,
+"Yoğun yağış ya da kar erimesi toprağı suya doyurur. Eğimli yamaçta ağırlaşan toprak kütlesi kayarsa heyelan olur."
 ],
 [
-9.0,
-18.0,
-"Sel: kısa sürede çok yağış, akarsu yatağına sığmaz ve taşkın alanını basar."
+10.04,
+18.96,
+"Yağmur ya da kar suyu derede aniden artarsa su yatağından taşar ve çevreye yayılır; buna sel denir."
 ],
 [
-18.0,
-28.5,
-"Çığ: dik yamaçta biriken kar kütlesi dengesini yitirip hızla aşağı kayar."
+18.96,
+26.92,
+"Karla kaplı dik yamaçlarda kar kütlesi dengesini kaybedip hızla aşağı kayarsa çığ olur."
+],
+[
+26.92,
+40.4,
+"Heyelan ve sel en çok Karadeniz kıyılarında görülür; çünkü burada yağış fazla, yamaçlar diktir. Çığ ise yüksek ve karlı Doğu Anadolu ve Toroslar'da yaşanır."
+],
+[
+40.4,
+52.44,
+"Üçü de doğa olayıdır ve ortak noktaları suyun ya da karın etkisidir. İnsanlar yamaçları ve dere yataklarını yanlış kullanınca zarar büyür."
+],
+[
+52.44,
+62.48,
+"Özet: Su ve kar eğimli yerlerde heyelan, sel ve çığ afetlerine yol açar; riskli yamaçlara yapılaşma önlenmelidir."
 ]
 ],
 "q": [
@@ -972,24 +1187,34 @@ const VID=[
 "k": "Zarar azaltma → Hazırlık → Müdahale → İyileştirme.",
 "steps": [
 [
-0,
-7.0,
-"Zarar azaltma (önlem): afet olmadan önce risk analizi, imar planı ve dayanıklı yapı."
+0.0,
+11.08,
+"Afet yönetimi, afet olmadan önce, sırasında ve sonrasında yapılan tüm çalışmaları kapsayan bir döngüdür. Dört aşamadan oluşur."
 ],
 [
-7.0,
-14.0,
-"Hazırlık: acil durum planı, tatbikat, afet çantası ve toplanma alanları."
+11.08,
+23.6,
+"Afetten önce zarar azaltma ve hazırlık yapılır: yapılar güçlendirilir, planlar ve tatbikatlar hazırlanır. Afet sırasında hızlı müdahale gerekir."
 ],
 [
-14.0,
-21.0,
-"Müdahale: arama-kurtarma, ilk yardım ve barınma afet sırasında ve hemen sonrasında yapılır."
+23.6,
+35.24,
+"Afetten sonra iyileştirme çalışmalarıyla bölge normale döndürülür. Süreç yeniden başlar ve tecrübe sonraki zarar azaltmaya aktarılır."
 ],
 [
-21.0,
-28.5,
-"İyileştirme: yaralar sarılır, yapılar onarılır; süreç yeniden risk analiziyle başlar."
+35.24,
+47.44,
+"Türkiye'de afet yönetiminden AFAD sorumludur. Deprem, sel ve heyelan risklerine göre il düzeyinde planlar hazırlanır ve tatbikatlar yapılır."
+],
+[
+47.44,
+57.16,
+"Her aşamanın görevi farklıdır. Önceki aşama ne kadar iyi yürütülürse sonraki aşamadaki kayıp o kadar az olur."
+],
+[
+57.16,
+64.8,
+"Özet: Afet yönetimi bir döngüdür: zarar azaltma, hazırlık, müdahale ve iyileştirme."
 ]
 ],
 "q": [
@@ -1023,24 +1248,34 @@ const VID=[
 "k": "Buharlaşma → yoğunlaşma → yağış → akış/sızma → deniz.",
 "steps": [
 [
-0,
-6.5,
-"Güneş ısısıyla deniz, göl ve akarsulardan su buharlaşır; bitkilerden terleme olur."
+0.0,
+10.84,
+"Güneş enerjisi denizlerin ve göllerin suyunu buharlaştırır. Yükselen su buharı soğuyunca yoğunlaşır ve bulutları oluşturur."
 ],
 [
-6.5,
-13.0,
-"Yükselen su buharı soğuyarak yoğunlaşır ve bulutları oluşturur."
+10.84,
+23.36,
+"Rüzgâr bulutları taşır; dağlık alanda bulut yağmur ya da kar olarak yeryüzüne düşer. Düşen suyun bir kısmı akışa geçer, bir kısmı toprağa sızar."
 ],
 [
-13.0,
-19.5,
-"Bulutlardaki su yağış olarak yeryüzüne düşer; bir kısmı akışa geçer, bir kısmı sızar."
+23.36,
+33.8,
+"Akarsular suyu denize ve göllere taşır, döngü yeniden başlar. Dünyadaki su yok olmaz; sürekli biçim ve yer değiştirir."
 ],
 [
-19.5,
-26.5,
-"Akarsular denize ulaşır, yer altı suları da denize boşalır; döngü yeniden başlar."
+33.8,
+46.8,
+"Dünya'daki suyun büyük kısmı denizlerdedir ve tuzludur. Tatlı suyun çoğu ise buzullarda ve yer altında bulunur; akarsu ve göllerdeki pay çok küçüktür."
+],
+[
+46.8,
+55.08,
+"Su döngüsü dört temel olaydan oluşur. Güneş enerjisi bu olayların hepsini harekete geçirir."
+],
+[
+55.08,
+64.56,
+"Özet: Su buharlaşır, yoğunlaşır, yağış olarak düşer ve akışla denize döner; döngü Güneş enerjisiyle işler."
 ]
 ],
 "q": [
@@ -1074,24 +1309,34 @@ const VID=[
 "k": "Geçirimli + geçirimsiz tabaka = akifer. Basınçlı akifer = artezyen.",
 "steps": [
 [
-0,
-6.0,
-"Yağmur ve kar suyu, geçirimli tabakadan (kum, çakıl) yer altına sızar."
+0.0,
+12.44,
+"Yağmur ve kar suyunun bir kısmı toprağa sızar. Su, kum ve çakıl gibi geçirgen katmanda aşağı iner; kil gibi geçirimsiz katmana gelince birikir."
 ],
 [
-6.0,
-12.0,
-"Su geçirimsiz tabakaya (kil) ulaşınca birikir; suya doygun tabaka akiferdir."
+12.44,
+23.84,
+"Suyla dolan bu katmana akifer, suyun üst sınırına yer altı suyu seviyesi denir. Kuyu bu seviyenin altına kadar kazılırsa su çıkar."
 ],
 [
-12.0,
-18.0,
-"Yer altı su seviyesine inen bir kuyudan su pompayla çıkarılır."
+23.84,
+35.24,
+"Su, bir yamaçta yeryüzü ile kesişirse kaynak olarak çıkar. Kuyulardan gereğinden çok su çekilirse seviye düşer ve kaynaklar kurur."
 ],
 [
-18.0,
-25.5,
-"Akifer iki geçirimsiz tabaka arasında kalırsa su basınç altındadır; kuyu açılınca fışkırır: artezyen."
+35.24,
+48.32,
+"Konya Ovası'nda yer altı suyu tarımda yoğun kullanılır. Karstik bölgelerde ise Toroslar'da yağış yer altına sızıp büyük kaynaklar olarak yeniden çıkar."
+],
+[
+48.32,
+58.68,
+"Yer altı suyu sistemini anlamak için üç kavramı bilmek yeterlidir: geçirgen katman, geçirimsiz katman ve su seviyesi."
+],
+[
+58.68,
+68.56,
+"Özet: Sızan yağış geçirgen katmanda birikir; kaynak ve kuyularla kullanılır. Aşırı çekim su seviyesini düşürür."
 ]
 ],
 "q": [
@@ -1125,24 +1370,34 @@ const VID=[
 "k": "Sera gazı ↑ → sıcaklık ↑ → buzul erir → deniz seviyesi ↑.",
 "steps": [
 [
-0,
-6,
-"Sera gazları arttıkça atmosfer daha çok ısı tutar ve sıcaklık yükselir."
+0.0,
+10.84,
+"Küresel ortalama sıcaklık sanayi devriminden beri yükseliyor. Son kırk yıl, kayıtlı tarihin en sıcak dönemleri arasındadır."
 ],
 [
-6,
-13,
-"Isınan havada dağ buzulları ve kutuplardaki kara buzulları erir."
+10.84,
+22.08,
+"Isınma buzulları ve kutup buzullarını eritir. Deniz suyu ısınıp genleştiği ve buzul suyu eklendiği için deniz seviyesi yükselir."
 ],
 [
-13,
-19,
-"Erime suyu denize karışır ve ısınan su genleştiği için deniz seviyesi yükselir."
+22.08,
+30.52,
+"Değişen iklim kuraklık, sıcak hava dalgası, sel ve orman yangını gibi aşırı olayları artırır."
 ],
 [
-19,
-24.5,
-"Sonuç: kıyı alanları sular altında kalır, iklim kuşakları ve yağış düzeni değişir."
+30.52,
+45.52,
+"Türkiye Akdeniz havzasında yer aldığı için iklim değişikliğinden hızlı etkilenen bölgelerdendir. Kuraklık, orman yangınları, aşırı sıcaklar ve ani sağanaklar daha sık görülür."
+],
+[
+45.52,
+57.08,
+"İklim değişikliğinin ana nedeni fosil yakıtlardan çıkan sera gazlarıdır. Çözüm hem salımı azaltmak hem de değişime uyum sağlamaktır."
+],
+[
+57.08,
+67.76,
+"Özet: Sera gazı artışı sıcaklığı yükseltir; bu da buzul erimesi, deniz seviyesi artışı ve aşırı hava olaylarına yol açar."
 ]
 ],
 "q": [
@@ -1176,24 +1431,34 @@ const VID=[
 "k": "Doğa kaynaklı: jeolojik + meteorolojik/hidrolojik. İnsan kaynaklı: kazalar, ihmal.",
 "steps": [
 [
-0,
-6,
-"Afetler nedenlerine göre sınıflandırılır: doğa kaynaklı ve insan kaynaklı."
+0.0,
+12.76,
+"Afetler nedenine göre ikiye ayrılır: doğal afetler ve insan kaynaklı afetler. Doğal afetler insan etkisi olmadan, doğanın işleyişiyle ortaya çıkar."
 ],
 [
-6,
-12,
-"Jeolojik afetler: deprem, volkan patlaması, heyelan, tsunami."
+12.76,
+27.84,
+"Doğal afetler kendi içinde jeolojik, meteorolojik ve hidrolojik olarak gruplanır. Deprem ve volkan jeolojik; fırtına ve kuraklık meteorolojik; sel ve çığ hidrolojik afetlerdir."
 ],
 [
-12,
-18,
-"Meteorolojik ve hidrolojik afetler: sel, hortum, fırtına, kuraklık, çığ."
+27.84,
+39.96,
+"İnsan kaynaklı afetler teknolojik kazalar, kasıtlı olaylar ve çevre felaketleridir. Doğal bir olay, hazırlıksız bir toplumda afete dönüşür."
 ],
 [
-18,
-24.5,
-"İnsan kaynaklı afetler: sanayi kazası, kimyasal sızıntı, orman yangınının ihmalle çıkması."
+39.96,
+52.24,
+"Türkiye hem deprem hem sel hem heyelan gibi birçok doğal afetle karşılaşır. Bu çeşitlilik, jeolojik yapının ve iklimin çeşitliliğinden gelir."
+],
+[
+52.24,
+63.08,
+"Bir olayı sınıflandırırken önce nedenine bakılır. Neden doğadaysa doğal afet, insan faaliyetindeyse insan kaynaklı afettir."
+],
+[
+63.08,
+73.68,
+"Özet: Afetler doğal ve insan kaynaklı olarak ayrılır; doğal afetler jeolojik, meteorolojik ve hidrolojik gruplara girer."
 ]
 ],
 "q": [
@@ -1227,24 +1492,34 @@ const VID=[
 "k": "Çök – Kapan – Tutun, sonra toplanma alanı.",
 "steps": [
 [
-0,
-6.5,
-"Sarsıntı başlayınca paniğe kapılma: önce ÇÖK, bir sağlam şeyin yanına çök."
+0.0,
+9.8,
+"Sarsıntı başlayınca panik yapma, koşup dışarı kaçmaya çalışma. Cam, ayna ve devrilebilecek eşyalardan uzaklaş."
 ],
 [
-6.5,
-13,
-"KAPAN: başını ve boynunu ellerinle koru, masa gibi sağlam bir eşyanın altına gir."
+9.8,
+20.8,
+"Üç adımı uygula: çök, kapan, tutun. Dizlerinin üzerine çök, başını ve boynunu kollarınla koru, sağlam bir masanın altına gir."
 ],
 [
-13,
-18.5,
-"TUTUN: sarsıntı bitene kadar eşyanın ayağından tut; pencere ve devrilecek eşyadan uzak dur."
+20.8,
+31.16,
+"Sarsıntı bitince önce çevreni kontrol et, sonra yönlendirmelere göre açık bir toplanma alanına çık. Asansör kullanma."
 ],
 [
-18.5,
-26.5,
-"Sarsıntı bitince asansörü kullanmadan binadan çık ve açık alandaki toplanma alanına git."
+31.16,
+43.2,
+"Türkiye'nin büyük bölümü deprem kuşağındadır. Özellikle Kuzey Anadolu ve Doğu Anadolu fay hatları boyunca bulunan iller yüksek risk taşır."
+],
+[
+43.2,
+51.72,
+"Deprem öncesi, anı ve sonrası için yapılacaklar farklıdır. Hazırlıklı olmak kayıpları azaltır."
+],
+[
+51.72,
+58.4,
+"Özet: Deprem anında çök, kapan, tutun; sarsıntı bitince açık alana çık."
 ]
 ],
 "q": [
@@ -1278,24 +1553,34 @@ const VID=[
 "k": "Su + düz-verimli alan + güvenlik + ulaşım = yerleşme.",
 "steps": [
 [
-0,
-6,
-"Yerleşme yeri seçilirken önce su kaynağına yakınlık aranır."
+0.0,
+13.4,
+"İnsanlar yerleşme yerini seçerken önce su kaynağına ve verimli toprağa bakar. Akarsu kıyısındaki ovalar bu yüzden eski yerleşmelere ev sahipliği yapmıştır."
 ],
 [
-6,
-12,
-"Düz, verimli ve sele karşı korunaklı alanlar (taraça) tercih edilir."
+13.4,
+26.24,
+"Ulaşım kolaylığı da önemlidir: kıyı, geçit ve yol kavşakları ticareti kolaylaştırır. Taşkın, heyelan ve deprem riski taşıyan yerlerden uzak durulur."
 ],
 [
-12,
-18.5,
-"Yol ve ulaşım kolaylığı yerleşmenin büyümesini sağlar."
+26.24,
+37.0,
+"Maden, orman ya da enerji kaynağına yakın olmak da yerleşmeyi destekler. Seçilen yerde zamanla köy, kasaba ve şehir büyür."
 ],
 [
-18.5,
-26.5,
-"Zamanla köy gelişir; nüfus, ticaret ve hizmetler arttıkça kasaba ve kent oluşur."
+37.0,
+50.16,
+"Türkiye'de birçok kent akarsu kıyılarında, kıyı ovalarında ve yol kavşaklarında kurulmuştur. Ankara, Konya ve Adana verimli ovaların kenarında yer alır."
+],
+[
+50.16,
+61.16,
+"Yerleşme yerini belirleyen etkenler doğal ve beşerî olarak ikiye ayrılır. Zamanla teknoloji bu etkenlerin önemini değiştirir."
+],
+[
+61.16,
+70.08,
+"Özet: Su, verimli toprak, ulaşım ve güvenlik yerleşme yerini belirler; riskli alanlardan kaçınılır."
 ]
 ],
 "q": [
@@ -1329,24 +1614,34 @@ const VID=[
 "k": "Merkez: ticaret. Çevre: konut. Kenar: sanayi.",
 "steps": [
 [
-0,
-6,
-"Kentler yalnızca konut değildir; farklı işlevler için ayrılmış alanlar içerir."
+0.0,
+12.44,
+"Kentler yalnızca insanların yaşadığı yerler değildir; ekonomik, kültürel ve yönetsel görevler de üstlenirler. Bu görevlere kentin işlevi denir."
 ],
 [
-6,
-12,
-"Kent merkezi: ticaret, ofis ve hizmet binaları (çarşı, bankalar, kamu kurumları)."
+12.44,
+24.24,
+"Ticaret, sanayi, turizm, ulaşım, eğitim-kültür ve yönetim başlıca işlevlerdir. Bir kent genellikle birden fazla işlevi bir arada taşır."
 ],
 [
-12,
-18,
-"Sanayi bölgesi kent çevresindedir; konut alanları ise merkezle sanayi arasında yer alır."
+24.24,
+33.88,
+"Kentin en çok öne çıkan işlevi, onun adıyla anılmasını sağlar: sanayi kenti, turizm kenti, liman kenti gibi."
 ],
 [
-18,
-24.5,
-"Yerleşmeler baskın işlevine göre sınıflanır: ticaret, sanayi, turizm, liman, tarım kenti gibi."
+33.88,
+48.08,
+"Türkiye'de kentler farklı işlevlerle öne çıkar. İstanbul ticaret ve ulaşımda, Kocaeli sanayide, Antalya turizmde, Ankara yönetimde, Zonguldak madencilikte önemlidir."
+],
+[
+48.08,
+58.28,
+"Kentin işlevleri ekonomik, kültürel ve yönetsel olarak da gruplanabilir. Her işlev, kente nüfus ve iş imkânı çeker."
+],
+[
+58.28,
+66.32,
+"Özet: Kentler ticaret, sanayi, turizm, ulaşım, eğitim ve yönetim gibi işlevler üstlenir."
 ]
 ],
 "q": [
@@ -1380,19 +1675,34 @@ const VID=[
 "k": "Su, rüzgâr ve güneş: tükenmeyen enerji kaynakları.",
 "steps": [
 [
-0,
-9,
-"Hidroelektrik: barajda biriken suyun düşüşü türbini döndürür, jeneratör elektrik üretir."
+0.0,
+10.76,
+"Yenilenebilir enerji, doğada sürekli yenilenen kaynaklardan elde edilir. Güneş panelleri ışığı doğrudan elektriğe çevirir."
 ],
 [
-9,
-18,
-"Rüzgâr enerjisi: rüzgâr kanatları döndürür, dönme hareketi elektriğe çevrilir."
+10.76,
+22.0,
+"Rüzgâr türbinleri kanatlarını döndüren rüzgârdan, hidroelektrik santraller ise barajda biriken suyun düşüşünden elektrik üretir."
 ],
 [
-18,
-27.5,
-"Güneş enerjisi: güneş panelleri ışığı doğrudan elektriğe dönüştürür; üçü de yenilenebilir enerjidir."
+22.0,
+33.96,
+"Bu kaynaklar tükenmez ve fosil yakıtlara göre çok daha az sera gazı salar. Jeotermal ve biyokütle de yenilenebilir kaynaklar arasındadır."
+],
+[
+33.96,
+49.44,
+"Türkiye'de güneş en çok Akdeniz ve Güneydoğu'da, rüzgâr Ege ve Marmara kıyılarında, jeotermal Batı Anadolu'da, hidroelektrik ise Doğu Anadolu'daki büyük akarsularda değerlendirilir."
+],
+[
+49.44,
+58.52,
+"Her yenilenebilir kaynağın avantajı ve sınırı vardır. Kaynakları bölgeye uygun seçmek verimi artırır."
+],
+[
+58.52,
+67.36,
+"Özet: Güneş, rüzgâr ve su gibi yenilenebilir kaynaklar tükenmez ve temizdir; bölgeye göre seçilir."
 ]
 ],
 "q": [
@@ -1426,24 +1736,34 @@ const VID=[
 "k": "Fosil yakıt yanması karbon döngüsünü dengesizleştirir.",
 "steps": [
 [
-0,
-6.5,
-"Bitkiler fotosentezle atmosferdeki CO₂'yi alır ve karbonu bünyesinde depolar."
+0.0,
+12.12,
+"Bitkiler fotosentezle havadaki karbondioksiti alır, oksijen verir ve karbonu bünyesinde depolar. Karbon, besin zinciriyle hayvanlara geçer."
 ],
 [
-6.5,
-13,
-"Canlılar solunum ve ayrışmayla, karbonu tekrar atmosfere CO₂ olarak verir."
+12.12,
+23.52,
+"Canlılar nefes alırken ve öldükten sonra çürürken karbonu yeniden havaya verir. Doğada bu alım ve verim yaklaşık denge hâlindedir."
 ],
 [
-13,
-19.5,
-"Fosil yakıt yakan fabrika ve araçlar, yer altında depolanmış karbonu atmosfere ekler."
+23.52,
+35.24,
+"Kömür, petrol ve doğal gaz milyonlarca yılda biriken karbondur. Bunları yakmak depolanmış karbonu hızla havaya salar ve dengeyi bozar."
 ],
 [
-19.5,
-26.5,
-"Atmosferde biriken CO₂ sera etkisini güçlendirir; okyanus bir kısmını emer ama sınırsız değildir."
+35.24,
+47.6,
+"Atmosferdeki karbondioksit miktarı sanayi çağından beri hızla artmıştır. Bu artış ağırlıklı olarak fosil yakıtların yakılmasından kaynaklanır."
+],
+[
+47.6,
+58.12,
+"Karbon üç büyük depoda tutulur: atmosfer, canlılar ve okyanuslar ile yer kabuğu. Depolar arası geçiş döngüyü oluşturur."
+],
+[
+58.12,
+67.36,
+"Özet: Karbon bitkilerle canlılara geçer, nefes ve çürümeyle havaya döner; fosil yakıtlar dengeyi bozar."
 ]
 ],
 "q": [
@@ -1477,24 +1797,34 @@ const VID=[
 "k": "Izgara → çökeltme → biyolojik arıtma → klorlama.",
 "steps": [
 [
-0,
-6,
-"Evsel ve sanayi atıkları akarsuyu kirletir; kirli su içme ve sulamada kullanılamaz."
+0.0,
+13.16,
+"Doğadan alınan su doğrudan içilemez; önce arıtma tesisine getirilir. İlk aşamada su toplanır, ardından iri taneler ve kum çöktürme havuzunda dibe çöker."
 ],
 [
-6,
-12,
-"Arıtma tesisinde önce ızgara ve çökeltme ile iri katı maddeler ayrılır."
+13.16,
+23.36,
+"Su kum ve çakıl filtrelerinden geçirilerek ince parçacıklardan temizlenir. Son olarak klor ile mikroplar öldürülür."
 ],
 [
-12,
-18.5,
-"Biyolojik arıtmada mikroorganizmalar organik atıkları parçalar; sonra su klorlanır."
+23.36,
+32.2,
+"Arıtılmış su depolara alınır ve borularla şehre dağıtılır. Böylece sağlıklı içme suyu elde edilir."
 ],
 [
-18.5,
-25.5,
-"Arıtılan su doğaya veya şebekeye verilir; su tasarrufu ve kirliliği önleme de aynı derecede önemlidir."
+32.2,
+47.12,
+"Türkiye'de içme suyu barajlardan, akarsulardan ve yer altından sağlanır; kentlerde büyük arıtma tesisleri çalışır. İstanbul ve Ankara'nın içme suyu baraj ve göllerden alınır."
+],
+[
+47.12,
+57.32,
+"Arıtmanın üç temel işlemi fiziksel ayırma, süzme ve dezenfeksiyondur. Her biri suyun başka bir kirliliğini giderir."
+],
+[
+57.32,
+64.8,
+"Özet: Su toplanır, çöktürülür, süzülür, klorlanır ve depolanarak şehre dağıtılır."
 ]
 ],
 "q": [
@@ -1591,13 +1921,13 @@ window.videoGaleri=function(){yukari();bas(true);
  E.innerHTML=`<button class="btn sol" id="geri">← Ana ekran</button><h1 class="bsl">🎬 Animasyonlu Videolar</h1>
  <div class="soluk">Tüm sınıfların animasyonları burada. Her video ayrıca kendi kazanımının bilgi kartları arasında da yer alır.</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">${[[0,"Tümü"],[9,"9. sınıf"],[10,"10. sınıf"],[11,"11. sınıf"]].map(([g,n])=>`<button type="button" class="btn mini vg-f" data-f="${g}" style="${SF===g?"outline:3px solid var(--isaret);font-weight:700":""}">${n}</button>`).join("")}</div>
- ${L.map(v=>{const q=dur(v);return`<button class="etk vg-v" data-id="${v.id}" style="--tn:${RN[sinif(v)]};gap:12px;align-items:center"><img src="video/${v.id}.jpg" alt="" loading="lazy" style="width:112px;height:63px;object-fit:cover;border-radius:10px;flex:none"><span class="g"><h3 style="font-size:16px;line-height:1.25">${ad(v)}</h3><span class="y">${sinif(v)}. SINIF · ${v.kaz}${q?" · "+q.d.ad:""}</span></span></button>`}).join("")}`;
+ ${L.map(v=>{const q=dur(v);return`<button class="etk vg-v" data-id="${v.id}" style="--tn:${RN[sinif(v)]};gap:12px;align-items:center"><img src="video/${v.id}.jpg" alt="" loading="lazy" style="width:112px;height:63px;object-fit:cover;border-radius:10px;flex:none"><span class="g"><h3 style="font-size:16px;line-height:1.25">${ad(v)}</h3><span class="y">${sinif(v)}. SINIF · COĞ.${v.kaz}${q?" · "+q.d.ad:""}</span></span></button>`}).join("")}`;
  $("#geri").onclick=ana;
  E.querySelectorAll(".vg-f").forEach(b=>b.onclick=()=>{SF=+b.dataset.f;videoGaleri()});
  E.querySelectorAll(".vg-v").forEach(b=>b.onclick=()=>videoAc(b.dataset.id))};
 function videoAc(id){yukari();bas(true);const v=VID.find(x=>x.id===id),q=dur(v);
  E.innerHTML=`<button class="btn sol" id="geri">← Videolar</button><h1 class="bsl" style="font-size:22px">${ad(v)}</h1>
- <div class="soluk mono">${sinif(v)}. SINIF · ${v.kaz}${q?" · "+q.d.ad:""}</div>
+ <div class="soluk mono">${sinif(v)}. SINIF · COĞ.${v.kaz}${q?" · "+q.d.ad:""}</div>
  <div style="margin:12px 0">${Vvideo(v.id)}</div>
  <section class="kart"><p style="margin:0 0 8px">${v.m}</p><p style="margin:0"><b>${v.k}</b></p></section>
  ${q?`<button class="btn ana" id="vg-git" style="margin-top:12px">Bu kazanımın durağına git →</button>`:""}`;
