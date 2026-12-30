@@ -147,7 +147,7 @@ const RAPOR=(function(){
   #raporov{position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;padding:72px 14px 14px;font-family:Calibri,Arial,sans-serif;color:#222}
   #raporov h1{margin:0 0 4px;font-size:22px;color:#7A2B4A}#raporov h2{font-size:16px;margin:18px 0 6px}#raporov .alt{color:#555;margin-bottom:8px}
   #raporov .rt{border-collapse:collapse;width:100%;font-size:12px}#raporov .rt th{background:#7A2B4A;color:#fff;text-align:left;padding:5px}#raporov .rt td{border:1px solid #ccc;padding:4px 5px}
-  #raporov .tw{overflow-x:auto}#raporov .bar{position:fixed;top:0;left:0;right:0;background:#fff;padding:10px 14px;display:flex;gap:8px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  #raporov .tw{overflow-x:auto}#raporov .bar{height:auto;overflow:visible;border-radius:0;position:fixed;top:0;left:0;right:0;background:#fff;padding:10px 14px;display:flex;gap:8px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.2)}
   #raporov .bar button{padding:10px 14px;font-size:15px;border-radius:10px;border:2px solid #7A2B4A;background:#7A2B4A;color:#fff}#raporov .bar button.g{background:#fff;color:#7A2B4A}
   #raporov .not{font-size:11px;color:#666;margin-top:8px}
   @media print{html,body{background:#fff!important}@page{size:A4 landscape;margin:10mm}body>*:not(#raporov){display:none!important}#raporov{position:static;overflow:visible;padding:0!important}#raporov .bar{display:none}#raporov .tw{overflow:visible}#raporov .rt{font-size:10px}#raporov tr{page-break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
