@@ -231,7 +231,10 @@ const ODP=(function(){
   document.getElementById("pnb").onclick=()=>notEkran(rows,kod,sube,sirala);
   app.querySelectorAll("[data-oy]").forEach(b=>{b.insertAdjacentHTML("afterend",` <button class="btn ghost" data-op="${b.dataset.oy}">🏅 Puanlar</button> <button class="btn gold" data-orp="${b.dataset.oy}">📄 Rapor</button>`)});
   app.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>odevEkran(b.dataset.op));app.querySelectorAll("[data-orp]").forEach(b=>b.onclick=()=>odevRaporMenu(b.dataset.orp))}
- try{const p0=ogretmenPanel;ogretmenPanel=function(rows,kod,sube,sirala){p0.apply(this,arguments);try{panelEkle(rows,kod,sube,sirala)}catch(e){}}}catch(e){}
+ /* aynı öğrenciye ait birden çok kayıt: tek öğrenci, her ödevde en yüksek puan geçerli */
+ const puanla0=puanla;puanla=function(o,x){const L=x&&x._L;if(!L||L.length<2)return puanla0(o,x);let b=null;L.forEach(l=>{let s;try{s=puanla0(o,l)}catch(e){return}if(!b||(b.yok&&!s.yok)||(!!b.yok===!!s.yok&&s.puan>b.puan))b=s});return b||puanla0(o,x)};
+ function birlesik(rows){const kk=x=>(x.grup||"")+"|"+_ak(x.adSoyad||x.takma),G={};rows.forEach(x=>{(G[kk(x)]=G[kk(x)]||[]).push(x)});const m=birlestirSatir(rows);m.forEach(x=>{x._L=G[kk(x)]||[x]});return m}
+ try{const p0=ogretmenPanel;ogretmenPanel=function(rows,kod,sube,sirala){p0.apply(this,arguments);try{panelEkle(birlesik(rows),kod,sube,sirala)}catch(e){}}}catch(e){}
 
  return{puanla,genel,anahtar,hedefSn,ozet,KRIT,_kayit:kayit};
 })();

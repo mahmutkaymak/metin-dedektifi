@@ -258,7 +258,7 @@ const _ak=s=>String(s||"").replace(/İ/g,"i").replace(/I/g,"ı").toLowerCase().r
 function birlestirSatir(rows){const G={};rows.forEach(x=>{const k=(x.grup||"")+"|"+_ak(x.adSoyad||x.takma);(G[k]=G[k]||[]).push(x)});
  return Object.values(G).map(L=>{if(L.length===1){L[0]._ids=[String(L[0].id)];return L[0]}
   L.sort((a,b)=>String(b.sonGorulme).localeCompare(String(a.sonGorulme)));const m=Object.assign({},L[0]);m._ids=L.map(x=>String(x.id));
-  const oy={};L.forEach(x=>{let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}Object.keys(o).forEach(k=>{const v=o[k];if(!oy[k]||(+v.n||0)>(+oy[k].n||0))oy[k]=v})});m.oyun=JSON.stringify(oy);
+  const oy={};L.forEach(x=>{let o={};try{o=typeof x.oyun==="string"?JSON.parse(x.oyun||"{}"):(x.oyun||{})}catch(e){}Object.keys(o).forEach(k=>{const v=o[k];if(!oy[k]||(k[0]==="_"?(+v.n||0)>(+oy[k].n||0):((+v.pct||0)>(+oy[k].pct||0)||((+v.pct||0)===(+oy[k].pct||0)&&(+v.n||0)>(+oy[k].n||0)))))oy[k]=v})});m.oyun=JSON.stringify(oy);
   const s7=[0,0,0,0,0,0,0];L.forEach(x=>{let a=x.sure7;try{if(typeof a==="string")a=JSON.parse(a||"[]")}catch(e){a=[]}(a||[]).forEach((v,i)=>{if(i<7)s7[i]=Math.max(s7[i],+v||0)})});m.sure7=s7;m.sure7Dk=s7.reduce((a,c)=>a+c,0);m.sureBugunDk=s7[0];
   ["puan","xp","sureToplamDk","genelPct","metinPct","kartPct","senaryoPct"].forEach(f=>{m[f]=Math.max(...L.map(x=>+x[f]||0))});
   let p=0,mx=0;Object.keys(oy).forEach(k=>{if(k.indexOf("Yarışma")===0)return;const v=oy[k];p+=+v.d||0;mx+=(+v.d||0)+(+v.y||0)});if(mx)m.basariPct=Math.round(p/mx*100);
