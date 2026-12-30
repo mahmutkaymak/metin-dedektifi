@@ -1,312 +1,418 @@
 /* LGS Matematik · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "pisagor",
-"kaz": "8.9.1",
-"b": "Animasyon: Pisagor bağıntısı",
-"m": "Dik üçgende dik kenarlar üzerine çizilen karelerin alanları toplamı, hipotenüs üzerine çizilen karenin alanına eşittir. 3-4-5 üçgeninde 9 + 16 = 25 olur. Bağıntı a² + b² = c² biçiminde yazılır.",
-"k": "Dik üçgende a² + b² = c².",
-"steps": [
-[
-0,
-6,
-"Dik üçgende dik kenarlar a ve b, hipotenüs c'dir."
-],
-[
-6,
-14,
-"Her kenar üzerine kare çizelim: dik kenarlardaki karelerin alanları 9 ve 16."
-],
-[
-14,
-21,
-"Hipotenüs üzerindeki karenin alanı 25'tir: 9 + 16 = 25."
-],
-[
-21,
-26.5,
-"Pisagor bağıntısı: a² + b² = c² (3-4-5 üçgeni)."
-]
-],
-"q": [
-{
-"q": "Dik kenarları 6 ve 8 olan dik üçgenin hipotenüsü kaçtır?",
-"o": [
-"10",
-"12",
-"14",
-"48"
-],
-"w": "6² + 8² = 36 + 64 = 100 ve √100 = 10."
-},
-{
-"q": "Pisagor bağıntısı hangi üçgende kullanılır?",
-"o": [
-"Dik üçgende",
-"Eşkenar üçgende",
-"Her üçgende",
-"Yalnızca ikizkenar üçgende"
-],
-"w": "Bağıntı dik üçgene özgüdür."
-}
-]
-},
-{
-"id": "dogrusal",
-"kaz": "8.7.1",
-"b": "Animasyon: Eğim ve doğrunun denklemi",
-"m": "y = mx + n doğrusunda m eğimdir, n ise doğrunun y eksenini kestiği noktadır. m büyüdükçe doğru dikleşir; m negatifse doğru aşağı iner. Eğim, x bir birim artınca y'nin ne kadar değiştiğini gösterir.",
-"k": "m eğimi, n y eksenini kesim noktasını verir.",
-"steps": [
-[
-0,
-6,
-"Doğrusal fonksiyon f(x) = mx + n biçimindedir; grafiği bir doğrudur."
-],
-[
-6,
-13,
-"n, doğrunun y eksenini kestiği noktadır: n değişince doğru yukarı ya da aşağı kayar."
-],
-[
-13,
-20,
-"m eğimdir: m büyüdükçe doğru dikleşir, m negatifse doğru aşağı iner."
-],
-[
-20,
-26.5,
-"Eğim, x bir birim artınca y'nin ne kadar değiştiğini gösterir."
-]
-],
-"q": [
-{
-"q": "y = 2x + 3 doğrusunun eğimi kaçtır?",
-"o": [
-"2",
-"3",
-"5",
-"1"
-],
-"w": "x'in katsayısı eğimdir."
-},
-{
-"q": "y = 2x + 3 doğrusu y eksenini hangi noktada keser?",
-"o": [
-"(0, 3)",
-"(0, 2)",
-"(3, 0)",
-"(2, 0)"
-],
-"w": "x = 0 için y = 3 olur."
-}
-]
-},
-{
-"id": "ebob-ekok",
-"kaz": "8.1.2",
-"b": "Animasyon: EBOB ve EKOK",
-"m": "12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır; en büyüğü EBOB'dur. 12×18'lik dikdörtgen, kenarı 6 olan kare karolarla artmadan döşenebilir. Ortak katlardan en küçüğü EKOK'tur.",
-"k": "EBOB ortak bölenlerin en büyüğü, EKOK ortak katların en küçüğüdür.",
-"steps": [
-[
-0,
-7,
-"12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır; en büyüğü EBOB'dur."
-],
-[
-7,
-14,
-"12×18'lik dikdörtgeni artmadan kare karolarla döşemek için karo kenarı ortak bölen olmalı; en büyüğü 6."
-],
-[
-14,
-21,
-"EKOK: 4 ve 6'nın katlarını yazarsak ilk ortak katları 12'dir."
-],
-[
-21,
-28.5,
-"EBOB en büyük ortak karo kenarını, EKOK en küçük ortak tekrar noktasını verir."
-]
-],
-"q": [
-{
-"q": "12 ve 18'in EBOB'u kaçtır?",
-"o": [
-"6",
-"3",
-"36",
-"2"
-],
-"w": "Ortak bölenlerin en büyüğü 6'dır."
-},
-{
-"q": "12 ve 18'in EKOK'u kaçtır?",
-"o": [
-"36",
-"6",
-"72",
-"216"
-],
-"w": "12 ve 18'in ortak katlarının en küçüğü 36'dır."
-}
-]
-},
-{
-"id": "olasilik",
-"kaz": "8.5.1",
-"b": "Animasyon: Deneysel ve teorik olasılık",
-"m": "Bir para çok kez atıldığında Tura sayısının atış sayısına oranına göreli sıklık denir. Deney sayısı arttıkça deneysel olasılık, teorik olasılık olan 1/2 değerine yaklaşır. Olasılık her zaman 0 ile 1 arasındadır.",
-"k": "Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır.",
-"steps": [
-[
-0,
-6,
-"Bir para birçok kez atılır; her atışta Yazı ya da Tura gelir."
-],
-[
-6,
-14,
-"Atış sayısı arttıkça Tura'nın göreli sıklığı (Tura sayısı ÷ atış sayısı) değişir."
-],
-[
-14,
-21,
-"Çok sayıda denemede göreli sıklık, teorik olasılık olan 1/2 değerine yaklaşır."
-],
-[
-21,
-26.5,
-"Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır."
-]
-],
-"q": [
-{
-"q": "Adil bir paranın atılmasında Tura gelme olasılığı kaçtır?",
-"o": [
-"1/2",
-"1/3",
-"1",
-"0"
-],
-"w": "İki eşit olasılıklı sonuç vardır."
-},
-{
-"q": "Hiçbir zaman gerçekleşmeyen bir olayın olasılığı kaçtır?",
-"o": [
-"0",
-"1",
-"1/2",
-"−1"
-],
-"w": "İmkânsız olayın olasılığı 0'dır."
-}
-]
-},
-{
-"id": "karekok",
-"kaz": "8.3.1",
-"b": "Animasyon: Karekök",
-"m": "Alanı 9 birimkare olan karenin bir kenarı 3 birimdir; √9 = 3. Alanı 10 olan karenin kenarı tam sayı değildir, 3 ile 4 arasındadır. 3² = 9 ve 4² = 16 olduğundan 3 < √10 < 4 yazılır.",
-"k": "Karekök, karesi o sayıya eşit olan pozitif sayıdır.",
-"steps": [
-[
-0,
-6,
-"Alanı 9 birimkare olan karenin bir kenarı 3 birimdir: √9 = 3."
-],
-[
-6,
-13,
-"Alanı 10 olan karenin kenarı tam sayı değildir; √10, 3 ile 4 arasındadır."
-],
-[
-13,
-19,
-"3² = 9 ve 4² = 16 olduğundan √10 için √9 < √10 < √16 yazarız."
-],
-[
-19,
-24.5,
-"Karekök, karesi o sayıya eşit olan pozitif sayıdır."
-]
-],
-"q": [
-{
-"q": "√50 hangi iki tam sayı arasındadır?",
-"o": [
-"7 ile 8",
-"6 ile 7",
-"8 ile 9",
-"5 ile 6"
-],
-"w": "7² = 49 ve 8² = 64 olduğundan 7 < √50 < 8."
-},
-{
-"q": "√81 kaçtır?",
-"o": [
-"9",
-"8",
-"81",
-"18"
-],
-"w": "9² = 81 olduğundan √81 = 9."
-}
-]
-},
-{
-"id": "ozdeslik",
-"kaz": "8.6.1",
-"b": "Animasyon: Tam kare özdeşliği",
-"m": "Kenarı (a + b) olan karenin alanı, a² ve b² alanlı iki kare ile alanları ab olan iki dikdörtgenin toplamıdır. Buradan (a + b)² = a² + 2ab + b² bulunur. a = 3 ve b = 2 için 5² = 9 + 12 + 4 = 25 olur.",
-"k": "(a + b)² = a² + 2ab + b².",
-"steps": [
-[
-0,
-6,
-"Kenarı (a + b) olan karenin alanı (a + b)² dir."
-],
-[
-6,
-14,
-"Bu kare, a² ve b² alanlı iki kare ile alanları ab olan iki dikdörtgene ayrılır."
-],
-[
-14,
-21,
-"Parçaların alanları toplamı: (a + b)² = a² + 2ab + b² olur."
-],
-[
-21,
-26.5,
-"Sayılarla: a = 3, b = 2 için 5² = 9 + 12 + 4 = 25."
-]
-],
-"q": [
-{
-"q": "(x + 3)² açılımı hangisidir?",
-"o": [
-"x² + 6x + 9",
-"x² + 9",
-"x² + 3x + 9",
-"x² + 6x + 6"
-],
-"w": "(a + b)² = a² + 2ab + b² ve a = x, b = 3."
-},
-{
-"q": "(a + b)² ifadesindeki 2ab terimi neyi gösterir?",
-"o": [
-"İki dikdörtgenin alanı toplamını",
-"Bir karenin alanını",
-"Çevreyi",
-"Hipotenüsü"
-],
-"w": "Alanı ab olan iki dikdörtgen vardır."
-}
-]
-}
+ {
+  "id": "pisagor",
+  "kaz": "8.9.1",
+  "b": "Animasyon: Pisagor bağıntısı",
+  "m": "Dik üçgende dik kenarlar üzerine çizilen karelerin alanları toplamı, hipotenüs üzerine çizilen karenin alanına eşittir. 3-4-5 üçgeninde 9 + 16 = 25 olur. Bağıntı a² + b² = c² biçiminde yazılır.",
+  "k": "Dik üçgende a² + b² = c².",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Dik üçgende dik kenarlara a ve b, hipotenüse c denir."
+   ],
+   [
+    6.0,
+    12.0,
+    "Örnek olarak kenarları 3, 4 ve 5 olan üçgene bakalım."
+   ],
+   [
+    12.0,
+    18.0,
+    "Her kenar üzerine bir kare çizelim."
+   ],
+   [
+    18.0,
+    24.0,
+    "Dik kenarlardaki karelerin alanları 9 ve 16'dır."
+   ],
+   [
+    24.0,
+    30.0,
+    "Hipotenüs üzerindeki karenin alanı 25'tir."
+   ],
+   [
+    30.0,
+    36.0,
+    "Dokuz artı on altı, yirmi beşe eşittir."
+   ],
+   [
+    36.0,
+    42.0,
+    "Pisagor bağıntısı: a kare artı b kare eşittir c kare."
+   ],
+   [
+    42.0,
+    48.0,
+    "Bu bağıntı yalnızca dik üçgenlerde kullanılır."
+   ],
+   [
+    48.0,
+    54.84,
+    "Dik üçgende dik kenarların kareleri toplamı hipotenüsün karesine eşittir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Dik kenarları 6 ve 8 olan dik üçgenin hipotenüsü kaçtır?",
+    "o": [
+     "10",
+     "12",
+     "14",
+     "48"
+    ],
+    "w": "6² + 8² = 36 + 64 = 100 ve √100 = 10."
+   },
+   {
+    "q": "Pisagor bağıntısı hangi üçgende kullanılır?",
+    "o": [
+     "Dik üçgende",
+     "Eşkenar üçgende",
+     "Her üçgende",
+     "Yalnızca ikizkenar üçgende"
+    ],
+    "w": "Bağıntı dik üçgene özgüdür."
+   }
+  ]
+ },
+ {
+  "id": "dogrusal",
+  "kaz": "8.7.1",
+  "b": "Animasyon: Eğim ve doğrunun denklemi",
+  "m": "y = mx + n doğrusunda m eğimdir, n ise doğrunun y eksenini kestiği noktadır. m büyüdükçe doğru dikleşir; m negatifse doğru aşağı iner. Eğim, x bir birim artınca y'nin ne kadar değiştiğini gösterir.",
+  "k": "m eğimi, n y eksenini kesim noktasını verir.",
+  "steps": [
+   [
+    0.0,
+    7.24,
+    "Doğrusal fonksiyon f(x) eşittir m x artı n biçimindedir; grafiği bir doğrudur."
+   ],
+   [
+    7.24,
+    13.24,
+    "f(x) = 2x + 3 için x sıfırken f sıfır üç olur."
+   ],
+   [
+    13.24,
+    19.24,
+    "n, doğrunun y eksenini kestiği noktadır."
+   ],
+   [
+    19.24,
+    25.24,
+    "n değişince doğru yukarı ya da aşağı kayar."
+   ],
+   [
+    25.24,
+    31.24,
+    "m eğimdir: m büyüdükçe doğru dikleşir."
+   ],
+   [
+    31.24,
+    37.24,
+    "m negatifse doğru aşağı iner."
+   ],
+   [
+    37.24,
+    43.24,
+    "Eğim, x bir birim artınca y'nin ne kadar değiştiğini gösterir."
+   ],
+   [
+    43.24,
+    49.24,
+    "m eşittir delta y bölü delta x."
+   ],
+   [
+    49.24,
+    56.08,
+    "f(x) = mx + n doğrusunda m eğimi, n ise y eksenini kestiği noktayı verir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "y = 2x + 3 doğrusunun eğimi kaçtır?",
+    "o": [
+     "2",
+     "3",
+     "5",
+     "1"
+    ],
+    "w": "x'in katsayısı eğimdir."
+   },
+   {
+    "q": "y = 2x + 3 doğrusu y eksenini hangi noktada keser?",
+    "o": [
+     "(0, 3)",
+     "(0, 2)",
+     "(3, 0)",
+     "(2, 0)"
+    ],
+    "w": "x = 0 için y = 3 olur."
+   }
+  ]
+ },
+ {
+  "id": "ebob-ekok",
+  "kaz": "8.1.2",
+  "b": "Animasyon: EBOB ve EKOK",
+  "m": "12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır; en büyüğü EBOB'dur. 12×18'lik dikdörtgen, kenarı 6 olan kare karolarla artmadan döşenebilir. Ortak katlardan en küçüğü EKOK'tur.",
+  "k": "EBOB ortak bölenlerin en büyüğü, EKOK ortak katların en küçüğüdür.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır."
+   ],
+   [
+    6.0,
+    12.0,
+    "Bunların en büyüğü EBOB'dur."
+   ],
+   [
+    12.0,
+    20.68,
+    "12'ye 18'lik dikdörtgeni artmadan kare karolarla döşemek için karo kenarı ortak bölen olmalıdır."
+   ],
+   [
+    20.68,
+    26.68,
+    "Bu kenarın en büyüğü 6'dır."
+   ],
+   [
+    26.68,
+    32.68,
+    "4 ve 6'nın katlarını yazarsak ilk ortak katları 12'dir."
+   ],
+   [
+    32.68,
+    38.68,
+    "Bu sayı EKOK'tur."
+   ],
+   [
+    38.68,
+    45.92,
+    "EBOB en büyük ortak karo kenarını, EKOK en küçük ortak tekrar noktasını verir."
+   ],
+   [
+    45.92,
+    51.92,
+    "EBOB en büyük ortak bölen, EKOK en küçük ortak kattır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "12 ve 18'in EBOB'u kaçtır?",
+    "o": [
+     "6",
+     "3",
+     "36",
+     "2"
+    ],
+    "w": "Ortak bölenlerin en büyüğü 6'dır."
+   },
+   {
+    "q": "12 ve 18'in EKOK'u kaçtır?",
+    "o": [
+     "36",
+     "6",
+     "72",
+     "216"
+    ],
+    "w": "12 ve 18'in ortak katlarının en küçüğü 36'dır."
+   }
+  ]
+ },
+ {
+  "id": "olasilik",
+  "kaz": "8.5.1",
+  "b": "Animasyon: Deneysel ve teorik olasılık",
+  "m": "Bir para çok kez atıldığında Tura sayısının atış sayısına oranına göreli sıklık denir. Deney sayısı arttıkça deneysel olasılık, teorik olasılık olan 1/2 değerine yaklaşır. Olasılık her zaman 0 ile 1 arasındadır.",
+  "k": "Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Bir para birçok kez atılır; her atışta Yazı ya da Tura gelir."
+   ],
+   [
+    6.0,
+    12.0,
+    "Tura sayısının atış sayısına oranına göreli sıklık denir."
+   ],
+   [
+    12.0,
+    18.0,
+    "Az sayıda atışta bu oran çok değişir."
+   ],
+   [
+    18.0,
+    25.96,
+    "Çok sayıda denemede göreli sıklık, teorik olasılık olan bir bölü iki değerine yaklaşır."
+   ],
+   [
+    25.96,
+    32.24,
+    "Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır."
+   ],
+   [
+    32.24,
+    38.52,
+    "Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Adil bir paranın atılmasında Tura gelme olasılığı kaçtır?",
+    "o": [
+     "1/2",
+     "1/3",
+     "1",
+     "0"
+    ],
+    "w": "İki eşit olasılıklı sonuç vardır."
+   },
+   {
+    "q": "Hiçbir zaman gerçekleşmeyen bir olayın olasılığı kaçtır?",
+    "o": [
+     "0",
+     "1",
+     "1/2",
+     "−1"
+    ],
+    "w": "İmkânsız olayın olasılığı 0'dır."
+   }
+  ]
+ },
+ {
+  "id": "karekok",
+  "kaz": "8.3.1",
+  "b": "Animasyon: Karekök",
+  "m": "Alanı 9 birimkare olan karenin bir kenarı 3 birimdir; √9 = 3. Alanı 10 olan karenin kenarı tam sayı değildir, 3 ile 4 arasındadır. 3² = 9 ve 4² = 16 olduğundan 3 < √10 < 4 yazılır.",
+  "k": "Karekök, karesi o sayıya eşit olan pozitif sayıdır.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Alanı 9 birimkare olan karenin bir kenarı 3 birimdir."
+   ],
+   [
+    6.0,
+    12.0,
+    "Yani karekök dokuz eşittir üç."
+   ],
+   [
+    12.0,
+    18.0,
+    "Alanı 10 olan karenin kenarı tam sayı değildir."
+   ],
+   [
+    18.0,
+    24.0,
+    "Karekök on, 3 ile 4 arasındadır."
+   ],
+   [
+    24.0,
+    32.28,
+    "3 kare 9 ve 4 kare 16 olduğundan karekök 9 küçüktür karekök 10 küçüktür karekök 16 yazarız."
+   ],
+   [
+    32.28,
+    38.28,
+    "Karekök, karesi o sayıya eşit olan pozitif sayıdır."
+   ],
+   [
+    38.28,
+    47.04,
+    "Karekök, karesi o sayıya eşit olan pozitif sayıdır; tam kare olmayanlar iki tam sayı arasındadır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "√50 hangi iki tam sayı arasındadır?",
+    "o": [
+     "7 ile 8",
+     "6 ile 7",
+     "8 ile 9",
+     "5 ile 6"
+    ],
+    "w": "7² = 49 ve 8² = 64 olduğundan 7 < √50 < 8."
+   },
+   {
+    "q": "√81 kaçtır?",
+    "o": [
+     "9",
+     "8",
+     "81",
+     "18"
+    ],
+    "w": "9² = 81 olduğundan √81 = 9."
+   }
+  ]
+ },
+ {
+  "id": "ozdeslik",
+  "kaz": "8.6.1",
+  "b": "Animasyon: Tam kare özdeşliği",
+  "m": "Kenarı (a + b) olan karenin alanı, a² ve b² alanlı iki kare ile alanları ab olan iki dikdörtgenin toplamıdır. Buradan (a + b)² = a² + 2ab + b² bulunur. a = 3 ve b = 2 için 5² = 9 + 12 + 4 = 25 olur.",
+  "k": "(a + b)² = a² + 2ab + b².",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Kenarı a artı b olan karenin alanı a artı b'nin karesidir."
+   ],
+   [
+    6.0,
+    13.96,
+    "Bu kare, a kare ve b kare alanlı iki kare ile alanları ab olan iki dikdörtgene ayrılır."
+   ],
+   [
+    13.96,
+    22.08,
+    "Parçaların alanları toplamı: a artı b'nin karesi eşittir a kare artı iki a b artı b kare."
+   ],
+   [
+    22.08,
+    28.08,
+    "a üç, b iki için 5 kare, 9 artı 12 artı 4'e eşittir."
+   ],
+   [
+    28.08,
+    34.08,
+    "Sonuç 25'tir."
+   ],
+   [
+    34.08,
+    40.08,
+    "(a + b)² = a² + 2ab + b²; alan modeliyle görülür."
+   ]
+  ],
+  "q": [
+   {
+    "q": "(x + 3)² açılımı hangisidir?",
+    "o": [
+     "x² + 6x + 9",
+     "x² + 9",
+     "x² + 3x + 9",
+     "x² + 6x + 6"
+    ],
+    "w": "(a + b)² = a² + 2ab + b² ve a = x, b = 3."
+   },
+   {
+    "q": "(a + b)² ifadesindeki 2ab terimi neyi gösterir?",
+    "o": [
+     "İki dikdörtgenin alanı toplamını",
+     "Bir karenin alanını",
+     "Çevreyi",
+     "Hipotenüsü"
+    ],
+    "w": "Alanı ab olan iki dikdörtgen vardır."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

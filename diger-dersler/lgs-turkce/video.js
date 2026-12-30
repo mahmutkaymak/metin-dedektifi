@@ -1,159 +1,175 @@
 /* LGS Türkçe · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "gercek-mecaz",
-"kaz": "8.3.5",
-"b": "Animasyon: Gerçek, mecaz ve terim anlam",
-"m": "Sözcük asıl anlamıyla kullanılırsa gerçek anlam kazanır: soğuk su. Asıl anlamının dışında kullanılırsa mecaz anlam kazanır: soğuk bir insan. Bir bilim ya da sanat dalına özgü sözcükler terim anlam taşır: hipotenüs. Anlam, cümlenin bağlamına bakılarak belirlenir.",
-"k": "Gerçek: asıl anlam; mecaz: yan anlam; terim: alana özgü anlam.",
-"steps": [
-[
-0,
-7,
-"Sözcük, sözlükteki asıl anlamıyla kullanılırsa gerçek anlam kazanır."
-],
-[
-7,
-14,
-"Sözcük, asıl anlamının dışında başka bir anlamda kullanılırsa mecaz anlam kazanır."
-],
-[
-14,
-21,
-"Bir bilim ya da sanat dalına özgü sözcüklere terim, bu anlama terim anlam denir."
-],
-[
-21,
-26.5,
-"Anlamı belirlemek için cümlenin bağlamına bakılır."
-]
-],
-"q": [
-{
-"q": "\"Dağ gibi adam\" ifadesindeki \"dağ\" hangi anlamdadır?",
-"o": [
-"Mecaz anlam",
-"Gerçek anlam",
-"Terim anlam",
-"Somut anlam"
-],
-"w": "Dağ burada güçlü ve heybetli anlamında kullanılmıştır."
-},
-{
-"q": "\"Hipotenüs\" sözcüğü hangi anlam türüne örnektir?",
-"o": [
-"Terim anlam",
-"Mecaz anlam",
-"Gerçek anlam",
-"Yan anlam"
-],
-"w": "Matematik alanına özgü bir sözcüktür."
-}
-]
-},
-{
-"id": "soz-sanatlari",
-"kaz": "8.3.7",
-"b": "Animasyon: Söz sanatları",
-"m": "Benzetmede bir varlık başka bir varlığa benzetilir: aslan gibi çocuk. Kişileştirmede insan olmayan varlıklara insana ait özellikler verilir: rüzgâr fısıldadı. Konuşturmada varlıklar insan gibi konuşturulur. Abartmada bir durum gerçekte olandan fazla ya da az gösterilir.",
-"k": "Benzetme, kişileştirme, konuşturma ve abartma temel söz sanatlarıdır.",
-"steps": [
-[
-0,
-7,
-"Benzetmede bir varlık, aralarındaki ortak özellik yüzünden başka bir varlığa benzetilir."
-],
-[
-7,
-14,
-"Kişileştirmede insan olmayan varlıklara insana ait özellikler verilir."
-],
-[
-14,
-21,
-"Konuşturmada (intak) varlıklar, insan gibi konuşturulur."
-],
-[
-21,
-28.5,
-"Abartmada (mübalağa) bir durum gerçekte olandan fazla ya da az gösterilir."
-]
-],
-"q": [
-{
-"q": "\"Rüzgâr fısıldadı.\" cümlesinde hangi söz sanatı vardır?",
-"o": [
-"Kişileştirme",
-"Benzetme",
-"Abartma",
-"Konuşturma"
-],
-"w": "Rüzgâra insan özelliği (fısıldamak) verilmiştir."
-},
-{
-"q": "\"Yüz yıldır seni bekliyorum.\" cümlesinde hangi söz sanatı vardır?",
-"o": [
-"Abartma",
-"Benzetme",
-"Kişileştirme",
-"Konuşturma"
-],
-"w": "Bekleme süresi gerçekte olandan fazla gösterilmiştir."
-}
-]
-},
-{
-"id": "neden-sonuc",
-"kaz": "8.3.20-35a",
-"b": "Animasyon: Neden-sonuç ve amaç-sonuç",
-"m": "Neden-sonuç cümlesinde bir olayın nedeni ile sonucu birlikte verilir; \"için, -den dolayı, çünkü\" nedeni bildirir. Amaç-sonuç cümlesinde yapılan işin amacı belirtilir: \"diye, için\". Neden? sorusu nedeni, Ne için? sorusu amacı bulur.",
-"k": "Neden? sorusu nedeni, Ne için? sorusu amacı bulur.",
-"steps": [
-[
-0,
-7,
-"Neden-sonuç cümlesinde bir olayın nedeni ile sonucu birlikte verilir."
-],
-[
-7,
-14,
-"\"için, -den dolayı, çünkü\" gibi sözcükler neden bildirir."
-],
-[
-14,
-21,
-"Amaç-sonuçta ise yapılan işin amacı belirtilir: \"diye, için\"."
-],
-[
-21,
-26.5,
-"Soru: \"Neden?\" ise neden, \"Ne için?\" ise amaç aranır."
-]
-],
-"q": [
-{
-"q": "\"Hasta olduğu için okula gelemedi.\" cümlesinde ilişki hangisidir?",
-"o": [
-"Neden-sonuç",
-"Amaç-sonuç",
-"Koşul-sonuç",
-"Karşılaştırma"
-],
-"w": "Gelememe, hastalığın sonucudur."
-},
-{
-"q": "\"Sınavı kazanmak için çok çalıştı.\" cümlesinde ilişki hangisidir?",
-"o": [
-"Amaç-sonuç",
-"Neden-sonuç",
-"Öznel-nesnel",
-"Koşul-sonuç"
-],
-"w": "Çalışmanın amacı sınavı kazanmaktır."
-}
-]
-}
+ {
+  "id": "gercek-mecaz",
+  "kaz": "8.3.5",
+  "b": "Animasyon: Gerçek, mecaz ve terim anlam",
+  "m": "Sözcük asıl anlamıyla kullanılırsa gerçek anlam kazanır: soğuk su. Asıl anlamının dışında kullanılırsa mecaz anlam kazanır: soğuk bir insan. Bir bilim ya da sanat dalına özgü sözcükler terim anlam taşır: hipotenüs. Anlam, cümlenin bağlamına bakılarak belirlenir.",
+  "k": "Gerçek: asıl anlam; mecaz: yan anlam; terim: alana özgü anlam.",
+  "steps": [
+   [
+    0.0,
+    6.44,
+    "Sözcük, sözlükteki asıl anlamıyla kullanılırsa gerçek anlam kazanır."
+   ],
+   [
+    6.44,
+    14.0,
+    "Sözcük, asıl anlamının dışında başka bir anlamda kullanılırsa mecaz anlam kazanır."
+   ],
+   [
+    14.0,
+    21.4,
+    "Bir bilim ya da sanat dalına özgü sözcüklere terim, bu anlama terim anlam denir."
+   ],
+   [
+    21.4,
+    27.4,
+    "Anlamı belirlemek için cümlenin bağlamına bakılır."
+   ],
+   [
+    27.4,
+    33.4,
+    "Gerçek: asıl anlam; mecaz: yan anlam; terim: alana özgü anlam."
+   ]
+  ],
+  "q": [
+   {
+    "q": "\"Dağ gibi adam\" ifadesindeki \"dağ\" hangi anlamdadır?",
+    "o": [
+     "Mecaz anlam",
+     "Gerçek anlam",
+     "Terim anlam",
+     "Somut anlam"
+    ],
+    "w": "Dağ burada güçlü ve heybetli anlamında kullanılmıştır."
+   },
+   {
+    "q": "\"Hipotenüs\" sözcüğü hangi anlam türüne örnektir?",
+    "o": [
+     "Terim anlam",
+     "Mecaz anlam",
+     "Gerçek anlam",
+     "Yan anlam"
+    ],
+    "w": "Matematik alanına özgü bir sözcüktür."
+   }
+  ]
+ },
+ {
+  "id": "soz-sanatlari",
+  "kaz": "8.3.7",
+  "b": "Animasyon: Söz sanatları",
+  "m": "Benzetmede bir varlık başka bir varlığa benzetilir: aslan gibi çocuk. Kişileştirmede insan olmayan varlıklara insana ait özellikler verilir: rüzgâr fısıldadı. Konuşturmada varlıklar insan gibi konuşturulur. Abartmada bir durum gerçekte olandan fazla ya da az gösterilir.",
+  "k": "Benzetme, kişileştirme, konuşturma ve abartma temel söz sanatlarıdır.",
+  "steps": [
+   [
+    0.0,
+    8.04,
+    "Benzetmede bir varlık, aralarındaki ortak özellik yüzünden başka bir varlığa benzetilir."
+   ],
+   [
+    8.04,
+    14.64,
+    "Kişileştirmede insan olmayan varlıklara insana ait özellikler verilir."
+   ],
+   [
+    14.64,
+    20.64,
+    "Konuşturmada (intak) varlıklar, insan gibi konuşturulur."
+   ],
+   [
+    20.64,
+    27.56,
+    "Abartmada (mübalağa) bir durum gerçekte olandan fazla ya da az gösterilir."
+   ],
+   [
+    27.56,
+    34.08,
+    "Benzetme, kişileştirme, konuşturma ve abartma temel söz sanatlarıdır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "\"Rüzgâr fısıldadı.\" cümlesinde hangi söz sanatı vardır?",
+    "o": [
+     "Kişileştirme",
+     "Benzetme",
+     "Abartma",
+     "Konuşturma"
+    ],
+    "w": "Rüzgâra insan özelliği (fısıldamak) verilmiştir."
+   },
+   {
+    "q": "\"Yüz yıldır seni bekliyorum.\" cümlesinde hangi söz sanatı vardır?",
+    "o": [
+     "Abartma",
+     "Benzetme",
+     "Kişileştirme",
+     "Konuşturma"
+    ],
+    "w": "Bekleme süresi gerçekte olandan fazla gösterilmiştir."
+   }
+  ]
+ },
+ {
+  "id": "neden-sonuc",
+  "kaz": "8.3.20-35a",
+  "b": "Animasyon: Neden-sonuç ve amaç-sonuç",
+  "m": "Neden-sonuç cümlesinde bir olayın nedeni ile sonucu birlikte verilir; \"için, -den dolayı, çünkü\" nedeni bildirir. Amaç-sonuç cümlesinde yapılan işin amacı belirtilir: \"diye, için\". Neden? sorusu nedeni, Ne için? sorusu amacı bulur.",
+  "k": "Neden? sorusu nedeni, Ne için? sorusu amacı bulur.",
+  "steps": [
+   [
+    0.0,
+    6.52,
+    "Neden-sonuç cümlesinde bir olayın nedeni ile sonucu birlikte verilir."
+   ],
+   [
+    6.52,
+    12.52,
+    "\"İçin, -den dolayı, çünkü\" gibi sözcükler neden bildirir."
+   ],
+   [
+    12.52,
+    18.52,
+    "Amaç-sonuçta ise yapılan işin amacı belirtilir: \"diye, için\"."
+   ],
+   [
+    18.52,
+    24.52,
+    "Soru \"Neden?\" ise neden, \"Ne için?\" ise amaç aranır."
+   ],
+   [
+    24.52,
+    30.52,
+    "Neden? sorusu nedeni, Ne için? sorusu amacı bulur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "\"Hasta olduğu için okula gelemedi.\" cümlesinde ilişki hangisidir?",
+    "o": [
+     "Neden-sonuç",
+     "Amaç-sonuç",
+     "Koşul-sonuç",
+     "Karşılaştırma"
+    ],
+    "w": "Gelememe, hastalığın sonucudur."
+   },
+   {
+    "q": "\"Sınavı kazanmak için çok çalıştı.\" cümlesinde ilişki hangisidir?",
+    "o": [
+     "Amaç-sonuç",
+     "Neden-sonuç",
+     "Öznel-nesnel",
+     "Koşul-sonuç"
+    ],
+    "w": "Çalışmanın amacı sınavı kazanmaktır."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

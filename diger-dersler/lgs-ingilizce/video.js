@@ -1,261 +1,287 @@
 /* LGS İngilizce · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "invitations",
-"kaz": "E1",
-"b": "Animasyon: Davet, kabul ve ret",
-"m": "Davet etmek için \"Would you like to ...?\" kalıbı kullanılır. Kabul ederken \"I'd love to!\" ya da \"Sure, why not?\" denir. Reddederken önce özür dilenir, sonra neden söylenir: \"I'm afraid I can't. I have homework.\" Alternatif önermek için \"What about ...?\" kullanılır.",
-"k": "Davet: Would you like to...? Kabul: I'd love to! Ret: I'm afraid I can't.",
-"steps": [
-[
-0,
-7,
-"Davet etmek için \"Would you like to ...?\" kalıbını kullanırız."
-],
-[
-7,
-14,
-"Daveti kabul ederken \"I'd love to!\" ya da \"Sure, why not?\" deriz."
-],
-[
-14,
-21,
-"Reddederken önce özür dileriz, sonra nedenini söyleriz: \"I'm afraid I can't.\""
-],
-[
-21,
-26.5,
-"Alternatif önermek için \"What about ...?\" kalıbı kullanılır."
-]
-],
-"q": [
-{
-"q": "Bir daveti nazikçe reddetmek için hangisi kullanılır?",
-"o": [
-"I'm afraid I can't.",
-"I'd love to!",
-"Sure, why not?",
-"What about Saturday?"
-],
-"w": "\"I'm afraid I can't.\" nazik bir ret kalıbıdır."
-},
-{
-"q": "\"What about Saturday?\" cümlesi ne işe yarar?",
-"o": [
-"Alternatif önermeye",
-"Daveti kabul etmeye",
-"Özür dilemeye",
-"Telefonu kapatmaya"
-],
-"w": "\"What about ...?\" yeni bir öneri sunar."
-}
-]
-},
-{
-"id": "phone",
-"kaz": "E4",
-"b": "Animasyon: Telefon konuşması",
-"m": "Telefonda \"Hello, may I speak to Ali?\" diyerek aranan kişi istenir. \"Speaking.\" cevabı \"benim\" demektir; \"Hold on, please.\" ise bekleyin anlamına gelir. Kişi yoksa \"Can I take a message?\" diye mesaj bırakılması önerilir.",
-"k": "May I speak to...? ile aranan kişi istenir.",
-"steps": [
-[
-0,
-7,
-"Telefonda konuşmayı \"Hello, may I speak to ...?\" diyerek başlatırız."
-],
-[
-7,
-14,
-"Karşı taraf \"Speaking.\" derse aranan kişi telefondadır; \"Hold on, please.\" derse bekleriz."
-],
-[
-14,
-21,
-"Kişi yoksa \"Can I take a message?\" diye mesaj bırakmayı öneririz."
-],
-[
-21,
-26.5,
-"Konuşma \"Thanks for calling. Goodbye!\" ile nazikçe bitirilir."
-]
-],
-"q": [
-{
-"q": "Telefonda \"Speaking.\" cevabı ne anlama gelir?",
-"o": [
-"Aranan kişi benim",
-"Yanlış numara",
-"Mesaj bırakın",
-"Sonra arayın"
-],
-"w": "\"Speaking.\" aranan kişinin kendisi olduğunu bildirir."
-},
-{
-"q": "\"Can I take a message?\" ne zaman söylenir?",
-"o": [
-"Aranan kişi orada değilse",
-"Telefonu açarken",
-"Selamlaşırken",
-"Teşekkür ederken"
-],
-"w": "Kişi yoksa mesaj almayı önerir."
-}
-]
-},
-{
-"id": "chores",
-"kaz": "E8",
-"b": "Animasyon: must, should, mustn't, don't have to",
-"m": "\"must\" zorunluluğu, \"should\" tavsiyeyi bildirir. \"mustn't\" yasak anlamındadır; \"don't have to\" ise yapmak zorunda olmadığını anlatır. Bu ikisi aynı anlama gelmez.",
-"k": "mustn't = yasak; don't have to = gerek yok.",
-"steps": [
-[
-0,
-7,
-"\"must\" zorunluluğu bildirir: \"I must clean my room.\""
-],
-[
-7,
-14,
-"\"should\" tavsiye verir: \"You should help your mother.\""
-],
-[
-14,
-21,
-"\"mustn't\" yasak bildirir; \"don't have to\" ise gerek olmadığını anlatır."
-],
-[
-21,
-28.5,
-"Dikkat: mustn't (yasak) ile don't have to (zorunlu değil) aynı anlama gelmez."
-]
-],
-"q": [
-{
-"q": "\"You mustn't touch it.\" cümlesi ne anlatır?",
-"o": [
-"Yasak",
-"Gerek yok",
-"Tavsiye",
-"İzin"
-],
-"w": "\"mustn't\" yasak bildirir."
-},
-{
-"q": "\"I don't have to cook today.\" ne demektir?",
-"o": [
-"Bugün yemek yapmam gerekmiyor",
-"Bugün yemek yapmam yasak",
-"Bugün yemek yapmalıyım",
-"Yemek yapamam"
-],
-"w": "\"don't have to\" zorunluluk olmadığını gösterir."
-}
-]
-},
-{
-"id": "recipe-order",
-"kaz": "E3",
-"b": "Animasyon: Tarifte sıralama",
-"m": "Tarifte sırayı \"First, Then, Next, Finally\" belirtir. First ilk, Then sonraki, Next bir sonraki, Finally en son adımı gösterir. Emir cümleleri fiilin yalın hâliyle kurulur: wash, cut, add, serve.",
-"k": "First → Then → Next → Finally.",
-"steps": [
-[
-0,
-7,
-"Tarif verirken sırayı \"First, Then, Next, Finally\" ile belirtiriz."
-],
-[
-7,
-14,
-"\"First\" ilk adımı, \"Then\" ondan sonraki adımı gösterir."
-],
-[
-14,
-21,
-"\"Next\" bir sonraki adımı, \"Finally\" en son adımı belirtir."
-],
-[
-21,
-28.5,
-"Emir cümleleri fiilin yalın hâliyle kurulur: \"wash, cut, add\"."
-]
-],
-"q": [
-{
-"q": "Tarifte en son adımı hangi sözcük gösterir?",
-"o": [
-"Finally",
-"First",
-"Then",
-"Next"
-],
-"w": "Finally \"son olarak\" demektir."
-},
-{
-"q": "\"Wash the vegetables.\" cümlesi hangi tür cümledir?",
-"o": [
-"Emir cümlesi",
-"Soru cümlesi",
-"Geçmiş zaman",
-"Olumsuz cümle"
-],
-"w": "Yalın fiil ile kurulan cümle emir bildirir."
-}
-]
-},
-{
-"id": "natural-forces",
-"kaz": "E10",
-"b": "Animasyon: Doğal afet sözcükleri",
-"m": "Earthquake deprem, flood sel, volcano yanardağ, tornado hortum, avalanche çığ ve drought kuraklık demektir. Afet anında sakin kalınmalı ve talimatlara uyulmalıdır: \"Stay calm!\"",
-"k": "earthquake, flood, volcano, tornado, avalanche, drought.",
-"steps": [
-[
-0,
-7,
-"Doğal afetler: earthquake (deprem) ve flood (sel)."
-],
-[
-7,
-14,
-"Volcano (yanardağ) ve tornado (hortum) de önemli doğa olaylarıdır."
-],
-[
-14,
-21,
-"Avalanche (çığ) ve drought (kuraklık) diğer sözcüklerdir."
-],
-[
-21,
-28.5,
-"Afette sakin kalıp talimatlara uymak çok önemlidir: \"Stay calm!\""
-]
-],
-"q": [
-{
-"q": "\"Flood\" sözcüğünün Türkçesi nedir?",
-"o": [
-"Sel",
-"Deprem",
-"Hortum",
-"Kuraklık"
-],
-"w": "Flood: sel."
-},
-{
-"q": "\"Drought\" sözcüğü neyi ifade eder?",
-"o": [
-"Kuraklığı",
-"Çığı",
-"Yanardağı",
-"Depremi"
-],
-"w": "Drought: uzun süre yağış olmaması, kuraklık."
-}
-]
-}
+ {
+  "id": "invitations",
+  "kaz": "E1",
+  "b": "Animasyon: Davet, kabul ve ret",
+  "m": "Davet etmek için \"Would you like to ...?\" kalıbı kullanılır. Kabul ederken \"I'd love to!\" ya da \"Sure, why not?\" denir. Reddederken önce özür dilenir, sonra neden söylenir: \"I'm afraid I can't. I have homework.\" Alternatif önermek için \"What about ...?\" kullanılır.",
+  "k": "Davet: Would you like to...? Kabul: I'd love to! Ret: I'm afraid I can't.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Davet etmek için \"Would you like to ...?\" kalıbını kullanırız."
+   ],
+   [
+    6.0,
+    12.2,
+    "Daveti kabul ederken \"I'd love to!\" ya da \"Sure, why not?\" deriz."
+   ],
+   [
+    12.2,
+    19.36,
+    "Reddederken önce özür dileriz, sonra nedenini söyleriz: \"I'm afraid I can't.\""
+   ],
+   [
+    19.36,
+    25.36,
+    "Alternatif önermek için \"What about ...?\" kalıbı kullanılır."
+   ],
+   [
+    25.36,
+    32.2,
+    "Davet: Would you like to...? Kabul: I'd love to! Ret: I'm afraid I can't."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Bir daveti nazikçe reddetmek için hangisi kullanılır?",
+    "o": [
+     "I'm afraid I can't.",
+     "I'd love to!",
+     "Sure, why not?",
+     "What about Saturday?"
+    ],
+    "w": "\"I'm afraid I can't.\" nazik bir ret kalıbıdır."
+   },
+   {
+    "q": "\"What about Saturday?\" cümlesi ne işe yarar?",
+    "o": [
+     "Alternatif önermeye",
+     "Daveti kabul etmeye",
+     "Özür dilemeye",
+     "Telefonu kapatmaya"
+    ],
+    "w": "\"What about ...?\" yeni bir öneri sunar."
+   }
+  ]
+ },
+ {
+  "id": "phone",
+  "kaz": "E4",
+  "b": "Animasyon: Telefon konuşması",
+  "m": "Telefonda \"Hello, may I speak to Ali?\" diyerek aranan kişi istenir. \"Speaking.\" cevabı \"benim\" demektir; \"Hold on, please.\" ise bekleyin anlamına gelir. Kişi yoksa \"Can I take a message?\" diye mesaj bırakılması önerilir.",
+  "k": "May I speak to...? ile aranan kişi istenir.",
+  "steps": [
+   [
+    0.0,
+    6.44,
+    "Telefonda konuşmayı \"Hello, may I speak to ...?\" diyerek başlatırız."
+   ],
+   [
+    6.44,
+    14.64,
+    "Karşı taraf \"Speaking.\" derse aranan kişi telefondadır; \"Hold on, please.\" derse bekleriz."
+   ],
+   [
+    14.64,
+    20.84,
+    "Kişi yoksa \"Can I take a message?\" diye mesaj bırakmayı öneririz."
+   ],
+   [
+    20.84,
+    26.84,
+    "Konuşma \"Thanks for calling. Goodbye!\" ile nazikçe bitirilir."
+   ],
+   [
+    26.84,
+    32.84,
+    "May I speak to...? ile aranan kişi istenir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Telefonda \"Speaking.\" cevabı ne anlama gelir?",
+    "o": [
+     "Aranan kişi benim",
+     "Yanlış numara",
+     "Mesaj bırakın",
+     "Sonra arayın"
+    ],
+    "w": "\"Speaking.\" aranan kişinin kendisi olduğunu bildirir."
+   },
+   {
+    "q": "\"Can I take a message?\" ne zaman söylenir?",
+    "o": [
+     "Aranan kişi orada değilse",
+     "Telefonu açarken",
+     "Selamlaşırken",
+     "Teşekkür ederken"
+    ],
+    "w": "Kişi yoksa mesaj almayı önerir."
+   }
+  ]
+ },
+ {
+  "id": "chores",
+  "kaz": "E8",
+  "b": "Animasyon: must, should, mustn't, don't have to",
+  "m": "\"must\" zorunluluğu, \"should\" tavsiyeyi bildirir. \"mustn't\" yasak anlamındadır; \"don't have to\" ise yapmak zorunda olmadığını anlatır. Bu ikisi aynı anlama gelmez.",
+  "k": "mustn't = yasak; don't have to = gerek yok.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "\"must\" zorunluluğu bildirir; \"should\" tavsiye verir."
+   ],
+   [
+    6.0,
+    12.0,
+    "\"mustn't\" yasak bildirir: \"You mustn't touch it.\""
+   ],
+   [
+    12.0,
+    18.0,
+    "\"don't have to\" ise gerek olmadığını anlatır."
+   ],
+   [
+    18.0,
+    25.16,
+    "Dikkat: mustn't (yasak) ile don't have to (zorunlu değil) aynı anlama gelmez."
+   ],
+   [
+    25.16,
+    31.16,
+    "mustn't = yasak; don't have to = gerek yok."
+   ]
+  ],
+  "q": [
+   {
+    "q": "\"You mustn't touch it.\" cümlesi ne anlatır?",
+    "o": [
+     "Yasak",
+     "Gerek yok",
+     "Tavsiye",
+     "İzin"
+    ],
+    "w": "\"mustn't\" yasak bildirir."
+   },
+   {
+    "q": "\"I don't have to cook today.\" ne demektir?",
+    "o": [
+     "Bugün yemek yapmam gerekmiyor",
+     "Bugün yemek yapmam yasak",
+     "Bugün yemek yapmalıyım",
+     "Yemek yapamam"
+    ],
+    "w": "\"don't have to\" zorunluluk olmadığını gösterir."
+   }
+  ]
+ },
+ {
+  "id": "recipe-order",
+  "kaz": "E3",
+  "b": "Animasyon: Tarifte sıralama",
+  "m": "Tarifte sırayı \"First, Then, Next, Finally\" belirtir. First ilk, Then sonraki, Next bir sonraki, Finally en son adımı gösterir. Emir cümleleri fiilin yalın hâliyle kurulur: wash, cut, add, serve.",
+  "k": "First → Then → Next → Finally.",
+  "steps": [
+   [
+    0.0,
+    6.28,
+    "Tarif verirken sırayı \"First, Then, Next, Finally\" ile belirtiriz."
+   ],
+   [
+    6.28,
+    12.28,
+    "\"First\" ilk adımı, \"Then\" ondan sonraki adımı gösterir."
+   ],
+   [
+    12.28,
+    18.28,
+    "\"Next\" bir sonraki adımı, \"Finally\" en son adımı belirtir."
+   ],
+   [
+    18.28,
+    24.28,
+    "Emir cümleleri fiilin yalın hâliyle kurulur: \"wash, cut, add\"."
+   ],
+   [
+    24.28,
+    30.28,
+    "First → Then → Next → Finally."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Tarifte en son adımı hangi sözcük gösterir?",
+    "o": [
+     "Finally",
+     "First",
+     "Then",
+     "Next"
+    ],
+    "w": "Finally \"son olarak\" demektir."
+   },
+   {
+    "q": "\"Wash the vegetables.\" cümlesi hangi tür cümledir?",
+    "o": [
+     "Emir cümlesi",
+     "Soru cümlesi",
+     "Geçmiş zaman",
+     "Olumsuz cümle"
+    ],
+    "w": "Yalın fiil ile kurulan cümle emir bildirir."
+   }
+  ]
+ },
+ {
+  "id": "natural-forces",
+  "kaz": "E10",
+  "b": "Animasyon: Doğal afet sözcükleri",
+  "m": "Earthquake deprem, flood sel, volcano yanardağ, tornado hortum, avalanche çığ ve drought kuraklık demektir. Afet anında sakin kalınmalı ve talimatlara uyulmalıdır: \"Stay calm!\"",
+  "k": "earthquake, flood, volcano, tornado, avalanche, drought.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Doğal afetler: earthquake (deprem) ve flood (sel)."
+   ],
+   [
+    6.0,
+    12.28,
+    "Volcano (yanardağ) ve tornado (hortum) de önemli doğa olaylarıdır."
+   ],
+   [
+    12.28,
+    18.28,
+    "Avalanche (çığ) ve drought (kuraklık) diğer sözcüklerdir."
+   ],
+   [
+    18.28,
+    24.4,
+    "Afette sakin kalıp talimatlara uymak çok önemlidir: \"Stay calm!\""
+   ],
+   [
+    24.4,
+    30.4,
+    "earthquake, flood, volcano, tornado, avalanche, drought."
+   ]
+  ],
+  "q": [
+   {
+    "q": "\"Flood\" sözcüğünün Türkçesi nedir?",
+    "o": [
+     "Sel",
+     "Deprem",
+     "Hortum",
+     "Kuraklık"
+    ],
+    "w": "Flood: sel."
+   },
+   {
+    "q": "\"Drought\" sözcüğü neyi ifade eder?",
+    "o": [
+     "Kuraklığı",
+     "Çığı",
+     "Yanardağı",
+     "Depremi"
+    ],
+    "w": "Drought: uzun süre yağış olmaması, kuraklık."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

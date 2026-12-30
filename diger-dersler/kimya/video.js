@@ -1,414 +1,591 @@
 /* Kimya Dedektifi · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "atom-modelleri",
-"kaz": "9.1.3",
-"b": "Animasyon: Atom modellerinin gelişimi",
-"m": "Dalton atomu bölünemez, dolu bir küre sandı. Thomson, pozitif yük içine gömülü elektronlar önerdi. Rutherford pozitif yükü ve kütleyi küçük bir çekirdekte topladı; atom çoğunlukla boşluktur. Bohr elektronları çekirdek çevresinde belirli enerji düzeylerine yerleştirdi.",
-"k": "Dalton → Thomson → Rutherford → Bohr: her model bir öncekinin eksiğini giderir.",
-"steps": [
-[
-0,
-7,
-"Dalton atomu bölünemez, içi dolu bir küre olarak düşündü."
-],
-[
-7,
-14,
-"Thomson: pozitif yük içine gömülü elektronlar (üzümlü kek modeli)."
-],
-[
-14,
-21,
-"Rutherford: pozitif yük ve kütle çekirdekte toplanır, elektronlar etrafında döner."
-],
-[
-21,
-28.5,
-"Bohr: elektronlar çekirdek çevresinde belirli enerji düzeylerinde (yörüngelerde) bulunur."
-]
-],
-"q": [
-{
-"q": "Atomun merkezinde küçük ve yoğun bir çekirdek olduğunu öneren bilim insanı kimdir?",
-"o": [
-"Rutherford",
-"Dalton",
-"Thomson",
-"Bohr"
-],
-"w": "Rutherford'un deneyi pozitif yükün küçük bir çekirdekte toplandığını gösterdi."
-},
-{
-"q": "Elektronların belirli enerji düzeylerinde bulunduğunu söyleyen model hangisidir?",
-"o": [
-"Bohr modeli",
-"Dalton modeli",
-"Thomson modeli",
-"Rutherford modeli"
-],
-"w": "Bohr modelinde elektronlar yörünge adı verilen enerji düzeylerindedir."
-}
-]
-},
-{
-"id": "iyonik-bag",
-"kaz": "9.2.2",
-"b": "Animasyon: İyonik bağın oluşumu (NaCl)",
-"m": "Sodyumun son katmanında 1, klorun 7 elektronu vardır. Sodyum elektron verip Na⁺, klor elektron alıp Cl⁻ olur ve ikisi de kararlı hâle gelir. Zıt yüklü iyonlar birbirini çeker; bu bağa iyonik bağ denir.",
-"k": "İyonik bağ: metal elektron verir, ametal alır; zıt yüklü iyonlar çekişir.",
-"steps": [
-[
-0,
-7,
-"Sodyum (Na) son katmanında 1, klor (Cl) 7 elektron taşır."
-],
-[
-7,
-14,
-"Na bir elektron verir, Cl bir elektron alır: oktet kuralıyla kararlı olurlar."
-],
-[
-14,
-21,
-"Na⁺ ve Cl⁻ zıt yüklü iyonlar olarak elektrostatik çekimle birbirine bağlanır."
-],
-[
-21,
-28.5,
-"Metalle ametal arasındaki bu bağ iyonik bağdır; iyonlar kristal örgüde dizilir."
-]
-],
-"q": [
-{
-"q": "İyonik bağ hangi atomlar arasında oluşur?",
-"o": [
-"Metal ile ametal",
-"İki ametal",
-"İki metal",
-"Soy gaz ile metal"
-],
-"w": "Metal elektron verir, ametal elektron alır."
-},
-{
-"q": "Sodyum klorla bileşik oluştururken ne olur?",
-"o": [
-"Elektron verip Na⁺ olur",
-"Elektron alıp Na⁻ olur",
-"Elektronları ortak kullanır",
-"Çekirdeği değişir"
-],
-"w": "Na son katmandaki tek elektronunu vererek kararlı hâle geçer."
-}
-]
-},
-{
-"id": "metalik-bag",
-"kaz": "9.2.1",
-"b": "Animasyon: Metalik bağ ve elektron denizi",
-"m": "Metal atomları son katman elektronlarını kolayca verir. Pozitif iyonlar arasında serbest elektronlar dolaşır; buna elektron denizi denir. İyonlarla elektron denizi arasındaki çekim metalik bağdır. Serbest elektronlar metallerin elektriği ve ısıyı iyi iletmesini sağlar.",
-"k": "Metalik bağ: (+) iyonlar ile serbest elektron denizi arasındaki çekimdir.",
-"steps": [
-[
-0,
-6,
-"Metal atomları son katman elektronlarını kolayca verir."
-],
-[
-6,
-13,
-"Serbest kalan elektronlar, pozitif iyonlar arasında dolaşır: elektron denizi."
-],
-[
-13,
-20,
-"Pozitif iyonlarla elektron denizi arasındaki çekim metalik bağdır."
-],
-[
-20,
-26.5,
-"Serbest elektronlar sayesinde metaller elektriği ve ısıyı iletir, tel ve levha hâline getirilebilir."
-]
-],
-"q": [
-{
-"q": "Metallerin elektriği iyi iletmesinin nedeni nedir?",
-"o": [
-"Serbest elektronlar",
-"Pozitif iyonlar",
-"Nötron fazlalığı",
-"Kovalent bağlar"
-],
-"w": "Serbest elektronlar yük taşıyıcıdır."
-},
-{
-"q": "Metalik bağda pozitif iyonlar neyle çekim yapar?",
-"o": [
-"Elektron denizi",
-"Nötronlar",
-"Negatif iyonlar",
-"Ortak elektron çiftleri"
-],
-"w": "Metalik bağ, katyonlar ile elektron denizi arasındaki çekimdir."
-}
-]
-},
-{
-"id": "gaz-ozellikleri",
-"kaz": "10.1.8",
-"b": "Animasyon: Gazların özellikleri",
-"m": "Gaz tanecikleri sürekli ve rastgele hareket eder; kabın çeperine çarparak basınç oluşturur. Sıcaklık artınca tanecikler hızlanır ve basınç artar. Hacim küçülünce çarpmalar sıklaşır, basınç artar. Sabit mol sayısında P·V/T sabittir.",
-"k": "Basınç sıcaklıkla doğru, hacimle ters orantılıdır.",
-"steps": [
-[
-0,
-7,
-"Gaz tanecikleri sürekli ve rastgele hareket eder, kabın çeperine çarparak basınç yapar."
-],
-[
-7,
-14,
-"Sıcaklık artınca tanecikler hızlanır; çarpma sayısı ve basınç artar."
-],
-[
-14,
-21,
-"Hacim küçülünce tanecikler çeperlere daha sık çarpar ve basınç artar."
-],
-[
-21,
-28.5,
-"Gaz basıncı; sıcaklıkla doğru, hacimle ters orantılıdır (sabit mol sayısında)."
-]
-],
-"q": [
-{
-"q": "Sabit hacimde gazın sıcaklığı artarsa basıncı ne olur?",
-"o": [
-"Artar",
-"Azalır",
-"Değişmez",
-"Sıfır olur"
-],
-"w": "Tanecikler hızlanır, çeperlere daha sık ve daha sert çarpar."
-},
-{
-"q": "Sabit sıcaklıkta gazın hacmi küçülürse basıncı ne olur?",
-"o": [
-"Artar",
-"Azalır",
-"Değişmez",
-"Önce azalır sonra artar"
-],
-"w": "Hacimle basınç ters orantılıdır."
-}
-]
-},
-{
-"id": "polar-apolar",
-"kaz": "9.2.5",
-"b": "Animasyon: Polar ve apolar moleküller",
-"m": "Bağ elektronları elektronegatifliği büyük atoma yaklaşır. H₂O açısaldır; oksijen tarafı kısmi negatif, hidrojen tarafı kısmi pozitiftir ve molekül polardır. CO₂ doğrusaldır; iki dipol zıt yönlü olduğundan birbirini götürür ve molekül apolardır.",
-"k": "Net dipol varsa molekül polar, yoksa apolardır. Benzer benzeri çözer.",
-"steps": [
-[
-0,
-7,
-"Bağ yapan elektronlar, elektronegatifliği büyük atoma daha yakın durur."
-],
-[
-7,
-14,
-"H₂O'da O elektronları çeker: kısmi (−) oksijende, kısmi (+) hidrojenlerde; molekül kutupludur."
-],
-[
-14,
-21,
-"CO₂'de iki kutuplu bağ zıt yönlüdür; etkileri birbirini götürür, molekül apolardır."
-],
-[
-21,
-28.5,
-"Polar molekül polar çözücüde, apolar molekül apolar çözücüde çözünür: benzer benzeri çözer."
-]
-],
-"q": [
-{
-"q": "Aşağıdakilerden hangisi apolar bir moleküldür?",
-"o": [
-"CO₂",
-"H₂O",
-"NH₃",
-"HCl"
-],
-"w": "CO₂ doğrusaldır ve dipoller birbirini götürür."
-},
-{
-"q": "Su molekülünün polar olmasının nedeni nedir?",
-"o": [
-"Açısal yapı ve kutuplu bağlar",
-"Doğrusal yapı",
-"Bağ olmaması",
-"Elektron fazlalığı"
-],
-"w": "Açısal yapıda dipoller birbirini götürmez."
-}
-]
-},
-{
-"id": "difuzyon",
-"kaz": "10.1.11",
-"b": "Animasyon: Difüzyon ve efüzyon",
-"m": "Difüzyon, gaz tanecikleri rastgele hareket ettiği için derişimin yüksek olduğu yerden düşük olduğu yere yayılmasıdır. Aynı sıcaklıkta hafif gazlar daha hızlı yayılır. Efüzyon, gazın küçük bir delikten boşluğa sızmasıdır.",
-"k": "Hafif gaz daha hızlı yayılır; hız mol kütlesinin karekökü ile ters orantılıdır.",
-"steps": [
-[
-0,
-6,
-"Difüzyon: gaz tanecikleri, derişimin yüksek olduğu yerden düşük olduğu yere yayılır."
-],
-[
-6,
-13,
-"Kapaktan çıkan koku, tanecikler rastgele hareket ettiği için odaya yayılır."
-],
-[
-13,
-21,
-"Aynı sıcaklıkta hafif gazlar daha hızlı yayılır: H₂, O₂'den daha hızlıdır."
-],
-[
-21,
-26.5,
-"Efüzyon: gazın küçük bir delikten boşluğa sızmasıdır; hız yine kütleyle ters ilişkilidir."
-]
-],
-"q": [
-{
-"q": "Aynı sıcaklıkta H₂ ve O₂ gazlarından hangisi daha hızlı yayılır?",
-"o": [
-"H₂",
-"O₂",
-"İkisi eşit",
-"Hiçbiri"
-],
-"w": "Mol kütlesi küçük olan gaz daha hızlıdır."
-},
-{
-"q": "Difüzyon hangi yönde gerçekleşir?",
-"o": [
-"Derişimin yüksek olduğu yerden düşük olduğu yere",
-"Düşükten yükseğe",
-"Yalnızca yukarı",
-"Yalnızca aşağı"
-],
-"w": "Taneciklerin rastgele hareketi derişim farkını giderir."
-}
-]
-},
-{
-"id": "le-chatelier",
-"kaz": "11.2.5",
-"b": "Animasyon: Le Chatelier ilkesi",
-"m": "Dengedeki sisteme derişim, sıcaklık veya basınç gibi bir etki yapılırsa denge bu etkiyi azaltacak yöne kayar. NO₂ eklenirse denge N₂O₄ yönüne, sistem ısıtılırsa endotermik yöne kayar.",
-"k": "Denge, yapılan etkiyi azaltacak yönde kayar.",
-"steps": [
-[
-0,
-7,
-"Denge tepkimesinde ileri ve geri tepkime aynı hızda sürer; derişimler sabit kalır."
-],
-[
-7,
-14,
-"Ürün (NO₂) eklenirse denge girdi yönüne kayar; ortam bu değişimi azaltmaya çalışır."
-],
-[
-14,
-21,
-"Sıcaklık artırılırsa denge endotermik yöne, azaltılırsa ekzotermik yöne kayar."
-],
-[
-21,
-28.5,
-"Le Chatelier: dengeye yapılan etkiyi azaltacak yönde denge kayar."
-]
-],
-"q": [
-{
-"q": "Dengedeki sisteme ürün eklenirse denge nasıl kayar?",
-"o": [
-"Girenler yönüne",
-"Ürünler yönüne",
-"Kaymaz",
-"Önce ürüne sonra girene"
-],
-"w": "Sistem eklenen maddeyi azaltmaya çalışır."
-},
-{
-"q": "Sıcaklık artırılırsa denge hangi yöne kayar?",
-"o": [
-"Endotermik yöne",
-"Ekzotermik yöne",
-"Kaymaz",
-"Gaz sayısı fazla yöne"
-],
-"w": "Isı alan yön ısıtma etkisini azaltır."
-}
-]
-},
-{
-"id": "ph-olcegi",
-"kaz": "11.2.6",
-"b": "Animasyon: pH ölçeği",
-"m": "Saf suda H⁺ ve OH⁻ derişimi eşittir ve pH 7'dir. pH 7'den küçükse çözelti asidik, büyükse baziktir. pH = −log[H⁺] olduğu için pH bir birim azalınca H⁺ derişimi 10 kat artar.",
-"k": "pH 7 nötr; 7'den küçük asit, büyük baz. Skala logaritmiktir.",
-"steps": [
-[
-0,
-6,
-"Saf suda H⁺ ve OH⁻ derişimleri eşittir; pH = 7 nötrdür."
-],
-[
-6,
-13,
-"pH < 7 asidik: H⁺ derişimi fazla. Limon suyu ve mide asidi buna örnektir."
-],
-[
-13,
-20,
-"pH > 7 bazik: OH⁻ derişimi fazla. Sabunlu su ve çamaşır suyu buna örnektir."
-],
-[
-20,
-26.5,
-"pH bir azalınca H⁺ derişimi 10 kat artar; skala logaritmiktir."
-]
-],
-"q": [
-{
-"q": "pH değeri 3 olan çözelti için ne söylenir?",
-"o": [
-"Asidiktir",
-"Baziktir",
-"Nötrdür",
-"Tampondur"
-],
-"w": "pH 7'den küçük çözeltiler asidiktir."
-},
-{
-"q": "pH 4'ten pH 3'e inildiğinde H⁺ derişimi nasıl değişir?",
-"o": [
-"10 kat artar",
-"2 kat artar",
-"10 kat azalır",
-"Değişmez"
-],
-"w": "pH ölçeği logaritmiktir."
-}
-]
-}
+ {
+  "id": "atom-modelleri",
+  "kaz": "9.1.3",
+  "b": "Animasyon: Atom modellerinin gelişimi",
+  "m": "Dalton atomu bölünemez, dolu bir küre sandı. Thomson, pozitif yük içine gömülü elektronlar önerdi. Rutherford pozitif yükü ve kütleyi küçük bir çekirdekte topladı; atom çoğunlukla boşluktur. Bohr elektronları çekirdek çevresinde belirli enerji düzeylerine yerleştirdi.",
+  "k": "Dalton → Thomson → Rutherford → Bohr: her model bir öncekinin eksiğini giderir.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Dalton atomu bölünemeyen, içi dolu bir küre olarak düşündü."
+   ],
+   [
+    6.0,
+    14.12,
+    "Ona göre her elementin atomu kendine özgüdür ve atomlar birleşerek bileşikleri oluşturur."
+   ],
+   [
+    14.12,
+    23.36,
+    "Thomson elektronu keşfetti. Atomu, pozitif yüklü bir kürenin içine gömülü elektronlar olarak tasarladı."
+   ],
+   [
+    23.36,
+    29.36,
+    "Bu model üzümlü kek modeli olarak bilinir."
+   ],
+   [
+    29.36,
+    38.36,
+    "Rutherford altın yapraktan alfa parçacıkları geçirdi: çoğu düz geçti, çok azı saptı veya geri döndü."
+   ],
+   [
+    38.36,
+    46.64,
+    "Sonuç: pozitif yük ve kütle küçük bir çekirdekte toplanmıştır; atom büyük ölçüde boşluktur."
+   ],
+   [
+    46.64,
+    55.24,
+    "Bohr elektronları çekirdek çevresinde belirli enerji düzeylerine, yani yörüngelere yerleştirdi."
+   ],
+   [
+    55.24,
+    62.0,
+    "Elektron enerji alırsa üst düzeye çıkar; enerji verirse alt düzeye iner."
+   ],
+   [
+    62.0,
+    70.68,
+    "Her model bir öncekinin eksiğini giderir: küre, üzümlü kek, çekirdekli atom ve enerji düzeyleri."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Atomun merkezinde küçük ve yoğun bir çekirdek olduğunu öneren bilim insanı kimdir?",
+    "o": [
+     "Rutherford",
+     "Dalton",
+     "Thomson",
+     "Bohr"
+    ],
+    "w": "Rutherford'un deneyi pozitif yükün küçük bir çekirdekte toplandığını gösterdi."
+   },
+   {
+    "q": "Elektronların belirli enerji düzeylerinde bulunduğunu söyleyen model hangisidir?",
+    "o": [
+     "Bohr modeli",
+     "Dalton modeli",
+     "Thomson modeli",
+     "Rutherford modeli"
+    ],
+    "w": "Bohr modelinde elektronlar yörünge adı verilen enerji düzeylerindedir."
+   }
+  ]
+ },
+ {
+  "id": "iyonik-bag",
+  "kaz": "9.2.2",
+  "b": "Animasyon: İyonik bağın oluşumu (NaCl)",
+  "m": "Sodyumun son katmanında 1, klorun 7 elektronu vardır. Sodyum elektron verip Na⁺, klor elektron alıp Cl⁻ olur ve ikisi de kararlı hâle gelir. Zıt yüklü iyonlar birbirini çeker; bu bağa iyonik bağ denir.",
+  "k": "İyonik bağ: metal elektron verir, ametal alır; zıt yüklü iyonlar çekişir.",
+  "steps": [
+   [
+    0.0,
+    6.84,
+    "Sodyumun son katmanında bir, klorun son katmanında yedi elektron bulunur."
+   ],
+   [
+    6.84,
+    12.84,
+    "Sodyum bir metal, klor bir ametaldir."
+   ],
+   [
+    12.84,
+    19.28,
+    "Sodyum son katmandaki tek elektronunu verir, klor bir elektron alır."
+   ],
+   [
+    19.28,
+    27.24,
+    "Böylece ikisi de oktet kuralına uyar ve kararlı hâle gelir; Na⁺ ve Cl⁻ iyonları oluşur."
+   ],
+   [
+    27.24,
+    34.32,
+    "Na⁺ ve Cl⁻ zıt yüklü iyonlardır ve elektrostatik çekimle birbirine bağlanır."
+   ],
+   [
+    34.32,
+    40.32,
+    "Metal ile ametal arasındaki bu bağa iyonik bağ denir."
+   ],
+   [
+    40.32,
+    48.04,
+    "Bileşikte iyonlar tek tek moleküller oluşturmaz; düzenli bir kristal örgüde dizilir."
+   ],
+   [
+    48.04,
+    54.04,
+    "Bu yüzden iyonik bileşikler katı hâlde sert ve kırılgandır."
+   ],
+   [
+    54.04,
+    63.76,
+    "İyonik bağda metal elektron verir, ametal alır; zıt yüklü iyonlar çekimle bağlanır ve kristal örgü oluşturur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "İyonik bağ hangi atomlar arasında oluşur?",
+    "o": [
+     "Metal ile ametal",
+     "İki ametal",
+     "İki metal",
+     "Soy gaz ile metal"
+    ],
+    "w": "Metal elektron verir, ametal elektron alır."
+   },
+   {
+    "q": "Sodyum klorla bileşik oluştururken ne olur?",
+    "o": [
+     "Elektron verip Na⁺ olur",
+     "Elektron alıp Na⁻ olur",
+     "Elektronları ortak kullanır",
+     "Çekirdeği değişir"
+    ],
+    "w": "Na son katmandaki tek elektronunu vererek kararlı hâle geçer."
+   }
+  ]
+ },
+ {
+  "id": "metalik-bag",
+  "kaz": "9.2.1",
+  "b": "Animasyon: Metalik bağ ve elektron denizi",
+  "m": "Metal atomları son katman elektronlarını kolayca verir. Pozitif iyonlar arasında serbest elektronlar dolaşır; buna elektron denizi denir. İyonlarla elektron denizi arasındaki çekim metalik bağdır. Serbest elektronlar metallerin elektriği ve ısıyı iyi iletmesini sağlar.",
+  "k": "Metalik bağ: (+) iyonlar ile serbest elektron denizi arasındaki çekimdir.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Metal atomları son katman elektronlarını kolayca verir."
+   ],
+   [
+    6.0,
+    12.0,
+    "Geriye pozitif yüklü iyonlar kalır."
+   ],
+   [
+    12.0,
+    18.0,
+    "Serbest kalan elektronlar, pozitif iyonlar arasında dolaşır."
+   ],
+   [
+    18.0,
+    24.0,
+    "Buna elektron denizi denir."
+   ],
+   [
+    24.0,
+    30.28,
+    "Pozitif iyonlarla elektron denizi arasındaki çekim metalik bağdır."
+   ],
+   [
+    30.28,
+    36.48,
+    "Serbest elektronlar sayesinde metaller elektriği ve ısıyı iletir."
+   ],
+   [
+    36.48,
+    42.48,
+    "Ayrıca tel ve levha hâline getirilebilir."
+   ],
+   [
+    42.48,
+    49.64,
+    "Metalik bağ, pozitif iyonlar ile serbest elektron denizi arasındaki çekimdir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Metallerin elektriği iyi iletmesinin nedeni nedir?",
+    "o": [
+     "Serbest elektronlar",
+     "Pozitif iyonlar",
+     "Nötron fazlalığı",
+     "Kovalent bağlar"
+    ],
+    "w": "Serbest elektronlar yük taşıyıcıdır."
+   },
+   {
+    "q": "Metalik bağda pozitif iyonlar neyle çekim yapar?",
+    "o": [
+     "Elektron denizi",
+     "Nötronlar",
+     "Negatif iyonlar",
+     "Ortak elektron çiftleri"
+    ],
+    "w": "Metalik bağ, katyonlar ile elektron denizi arasındaki çekimdir."
+   }
+  ]
+ },
+ {
+  "id": "gaz-ozellikleri",
+  "kaz": "10.1.8",
+  "b": "Animasyon: Gazların özellikleri",
+  "m": "Gaz tanecikleri sürekli ve rastgele hareket eder; kabın çeperine çarparak basınç oluşturur. Sıcaklık artınca tanecikler hızlanır ve basınç artar. Hacim küçülünce çarpmalar sıklaşır, basınç artar. Sabit mol sayısında P·V/T sabittir.",
+  "k": "Basınç sıcaklıkla doğru, hacimle ters orantılıdır.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Gaz tanecikleri sürekli ve rastgele hareket eder."
+   ],
+   [
+    6.0,
+    12.0,
+    "Kabın çeperine çarparak basınç oluşturur."
+   ],
+   [
+    12.0,
+    18.0,
+    "Sıcaklık artınca tanecikler hızlanır."
+   ],
+   [
+    18.0,
+    24.0,
+    "Çarpma sayısı ve basınç artar."
+   ],
+   [
+    24.0,
+    30.0,
+    "Hacim küçülünce tanecikler çeperlere daha sık çarpar."
+   ],
+   [
+    30.0,
+    36.0,
+    "Bu yüzden basınç artar."
+   ],
+   [
+    36.0,
+    42.0,
+    "Gaz basıncı; sıcaklıkla doğru, hacimle ters orantılıdır."
+   ],
+   [
+    42.0,
+    48.0,
+    "Mol sayısı sabitse P çarpı V bölü T sabittir."
+   ],
+   [
+    48.0,
+    54.0,
+    "Gaz basıncı sıcaklıkla doğru, hacimle ters orantılıdır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Sabit hacimde gazın sıcaklığı artarsa basıncı ne olur?",
+    "o": [
+     "Artar",
+     "Azalır",
+     "Değişmez",
+     "Sıfır olur"
+    ],
+    "w": "Tanecikler hızlanır, çeperlere daha sık ve daha sert çarpar."
+   },
+   {
+    "q": "Sabit sıcaklıkta gazın hacmi küçülürse basıncı ne olur?",
+    "o": [
+     "Artar",
+     "Azalır",
+     "Değişmez",
+     "Önce azalır sonra artar"
+    ],
+    "w": "Hacimle basınç ters orantılıdır."
+   }
+  ]
+ },
+ {
+  "id": "polar-apolar",
+  "kaz": "9.2.5",
+  "b": "Animasyon: Polar ve apolar moleküller",
+  "m": "Bağ elektronları elektronegatifliği büyük atoma yaklaşır. H₂O açısaldır; oksijen tarafı kısmi negatif, hidrojen tarafı kısmi pozitiftir ve molekül polardır. CO₂ doğrusaldır; iki dipol zıt yönlü olduğundan birbirini götürür ve molekül apolardır.",
+  "k": "Net dipol varsa molekül polar, yoksa apolardır. Benzer benzeri çözer.",
+  "steps": [
+   [
+    0.0,
+    6.68,
+    "Bağ yapan elektronlar, elektronegatifliği büyük atoma daha yakın durur."
+   ],
+   [
+    6.68,
+    13.84,
+    "Oksijende kısmi negatif, hidrojenlerde kısmi pozitif yük oluşur; su polardır."
+   ],
+   [
+    13.84,
+    19.84,
+    "CO₂ doğrusaldır; iki kutuplu bağ zıt yöndedir."
+   ],
+   [
+    19.84,
+    25.84,
+    "Etkileri birbirini götürür ve molekül apolar olur."
+   ],
+   [
+    25.84,
+    31.84,
+    "Net dipol varsa molekül polar, yoksa apolardır."
+   ],
+   [
+    31.84,
+    38.52,
+    "Polar maddeler polar çözücüde, apolar maddeler apolar çözücüde çözünür."
+   ],
+   [
+    38.52,
+    44.52,
+    "Yani benzer benzeri çözer."
+   ],
+   [
+    44.52,
+    51.04,
+    "Net dipol varsa molekül polar, yoksa apolardır; benzer benzeri çözer."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Aşağıdakilerden hangisi apolar bir moleküldür?",
+    "o": [
+     "CO₂",
+     "H₂O",
+     "NH₃",
+     "HCl"
+    ],
+    "w": "CO₂ doğrusaldır ve dipoller birbirini götürür."
+   },
+   {
+    "q": "Su molekülünün polar olmasının nedeni nedir?",
+    "o": [
+     "Açısal yapı ve kutuplu bağlar",
+     "Doğrusal yapı",
+     "Bağ olmaması",
+     "Elektron fazlalığı"
+    ],
+    "w": "Açısal yapıda dipoller birbirini götürmez."
+   }
+  ]
+ },
+ {
+  "id": "difuzyon",
+  "kaz": "10.1.11",
+  "b": "Animasyon: Difüzyon ve efüzyon",
+  "m": "Difüzyon, gaz tanecikleri rastgele hareket ettiği için derişimin yüksek olduğu yerden düşük olduğu yere yayılmasıdır. Aynı sıcaklıkta hafif gazlar daha hızlı yayılır. Efüzyon, gazın küçük bir delikten boşluğa sızmasıdır.",
+  "k": "Hafif gaz daha hızlı yayılır; hız mol kütlesinin karekökü ile ters orantılıdır.",
+  "steps": [
+   [
+    0.0,
+    8.28,
+    "Difüzyon, gaz taneciklerinin derişimin yüksek olduğu yerden düşük olduğu yere yayılmasıdır."
+   ],
+   [
+    8.28,
+    15.28,
+    "Kapaktan çıkan koku, tanecikler rastgele hareket ettiği için odaya yayılır."
+   ],
+   [
+    15.28,
+    21.28,
+    "Aynı sıcaklıkta hafif gazlar daha hızlı yayılır."
+   ],
+   [
+    21.28,
+    27.28,
+    "Örneğin hidrojen, oksijenden daha hızlıdır."
+   ],
+   [
+    27.28,
+    33.28,
+    "Efüzyon, gazın küçük bir delikten boşluğa sızmasıdır."
+   ],
+   [
+    33.28,
+    39.28,
+    "Hız yine kütleyle ters ilişkilidir."
+   ],
+   [
+    39.28,
+    47.24,
+    "Difüzyon derişim farkıyla, rastgele harekete bağlı yayılmadır; hafif gaz daha hızlıdır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Aynı sıcaklıkta H₂ ve O₂ gazlarından hangisi daha hızlı yayılır?",
+    "o": [
+     "H₂",
+     "O₂",
+     "İkisi eşit",
+     "Hiçbiri"
+    ],
+    "w": "Mol kütlesi küçük olan gaz daha hızlıdır."
+   },
+   {
+    "q": "Difüzyon hangi yönde gerçekleşir?",
+    "o": [
+     "Derişimin yüksek olduğu yerden düşük olduğu yere",
+     "Düşükten yükseğe",
+     "Yalnızca yukarı",
+     "Yalnızca aşağı"
+    ],
+    "w": "Taneciklerin rastgele hareketi derişim farkını giderir."
+   }
+  ]
+ },
+ {
+  "id": "le-chatelier",
+  "kaz": "11.2.5",
+  "b": "Animasyon: Le Chatelier ilkesi",
+  "m": "Dengedeki sisteme derişim, sıcaklık veya basınç gibi bir etki yapılırsa denge bu etkiyi azaltacak yöne kayar. NO₂ eklenirse denge N₂O₄ yönüne, sistem ısıtılırsa endotermik yöne kayar.",
+  "k": "Denge, yapılan etkiyi azaltacak yönde kayar.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Denge tepkimesinde ileri ve geri tepkime aynı hızda sürer."
+   ],
+   [
+    6.0,
+    12.0,
+    "Bu yüzden derişimler sabit kalır."
+   ],
+   [
+    12.0,
+    18.36,
+    "Ürün olan NO₂ eklenirse denge girdi yönüne, yani N₂O₄ yönüne kayar."
+   ],
+   [
+    18.36,
+    24.36,
+    "Ortam bu değişimi azaltmaya çalışır."
+   ],
+   [
+    24.36,
+    30.36,
+    "Sıcaklık artırılırsa denge endotermik yöne kayar."
+   ],
+   [
+    30.36,
+    36.36,
+    "Azaltılırsa ekzotermik yöne kayar."
+   ],
+   [
+    36.36,
+    43.12,
+    "Le Chatelier ilkesi: dengeye yapılan etkiyi azaltacak yönde denge kayar."
+   ],
+   [
+    43.12,
+    50.68,
+    "Dengeye yapılan etki, denge o etkiyi azaltacak yöne kayarak giderilmeye çalışılır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Dengedeki sisteme ürün eklenirse denge nasıl kayar?",
+    "o": [
+     "Girenler yönüne",
+     "Ürünler yönüne",
+     "Kaymaz",
+     "Önce ürüne sonra girene"
+    ],
+    "w": "Sistem eklenen maddeyi azaltmaya çalışır."
+   },
+   {
+    "q": "Sıcaklık artırılırsa denge hangi yöne kayar?",
+    "o": [
+     "Endotermik yöne",
+     "Ekzotermik yöne",
+     "Kaymaz",
+     "Gaz sayısı fazla yöne"
+    ],
+    "w": "Isı alan yön ısıtma etkisini azaltır."
+   }
+  ]
+ },
+ {
+  "id": "ph-olcegi",
+  "kaz": "11.2.6",
+  "b": "Animasyon: pH ölçeği",
+  "m": "Saf suda H⁺ ve OH⁻ derişimi eşittir ve pH 7'dir. pH 7'den küçükse çözelti asidik, büyükse baziktir. pH = −log[H⁺] olduğu için pH bir birim azalınca H⁺ derişimi 10 kat artar.",
+  "k": "pH 7 nötr; 7'den küçük asit, büyük baz. Skala logaritmiktir.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Saf suda H⁺ ve OH⁻ derişimleri eşittir."
+   ],
+   [
+    6.0,
+    12.0,
+    "pH değeri 7'dir ve çözelti nötrdür."
+   ],
+   [
+    12.0,
+    18.0,
+    "pH 7'den küçükse çözelti asidiktir; H⁺ derişimi fazladır."
+   ],
+   [
+    18.0,
+    24.0,
+    "Limon suyu ve mide asidi buna örnektir."
+   ],
+   [
+    24.0,
+    30.0,
+    "pH 7'den büyükse çözelti baziktir; OH⁻ derişimi fazladır."
+   ],
+   [
+    30.0,
+    36.0,
+    "Sabunlu su ve çamaşır suyu buna örnektir."
+   ],
+   [
+    36.0,
+    42.0,
+    "pH bir birim azalınca H⁺ derişimi 10 kat artar."
+   ],
+   [
+    42.0,
+    48.0,
+    "Çünkü pH eksi logaritma H⁺ derişimidir."
+   ],
+   [
+    48.0,
+    54.0,
+    "pH 7 nötr, 7'den küçük asit, büyük baz; skala logaritmiktir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "pH değeri 3 olan çözelti için ne söylenir?",
+    "o": [
+     "Asidiktir",
+     "Baziktir",
+     "Nötrdür",
+     "Tampondur"
+    ],
+    "w": "pH 7'den küçük çözeltiler asidiktir."
+   },
+   {
+    "q": "pH 4'ten pH 3'e inildiğinde H⁺ derişimi nasıl değişir?",
+    "o": [
+     "10 kat artar",
+     "2 kat artar",
+     "10 kat azalır",
+     "Değişmez"
+    ],
+    "w": "pH ölçeği logaritmiktir."
+   }
+  ]
+ }
 ];
+
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

@@ -1,414 +1,555 @@
 /* Matematik Dedektifi · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "pisagor",
-"kaz": "9.4.4",
-"b": "Animasyon: Pisagor bağıntısı",
-"m": "Dik üçgende dik kenarlar üzerine çizilen karelerin alanları toplamı, hipotenüs üzerine çizilen karenin alanına eşittir. 3-4-5 üçgeninde 9 + 16 = 25 olur. Pisagor bağıntısı a² + b² = c² biçiminde yazılır.",
-"k": "Dik üçgende a² + b² = c².",
-"steps": [
-[
-0,
-6,
-"Dik üçgende dik kenarlar a ve b, hipotenüs c'dir."
-],
-[
-6,
-14,
-"Her kenar üzerine kare çizelim: dik kenarlardaki karelerin alanları 9 ve 16."
-],
-[
-14,
-21,
-"Hipotenüs üzerindeki karenin alanı 25'tir: 9 + 16 = 25."
-],
-[
-21,
-26.5,
-"Pisagor bağıntısı: a² + b² = c² (3-4-5 üçgeni)."
-]
-],
-"q": [
-{
-"q": "Dik kenarları 3 ve 4 olan bir dik üçgende hipotenüs kaçtır?",
-"o": [
-"5",
-"6",
-"7",
-"12"
-],
-"w": "3² + 4² = 9 + 16 = 25 ve √25 = 5."
-},
-{
-"q": "Pisagor bağıntısı hangi üçgende kullanılır?",
-"o": [
-"Dik üçgende",
-"Eşkenar üçgende",
-"Her üçgende",
-"Yalnızca ikizkenar üçgende"
-],
-"w": "Bağıntı dik üçgene özgüdür."
-}
-]
-},
-{
-"id": "dogrusal-fonksiyon",
-"kaz": "9.2.1",
-"b": "Animasyon: Doğrusal fonksiyon, eğim ve kesim",
-"m": "f(x) = mx + n doğrusunda n, y eksenini kestiği noktayı belirler; n değişince doğru yukarı ya da aşağı kayar. m eğimdir; m büyüdükçe doğru dikleşir, negatifse doğru aşağı iner. Eğim m = Δy / Δx değeridir.",
-"k": "m eğimi, n y eksenini kesim noktasını verir.",
-"steps": [
-[
-0,
-6,
-"Doğrusal fonksiyon f(x) = mx + n biçimindedir; grafiği bir doğrudur."
-],
-[
-6,
-13,
-"n, doğrunun y eksenini kestiği noktadır: n değişince doğru yukarı ya da aşağı kayar."
-],
-[
-13,
-20,
-"m eğimdir: m büyüdükçe doğru dikleşir, m negatifse doğru aşağı iner."
-],
-[
-20,
-26.5,
-"Eğim, x bir birim artınca y'nin ne kadar değiştiğini gösterir."
-]
-],
-"q": [
-{
-"q": "f(x) = 2x + 3 fonksiyonunun grafiği y eksenini hangi noktada keser?",
-"o": [
-"(0, 3)",
-"(0, 2)",
-"(3, 0)",
-"(2, 0)"
-],
-"w": "x = 0 için f(0) = 3."
-},
-{
-"q": "f(x) = −x + 1 doğrusunun eğimi nedir?",
-"o": [
-"−1",
-"1",
-"0",
-"Tanımsız"
-],
-"w": "x'in katsayısı eğimdir."
-}
-]
-},
-{
-"id": "karesel-fonksiyon",
-"kaz": "10.4.2",
-"b": "Animasyon: Karesel fonksiyon ve parabol",
-"m": "f(x) = ax² + bx + c fonksiyonunun grafiği paraboldür. a > 0 ise kollar yukarı, a < 0 ise aşağı doğrudur. Tepe noktasının apsisi x = −b/2a'dır ve parabol bu dikey eksene göre simetriktir. Köklerde f(x) = 0 olur.",
-"k": "a kolların yönünü, −b/2a tepe noktasını verir.",
-"steps": [
-[
-0,
-6,
-"Karesel fonksiyon f(x) = ax² + bx + c'nin grafiği paraboldür."
-],
-[
-6,
-13,
-"a > 0 ise parabolün kolları yukarı, a < 0 ise aşağı doğrudur."
-],
-[
-13,
-20,
-"Tepe noktası x = −b/2a'da bulunur; parabol bu dikey eksene göre simetriktir."
-],
-[
-20,
-26.5,
-"Kökler, parabolün x eksenini kestiği noktalardır: f(x) = 0."
-]
-],
-"q": [
-{
-"q": "f(x) = x² − 2x − 3 parabolünün tepe noktasının apsisi kaçtır?",
-"o": [
-"1",
-"−1",
-"2",
-"3"
-],
-"w": "−b/2a = 2/2 = 1."
-},
-{
-"q": "a < 0 olan bir parabolün kolları nasıldır?",
-"o": [
-"Aşağı doğru",
-"Yukarı doğru",
-"Sağa doğru",
-"Sola doğru"
-],
-"w": "a negatifse parabol aşağı açılır."
-}
-]
-},
-{
-"id": "donusumler",
-"kaz": "9.4.1",
-"b": "Animasyon: Öteleme, yansıma ve dönme",
-"m": "Öteleme şekli yönü ve boyu değişmeden kaydırır. Yansıma şekli bir doğruya göre ayna görüntüsüne çevirir. Dönme şekli bir merkez etrafında belirli bir açı kadar döndürür. Bu dönüşümlerde kenar uzunlukları ve açılar değişmez.",
-"k": "Üç dönüşümde de şekil boyutunu korur (eş şekil).",
-"steps": [
-[
-0,
-7,
-"Öteleme: şekil yönü ve boyu değişmeden, her noktası aynı miktarda kaydırılır."
-],
-[
-7,
-14,
-"Yansıma: şekil bir doğruya göre ayna görüntüsüne çevrilir; her nokta doğruya eşit uzaklıkta."
-],
-[
-14,
-21,
-"Dönme: şekil bir merkez etrafında belirli bir açı kadar döndürülür."
-],
-[
-21,
-28.5,
-"Bu dönüşümlerde şeklin kenar uzunlukları ve açıları değişmez; şekiller eştir."
-]
-],
-"q": [
-{
-"q": "Hangi dönüşümde şekil bir doğruya göre ayna görüntüsüne çevrilir?",
-"o": [
-"Yansıma",
-"Öteleme",
-"Dönme",
-"Büyütme"
-],
-"w": "Yansımada her nokta doğruya eşit uzaklıkta karşı tarafa geçer."
-},
-{
-"q": "Öteleme, dönme ve yansımada şekle ne olmaz?",
-"o": [
-"Boyutu değişmez",
-"Boyutu iki katına çıkar",
-"Açıları değişir",
-"Kenarları kısalır"
-],
-"w": "Bu dönüşümlerde şekil eş kalır."
-}
-]
-},
-{
-"id": "ters-fonksiyon",
-"kaz": "10.4.5",
-"b": "Animasyon: Ters fonksiyon",
-"m": "f fonksiyonunda (a, b) noktası varsa ters fonksiyonda (b, a) noktası bulunur. f(2) = 1 ise f⁻¹(1) = 2 olur. f ile f⁻¹'in grafikleri y = x doğrusuna göre simetriktir. Ters fonksiyonu olan fonksiyon bire bir ve örtendir.",
-"k": "f ve f⁻¹ grafikleri y = x doğrusuna göre simetriktir.",
-"steps": [
-[
-0,
-6,
-"f fonksiyonunda (a, b) noktası varsa, ters fonksiyonda (b, a) noktası bulunur."
-],
-[
-6,
-14,
-"Yani x ile y'nin yerleri değişir: f(2) = 4 ise f⁻¹(4) = 2."
-],
-[
-14,
-21,
-"f ile f⁻¹'in grafikleri y = x doğrusuna göre simetriktir."
-],
-[
-21,
-26.5,
-"Ters fonksiyonu olan fonksiyon bire bir ve örtendir."
-]
-],
-"q": [
-{
-"q": "f(3) = 5 ise f⁻¹(5) kaçtır?",
-"o": [
-"3",
-"5",
-"8",
-"15"
-],
-"w": "Ters fonksiyonda x ile y yer değiştirir."
-},
-{
-"q": "f ve f⁻¹ grafikleri hangi doğruya göre simetriktir?",
-"o": [
-"y = x",
-"y = 0",
-"x = 0",
-"y = −x"
-],
-"w": "Simetri doğrusu y = x doğrusudur."
-}
-]
-},
-{
-"id": "ebob-ekok",
-"kaz": "10.3.2",
-"b": "Animasyon: EBOB ve EKOK",
-"m": "12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır; en büyüğü EBOB'dur. 12×18'lik dikdörtgen, kenarı 6 olan kare karolarla artmadan döşenir. 4 ve 6'nın katlarında ilk ortak kat 12'dir; bu EKOK'tur.",
-"k": "EBOB en büyük ortak bölen, EKOK en küçük ortak kattır.",
-"steps": [
-[
-0,
-7,
-"12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır; en büyüğü EBOB'dur."
-],
-[
-7,
-14,
-"12×18'lik dikdörtgeni artmadan kare karolarla döşemek için karo kenarı ortak bölen olmalı; en büyüğü 6."
-],
-[
-14,
-21,
-"EKOK: 4 ve 6'nın katlarını yazarsak ilk ortak katları 12'dir."
-],
-[
-21,
-28.5,
-"EBOB en büyük ortak karo kenarını, EKOK en küçük ortak tekrar noktasını verir."
-]
-],
-"q": [
-{
-"q": "12 ve 18 sayılarının EBOB'u kaçtır?",
-"o": [
-"6",
-"3",
-"12",
-"36"
-],
-"w": "Ortak bölenlerin en büyüğü 6'dır."
-},
-{
-"q": "4 ve 6 sayılarının EKOK'u kaçtır?",
-"o": [
-"12",
-"24",
-"2",
-"10"
-],
-"w": "İlk ortak kat 12'dir."
-}
-]
-},
-{
-"id": "deneysel-olasilik",
-"kaz": "9.7.1",
-"b": "Animasyon: Deneysel olasılık ve göreli sıklık",
-"m": "Bir para birçok kez atıldığında Tura sayısının atış sayısına oranına göreli sıklık denir. Atış sayısı arttıkça göreli sıklık, teorik olasılık olan 1/2 değerine yaklaşır.",
-"k": "Deneme sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır.",
-"steps": [
-[
-0,
-6,
-"Bir para birçok kez atılır; her atışta Yazı ya da Tura gelir."
-],
-[
-6,
-14,
-"Atış sayısı arttıkça Tura'nın göreli sıklığı (Tura sayısı ÷ atış sayısı) değişir."
-],
-[
-14,
-21,
-"Çok sayıda denemede göreli sıklık, teorik olasılık olan 1/2 değerine yaklaşır."
-],
-[
-21,
-26.5,
-"Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır."
-]
-],
-"q": [
-{
-"q": "Göreli sıklık nasıl hesaplanır?",
-"o": [
-"İstenen sonuç sayısı ÷ toplam deneme sayısı",
-"Toplam deneme sayısı ÷ istenen sonuç sayısı",
-"Sonuç sayısı − deneme sayısı",
-"Sonuç sayısı × deneme sayısı"
-],
-"w": "Göreli sıklık = istenen sonucun sayısı / toplam deneme sayısı."
-},
-{
-"q": "Atış sayısı çok arttığında Tura'nın göreli sıklığı neye yaklaşır?",
-"o": [
-"1/2",
-"1",
-"0",
-"2"
-],
-"w": "Adil bir paranın teorik olasılığı 1/2'dir."
-}
-]
-},
-{
-"id": "trigonometrik-fonksiyonlar",
-"kaz": "11.3.1",
-"b": "Animasyon: Birim çember ve trigonometrik fonksiyonlar",
-"m": "Birim çemberde θ açısının bitim kenarı çemberi P(cos θ, sin θ) noktasında keser. P'nin dikey konumu sin θ, yatay konumu cos θ'dır. Değerler −1 ile 1 arasında değişir ve 2π sonra tekrar eder; sinüs ve kosinüs dönemlidir.",
-"k": "sin θ dikey, cos θ yatay konumdur; dönemleri 2π'dir.",
-"steps": [
-[
-0,
-6,
-"Birim çemberde θ açısı, çemberi P(cos θ, sin θ) noktasında keser."
-],
-[
-6,
-14,
-"θ döndükçe P'nin dikey konumu sin θ'yı verir; bu değerler sinüs dalgasını çizer."
-],
-[
-14,
-21,
-"P'nin yatay konumu cos θ'dır; sinüs ve kosinüs −1 ile 1 arasında değişir."
-],
-[
-21,
-28.5,
-"Her 2π (360°) sonunda değerler tekrar eder: sinüs ve kosinüs dönemlidir."
-]
-],
-"q": [
-{
-"q": "Sinüs ve kosinüs fonksiyonlarının değer aralığı nedir?",
-"o": [
-"[−1, 1]",
-"[0, 1]",
-"(−∞, ∞)",
-"[−2, 2]"
-],
-"w": "Birim çemberde koordinatlar −1 ile 1 arasındadır."
-},
-{
-"q": "Sinüs fonksiyonunun periyodu kaçtır?",
-"o": [
-"2π",
-"π",
-"π/2",
-"4π"
-],
-"w": "Her 2π (360°) sonra değerler tekrar eder."
-}
-]
-}
+ {
+  "id": "pisagor",
+  "kaz": "9.4.4",
+  "b": "Animasyon: Pisagor bağıntısı",
+  "m": "Dik üçgende dik kenarlar üzerine çizilen karelerin alanları toplamı, hipotenüs üzerine çizilen karenin alanına eşittir. 3-4-5 üçgeninde 9 + 16 = 25 olur. Pisagor bağıntısı a² + b² = c² biçiminde yazılır.",
+  "k": "Dik üçgende a² + b² = c².",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Dik üçgende dik kenarlara a ve b, hipotenüse c denir."
+   ],
+   [
+    6.0,
+    12.0,
+    "Örnek olarak kenarları 3, 4 ve 5 olan üçgene bakalım."
+   ],
+   [
+    12.0,
+    18.0,
+    "Her kenar üzerine bir kare çizelim."
+   ],
+   [
+    18.0,
+    24.0,
+    "Dik kenarlardaki karelerin alanları 9 ve 16'dır."
+   ],
+   [
+    24.0,
+    30.0,
+    "Hipotenüs üzerindeki karenin alanı 25'tir."
+   ],
+   [
+    30.0,
+    36.0,
+    "Dokuz artı on altı, yirmi beşe eşittir."
+   ],
+   [
+    36.0,
+    42.0,
+    "Pisagor bağıntısı: a kare artı b kare eşittir c kare."
+   ],
+   [
+    42.0,
+    48.0,
+    "Bu bağıntı yalnızca dik üçgenlerde kullanılır."
+   ],
+   [
+    48.0,
+    54.84,
+    "Dik üçgende dik kenarların kareleri toplamı hipotenüsün karesine eşittir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Dik kenarları 3 ve 4 olan bir dik üçgende hipotenüs kaçtır?",
+    "o": [
+     "5",
+     "6",
+     "7",
+     "12"
+    ],
+    "w": "3² + 4² = 9 + 16 = 25 ve √25 = 5."
+   },
+   {
+    "q": "Pisagor bağıntısı hangi üçgende kullanılır?",
+    "o": [
+     "Dik üçgende",
+     "Eşkenar üçgende",
+     "Her üçgende",
+     "Yalnızca ikizkenar üçgende"
+    ],
+    "w": "Bağıntı dik üçgene özgüdür."
+   }
+  ]
+ },
+ {
+  "id": "dogrusal-fonksiyon",
+  "kaz": "9.2.1",
+  "b": "Animasyon: Doğrusal fonksiyon, eğim ve kesim",
+  "m": "f(x) = mx + n doğrusunda n, y eksenini kestiği noktayı belirler; n değişince doğru yukarı ya da aşağı kayar. m eğimdir; m büyüdükçe doğru dikleşir, negatifse doğru aşağı iner. Eğim m = Δy / Δx değeridir.",
+  "k": "m eğimi, n y eksenini kesim noktasını verir.",
+  "steps": [
+   [
+    0.0,
+    7.24,
+    "Doğrusal fonksiyon f(x) eşittir m x artı n biçimindedir; grafiği bir doğrudur."
+   ],
+   [
+    7.24,
+    13.24,
+    "f(x) = 2x + 3 için x sıfırken f sıfır üç olur."
+   ],
+   [
+    13.24,
+    19.24,
+    "n, doğrunun y eksenini kestiği noktadır."
+   ],
+   [
+    19.24,
+    25.24,
+    "n değişince doğru yukarı ya da aşağı kayar."
+   ],
+   [
+    25.24,
+    31.24,
+    "m eğimdir: m büyüdükçe doğru dikleşir."
+   ],
+   [
+    31.24,
+    37.24,
+    "m negatifse doğru aşağı iner."
+   ],
+   [
+    37.24,
+    43.24,
+    "Eğim, x bir birim artınca y'nin ne kadar değiştiğini gösterir."
+   ],
+   [
+    43.24,
+    49.24,
+    "m eşittir delta y bölü delta x."
+   ],
+   [
+    49.24,
+    56.08,
+    "f(x) = mx + n doğrusunda m eğimi, n ise y eksenini kestiği noktayı verir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "f(x) = 2x + 3 fonksiyonunun grafiği y eksenini hangi noktada keser?",
+    "o": [
+     "(0, 3)",
+     "(0, 2)",
+     "(3, 0)",
+     "(2, 0)"
+    ],
+    "w": "x = 0 için f(0) = 3."
+   },
+   {
+    "q": "f(x) = −x + 1 doğrusunun eğimi nedir?",
+    "o": [
+     "−1",
+     "1",
+     "0",
+     "Tanımsız"
+    ],
+    "w": "x'in katsayısı eğimdir."
+   }
+  ]
+ },
+ {
+  "id": "karesel-fonksiyon",
+  "kaz": "10.4.2",
+  "b": "Animasyon: Karesel fonksiyon ve parabol",
+  "m": "f(x) = ax² + bx + c fonksiyonunun grafiği paraboldür. a > 0 ise kollar yukarı, a < 0 ise aşağı doğrudur. Tepe noktasının apsisi x = −b/2a'dır ve parabol bu dikey eksene göre simetriktir. Köklerde f(x) = 0 olur.",
+  "k": "a kolların yönünü, −b/2a tepe noktasını verir.",
+  "steps": [
+   [
+    0.0,
+    7.32,
+    "Karesel fonksiyon f(x) eşittir a x kare artı b x artı c'nin grafiği paraboldür."
+   ],
+   [
+    7.32,
+    13.52,
+    "a pozitifse parabolün kolları yukarı, a negatifse aşağı doğrudur."
+   ],
+   [
+    13.52,
+    19.52,
+    "Tepe noktası x eşittir eksi b bölü iki a'da bulunur."
+   ],
+   [
+    19.52,
+    25.52,
+    "Parabol bu dikey eksene göre simetriktir."
+   ],
+   [
+    25.52,
+    31.52,
+    "Kökler, parabolün x eksenini kestiği noktalardır."
+   ],
+   [
+    31.52,
+    37.52,
+    "Bu noktalarda f(x) sıfır olur."
+   ],
+   [
+    37.52,
+    44.6,
+    "Parabolün kolları a'ya, tepesi −b/2a'ya, kökleri f(x)=0 denklemine bağlıdır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "f(x) = x² − 2x − 3 parabolünün tepe noktasının apsisi kaçtır?",
+    "o": [
+     "1",
+     "−1",
+     "2",
+     "3"
+    ],
+    "w": "−b/2a = 2/2 = 1."
+   },
+   {
+    "q": "a < 0 olan bir parabolün kolları nasıldır?",
+    "o": [
+     "Aşağı doğru",
+     "Yukarı doğru",
+     "Sağa doğru",
+     "Sola doğru"
+    ],
+    "w": "a negatifse parabol aşağı açılır."
+   }
+  ]
+ },
+ {
+  "id": "donusumler",
+  "kaz": "9.4.1",
+  "b": "Animasyon: Öteleme, yansıma ve dönme",
+  "m": "Öteleme şekli yönü ve boyu değişmeden kaydırır. Yansıma şekli bir doğruya göre ayna görüntüsüne çevirir. Dönme şekli bir merkez etrafında belirli bir açı kadar döndürür. Bu dönüşümlerde kenar uzunlukları ve açılar değişmez.",
+  "k": "Üç dönüşümde de şekil boyutunu korur (eş şekil).",
+  "steps": [
+   [
+    0.0,
+    7.16,
+    "Öteleme: şekil yönü ve boyu değişmeden, her noktası aynı miktarda kaydırılır."
+   ],
+   [
+    7.16,
+    13.16,
+    "Yansıma: şekil bir doğruya göre ayna görüntüsüne çevrilir."
+   ],
+   [
+    13.16,
+    19.16,
+    "Her nokta doğruya eşit uzaklıkta karşı tarafa geçer."
+   ],
+   [
+    19.16,
+    25.52,
+    "Dönme: şekil bir merkez etrafında belirli bir açı kadar döndürülür."
+   ],
+   [
+    25.52,
+    31.52,
+    "Bu dönüşümlerde şeklin kenar uzunlukları ve açıları değişmez."
+   ],
+   [
+    31.52,
+    37.52,
+    "Şekil ile görüntüsü eştir."
+   ],
+   [
+    37.52,
+    43.72,
+    "Öteleme, yansıma ve dönmede şekil boyutunu korur; şekiller eştir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Hangi dönüşümde şekil bir doğruya göre ayna görüntüsüne çevrilir?",
+    "o": [
+     "Yansıma",
+     "Öteleme",
+     "Dönme",
+     "Büyütme"
+    ],
+    "w": "Yansımada her nokta doğruya eşit uzaklıkta karşı tarafa geçer."
+   },
+   {
+    "q": "Öteleme, dönme ve yansımada şekle ne olmaz?",
+    "o": [
+     "Boyutu değişmez",
+     "Boyutu iki katına çıkar",
+     "Açıları değişir",
+     "Kenarları kısalır"
+    ],
+    "w": "Bu dönüşümlerde şekil eş kalır."
+   }
+  ]
+ },
+ {
+  "id": "ters-fonksiyon",
+  "kaz": "10.4.5",
+  "b": "Animasyon: Ters fonksiyon",
+  "m": "f fonksiyonunda (a, b) noktası varsa ters fonksiyonda (b, a) noktası bulunur. f(2) = 1 ise f⁻¹(1) = 2 olur. f ile f⁻¹'in grafikleri y = x doğrusuna göre simetriktir. Ters fonksiyonu olan fonksiyon bire bir ve örtendir.",
+  "k": "f ve f⁻¹ grafikleri y = x doğrusuna göre simetriktir.",
+  "steps": [
+   [
+    0.0,
+    7.24,
+    "f fonksiyonunda (a, b) noktası varsa, ters fonksiyonda (b, a) noktası bulunur."
+   ],
+   [
+    7.24,
+    13.24,
+    "Yani x ile y'nin yerleri değişir."
+   ],
+   [
+    13.24,
+    19.24,
+    "f(2) = 4 ise f⁻¹(4) = 2'dir."
+   ],
+   [
+    19.24,
+    25.28,
+    "f ile f⁻¹'in grafikleri y eşittir x doğrusuna göre simetriktir."
+   ],
+   [
+    25.28,
+    31.28,
+    "Ters fonksiyonu olan fonksiyon bire bir ve örtendir."
+   ],
+   [
+    31.28,
+    37.28,
+    "f ve f⁻¹'in grafikleri y = x doğrusuna göre simetriktir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "f(3) = 5 ise f⁻¹(5) kaçtır?",
+    "o": [
+     "3",
+     "5",
+     "8",
+     "15"
+    ],
+    "w": "Ters fonksiyonda x ile y yer değiştirir."
+   },
+   {
+    "q": "f ve f⁻¹ grafikleri hangi doğruya göre simetriktir?",
+    "o": [
+     "y = x",
+     "y = 0",
+     "x = 0",
+     "y = −x"
+    ],
+    "w": "Simetri doğrusu y = x doğrusudur."
+   }
+  ]
+ },
+ {
+  "id": "ebob-ekok",
+  "kaz": "10.3.2",
+  "b": "Animasyon: EBOB ve EKOK",
+  "m": "12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır; en büyüğü EBOB'dur. 12×18'lik dikdörtgen, kenarı 6 olan kare karolarla artmadan döşenir. 4 ve 6'nın katlarında ilk ortak kat 12'dir; bu EKOK'tur.",
+  "k": "EBOB en büyük ortak bölen, EKOK en küçük ortak kattır.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "12 ve 18'in ortak bölenleri 1, 2, 3 ve 6'dır."
+   ],
+   [
+    6.0,
+    12.0,
+    "Bunların en büyüğü EBOB'dur."
+   ],
+   [
+    12.0,
+    20.68,
+    "12'ye 18'lik dikdörtgeni artmadan kare karolarla döşemek için karo kenarı ortak bölen olmalıdır."
+   ],
+   [
+    20.68,
+    26.68,
+    "Bu kenarın en büyüğü 6'dır."
+   ],
+   [
+    26.68,
+    32.68,
+    "4 ve 6'nın katlarını yazarsak ilk ortak katları 12'dir."
+   ],
+   [
+    32.68,
+    38.68,
+    "Bu sayı EKOK'tur."
+   ],
+   [
+    38.68,
+    45.92,
+    "EBOB en büyük ortak karo kenarını, EKOK en küçük ortak tekrar noktasını verir."
+   ],
+   [
+    45.92,
+    51.92,
+    "EBOB en büyük ortak bölen, EKOK en küçük ortak kattır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "12 ve 18 sayılarının EBOB'u kaçtır?",
+    "o": [
+     "6",
+     "3",
+     "12",
+     "36"
+    ],
+    "w": "Ortak bölenlerin en büyüğü 6'dır."
+   },
+   {
+    "q": "4 ve 6 sayılarının EKOK'u kaçtır?",
+    "o": [
+     "12",
+     "24",
+     "2",
+     "10"
+    ],
+    "w": "İlk ortak kat 12'dir."
+   }
+  ]
+ },
+ {
+  "id": "deneysel-olasilik",
+  "kaz": "9.7.1",
+  "b": "Animasyon: Deneysel olasılık ve göreli sıklık",
+  "m": "Bir para birçok kez atıldığında Tura sayısının atış sayısına oranına göreli sıklık denir. Atış sayısı arttıkça göreli sıklık, teorik olasılık olan 1/2 değerine yaklaşır.",
+  "k": "Deneme sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Bir para birçok kez atılır; her atışta Yazı ya da Tura gelir."
+   ],
+   [
+    6.0,
+    12.0,
+    "Tura sayısının atış sayısına oranına göreli sıklık denir."
+   ],
+   [
+    12.0,
+    18.0,
+    "Az sayıda atışta bu oran çok değişir."
+   ],
+   [
+    18.0,
+    25.96,
+    "Çok sayıda denemede göreli sıklık, teorik olasılık olan bir bölü iki değerine yaklaşır."
+   ],
+   [
+    25.96,
+    32.24,
+    "Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır."
+   ],
+   [
+    32.24,
+    38.52,
+    "Deney sayısı arttıkça deneysel olasılık teorik olasılığa yaklaşır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Göreli sıklık nasıl hesaplanır?",
+    "o": [
+     "İstenen sonuç sayısı ÷ toplam deneme sayısı",
+     "Toplam deneme sayısı ÷ istenen sonuç sayısı",
+     "Sonuç sayısı − deneme sayısı",
+     "Sonuç sayısı × deneme sayısı"
+    ],
+    "w": "Göreli sıklık = istenen sonucun sayısı / toplam deneme sayısı."
+   },
+   {
+    "q": "Atış sayısı çok arttığında Tura'nın göreli sıklığı neye yaklaşır?",
+    "o": [
+     "1/2",
+     "1",
+     "0",
+     "2"
+    ],
+    "w": "Adil bir paranın teorik olasılığı 1/2'dir."
+   }
+  ]
+ },
+ {
+  "id": "trigonometrik-fonksiyonlar",
+  "kaz": "11.3.1",
+  "b": "Animasyon: Birim çember ve trigonometrik fonksiyonlar",
+  "m": "Birim çemberde θ açısının bitim kenarı çemberi P(cos θ, sin θ) noktasında keser. P'nin dikey konumu sin θ, yatay konumu cos θ'dır. Değerler −1 ile 1 arasında değişir ve 2π sonra tekrar eder; sinüs ve kosinüs dönemlidir.",
+  "k": "sin θ dikey, cos θ yatay konumdur; dönemleri 2π'dir.",
+  "steps": [
+   [
+    0.0,
+    6.2,
+    "Birim çemberde θ açısı, çemberi P(cos θ, sin θ) noktasında keser."
+   ],
+   [
+    6.2,
+    12.2,
+    "θ döndükçe P'nin dikey konumu sin θ'yı verir."
+   ],
+   [
+    12.2,
+    18.2,
+    "Bu değerler sinüs dalgasını çizer."
+   ],
+   [
+    18.2,
+    24.2,
+    "P'nin yatay konumu cos θ'dır."
+   ],
+   [
+    24.2,
+    30.2,
+    "Sinüs ve kosinüs eksi bir ile bir arasında değişir."
+   ],
+   [
+    30.2,
+    36.2,
+    "Her 2π, yani 360 derece sonunda değerler tekrar eder."
+   ],
+   [
+    36.2,
+    42.2,
+    "Sinüs ve kosinüs dönemlidir."
+   ],
+   [
+    42.2,
+    48.64,
+    "Sinüs ve kosinüs −1 ile 1 arasında değişir ve her 2π'de tekrar eder."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Sinüs ve kosinüs fonksiyonlarının değer aralığı nedir?",
+    "o": [
+     "[−1, 1]",
+     "[0, 1]",
+     "(−∞, ∞)",
+     "[−2, 2]"
+    ],
+    "w": "Birim çemberde koordinatlar −1 ile 1 arasındadır."
+   },
+   {
+    "q": "Sinüs fonksiyonunun periyodu kaçtır?",
+    "o": [
+     "2π",
+     "π",
+     "π/2",
+     "4π"
+    ],
+    "w": "Her 2π (360°) sonra değerler tekrar eder."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

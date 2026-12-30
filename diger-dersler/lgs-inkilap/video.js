@@ -1,210 +1,251 @@
 /* LGS İnkılap Tarihi · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "mondros-isgaller",
-"kaz": "I2",
-"b": "Animasyon: Mondros Ateşkesi ve işgaller",
-"m": "30 Ekim 1918'de Mondros Ateşkesi imzalandı ve İtilaf Devletleri İstanbul'a girdi. Fransızlar ve İngilizler Adana, Antep, Maraş ve Urfa'yı, İtalyanlar Antalya ve Konya çevresini işgal etti. 15 Mayıs 1919'da Yunanlılar İzmir'e çıktı; halk Kuvayımilliye ile direnişe geçti.",
-"k": "Mondros'tan sonra işgaller başladı; İzmir'in işgali tepkileri büyüttü.",
-"steps": [
-[
-0,
-6,
-"30 Ekim 1918'de Mondros Ateşkesi imzalandı; İtilaf Devletleri İstanbul'a girdi."
-],
-[
-6,
-13,
-"Güneyde Fransızlar ve İngilizler Adana, Antep, Maraş ve Urfa'yı işgal etti."
-],
-[
-13,
-19,
-"İtalyanlar Antalya ve Konya çevresine yerleşti."
-],
-[
-19,
-26.5,
-"15 Mayıs 1919'da Yunanlılar İzmir'e çıktı; halk Kuvayımilliye ile direnişe geçti."
-]
-],
-"q": [
-{
-"q": "Osmanlı Devleti'nin I. Dünya Savaşı'ndan yenik çıktığını gösteren ateşkes hangisidir?",
-"o": [
-"Mondros Ateşkesi",
-"Mudanya Ateşkesi",
-"Lozan Antlaşması",
-"Sevr Antlaşması"
-],
-"w": "30 Ekim 1918'de Mondros Ateşkesi imzalandı."
-},
-{
-"q": "Yunanlılar İzmir'e hangi tarihte çıkmıştır?",
-"o": [
-"15 Mayıs 1919",
-"19 Mayıs 1919",
-"23 Nisan 1920",
-"9 Eylül 1922"
-],
-"w": "İzmir'in işgali 15 Mayıs 1919'da gerçekleşti."
-}
-]
-},
-{
-"id": "kongreler",
-"kaz": "I3",
-"b": "Animasyon: Samsun'dan Ankara'ya",
-"m": "Mustafa Kemal 19 Mayıs 1919'da Samsun'a çıktı. Havza ve Amasya'da halkı uyandırdı; Amasya Genelgesi ile millî mücadelenin gerekçesi açıklandı. Erzurum ve Sivas kongreleriyle millî birlik sağlandı. Ankara'ya gelen Mustafa Kemal, 23 Nisan 1920'de TBMM'yi açtı.",
-"k": "Samsun → Amasya → Erzurum → Sivas → Ankara.",
-"steps": [
-[
-0,
-6,
-"Mustafa Kemal 19 Mayıs 1919'da Samsun'a çıkarak millî mücadeleyi başlattı."
-],
-[
-6,
-13,
-"Havza ve Amasya'da halkı uyandırdı; Amasya Genelgesi'nde \"Milletin istiklalini yine milletin azim ve kararı kurtaracaktır\" denildi."
-],
-[
-13,
-20,
-"Erzurum (Temmuz) ve Sivas (Eylül) kongreleri ile millî birlik sağlandı."
-],
-[
-20,
-28.5,
-"Ankara'ya gelen Mustafa Kemal, 23 Nisan 1920'de TBMM'yi açtı."
-]
-],
-"q": [
-{
-"q": "Millî Mücadele'nin başlangıcı sayılan olay hangisidir?",
-"o": [
-"Mustafa Kemal'in Samsun'a çıkması",
-"TBMM'nin açılması",
-"Sakarya Savaşı",
-"Lozan Antlaşması"
-],
-"w": "19 Mayıs 1919'da Samsun'a çıkılması başlangıç kabul edilir."
-},
-{
-"q": "Hangi kongre doğu illerinin hakları için toplanmış, sonra ülke geneline yayılmıştır?",
-"o": [
-"Erzurum Kongresi",
-"Lozan Konferansı",
-"Mudanya Görüşmeleri",
-"Sevr Konferansı"
-],
-"w": "Erzurum Kongresi bölgesel başlayıp Sivas'ta ulusal nitelik kazandı."
-}
-]
-},
-{
-"id": "cepheler",
-"kaz": "I5",
-"b": "Animasyon: Kurtuluş Savaşı cepheleri",
-"m": "Doğu Cephesi'nde Kars alındı ve Gümrü Antlaşması (1920) imzalandı. Güney Cephesi'nde Antep, Maraş, Urfa ve Adana halkı Fransızlara karşı direndi. Batı Cephesi'nde Kuvayımilliye, sonra düzenli ordu İnönü, Sakarya ve Dumlupınar'da savaştı.",
-"k": "Kurtuluş Savaşı Doğu, Güney ve Batı cephelerinde yürütüldü.",
-"steps": [
-[
-0,
-7,
-"Doğu Cephesi'nde Kars alındı ve Gümrü Antlaşması (1920) imzalandı."
-],
-[
-7,
-14,
-"Güney Cephesi'nde Antep, Maraş, Urfa ve Adana halkı Fransızlara karşı direndi."
-],
-[
-14,
-22,
-"Batı Cephesi'nde Kuvayımilliye, sonra düzenli ordu İnönü, Sakarya ve Dumlupınar'da savaştı."
-],
-[
-22,
-28.5,
-"Kurtuluş Savaşı üç cephede yürütüldü: Doğu, Güney ve Batı."
-]
-],
-"q": [
-{
-"q": "Gümrü Antlaşması hangi cephede yapılmıştır?",
-"o": [
-"Doğu Cephesi",
-"Güney Cephesi",
-"Batı Cephesi",
-"Kafkas dışı cephe"
-],
-"w": "Gümrü Antlaşması Doğu Cephesi'nin sonucudur."
-},
-{
-"q": "Antep, Maraş ve Urfa hangi cephededir?",
-"o": [
-"Güney Cephesi",
-"Doğu Cephesi",
-"Batı Cephesi",
-"Balkan Cephesi"
-],
-"w": "Bu şehirler Güney Cephesi'ndedir."
-}
-]
-},
-{
-"id": "buyuk-taarruz-lozan",
-"kaz": "I6",
-"b": "Animasyon: Sakarya'dan Lozan'a",
-"m": "I. ve II. İnönü savaşları Yunan ilerleyişini durdurdu. Sakarya Meydan Muharebesi'nden sonra düşman geri çekilmeye başladı. 26 Ağustos 1922'de Büyük Taarruz başladı, Dumlupınar'da düşman yenildi ve 9 Eylül'de İzmir kurtuldu. Mudanya Ateşkesi ve Lozan Barış Antlaşması (24 Temmuz 1923) ile zafer belgelendi.",
-"k": "Sakarya → Büyük Taarruz → Mudanya → Lozan.",
-"steps": [
-[
-0,
-7,
-"I. ve II. İnönü (1921) Yunan ilerleyişini durdurdu; düzenli ordu güçlendi."
-],
-[
-7,
-14,
-"Sakarya Meydan Muharebesi'nden (1921) sonra Yunan ordusu geri çekilmeye başladı."
-],
-[
-14,
-21,
-"26 Ağustos 1922'de Büyük Taarruz başladı; Dumlupınar'da düşman yenildi, 9 Eylül'de İzmir kurtuldu."
-],
-[
-21,
-28.5,
-"Mudanya Ateşkesi (1922) ve Lozan Barış Antlaşması (24 Temmuz 1923) ile zafer belgelendi."
-]
-],
-"q": [
-{
-"q": "Büyük Taarruz hangi tarihte başlamıştır?",
-"o": [
-"26 Ağustos 1922",
-"19 Mayıs 1919",
-"30 Ağustos 1921",
-"24 Temmuz 1923"
-],
-"w": "Büyük Taarruz 26 Ağustos 1922'de başladı."
-},
-{
-"q": "Türkiye'nin bağımsızlığını uluslararası alanda kabul ettiren antlaşma hangisidir?",
-"o": [
-"Lozan Barış Antlaşması",
-"Sevr Antlaşması",
-"Mondros Ateşkesi",
-"Gümrü Antlaşması"
-],
-"w": "Lozan, Türkiye Devleti'nin bağımsızlığını belgelemiştir."
-}
-]
-}
+ {
+  "id": "mondros-isgaller",
+  "kaz": "I2",
+  "b": "Animasyon: Mondros Ateşkesi ve işgaller",
+  "m": "30 Ekim 1918'de Mondros Ateşkesi imzalandı ve İtilaf Devletleri İstanbul'a girdi. Fransızlar ve İngilizler Adana, Antep, Maraş ve Urfa'yı, İtalyanlar Antalya ve Konya çevresini işgal etti. 15 Mayıs 1919'da Yunanlılar İzmir'e çıktı; halk Kuvayımilliye ile direnişe geçti.",
+  "k": "Mondros'tan sonra işgaller başladı; İzmir'in işgali tepkileri büyüttü.",
+  "steps": [
+   [
+    0.0,
+    7.32,
+    "30 Ekim 1918'de Mondros Ateşkesi imzalandı; İtilaf Devletleri İstanbul'a girdi."
+   ],
+   [
+    7.32,
+    14.32,
+    "Güneyde Fransızlar ve İngilizler Adana, Antep, Maraş ve Urfa'yı işgal etti."
+   ],
+   [
+    14.32,
+    20.32,
+    "İtalyanlar Antalya ve Konya çevresine yerleşti."
+   ],
+   [
+    20.32,
+    26.32,
+    "15 Mayıs 1919'da Yunanlılar İzmir'e çıktı."
+   ],
+   [
+    26.32,
+    32.32,
+    "Halk Kuvayımilliye ile direnişe geçti."
+   ],
+   [
+    32.32,
+    38.92,
+    "Mondros'tan sonra işgaller başladı; İzmir'in işgali tepkileri büyüttü."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Osmanlı Devleti'nin I. Dünya Savaşı'ndan yenik çıktığını gösteren ateşkes hangisidir?",
+    "o": [
+     "Mondros Ateşkesi",
+     "Mudanya Ateşkesi",
+     "Lozan Antlaşması",
+     "Sevr Antlaşması"
+    ],
+    "w": "30 Ekim 1918'de Mondros Ateşkesi imzalandı."
+   },
+   {
+    "q": "Yunanlılar İzmir'e hangi tarihte çıkmıştır?",
+    "o": [
+     "15 Mayıs 1919",
+     "19 Mayıs 1919",
+     "23 Nisan 1920",
+     "9 Eylül 1922"
+    ],
+    "w": "İzmir'in işgali 15 Mayıs 1919'da gerçekleşti."
+   }
+  ]
+ },
+ {
+  "id": "kongreler",
+  "kaz": "I3",
+  "b": "Animasyon: Samsun'dan Ankara'ya",
+  "m": "Mustafa Kemal 19 Mayıs 1919'da Samsun'a çıktı. Havza ve Amasya'da halkı uyandırdı; Amasya Genelgesi ile millî mücadelenin gerekçesi açıklandı. Erzurum ve Sivas kongreleriyle millî birlik sağlandı. Ankara'ya gelen Mustafa Kemal, 23 Nisan 1920'de TBMM'yi açtı.",
+  "k": "Samsun → Amasya → Erzurum → Sivas → Ankara.",
+  "steps": [
+   [
+    0.0,
+    6.92,
+    "Mustafa Kemal 19 Mayıs 1919'da Samsun'a çıkarak millî mücadeleyi başlattı."
+   ],
+   [
+    6.92,
+    12.92,
+    "Havza ve Amasya'da halkı uyandırdı."
+   ],
+   [
+    12.92,
+    18.92,
+    "Amasya Genelgesi ile millî mücadelenin gerekçesi açıklandı."
+   ],
+   [
+    18.92,
+    25.6,
+    "Erzurum (Temmuz) ve Sivas (Eylül) kongreleri ile millî birlik sağlandı."
+   ],
+   [
+    25.6,
+    31.6,
+    "Ankara'ya gelen Mustafa Kemal, 23 Nisan 1920'de TBMM'yi açtı."
+   ],
+   [
+    31.6,
+    37.6,
+    "Samsun → Amasya → Erzurum → Sivas → Ankara."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Millî Mücadele'nin başlangıcı sayılan olay hangisidir?",
+    "o": [
+     "Mustafa Kemal'in Samsun'a çıkması",
+     "TBMM'nin açılması",
+     "Sakarya Savaşı",
+     "Lozan Antlaşması"
+    ],
+    "w": "19 Mayıs 1919'da Samsun'a çıkılması başlangıç kabul edilir."
+   },
+   {
+    "q": "Hangi kongre doğu illerinin hakları için toplanmış, sonra ülke geneline yayılmıştır?",
+    "o": [
+     "Erzurum Kongresi",
+     "Lozan Konferansı",
+     "Mudanya Görüşmeleri",
+     "Sevr Konferansı"
+    ],
+    "w": "Erzurum Kongresi bölgesel başlayıp Sivas'ta ulusal nitelik kazandı."
+   }
+  ]
+ },
+ {
+  "id": "cepheler",
+  "kaz": "I5",
+  "b": "Animasyon: Kurtuluş Savaşı cepheleri",
+  "m": "Doğu Cephesi'nde Kars alındı ve Gümrü Antlaşması (1920) imzalandı. Güney Cephesi'nde Antep, Maraş, Urfa ve Adana halkı Fransızlara karşı direndi. Batı Cephesi'nde Kuvayımilliye, sonra düzenli ordu İnönü, Sakarya ve Dumlupınar'da savaştı.",
+  "k": "Kurtuluş Savaşı Doğu, Güney ve Batı cephelerinde yürütüldü.",
+  "steps": [
+   [
+    0.0,
+    6.28,
+    "Doğu Cephesi'nde Kars alındı ve Gümrü Antlaşması (1920) imzalandı."
+   ],
+   [
+    6.28,
+    13.52,
+    "Güney Cephesi'nde Antep, Maraş, Urfa ve Adana halkı Fransızlara karşı direndi."
+   ],
+   [
+    13.52,
+    21.8,
+    "Batı Cephesi'nde Kuvayımilliye, sonra düzenli ordu İnönü, Sakarya ve Dumlupınar'da savaştı."
+   ],
+   [
+    21.8,
+    27.8,
+    "Kurtuluş Savaşı üç cephede yürütüldü: Doğu, Güney ve Batı."
+   ],
+   [
+    27.8,
+    33.8,
+    "Kurtuluş Savaşı Doğu, Güney ve Batı cephelerinde yürütüldü."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Gümrü Antlaşması hangi cephede yapılmıştır?",
+    "o": [
+     "Doğu Cephesi",
+     "Güney Cephesi",
+     "Batı Cephesi",
+     "Kafkas dışı cephe"
+    ],
+    "w": "Gümrü Antlaşması Doğu Cephesi'nin sonucudur."
+   },
+   {
+    "q": "Antep, Maraş ve Urfa hangi cephededir?",
+    "o": [
+     "Güney Cephesi",
+     "Doğu Cephesi",
+     "Batı Cephesi",
+     "Balkan Cephesi"
+    ],
+    "w": "Bu şehirler Güney Cephesi'ndedir."
+   }
+  ]
+ },
+ {
+  "id": "buyuk-taarruz-lozan",
+  "kaz": "I6",
+  "b": "Animasyon: Sakarya'dan Lozan'a",
+  "m": "I. ve II. İnönü savaşları Yunan ilerleyişini durdurdu. Sakarya Meydan Muharebesi'nden sonra düşman geri çekilmeye başladı. 26 Ağustos 1922'de Büyük Taarruz başladı, Dumlupınar'da düşman yenildi ve 9 Eylül'de İzmir kurtuldu. Mudanya Ateşkesi ve Lozan Barış Antlaşması (24 Temmuz 1923) ile zafer belgelendi.",
+  "k": "Sakarya → Büyük Taarruz → Mudanya → Lozan.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "I. ve II. İnönü (1921) Yunan ilerleyişini durdurdu."
+   ],
+   [
+    6.0,
+    12.0,
+    "Düzenli ordu güçlendi."
+   ],
+   [
+    12.0,
+    19.4,
+    "Sakarya Meydan Muharebesi'nden (1921) sonra Yunan ordusu geri çekilmeye başladı."
+   ],
+   [
+    19.4,
+    25.4,
+    "26 Ağustos 1922'de Büyük Taarruz başladı."
+   ],
+   [
+    25.4,
+    31.4,
+    "Dumlupınar'da düşman yenildi, 9 Eylül'de İzmir kurtuldu."
+   ],
+   [
+    31.4,
+    39.44,
+    "Mudanya Ateşkesi (1922) ve Lozan Barış Antlaşması (24 Temmuz 1923) ile zafer belgelendi."
+   ],
+   [
+    39.44,
+    45.44,
+    "Sakarya → Büyük Taarruz → Mudanya → Lozan."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Büyük Taarruz hangi tarihte başlamıştır?",
+    "o": [
+     "26 Ağustos 1922",
+     "19 Mayıs 1919",
+     "30 Ağustos 1921",
+     "24 Temmuz 1923"
+    ],
+    "w": "Büyük Taarruz 26 Ağustos 1922'de başladı."
+   },
+   {
+    "q": "Türkiye'nin bağımsızlığını uluslararası alanda kabul ettiren antlaşma hangisidir?",
+    "o": [
+     "Lozan Barış Antlaşması",
+     "Sevr Antlaşması",
+     "Mondros Ateşkesi",
+     "Gümrü Antlaşması"
+    ],
+    "w": "Lozan, Türkiye Devleti'nin bağımsızlığını belgelemiştir."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

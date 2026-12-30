@@ -1,414 +1,616 @@
 /* Biyoloji Dedektifi · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "hucre",
-"kaz": "9.2.1",
-"b": "Animasyon: Hücre ve organeller",
-"m": "Çekirdek hücreyi yönetir. Ribozomlar protein üretir, endoplazmik retikulum taşır, golgi aygıtı paketleyip dışarı gönderir. Mitokondri besinden ATP üretir, lizozom yıpranmış parçaları sindirir. Bitki hücresinde ayrıca hücre duvarı, kloroplast ve büyük koful bulunur.",
-"k": "Organeller hücrede iş bölümü yapar.",
-"steps": [
-[
-0,
-6.5,
-"Hücre, canlının yapı ve görev birimidir; organeller hücrede iş bölümü yapar."
-],
-[
-6.5,
-13,
-"Protein yolu: ribozom üretir, endoplazmik retikulum taşır, golgi paketleyip dışarı gönderir."
-],
-[
-13,
-19.5,
-"Mitokondri besinden ATP enerjisi üretir; lizozom ise yıpranmış parçaları sindirir."
-],
-[
-19.5,
-28.5,
-"Bitki hücresinde ayrıca hücre duvarı, kloroplast ve büyük koful bulunur."
-]
-],
-"q": [
-{
-"q": "Hücrenin enerji üreten organeli hangisidir?",
-"o": [
-"Mitokondri",
-"Golgi aygıtı",
-"Lizozom",
-"Ribozom"
-],
-"w": "Mitokondri besinlerdeki enerjiyi ATP'ye çevirir."
-},
-{
-"q": "Aşağıdakilerden hangisi yalnızca bitki hücresinde bulunur?",
-"o": [
-"Kloroplast",
-"Mitokondri",
-"Ribozom",
-"Çekirdek"
-],
-"w": "Fotosentez yapan kloroplast hayvan hücresinde yoktur."
-}
-]
-},
-{
-"id": "hucresel-solunum",
-"kaz": "10.1.7",
-"b": "Animasyon: Hücresel solunum",
-"m": "Hücresel solunumda glikozdan ATP elde edilir. Glikoliz sitoplazmada gerçekleşir ve az miktarda ATP kazandırır. Oksijen varsa piruvat mitokondriye girer; çok daha fazla ATP, CO₂ ve su oluşur. Oksijen yoksa fermantasyon olur ve ATP az çıkar.",
-"k": "Oksijenli solunum, fermantasyondan çok daha fazla ATP verir.",
-"steps": [
-[
-0,
-6,
-"Hücresel solunumda besindeki glikozdan hücrenin enerji parası olan ATP elde edilir."
-],
-[
-6,
-13,
-"Glikoliz sitoplazmada gerçekleşir: glikoz piruvata yıkılır ve az miktarda ATP kazanılır."
-],
-[
-13,
-21,
-"Oksijen varsa piruvat mitokondriye girer; çok daha fazla ATP, CO₂ ve su oluşur."
-],
-[
-21,
-27.5,
-"Oksijen yoksa fermantasyon olur: ATP az çıkar, ürün laktik asit veya alkoldür."
-]
-],
-"q": [
-{
-"q": "Glikoliz hücrenin neresinde gerçekleşir?",
-"o": [
-"Sitoplazmada",
-"Mitokondride",
-"Çekirdekte",
-"Golgi aygıtında"
-],
-"w": "Glikoliz oksijene ihtiyaç duymaz ve sitoplazmada gerçekleşir."
-},
-{
-"q": "Oksijenli solunumun son ürünleri hangileridir?",
-"o": [
-"CO₂, su ve ATP",
-"Laktik asit ve ATP",
-"Alkol ve CO₂",
-"Glikoz ve oksijen"
-],
-"w": "Oksijenli solunumda glikoz tamamen yıkılır."
-}
-]
-},
-{
-"id": "sindirim",
-"kaz": "10.1.6",
-"b": "Animasyon: İnsanda sindirim",
-"m": "Sindirim ağızda çiğneme ve tükürük amilaziyle başlar. Midede asit ve pepsin proteinleri parçalamaya başlar. İnce bağırsakta safra yağları emülsiyona çevirir, pankreas enzimleri besinleri son birimlerine ayırır. Besinler ince bağırsak villuslarından kana geçer; kalın bağırsak suyu emer.",
-"k": "Sindirim ağızda başlar, emilim ince bağırsakta olur.",
-"steps": [
-[
-0,
-6,
-"Sindirim ağızda başlar: çiğneme parçalar, tükürükteki amilaz nişastayı yıkmaya başlar."
-],
-[
-6,
-12,
-"Mide: asitli ortamda pepsin proteinleri parçalamaya başlar."
-],
-[
-12,
-20,
-"İnce bağırsakta safra yağları, pankreas enzimleri tüm besinleri son birimlerine ayırır."
-],
-[
-20,
-28.5,
-"Besinler ince bağırsak villuslarından kana geçer; kalın bağırsak suyu emer."
-]
-],
-"q": [
-{
-"q": "Besinlerin büyük kısmı nerede emilir?",
-"o": [
-"İnce bağırsakta",
-"Midede",
-"Yemek borusunda",
-"Ağızda"
-],
-"w": "Villuslar emilim yüzeyini genişletir."
-},
-{
-"q": "Midede proteinleri parçalamaya başlayan enzim hangisidir?",
-"o": [
-"Pepsin",
-"Amilaz",
-"Safra",
-"Lipaz"
-],
-"w": "Pepsin, asitli ortamda proteinlere etki eder."
-}
-]
-},
-{
-"id": "enerji-akisi",
-"kaz": "10.2.3",
-"b": "Animasyon: Ekosistemde enerji akışı",
-"m": "Ekosistemde enerjinin kaynağı Güneş'tir. Üreticiler ışık enerjisini besine çevirir; enerji besin zinciri boyunca aktarılır. Her basamakta enerjinin büyük kısmı solunumla ve ısı olarak kaybolur, yaklaşık %10'u bir sonraki basamağa geçer.",
-"k": "Enerji akar, madde döner; her basamakta yaklaşık %10 aktarılır.",
-"steps": [
-[
-0,
-6,
-"Ekosistemde enerjinin kaynağı Güneş'tir; üreticiler ışık enerjisini besine çevirir."
-],
-[
-6,
-12,
-"Enerji üreticiden otçula, otçuldan etçile besin zinciri boyunca aktarılır."
-],
-[
-12,
-19,
-"Her basamakta enerjinin büyük kısmı solunumla ve ısı olarak kaybolur; yaklaşık %10'u aktarılır."
-],
-[
-19,
-26.5,
-"Bu yüzden zincir kısadır, üst basamaklarda canlı sayısı azdır; ayrıştırıcılar maddeyi geri kazandırır."
-]
-],
-"q": [
-{
-"q": "Besin zincirinde bir basamaktan diğerine yaklaşık ne kadar enerji aktarılır?",
-"o": [
-"Yaklaşık %10",
-"Yaklaşık %90",
-"Yaklaşık %50",
-"Yaklaşık %100"
-],
-"w": "Enerjinin çoğu solunum ve ısı olarak kaybolur."
-},
-{
-"q": "Besin zincirleri neden uzun olmaz?",
-"o": [
-"Her basamakta enerji kaybolur",
-"Üreticiler çok azdır",
-"Güneş ışığı yetmez",
-"Ayrıştırıcılar enerji harcar"
-],
-"w": "Üst basamaklara az enerji ulaşır."
-}
-]
-},
-{
-"id": "refleks",
-"kaz": "11.1.8",
-"b": "Animasyon: Refleks yayı",
-"m": "Refleks, uyarana verilen hızlı ve istemsiz tepkidir. Reseptör uyarıyı alır, duyu nöronu omuriliğe iletir, ara nöron motor nörona aktarır, motor nöron efektörü çalıştırır. Bilgi aynı anda beyne de gider; acıyı bu yüzden sonra fark ederiz.",
-"k": "Reseptör → duyu nöronu → ara nöron → motor nöron → efektör.",
-"steps": [
-[
-0,
-6,
-"Refleks, uyarana bilinçli karar verilmeden verilen hızlı ve istemsiz tepkidir."
-],
-[
-6,
-13,
-"Reseptör uyarıyı alır, duyu nöronu omuriliğe, ara nöron motor nörona iletir."
-],
-[
-13,
-19,
-"Motor nöron efektöre (kasa) ulaşır ve el geri çekilir; yol refleks yayıdır."
-],
-[
-19,
-24.5,
-"Bilgi aynı anda beyne de gider; acıyı ancak sonra fark ederiz."
-]
-],
-"q": [
-{
-"q": "Refleks yayında uyarıyı omuriliğe götüren nöron hangisidir?",
-"o": [
-"Duyu nöronu",
-"Motor nöron",
-"Efektör",
-"Reseptör"
-],
-"w": "Duyu nöronu bilgiyi merkezî sinir sistemine taşır."
-},
-{
-"q": "Reflekslerin çoğu neden hızlıdır?",
-"o": [
-"Yol omurilikten geçer, karar için beyin beklenmez",
-"Beyin her adımı kontrol eder",
-"Kaslar çok güçlüdür",
-"Hormonlar iletir"
-],
-"w": "Kısa yol sayesinde tepki gecikmeden gerçekleşir."
-}
-]
-},
-{
-"id": "dolasim",
-"kaz": "11.2.6",
-"b": "Animasyon: Kalp ve kan dolaşımı",
-"m": "Kalp dört odacıklıdır. Sağ karıncık oksijensiz kanı akciğere gönderir (küçük dolaşım); kan orada oksijen alır ve sol kulakçığa döner. Sol karıncık oksijenli kanı aortla tüm vücuda pompalar (büyük dolaşım); oksijeni azalan kan sağ kulakçığa döner.",
-"k": "Küçük dolaşım akciğerde, büyük dolaşım vücutta gerçekleşir.",
-"steps": [
-[
-0,
-6,
-"Kalp dört odacıklı bir pompadır: üstte kulakçıklar, altta karıncıklar bulunur."
-],
-[
-6,
-13,
-"Küçük dolaşım: sağ karıncık, kanı akciğere gönderir; kan orada oksijen alır."
-],
-[
-13,
-21,
-"Büyük dolaşım: sol karıncık oksijenli kanı aort ile tüm vücuda pompalar."
-],
-[
-21,
-28.5,
-"Oksijeni azalmış kan ana toplardamarlarla sağ kulakçığa döner; döngü sürer."
-]
-],
-"q": [
-{
-"q": "Oksijenli kanı vücuda pompalayan odacık hangisidir?",
-"o": [
-"Sol karıncık",
-"Sağ karıncık",
-"Sol kulakçık",
-"Sağ kulakçık"
-],
-"w": "Sol karıncık, aorta oksijenli kanı gönderir."
-},
-{
-"q": "Küçük dolaşımda kan nereden nereye gider?",
-"o": [
-"Kalpten akciğere, akciğerden kalbe",
-"Kalpten vücuda, vücuttan kalbe",
-"Akciğerden vücuda",
-"Vücuttan akciğere"
-],
-"w": "Kan akciğerde oksijen yüklenir."
-}
-]
-},
-{
-"id": "geri-bildirim",
-"kaz": "11.2.3",
-"b": "Animasyon: Negatif geri bildirim ve kan şekeri",
-"m": "Negatif geri bildirim, değişimi tersine çevirerek değeri normal düzeyde tutar. Kan şekeri artınca pankreas insülin salgılar ve şeker düşer; kan şekeri azalınca glukagon salgılanır ve şeker yükselir.",
-"k": "Sapma, tersi yönde tepkiyle düzeltilir.",
-"steps": [
-[
-0,
-6,
-"Negatif geri bildirim, değişimi tersine çevirip değeri normal düzeyde tutar."
-],
-[
-6,
-14,
-"Yemekten sonra kan şekeri artar; pankreas insülin salgılar, kan şekeri düşer."
-],
-[
-14,
-21,
-"Açlıkta kan şekeri azalır; pankreas glukagon salgılar, kan şekeri yükselir."
-],
-[
-21,
-27.5,
-"Böylece kan şekeri normal aralıkta kalır; denge (homeostazi) korunur."
-]
-],
-"q": [
-{
-"q": "Kan şekeri yükselince pankreas hangi hormonu salgılar?",
-"o": [
-"İnsülin",
-"Glukagon",
-"Adrenalin",
-"Tiroksin"
-],
-"w": "İnsülin, kan şekerini düşürür."
-},
-{
-"q": "Negatif geri bildirimin sonucu nedir?",
-"o": [
-"Değer normal düzeye döner",
-"Değişim büyür",
-"Hormon salgısı durur",
-"Hücre bölünür"
-],
-"w": "Sistem, sapmayı azaltacak yönde çalışır."
-}
-]
-},
-{
-"id": "bobrek",
-"kaz": "11.2.8",
-"b": "Animasyon: Böbrekte idrar oluşumu",
-"m": "Böbreğin görev birimi nefrondur. Glomerulusta kandan su, glikoz, üre ve tuz gibi küçük moleküller Bowman kapsülüne süzülür. Geri emilimde glikoz, amino asit ve suyun büyük kısmı kana geri alınır. Kalan üre, fazla su ve tuz idrar olarak atılır.",
-"k": "Süzülme → geri emilim → idrar.",
-"steps": [
-[
-0,
-6,
-"Böbrek, kanı süzerek atıkları uzaklaştırır; görevli birimi nefrondur."
-],
-[
-6,
-12,
-"Süzülme: glomerulusta kandan su, glikoz, üre ve tuzlar Bowman kapsülüne geçer."
-],
-[
-12,
-19,
-"Geri emilim: glikoz, amino asit ve suyun büyük kısmı kılcal damarlara geri alınır."
-],
-[
-19,
-26.5,
-"Geri kalan üre, fazla su ve tuzlar idrar olarak toplama kanalına atılır."
-]
-],
-"q": [
-{
-"q": "Böbreğin yapısal ve işlevsel birimine ne denir?",
-"o": [
-"Nefron",
-"Alveol",
-"Villus",
-"Nöron"
-],
-"w": "Her böbrekte milyonlarca nefron bulunur."
-},
-{
-"q": "Geri emilimde kana geri dönen madde hangisidir?",
-"o": [
-"Glikoz",
-"Üre",
-"Zararlı atıklar",
-"Hiçbiri"
-],
-"w": "Glikoz normalde idrara geçmez, geri emilir."
-}
-]
-}
+ {
+  "id": "hucre",
+  "kaz": "9.2.1",
+  "b": "Animasyon: Hücre ve organeller",
+  "m": "Çekirdek hücreyi yönetir. Ribozomlar protein üretir, endoplazmik retikulum taşır, golgi aygıtı paketleyip dışarı gönderir. Mitokondri besinden ATP üretir, lizozom yıpranmış parçaları sindirir. Bitki hücresinde ayrıca hücre duvarı, kloroplast ve büyük koful bulunur.",
+  "k": "Organeller hücrede iş bölümü yapar.",
+  "steps": [
+   [
+    0.0,
+    10.6,
+    "Hücre, canlının yapı ve görev birimidir. Çekirdek yönetir; mitokondri, ER, golgi, lizozom ve ribozomlar iş bölümü yapar."
+   ],
+   [
+    10.6,
+    21.68,
+    "Her organelin kendine ait bir görevi vardır. Hücre zarı içeridekileri korur, sitoplazma ise organelleri taşıyan sıvı ortamdır."
+   ],
+   [
+    21.68,
+    32.12,
+    "Çekirdekteki bilgiye göre ribozomlar protein üretir. Zara bağlı ribozomlar proteinleri endoplazmik retikuluma bırakır."
+   ],
+   [
+    32.12,
+    40.0,
+    "Protein ER ile golgiye taşınır; golgi onu paketler ve kesecikle hücre dışına gönderir."
+   ],
+   [
+    40.0,
+    50.52,
+    "Mitokondri besindeki glikozu oksijenle yıkar ve hücrenin enerji parası olan ATP'yi üretir; atık olarak CO₂ ve su çıkar."
+   ],
+   [
+    50.52,
+    59.44,
+    "Lizozom yıpranmış organelleri ve alyuvar gibi parçaları sindirir; hücrenin geri dönüşüm merkezidir."
+   ],
+   [
+    59.44,
+    70.44,
+    "Bitki hücresinde hayvanda bulunmayan üç yapı vardır: dışta sert hücre duvarı, fotosentez yapan kloroplast ve büyük bir koful."
+   ],
+   [
+    70.44,
+    78.64,
+    "Kloroplast ışık enerjisini besine çevirir. Büyük koful su depolar ve hücreyi gergin tutar."
+   ],
+   [
+    78.64,
+    87.64,
+    "Hücrede her organelin görevi vardır; bitki hücresi duvar, kloroplast ve büyük koful ile farklılaşır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Hücrenin enerji üreten organeli hangisidir?",
+    "o": [
+     "Mitokondri",
+     "Golgi aygıtı",
+     "Lizozom",
+     "Ribozom"
+    ],
+    "w": "Mitokondri besinlerdeki enerjiyi ATP'ye çevirir."
+   },
+   {
+    "q": "Aşağıdakilerden hangisi yalnızca bitki hücresinde bulunur?",
+    "o": [
+     "Kloroplast",
+     "Mitokondri",
+     "Ribozom",
+     "Çekirdek"
+    ],
+    "w": "Fotosentez yapan kloroplast hayvan hücresinde yoktur."
+   }
+  ]
+ },
+ {
+  "id": "hucresel-solunum",
+  "kaz": "10.1.7",
+  "b": "Animasyon: Hücresel solunum",
+  "m": "Hücresel solunumda glikozdan ATP elde edilir. Glikoliz sitoplazmada gerçekleşir ve az miktarda ATP kazandırır. Oksijen varsa piruvat mitokondriye girer; çok daha fazla ATP, CO₂ ve su oluşur. Oksijen yoksa fermantasyon olur ve ATP az çıkar.",
+  "k": "Oksijenli solunum, fermantasyondan çok daha fazla ATP verir.",
+  "steps": [
+   [
+    0.0,
+    8.28,
+    "Hücresel solunumda besindeki glikoz yıkılır ve hücrenin enerji parası olan ATP elde edilir."
+   ],
+   [
+    8.28,
+    17.28,
+    "Oksijen girdi; karbondioksit ve su yan ürünlerdir. Bu olay tüm canlı hücrelerde sürekli gerçekleşir."
+   ],
+   [
+    17.28,
+    27.16,
+    "Glikoliz sitoplazmada gerçekleşir; oksijen gerektirmez. Altı karbonlu glikoz, üç karbonlu iki piruvata yıkılır."
+   ],
+   [
+    27.16,
+    35.68,
+    "Bu basamakta net iki ATP kazanılır. Piruvatın sonraki yolu oksijenin olup olmamasına bağlıdır."
+   ],
+   [
+    35.68,
+    42.92,
+    "Oksijen varsa piruvat mitokondriye girer ve tamamen yıkılır; CO₂ ve su oluşur."
+   ],
+   [
+    42.92,
+    50.0,
+    "Mitokondride elde edilen ATP, glikolizin kazandırdığından çok daha fazladır."
+   ],
+   [
+    50.0,
+    59.16,
+    "Oksijen yoksa fermantasyon olur. Kasta ve yoğurt bakterisinde laktik asit, mayada alkol ve CO₂ oluşur."
+   ],
+   [
+    59.16,
+    68.16,
+    "Fermantasyonda glikoz kısmen yıkılır; ATP verimi çok düşüktür, yalnızca glikolizin kazancı kadardır."
+   ],
+   [
+    68.16,
+    75.24,
+    "Oksijen varsa mitokondride çok ATP; yoksa fermantasyonla az ATP elde edilir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Glikoliz hücrenin neresinde gerçekleşir?",
+    "o": [
+     "Sitoplazmada",
+     "Mitokondride",
+     "Çekirdekte",
+     "Golgi aygıtında"
+    ],
+    "w": "Glikoliz oksijene ihtiyaç duymaz ve sitoplazmada gerçekleşir."
+   },
+   {
+    "q": "Oksijenli solunumun son ürünleri hangileridir?",
+    "o": [
+     "CO₂, su ve ATP",
+     "Laktik asit ve ATP",
+     "Alkol ve CO₂",
+     "Glikoz ve oksijen"
+    ],
+    "w": "Oksijenli solunumda glikoz tamamen yıkılır."
+   }
+  ]
+ },
+ {
+  "id": "sindirim",
+  "kaz": "10.1.6",
+  "b": "Animasyon: İnsanda sindirim",
+  "m": "Sindirim ağızda çiğneme ve tükürük amilaziyle başlar. Midede asit ve pepsin proteinleri parçalamaya başlar. İnce bağırsakta safra yağları emülsiyona çevirir, pankreas enzimleri besinleri son birimlerine ayırır. Besinler ince bağırsak villuslarından kana geçer; kalın bağırsak suyu emer.",
+  "k": "Sindirim ağızda başlar, emilim ince bağırsakta olur.",
+  "steps": [
+   [
+    0.0,
+    8.44,
+    "Sindirim ağızda başlar: çiğneme besini parçalar, tükürükteki amilaz nişastayı yıkmaya başlar."
+   ],
+   [
+    8.44,
+    18.56,
+    "Besin yemek borusundan mideye, oradan ince ve kalın bağırsağa ilerler; karaciğer ve pankreas yardımcı organlardır."
+   ],
+   [
+    18.56,
+    26.04,
+    "Midede salgılanan hidroklorik asit ortamı çok asidik yapar ve mikropları öldürür."
+   ],
+   [
+    26.04,
+    32.8,
+    "Asitli ortamda pepsin, proteinleri daha küçük parçalara ayırmaya başlar."
+   ],
+   [
+    32.8,
+    42.12,
+    "Karaciğerin ürettiği safra enzim içermez ama yağları küçük damlacıklara bölerek sindirimi kolaylaştırır."
+   ],
+   [
+    42.12,
+    51.6,
+    "Pankreas enzimleri karbonhidrat, protein ve yağları son birimlerine ayırır: glikoz, amino asit, yağ asidi."
+   ],
+   [
+    51.6,
+    61.48,
+    "İnce bağırsağın iç yüzeyi villus denen parmak biçimli çıkıntılarla kaplıdır; bu emilim yüzeyini çok genişletir."
+   ],
+   [
+    61.48,
+    69.84,
+    "Besinler kılcal damarlara geçerek kana karışır. Kalın bağırsak ise suyu ve mineralleri emer."
+   ],
+   [
+    69.84,
+    76.92,
+    "Sindirim ağızda başlar, ince bağırsakta tamamlanır; emilim villuslarla olur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Besinlerin büyük kısmı nerede emilir?",
+    "o": [
+     "İnce bağırsakta",
+     "Midede",
+     "Yemek borusunda",
+     "Ağızda"
+    ],
+    "w": "Villuslar emilim yüzeyini genişletir."
+   },
+   {
+    "q": "Midede proteinleri parçalamaya başlayan enzim hangisidir?",
+    "o": [
+     "Pepsin",
+     "Amilaz",
+     "Safra",
+     "Lipaz"
+    ],
+    "w": "Pepsin, asitli ortamda proteinlere etki eder."
+   }
+  ]
+ },
+ {
+  "id": "enerji-akisi",
+  "kaz": "10.2.3",
+  "b": "Animasyon: Ekosistemde enerji akışı",
+  "m": "Ekosistemde enerjinin kaynağı Güneş'tir. Üreticiler ışık enerjisini besine çevirir; enerji besin zinciri boyunca aktarılır. Her basamakta enerjinin büyük kısmı solunumla ve ısı olarak kaybolur, yaklaşık %10'u bir sonraki basamağa geçer.",
+  "k": "Enerji akar, madde döner; her basamakta yaklaşık %10 aktarılır.",
+  "steps": [
+   [
+    0.0,
+    10.36,
+    "Ekosistemde enerjinin kaynağı Güneş'tir. Üreticiler fotosentezle ışık enerjisini besinin kimyasal enerjisine çevirir."
+   ],
+   [
+    10.36,
+    18.16,
+    "Besinlerde depolanan bu enerji, tüm canlıların yaşamsal etkinlikleri için kullanılır."
+   ],
+   [
+    18.16,
+    25.16,
+    "Enerji, üreticiden otçula, otçuldan etçile besin zinciri boyunca aktarılır."
+   ],
+   [
+    25.16,
+    32.16,
+    "Oklar enerjinin akış yönünü gösterir: yenilen canlıdan yiyen canlıya doğru."
+   ],
+   [
+    32.16,
+    42.12,
+    "Her basamakta enerjinin büyük kısmı solunumla ve ısı olarak kaybolur; yaklaşık yüzde onu bir üst basamağa geçer."
+   ],
+   [
+    42.12,
+    51.6,
+    "Bu yüzden üst basamaklara çok az enerji ulaşır; zincirler uzun olamaz ve üst basamakta canlı sayısı azdır."
+   ],
+   [
+    51.6,
+    61.24,
+    "Ayrıştırıcılar ölü canlıları ve atıkları parçalar; mineraller ve CO₂ yeniden üreticilerin kullanımına geçer."
+   ],
+   [
+    61.24,
+    68.72,
+    "Enerji tek yönlüdür ve ısıya dağılır, madde ise ekosistemde sürekli geri dönüşür."
+   ],
+   [
+    68.72,
+    76.04,
+    "Enerji akar, madde döner; her basamakta enerjinin yaklaşık yüzde onu aktarılır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Besin zincirinde bir basamaktan diğerine yaklaşık ne kadar enerji aktarılır?",
+    "o": [
+     "Yaklaşık %10",
+     "Yaklaşık %90",
+     "Yaklaşık %50",
+     "Yaklaşık %100"
+    ],
+    "w": "Enerjinin çoğu solunum ve ısı olarak kaybolur."
+   },
+   {
+    "q": "Besin zincirleri neden uzun olmaz?",
+    "o": [
+     "Her basamakta enerji kaybolur",
+     "Üreticiler çok azdır",
+     "Güneş ışığı yetmez",
+     "Ayrıştırıcılar enerji harcar"
+    ],
+    "w": "Üst basamaklara az enerji ulaşır."
+   }
+  ]
+ },
+ {
+  "id": "refleks",
+  "kaz": "11.1.8",
+  "b": "Animasyon: Refleks yayı",
+  "m": "Refleks, uyarana verilen hızlı ve istemsiz tepkidir. Reseptör uyarıyı alır, duyu nöronu omuriliğe iletir, ara nöron motor nörona aktarır, motor nöron efektörü çalıştırır. Bilgi aynı anda beyne de gider; acıyı bu yüzden sonra fark ederiz.",
+  "k": "Reseptör → duyu nöronu → ara nöron → motor nöron → efektör.",
+  "steps": [
+   [
+    0.0,
+    7.24,
+    "Refleks, uyarana bilinçli karar verilmeden verilen hızlı ve istemsiz tepkidir."
+   ],
+   [
+    7.24,
+    14.32,
+    "Reseptör uyarıyı alır; duyu nöronu omuriliğe, ara nöron motor nörona iletir."
+   ],
+   [
+    14.32,
+    20.32,
+    "Motor nöron efektöre, yani kasa ulaşır ve el geri çekilir."
+   ],
+   [
+    20.32,
+    28.04,
+    "Uyaranın alınmasından tepkiye kadar izlenen bu yol refleks yayı olarak adlandırılır."
+   ],
+   [
+    28.04,
+    34.24,
+    "Bilgi omurilikte karşı yöne de ilerler ve aynı anda beyne ulaşır."
+   ],
+   [
+    34.24,
+    40.24,
+    "Tepki zaten verildiği için acıyı ancak sonra fark ederiz."
+   ],
+   [
+    40.24,
+    49.32,
+    "Refleks yolu omurilikten geçer ve beyin karar için beklenmez; bu yüzden tepki gecikmeden gerçekleşir."
+   ],
+   [
+    49.32,
+    57.28,
+    "Bilinçli kararlarda ise bilgi beyne gider, değerlendirilir ve ancak sonra tepki oluşur."
+   ],
+   [
+    57.28,
+    65.32,
+    "Refleks, kısa yol sayesinde hızlı ve istemsiz bir tepkidir; beyin bilgiyi sonradan alır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Refleks yayında uyarıyı omuriliğe götüren nöron hangisidir?",
+    "o": [
+     "Duyu nöronu",
+     "Motor nöron",
+     "Efektör",
+     "Reseptör"
+    ],
+    "w": "Duyu nöronu bilgiyi merkezî sinir sistemine taşır."
+   },
+   {
+    "q": "Reflekslerin çoğu neden hızlıdır?",
+    "o": [
+     "Yol omurilikten geçer, karar için beyin beklenmez",
+     "Beyin her adımı kontrol eder",
+     "Kaslar çok güçlüdür",
+     "Hormonlar iletir"
+    ],
+    "w": "Kısa yol sayesinde tepki gecikmeden gerçekleşir."
+   }
+  ]
+ },
+ {
+  "id": "dolasim",
+  "kaz": "11.2.6",
+  "b": "Animasyon: Kalp ve kan dolaşımı",
+  "m": "Kalp dört odacıklıdır. Sağ karıncık oksijensiz kanı akciğere gönderir (küçük dolaşım); kan orada oksijen alır ve sol kulakçığa döner. Sol karıncık oksijenli kanı aortla tüm vücuda pompalar (büyük dolaşım); oksijeni azalan kan sağ kulakçığa döner.",
+  "k": "Küçük dolaşım akciğerde, büyük dolaşım vücutta gerçekleşir.",
+  "steps": [
+   [
+    0.0,
+    7.4,
+    "Kalp dört odacıklı bir pompadır: üstte iki kulakçık, altta iki karıncık bulunur."
+   ],
+   [
+    7.4,
+    15.84,
+    "Kalbin sağ yarısı oksijensiz, sol yarısı oksijenli kanı taşır; bu iki kan birbirine karışmaz."
+   ],
+   [
+    15.84,
+    24.92,
+    "Küçük dolaşımda sağ karıncık oksijensiz kanı akciğerlere gönderir; kan orada CO₂ verir, oksijen alır."
+   ],
+   [
+    24.92,
+    31.36,
+    "Oksijen yüklenen kan akciğer toplardamarlarıyla sol kulakçığa döner."
+   ],
+   [
+    31.36,
+    38.2,
+    "Büyük dolaşımda sol karıncık oksijenli kanı aort ile tüm vücuda pompalar."
+   ],
+   [
+    38.2,
+    46.0,
+    "Oksijeni azalan kan ana toplardamarlarla sağ kulakçığa döner ve döngü yeniden başlar."
+   ],
+   [
+    46.0,
+    53.4,
+    "İki dolaşım birbirine bağlıdır: kan her turda önce akciğere, sonra vücuda gider."
+   ],
+   [
+    53.4,
+    62.08,
+    "Kalp dinlenirken dakikada yaklaşık yetmiş kez atar ve dakikada yaklaşık beş litre kanı pompalar."
+   ],
+   [
+    62.08,
+    68.08,
+    "Kalp iki dolaşımı birden yürüten dört odacıklı bir pompadır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Oksijenli kanı vücuda pompalayan odacık hangisidir?",
+    "o": [
+     "Sol karıncık",
+     "Sağ karıncık",
+     "Sol kulakçık",
+     "Sağ kulakçık"
+    ],
+    "w": "Sol karıncık, aorta oksijenli kanı gönderir."
+   },
+   {
+    "q": "Küçük dolaşımda kan nereden nereye gider?",
+    "o": [
+     "Kalpten akciğere, akciğerden kalbe",
+     "Kalpten vücuda, vücuttan kalbe",
+     "Akciğerden vücuda",
+     "Vücuttan akciğere"
+    ],
+    "w": "Kan akciğerde oksijen yüklenir."
+   }
+  ]
+ },
+ {
+  "id": "geri-bildirim",
+  "kaz": "11.2.3",
+  "b": "Animasyon: Negatif geri bildirim ve kan şekeri",
+  "m": "Negatif geri bildirim, değişimi tersine çevirerek değeri normal düzeyde tutar. Kan şekeri artınca pankreas insülin salgılar ve şeker düşer; kan şekeri azalınca glukagon salgılanır ve şeker yükselir.",
+  "k": "Sapma, tersi yönde tepkiyle düzeltilir.",
+  "steps": [
+   [
+    0.0,
+    10.12,
+    "Negatif geri bildirim, değişimi tersine çevirerek değeri normal düzeyde tutar; bir termostatın çalışmasına benzer."
+   ],
+   [
+    10.12,
+    17.04,
+    "Vücut bir değerdeki sapmayı algılar ve sapmanın tersi yönünde tepki verir."
+   ],
+   [
+    17.04,
+    23.04,
+    "Yemekten sonra kan şekeri artar. Pankreas insülin salgılar."
+   ],
+   [
+    23.04,
+    32.6,
+    "İnsülin glikozun hücrelere girmesini ve karaciğerde glikojen olarak depolanmasını sağlar; kan şekeri düşer."
+   ],
+   [
+    32.6,
+    38.6,
+    "Açlıkta kan şekeri azalır. Pankreas bu kez glukagon salgılar."
+   ],
+   [
+    38.6,
+    46.4,
+    "Glukagon, karaciğerdeki glikojenin glikoza dönüşmesini sağlar ve kan şekeri yükselir."
+   ],
+   [
+    46.4,
+    52.84,
+    "Böylece kan şekeri iniş ve çıkışlarla da olsa normal aralıkta kalır."
+   ],
+   [
+    52.84,
+    58.84,
+    "İç ortamın dengede tutulmasına homeostazi denir."
+   ],
+   [
+    58.84,
+    65.2,
+    "Negatif geri bildirim değişimi ters yönde düzelterek dengeyi korur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Kan şekeri yükselince pankreas hangi hormonu salgılar?",
+    "o": [
+     "İnsülin",
+     "Glukagon",
+     "Adrenalin",
+     "Tiroksin"
+    ],
+    "w": "İnsülin, kan şekerini düşürür."
+   },
+   {
+    "q": "Negatif geri bildirimin sonucu nedir?",
+    "o": [
+     "Değer normal düzeye döner",
+     "Değişim büyür",
+     "Hormon salgısı durur",
+     "Hücre bölünür"
+    ],
+    "w": "Sistem, sapmayı azaltacak yönde çalışır."
+   }
+  ]
+ },
+ {
+  "id": "bobrek",
+  "kaz": "11.2.8",
+  "b": "Animasyon: Böbrekte idrar oluşumu",
+  "m": "Böbreğin görev birimi nefrondur. Glomerulusta kandan su, glikoz, üre ve tuz gibi küçük moleküller Bowman kapsülüne süzülür. Geri emilimde glikoz, amino asit ve suyun büyük kısmı kana geri alınır. Kalan üre, fazla su ve tuz idrar olarak atılır.",
+  "k": "Süzülme → geri emilim → idrar.",
+  "steps": [
+   [
+    0.0,
+    10.44,
+    "Böbrek, kanı süzerek atıkları uzaklaştırır; görev birimi nefrondur ve her böbrekte yaklaşık bir milyon nefron bulunur."
+   ],
+   [
+    10.44,
+    18.96,
+    "Nefron Bowman kapsülü, glomerulus, kıvrımlı borucuk, Henle kulpu ve toplama kanalından oluşur."
+   ],
+   [
+    18.96,
+    28.76,
+    "Glomerulusta kan basıncıyla su, glikoz, amino asit, üre ve tuz gibi küçük moleküller Bowman kapsülüne süzülür."
+   ],
+   [
+    28.76,
+    38.16,
+    "Kan hücreleri ve büyük proteinler süzülemez, kanda kalır. Günde yaklaşık yüz seksen litre süzüntü oluşur."
+   ],
+   [
+    38.16,
+    47.96,
+    "Süzüntü borucuklardan geçerken glikoz, amino asit ve suyun büyük kısmı çevredeki kılcal damarlara geri emilir."
+   ],
+   [
+    47.96,
+    57.92,
+    "Böylece vücut için değerli maddeler kaybolmaz; yüz seksen litre süzüntüden yaklaşık bir buçuk litre idrar kalır."
+   ],
+   [
+    57.92,
+    64.76,
+    "Geriye kalan üre, fazla su ve tuzlar idrar olarak toplama kanalına geçer."
+   ],
+   [
+    64.76,
+    70.76,
+    "İdrar böbrek lojundan mesaneye ulaşır ve vücuttan atılır."
+   ],
+   [
+    70.76,
+    76.76,
+    "Süzülme, geri emilim ve atılımla kan temizlenir, idrar oluşur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Böbreğin yapısal ve işlevsel birimine ne denir?",
+    "o": [
+     "Nefron",
+     "Alveol",
+     "Villus",
+     "Nöron"
+    ],
+    "w": "Her böbrekte milyonlarca nefron bulunur."
+   },
+   {
+    "q": "Geri emilimde kana geri dönen madde hangisidir?",
+    "o": [
+     "Glikoz",
+     "Üre",
+     "Zararlı atıklar",
+     "Hiçbiri"
+    ],
+    "w": "Glikoz normalde idrara geçmez, geri emilir."
+   }
+  ]
+ }
 ];
+
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

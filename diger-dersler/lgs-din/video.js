@@ -1,210 +1,231 @@
 /* LGS Din Kültürü · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "kader",
-"kaz": "D1",
-"b": "Animasyon: Kader inancı",
-"m": "Kader, Allah'ın her şeyi ilmiyle önceden bilmesi ve takdir etmesidir. İnsan irade sahibidir; seçimlerinden sorumludur. Tevekkül, gerekli çabayı gösterip sonucu Allah'a bırakmaktır. Kader inancı insanı tembelliğe değil, çalışmaya ve sabra yöneltir.",
-"k": "Çalış, sonucu Allah'a bırak: tevekkül.",
-"steps": [
-[
-0,
-7,
-"Kader, Allah'ın her şeyi ilmiyle önceden bilmesi ve takdir etmesidir."
-],
-[
-7,
-14,
-"İnsan irade sahibidir; seçimlerinden ve davranışlarından sorumludur."
-],
-[
-14,
-21,
-"Tevekkül, gerekli çabayı gösterip sonucu Allah'a bırakmaktır."
-],
-[
-21,
-28.5,
-"Kader inancı insanı tembelliğe değil, çalışmaya ve sabra yöneltir."
-]
-],
-"q": [
-{
-"q": "Tevekkül ne demektir?",
-"o": [
-"Çalışıp sonucu Allah'a bırakmak",
-"Hiçbir şey yapmadan beklemek",
-"Sadece şansa güvenmek",
-"Sorumluluktan kaçmak"
-],
-"w": "Tevekkül, çabayla birlikte Allah'a güvenmektir."
-},
-{
-"q": "İnsan seçimlerinden neden sorumludur?",
-"o": [
-"İrade sahibi olduğu için",
-"Kaderi bilmediği için",
-"Zorunlu olduğu için",
-"Şansa bağlı olduğu için"
-],
-"w": "İrade sorumluluğun temelidir."
-}
-]
-},
-{
-"id": "zekat-sadaka",
-"kaz": "D2",
-"b": "Animasyon: Zekât ve sadaka",
-"m": "Zekât, şartları taşıyan zenginlerin malından verdiği farz bir mali ibadettir. Zekât için mal nisap miktarına ulaşmalı ve üzerinden bir yıl geçmelidir. Sadaka ise nafiledir; miktarı ve zamanı sınırlı değildir. Bunlar yardımlaşmayı ve kardeşliği güçlendirir.",
-"k": "Zekât farzdır; sadaka nafiledir.",
-"steps": [
-[
-0,
-7,
-"Zekât, şartları taşıyan zenginlerin malından verdiği farz bir mali ibadettir."
-],
-[
-7,
-14,
-"Zekât için mal nisap miktarına ulaşmalı ve üzerinden bir yıl geçmelidir."
-],
-[
-14,
-21,
-"Sadaka ise nafiledir; miktarı ve zamanı sınırlı değildir, her zaman verilebilir."
-],
-[
-21,
-28.5,
-"Zekât ve sadaka toplumda yardımlaşmayı, kardeşliği ve paylaşmayı güçlendirir."
-]
-],
-"q": [
-{
-"q": "Zekât için malın ulaşması gereken asgari miktara ne denir?",
-"o": [
-"Nisap",
-"Sadaka",
-"Vakıf",
-"İnfak"
-],
-"w": "Nisap, zekât için gereken asgari mal miktarıdır."
-},
-{
-"q": "Aşağıdakilerden hangisi nafile bir yardımdır?",
-"o": [
-"Sadaka",
-"Zekât",
-"Fitre",
-"Nisap"
-],
-"w": "Sadaka farz değil, nafiledir."
-}
-]
-},
-{
-"id": "ornek-sahsiyet",
-"kaz": "D4",
-"b": "Animasyon: Hz. Muhammed'in örnekliği",
-"m": "Hz. Muhammed gençliğinde dürüstlüğü ile \"el-Emin\" diye anıldı. Hilfü'l-Fudûl, mazlumu koruma amacıyla yapılan bir antlaşmadır. Medine'de muhacir ve ensar arasında kardeşlik kuruldu; Medine Vesikası farklı toplulukların haklarını güvenceye aldı.",
-"k": "El-Emin: güvenilir; örnek ahlâk: adalet, merhamet, doğruluk.",
-"steps": [
-[
-0,
-7,
-"Hz. Muhammed gençliğinde dürüstlüğü ve güvenilirliği ile \"el-Emin\" diye anıldı."
-],
-[
-7,
-14,
-"Hilfü'l-Fudûl, mazlumu koruma ve adaleti savunma amacıyla yapılan bir antlaşmadır."
-],
-[
-14,
-21,
-"Medine'de kardeşlik kuruldu; Medine Vesikası farklı toplulukların haklarını güvenceye aldı."
-],
-[
-21,
-28.5,
-"Onun örnekliği adalet, merhamet ve doğruluk gibi güzel ahlâk ilkelerinde görülür."
-]
-],
-"q": [
-{
-"q": "Hz. Muhammed'e gençliğinde verilen lakap hangisidir?",
-"o": [
-"El-Emin",
-"El-Farûk",
-"Es-Sıddîk",
-"Zinnûreyn"
-],
-"w": "El-Emin \"güvenilir\" demektir."
-},
-{
-"q": "Medine Vesikası'nın temel amacı nedir?",
-"o": [
-"Farklı toplulukların haklarını güvenceye almak",
-"Savaş ilan etmek",
-"Vergi toplamak",
-"Ticaret yapmak"
-],
-"w": "Medine'de ortak yaşam kurallarını belirlemiştir."
-}
-]
-},
-{
-"id": "kuran",
-"kaz": "D5",
-"b": "Animasyon: Kur'an-ı Kerim'in yolculuğu",
-"m": "Kur'an-ı Kerim'in ilk âyetleri Hira Mağarası'nda \"İkra\" (Oku) emriyle indirilmeye başladı. Vahiy yaklaşık 23 yılda parça parça indi. Kur'an, Hz. Ebû Bekir döneminde bir araya getirildi, Hz. Osman döneminde çoğaltıldı. Tefsir âyetlerin açıklanması, meal ise anlamının çevirisidir.",
-"k": "Vahiy 23 yılda indi; tefsir açıklama, meal çeviridir.",
-"steps": [
-[
-0,
-7,
-"Kur'an-ı Kerim'in ilk âyetleri Hira Mağarası'nda \"İkra\" (Oku) emriyle indirilmeye başladı."
-],
-[
-7,
-14,
-"Vahiy yaklaşık 23 yıl içinde, olaylara ve ihtiyaçlara göre parça parça indirildi."
-],
-[
-14,
-21,
-"Kur'an, Hz. Ebû Bekir döneminde bir araya getirildi; Hz. Osman döneminde çoğaltıldı."
-],
-[
-21,
-28.5,
-"Tefsir âyetlerin açıklanması, meal ise anlamının başka dile aktarılmasıdır."
-]
-],
-"q": [
-{
-"q": "Kur'an-ı Kerim'in ilk âyetleri nerede inmeye başlamıştır?",
-"o": [
-"Hira Mağarası",
-"Medine",
-"Taif",
-"Sevr Mağarası"
-],
-"w": "İlk vahiy Hira Mağarası'nda geldi."
-},
-{
-"q": "Âyetlerin açıklanmasına ne denir?",
-"o": [
-"Tefsir",
-"Meal",
-"Mushaf",
-"Hadis"
-],
-"w": "Tefsir, âyetleri açıklayan ilimdir."
-}
-]
-}
+ {
+  "id": "kader",
+  "kaz": "D1",
+  "b": "Animasyon: Kader inancı",
+  "m": "Kader, Allah'ın her şeyi ilmiyle önceden bilmesi ve takdir etmesidir. İnsan irade sahibidir; seçimlerinden sorumludur. Tevekkül, gerekli çabayı gösterip sonucu Allah'a bırakmaktır. Kader inancı insanı tembelliğe değil, çalışmaya ve sabra yöneltir.",
+  "k": "Çalış, sonucu Allah'a bırak: tevekkül.",
+  "steps": [
+   [
+    0.0,
+    6.52,
+    "Kader, Allah'ın her şeyi ilmiyle önceden bilmesi ve takdir etmesidir."
+   ],
+   [
+    6.52,
+    12.96,
+    "İnsan irade sahibidir; seçimlerinden ve davranışlarından sorumludur."
+   ],
+   [
+    12.96,
+    18.96,
+    "Tevekkül, gerekli çabayı gösterip sonucu Allah'a bırakmaktır."
+   ],
+   [
+    18.96,
+    25.24,
+    "Kader inancı insanı tembelliğe değil, çalışmaya ve sabra yöneltir."
+   ],
+   [
+    25.24,
+    31.24,
+    "Çalış, sonucu Allah'a bırak: tevekkül."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Tevekkül ne demektir?",
+    "o": [
+     "Çalışıp sonucu Allah'a bırakmak",
+     "Hiçbir şey yapmadan beklemek",
+     "Sadece şansa güvenmek",
+     "Sorumluluktan kaçmak"
+    ],
+    "w": "Tevekkül, çabayla birlikte Allah'a güvenmektir."
+   },
+   {
+    "q": "İnsan seçimlerinden neden sorumludur?",
+    "o": [
+     "İrade sahibi olduğu için",
+     "Kaderi bilmediği için",
+     "Zorunlu olduğu için",
+     "Şansa bağlı olduğu için"
+    ],
+    "w": "İrade sorumluluğun temelidir."
+   }
+  ]
+ },
+ {
+  "id": "zekat-sadaka",
+  "kaz": "D2",
+  "b": "Animasyon: Zekât ve sadaka",
+  "m": "Zekât, şartları taşıyan zenginlerin malından verdiği farz bir mali ibadettir. Zekât için mal nisap miktarına ulaşmalı ve üzerinden bir yıl geçmelidir. Sadaka ise nafiledir; miktarı ve zamanı sınırlı değildir. Bunlar yardımlaşmayı ve kardeşliği güçlendirir.",
+  "k": "Zekât farzdır; sadaka nafiledir.",
+  "steps": [
+   [
+    0.0,
+    7.16,
+    "Zekât, şartları taşıyan zenginlerin malından verdiği farz bir mali ibadettir."
+   ],
+   [
+    7.16,
+    13.92,
+    "Zekât için mal nisap miktarına ulaşmalı ve üzerinden bir yıl geçmelidir."
+   ],
+   [
+    13.92,
+    21.32,
+    "Sadaka ise nafiledir; miktarı ve zamanı sınırlı değildir, her zaman verilebilir."
+   ],
+   [
+    21.32,
+    28.48,
+    "Zekât ve sadaka toplumda yardımlaşmayı, kardeşliği ve paylaşmayı güçlendirir."
+   ],
+   [
+    28.48,
+    34.48,
+    "Zekât farzdır; sadaka nafiledir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Zekât için malın ulaşması gereken asgari miktara ne denir?",
+    "o": [
+     "Nisap",
+     "Sadaka",
+     "Vakıf",
+     "İnfak"
+    ],
+    "w": "Nisap, zekât için gereken asgari mal miktarıdır."
+   },
+   {
+    "q": "Aşağıdakilerden hangisi nafile bir yardımdır?",
+    "o": [
+     "Sadaka",
+     "Zekât",
+     "Fitre",
+     "Nisap"
+    ],
+    "w": "Sadaka farz değil, nafiledir."
+   }
+  ]
+ },
+ {
+  "id": "ornek-sahsiyet",
+  "kaz": "D4",
+  "b": "Animasyon: Hz. Muhammed'in örnekliği",
+  "m": "Hz. Muhammed gençliğinde dürüstlüğü ile \"el-Emin\" diye anıldı. Hilfü'l-Fudûl, mazlumu koruma amacıyla yapılan bir antlaşmadır. Medine'de muhacir ve ensar arasında kardeşlik kuruldu; Medine Vesikası farklı toplulukların haklarını güvenceye aldı.",
+  "k": "El-Emin: güvenilir; örnek ahlâk: adalet, merhamet, doğruluk.",
+  "steps": [
+   [
+    0.0,
+    7.32,
+    "Hz. Muhammed gençliğinde dürüstlüğü ve güvenilirliği ile \"el-Emin\" diye anıldı."
+   ],
+   [
+    7.32,
+    14.88,
+    "Hilfü'l-Fudûl, mazlumu koruma ve adaleti savunma amacıyla yapılan bir antlaşmadır."
+   ],
+   [
+    14.88,
+    23.16,
+    "Medine'de kardeşlik kuruldu; Medine Vesikası farklı toplulukların haklarını güvenceye aldı."
+   ],
+   [
+    23.16,
+    30.64,
+    "Onun örnekliği adalet, merhamet ve doğruluk gibi güzel ahlâk ilkelerinde görülür."
+   ],
+   [
+    30.64,
+    36.64,
+    "El-Emin: güvenilir; örnek ahlâk: adalet, merhamet, doğruluk."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Hz. Muhammed'e gençliğinde verilen lakap hangisidir?",
+    "o": [
+     "El-Emin",
+     "El-Farûk",
+     "Es-Sıddîk",
+     "Zinnûreyn"
+    ],
+    "w": "El-Emin \"güvenilir\" demektir."
+   },
+   {
+    "q": "Medine Vesikası'nın temel amacı nedir?",
+    "o": [
+     "Farklı toplulukların haklarını güvenceye almak",
+     "Savaş ilan etmek",
+     "Vergi toplamak",
+     "Ticaret yapmak"
+    ],
+    "w": "Medine'de ortak yaşam kurallarını belirlemiştir."
+   }
+  ]
+ },
+ {
+  "id": "kuran",
+  "kaz": "D5",
+  "b": "Animasyon: Kur'an-ı Kerim'in yolculuğu",
+  "m": "Kur'an-ı Kerim'in ilk âyetleri Hira Mağarası'nda \"İkra\" (Oku) emriyle indirilmeye başladı. Vahiy yaklaşık 23 yılda parça parça indi. Kur'an, Hz. Ebû Bekir döneminde bir araya getirildi, Hz. Osman döneminde çoğaltıldı. Tefsir âyetlerin açıklanması, meal ise anlamının çevirisidir.",
+  "k": "Vahiy 23 yılda indi; tefsir açıklama, meal çeviridir.",
+  "steps": [
+   [
+    0.0,
+    8.2,
+    "Kur'an-ı Kerim'in ilk âyetleri Hira Mağarası'nda \"İkra\" (Oku) emriyle indirilmeye başladı."
+   ],
+   [
+    8.2,
+    15.68,
+    "Vahiy yaklaşık 23 yıl içinde, olaylara ve ihtiyaçlara göre parça parça indirildi."
+   ],
+   [
+    15.68,
+    23.4,
+    "Kur'an, Hz. Ebû Bekir döneminde bir araya getirildi; Hz. Osman döneminde çoğaltıldı."
+   ],
+   [
+    23.4,
+    30.4,
+    "Tefsir âyetlerin açıklanması, meal ise anlamının başka dile aktarılmasıdır."
+   ],
+   [
+    30.4,
+    36.4,
+    "Vahiy 23 yılda indi; tefsir açıklama, meal çeviridir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Kur'an-ı Kerim'in ilk âyetleri nerede inmeye başlamıştır?",
+    "o": [
+     "Hira Mağarası",
+     "Medine",
+     "Taif",
+     "Sevr Mağarası"
+    ],
+    "w": "İlk vahiy Hira Mağarası'nda geldi."
+   },
+   {
+    "q": "Âyetlerin açıklanmasına ne denir?",
+    "o": [
+     "Tefsir",
+     "Meal",
+     "Mushaf",
+     "Hadis"
+    ],
+    "w": "Tefsir, âyetleri açıklayan ilimdir."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

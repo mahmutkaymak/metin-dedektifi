@@ -1,511 +1,587 @@
 /* LGS Fen Bilimleri · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "mevsimler",
-"kaz": "F1a",
-"b": "Animasyon: Mevsimlerin oluşumu",
-"m": "Dünya, Güneş çevresinde dolanırken ekseni eğik kalır ve yönü değişmez. Bu yüzden yıl boyunca Güneş ışınlarının geliş açısı ve gündüz süresi değişir; mevsimler oluşur. Kuzey Yarım Küre'de 21 Haziran'da yaz, 21 Aralık'ta kış başlar.",
-"k": "Eksen eğikliği ve yörünge hareketi mevsimleri oluşturur.",
-"steps": [
-[
-0,
-6.5,
-"Dünya, Güneş çevresinde dolanırken ekseni 23° 27′ eğik ve yönü sabit kalır."
-],
-[
-6.5,
-13.0,
-"21 Haziran: Kuzey Yarım Küre Güneş'e dönüktür, ışınlar dik gelir; yaz başlar."
-],
-[
-13.0,
-19.5,
-"21 Aralık: Güney Yarım Küre Güneş'e dönüktür; Kuzey'de kış başlar."
-],
-[
-19.5,
-26.5,
-"21 Mart ve 23 Eylül: Güneş ışınları Ekvator'a diktir; gece ile gündüz eşittir."
-]
-],
-"q": [
-{
-"q": "Mevsimlerin oluşmasının temel nedeni hangisidir?",
-"o": [
-"Dünya'nın eksen eğikliği ve Güneş çevresinde dolanması",
-"Dünya'nın kendi etrafında dönmesi",
-"Dünya'nın Güneş'e uzaklığının değişmesi",
-"Ay'ın Dünya çevresinde dolanması"
-],
-"w": "Eğik eksen ve yörünge hareketi ışınların geliş açısını değiştirir."
-},
-{
-"q": "Dünya'nın kendi ekseni etrafında dönmesi neye yol açar?",
-"o": [
-"Gece ile gündüzün oluşmasına",
-"Mevsimlerin oluşmasına",
-"Yılın uzamasına",
-"Ayın evrelerine"
-],
-"w": "Günlük hareket gece-gündüzü oluşturur."
-}
-]
-},
-{
-"id": "kalitim",
-"kaz": "F2b",
-"b": "Animasyon: Kalıtım ve çaprazlama",
-"m": "Bir özelliğin geni her ebeveynden birer tane gelir. Aa × Aa çaprazlamasında yavrular AA, Aa, Aa ve aa olur. Baskın gen (A) varsa baskın özellik görülür. Sarı tohum baskınsa oran 3 sarı : 1 yeşildir.",
-"k": "Aa × Aa çaprazlamasında oran 3 baskın : 1 çekinik olur.",
-"steps": [
-[
-0,
-6,
-"Her canlı, bir geni anneden, bir geni babadan alır; baskın gen büyük, çekinik gen küçük harfle gösterilir."
-],
-[
-6,
-14,
-"Aa × Aa melezlemesinde ebeveynler A ve a eşey hücreleri oluşturur."
-],
-[
-14,
-22,
-"Punnett karesi, yavruların gen çiftlerini gösterir: AA, Aa, Aa ve aa."
-],
-[
-22,
-28.5,
-"Sonuç: üç baskın görünüşlü (sarı), bir çekinik görünüşlü (yeşil) tohum; oran 3 : 1."
-]
-],
-"q": [
-{
-"q": "Aa × Aa çaprazlamasında aa genotipli yavru oranı kaçtır?",
-"o": [
-"1/4",
-"1/2",
-"3/4",
-"Hiç"
-],
-"w": "Dört kutudan biri aa olur."
-},
-{
-"q": "Baskın özellik hangi genotiplerde görülür?",
-"o": [
-"AA ve Aa",
-"Yalnız aa",
-"Yalnız Aa",
-"AA ve aa"
-],
-"w": "En az bir baskın gen varsa baskın özellik görülür."
-}
-]
-},
-{
-"id": "sivi-basinci-kaldirma",
-"kaz": "F3b",
-"b": "Animasyon: Sıvı basıncı ve kaldırma kuvveti",
-"m": "Sıvı basıncı derinlikle artar; bu yüzden kabın alt deliğinden su daha uzağa fışkırır. Sıvıya bırakılan cisme yukarı yönlü kaldırma kuvveti etki eder. Ağırlık kaldırma kuvvetinden büyükse cisim batar, küçük ya da eşitse yüzer.",
-"k": "Derinlik arttıkça basınç artar; cisim G ≤ kaldırma ise yüzer.",
-"steps": [
-[
-0,
-7,
-"Sıvı basıncı derinlikle artar: alttaki delikten su daha uzağa fışkırır."
-],
-[
-7,
-14,
-"Sıvı basıncı; sıvının yoğunluğuna ve derinliğe bağlıdır, kabın şekline bağlı değildir."
-],
-[
-14,
-22,
-"Sıvıdaki cisme yukarı yönlü kaldırma kuvveti etki eder."
-],
-[
-22,
-28.5,
-"Ağırlık kaldırma kuvvetinden büyükse cisim batar, küçük ya da eşitse yüzer."
-]
-],
-"q": [
-{
-"q": "Bir kaptaki sıvının basıncı hangi durumda artar?",
-"o": [
-"Derinlik arttığında",
-"Kabın şekli değiştiğinde",
-"Kap genişlediğinde",
-"Yüzey alanı büyüdüğünde"
-],
-"w": "Sıvı basıncı derinlikle doğru orantılıdır."
-},
-{
-"q": "Ağırlığı kaldırma kuvvetinden büyük olan cisim ne yapar?",
-"o": [
-"Batar",
-"Yüzer",
-"Askıda kalır",
-"Hep yükselir"
-],
-"w": "G > F_kaldırma ise cisim batar."
-}
-]
-},
-{
-"id": "kati-basinci",
-"kaz": "F3a",
-"b": "Animasyon: Katı basıncı",
-"m": "Katı basıncı, birim yüzeye dik etki eden kuvvettir: P = F / A. Aynı kuvvet küçük yüzeye uygulanırsa basınç büyür; çivinin ucu bu yüzden batar. Geniş yüzeyde basınç küçülür; kar ayakkabısı bu nedenle batmayı önler.",
-"k": "P = F / A; alan küçülünce basınç büyür.",
-"steps": [
-[
-0,
-6,
-"Basınç, birim yüzeye dik etki eden kuvvettir: P = F / A."
-],
-[
-6,
-13,
-"Aynı kuvvet küçük yüzeye uygulanırsa basınç büyür; çivinin ucu bu yüzden batar."
-],
-[
-13,
-19,
-"Aynı kuvvet geniş yüzeye yayılırsa basınç küçülür; kar ayakkabısı batmayı önler."
-],
-[
-19,
-24.5,
-"Ağırlık sabitken basınç, yüzey alanıyla ters orantılıdır."
-]
-],
-"q": [
-{
-"q": "Ağırlığı sabit bir cismin yüzey alanı iki katına çıkarsa basınç ne olur?",
-"o": [
-"Yarıya iner",
-"İki katına çıkar",
-"Değişmez",
-"Dört katına çıkar"
-],
-"w": "P = F / A olduğundan alan arttıkça basınç azalır."
-},
-{
-"q": "Çivinin ucunun sivri yapılmasının amacı nedir?",
-"o": [
-"Alanı küçülterek basıncı artırmak",
-"Alanı büyüterek basıncı azaltmak",
-"Ağırlığı artırmak",
-"Sürtünmeyi artırmak"
-],
-"w": "Küçük alan büyük basınç verir."
-}
-]
-},
-{
-"id": "kaldirac",
-"kaz": "F5a",
-"b": "Animasyon: Kaldıraç ve denge",
-"m": "Kaldıraç, destek noktası etrafında dönebilen bir çubuktur. Dengede kuvvet × kuvvet kolu = yük × yük kolu olur. Kuvvet kolu uzadıkça aynı yükü daha küçük kuvvetle dengeleriz. Kaldıraç kuvvetten kazandırır, işten kazandırmaz.",
-"k": "F · Kk = Y · Yk; kuvvet kolu uzadıkça kuvvet azalır.",
-"steps": [
-[
-0,
-6,
-"Kaldıraç; destek noktası (dayanak) etrafında dönebilen bir çubuktur."
-],
-[
-6,
-14,
-"Denge için yük kolu ile kuvvet kolu çarpımları eşit olmalıdır: F · Kk = Y · Yk."
-],
-[
-14,
-21,
-"Kuvvet kolu uzadıkça aynı yükü daha küçük kuvvetle dengeleriz: kuvvet kazancı."
-],
-[
-21,
-26.5,
-"Kaldıraç kuvvetten kazandırır, ancak yoldan ve işten kazanç sağlamaz."
-]
-],
-"q": [
-{
-"q": "Yük 80 N, yük kolu 2 birimdir. Kuvvet kolu 4 birimse denge için kuvvet kaç N olmalıdır?",
-"o": [
-"40",
-"20",
-"160",
-"80"
-],
-"w": "F · 4 = 80 · 2 ve F = 40 N."
-},
-{
-"q": "Kaldıraç aşağıdakilerden hangisini sağlamaz?",
-"o": [
-"İşten kazanç",
-"Kuvvetten kazanç",
-"Yönü değiştirmeyi",
-"Yük kolunu seçme kolaylığı"
-],
-"w": "Hiçbir basit makine işten kazandırmaz."
-}
-]
-},
-{
-"id": "elektriklenme",
-"kaz": "F7a",
-"b": "Animasyon: Elektriklenme",
-"m": "Cisimler sürtünmeyle elektriklenir: elektron kazanan cisim (−), kaybeden cisim (+) yüklenir. Aynı cins yükler birbirini iter, zıt cins yükler birbirini çeker. Elektroskopa yüklü cisim dokundurulursa yapraklar aynı cins yüklenir ve açılır.",
-"k": "Aynı yükler iter, zıt yükler çeker.",
-"steps": [
-[
-0,
-6,
-"Cisimler sürtünmeyle elektriklenir: elektronlar bir cisimden diğerine geçer."
-],
-[
-6,
-13,
-"Elektron kazanan cisim (−), kaybeden cisim (+) yüklenir."
-],
-[
-13,
-20,
-"Aynı cins yükler birbirini iter, zıt cins yükler birbirini çeker."
-],
-[
-20,
-26.5,
-"Elektroskopa yüklü cisim dokundurulursa yapraklar aynı cins yüklenir ve birbirini iterek açılır."
-]
-],
-"q": [
-{
-"q": "Sürtünmeyle elektriklenmede hangi parçacık bir cisimden diğerine geçer?",
-"o": [
-"Elektron",
-"Proton",
-"Nötron",
-"Atom çekirdeği"
-],
-"w": "Yük aktarımını elektronlar sağlar."
-},
-{
-"q": "(+) yüklü iki cisim birbirine yaklaştırılırsa ne olur?",
-"o": [
-"İterler",
-"Çekerler",
-"Etkileşmezler",
-"Nötrlenirler"
-],
-"w": "Aynı cins yükler birbirini iter."
-}
-]
-},
-{
-"id": "fotosentez-solunum",
-"kaz": "F6a",
-"b": "Animasyon: Fotosentez ve solunum",
-"m": "Fotosentezde bitki; ışık enerjisiyle CO₂ ve sudan besin (glikoz) ve O₂ üretir. Solunumda canlılar besin ve O₂ kullanarak enerji elde eder, CO₂ ve su açığa çıkarır. Fotosentezle çıkan O₂ solunumda, solunumla çıkan CO₂ fotosentezde kullanılır.",
-"k": "Fotosentez ve solunum birbirini tamamlar.",
-"steps": [
-[
-0,
-7,
-"Fotosentezde bitki; ışık enerjisiyle CO₂ ve sudan besin (glikoz) ve O₂ üretir."
-],
-[
-7,
-14,
-"Solunumda canlılar; besin ve O₂ kullanarak enerji elde eder, CO₂ ve su açığa çıkarır."
-],
-[
-14,
-21,
-"Fotosentezle çıkan O₂ solunumda, solunumla çıkan CO₂ fotosentezde kullanılır."
-],
-[
-21,
-28.5,
-"Böylece iki olay birbirini tamamlar; madde döner, enerji ise Güneş'ten gelir."
-]
-],
-"q": [
-{
-"q": "Fotosentezin ürünleri hangileridir?",
-"o": [
-"Glikoz ve oksijen",
-"Karbondioksit ve su",
-"Glikoz ve karbondioksit",
-"Oksijen ve su"
-],
-"w": "Bitki glikoz ve O₂ üretir."
-},
-{
-"q": "Solunumda hangi gaz açığa çıkar?",
-"o": [
-"Karbondioksit",
-"Oksijen",
-"Azot",
-"Hidrojen"
-],
-"w": "Solunumda O₂ harcanır, CO₂ çıkar."
-}
-]
-},
-{
-"id": "kutlenin-korunumu",
-"kaz": "F4c",
-"b": "Animasyon: Kütlenin korunumu",
-"m": "Tepkimede atomlar yok olmaz, yoktan var olmaz; yalnızca yeniden düzenlenir. 2 H₂ + O₂ → 2 H₂O tepkimesinde girenlerde ve ürünlerde 4 H ve 2 O atomu bulunur. Bu yüzden girenlerin toplam kütlesi ürünlerin toplam kütlesine eşittir.",
-"k": "Kimyasal tepkimede toplam kütle korunur.",
-"steps": [
-[
-0,
-6,
-"Tepkimede atomlar yok olmaz, yoktan var olmaz; yalnızca yeniden düzenlenir."
-],
-[
-6,
-14,
-"Örnek: 2 H₂ + O₂ → 2 H₂O. Girenlerde 4 H ve 2 O atomu var."
-],
-[
-14,
-21,
-"Ürünlerde de 4 H ve 2 O atomu bulunur; atom sayısı değişmez."
-],
-[
-21,
-26.5,
-"Bu yüzden kütle korunur: girenlerin toplam kütlesi ürünlerin toplam kütlesine eşittir."
-]
-],
-"q": [
-{
-"q": "4 g hidrojen ile 32 g oksijen tam tepkimeye girerse kaç g su oluşur?",
-"o": [
-"36",
-"28",
-"32",
-"4"
-],
-"w": "Kütle korunur: 4 + 32 = 36 g."
-},
-{
-"q": "Kimyasal tepkimede aşağıdakilerden hangisi değişmez?",
-"o": [
-"Toplam atom sayısı",
-"Molekül türü",
-"Maddenin rengi",
-"Maddenin hâli"
-],
-"w": "Atomlar yeniden düzenlenir, sayıları değişmez."
-}
-]
-},
-{
-"id": "dna",
-"kaz": "F2a",
-"b": "Animasyon: DNA ve genetik kod",
-"m": "DNA, çift sarmal yapıda bir moleküldür ve kalıtsal bilgiyi taşır. Nükleotitler fosfat, şeker ve azotlu bazdan oluşur; bazlar A, T, G ve C'dir. Bazlar A ile T, G ile C olarak eşleşir. Gen, DNA üzerinde bir özelliğin şifresini taşıyan bölgedir.",
-"k": "A–T ve G–C eşleşir; gen DNA'nın bir bölgesidir.",
-"steps": [
-[
-0,
-6,
-"DNA, çift sarmal yapıda bir moleküldür; kalıtsal bilgiyi taşır."
-],
-[
-6,
-13,
-"Nükleotitler fosfat, şeker ve azotlu bazdan oluşur; bazlar A, T, G ve C'dir."
-],
-[
-13,
-19,
-"Bazlar eşleşir: A ile T, G ile C birbirine bağlanır."
-],
-[
-19,
-24.5,
-"Genler, DNA üzerinde belirli özelliklerin şifresini taşıyan bölgelerdir; DNA kromozomları oluşturur."
-]
-],
-"q": [
-{
-"q": "DNA'da adenin (A) hangi baz ile eşleşir?",
-"o": [
-"Timin (T)",
-"Guanin (G)",
-"Sitozin (C)",
-"Urasil (U)"
-],
-"w": "A ile T eşleşir."
-},
-{
-"q": "Aşağıdakilerden hangisi DNA'nın görevidir?",
-"o": [
-"Kalıtsal bilgiyi taşımak",
-"Enerji üretmek",
-"Gaz alışverişi yapmak",
-"Besin depolamak"
-],
-"w": "DNA kalıtsal bilgiyi saklar."
-}
-]
-},
-{
-"id": "yagis-turleri",
-"kaz": "F1b",
-"b": "Animasyon: Yağış türleri",
-"m": "Isınan hava yükselip soğuyunca konvektif (yükselim) yağışı olur. Nemli hava dağa çarpıp yükselince yamaç yağışı, sıcak ve soğuk hava kütleleri karşılaşınca cephe yağışı oluşur. Hava olayları kısa süreli, iklim ise uzun yıllara ait ortalama hava durumudur.",
-"k": "Yağış, nemli havanın yükselip soğumasıyla oluşur.",
-"steps": [
-[
-0,
-9.0,
-"Konvektif (yükselim) yağışı: ısınan hava yükselir, soğur, bulut ve sağanak oluşur."
-],
-[
-9.0,
-18.0,
-"Yamaç (orografik) yağışı: nemli hava dağa çarpıp yükselir; rüzgâr üstü yamaç yağış alır."
-],
-[
-18.0,
-27.5,
-"Cephe yağışı: sıcak ve soğuk hava kütleleri karşılaşınca sıcak hava yükselir, yağış olur."
-]
-],
-"q": [
-{
-"q": "Isınan havanın yükselip soğumasıyla oluşan yağış hangisidir?",
-"o": [
-"Konvektif (yükselim) yağışı",
-"Yamaç yağışı",
-"Cephe yağışı",
-"Kar yağışı"
-],
-"w": "Isınan hava yükselir, soğur ve sağanak yağış oluşturur."
-},
-{
-"q": "Uzun yıllara ait hava olaylarının ortalaması neyi ifade eder?",
-"o": [
-"İklimi",
-"Hava durumunu",
-"Mevsimi",
-"Rüzgârı"
-],
-"w": "İklim, uzun yıllar boyunca gözlenen hava olaylarının ortalamasıdır."
-}
-]
-}
+ {
+  "id": "mevsimler",
+  "kaz": "F1a",
+  "b": "Animasyon: Mevsimlerin oluşumu",
+  "m": "Dünya, Güneş çevresinde dolanırken ekseni eğik kalır ve yönü değişmez. Bu yüzden yıl boyunca Güneş ışınlarının geliş açısı ve gündüz süresi değişir; mevsimler oluşur. Kuzey Yarım Küre'de 21 Haziran'da yaz, 21 Aralık'ta kış başlar.",
+  "k": "Eksen eğikliği ve yörünge hareketi mevsimleri oluşturur.",
+  "steps": [
+   [
+    0.0,
+    7.96,
+    "Dünya, Güneş çevresinde dolanırken ekseni 23 derece 27 dakika eğik ve yönü sabit kalır."
+   ],
+   [
+    7.96,
+    14.16,
+    "Kuzey Yarım Küre Güneş'e dönüktür, ışınlar dik gelir; yaz başlar."
+   ],
+   [
+    14.16,
+    20.16,
+    "Güney Yarım Küre Güneş'e dönüktür; Kuzey'de kış başlar."
+   ],
+   [
+    20.16,
+    27.56,
+    "21 Mart ve 23 Eylül'de Güneş ışınları Ekvator'a diktir; gece ile gündüz eşittir."
+   ],
+   [
+    27.56,
+    33.56,
+    "Eksen eğikliği ve yörünge hareketi mevsimleri oluşturur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Mevsimlerin oluşmasının temel nedeni hangisidir?",
+    "o": [
+     "Dünya'nın eksen eğikliği ve Güneş çevresinde dolanması",
+     "Dünya'nın kendi etrafında dönmesi",
+     "Dünya'nın Güneş'e uzaklığının değişmesi",
+     "Ay'ın Dünya çevresinde dolanması"
+    ],
+    "w": "Eğik eksen ve yörünge hareketi ışınların geliş açısını değiştirir."
+   },
+   {
+    "q": "Dünya'nın kendi ekseni etrafında dönmesi neye yol açar?",
+    "o": [
+     "Gece ile gündüzün oluşmasına",
+     "Mevsimlerin oluşmasına",
+     "Yılın uzamasına",
+     "Ayın evrelerine"
+    ],
+    "w": "Günlük hareket gece-gündüzü oluşturur."
+   }
+  ]
+ },
+ {
+  "id": "kalitim",
+  "kaz": "F2b",
+  "b": "Animasyon: Kalıtım ve çaprazlama",
+  "m": "Bir özelliğin geni her ebeveynden birer tane gelir. Aa × Aa çaprazlamasında yavrular AA, Aa, Aa ve aa olur. Baskın gen (A) varsa baskın özellik görülür. Sarı tohum baskınsa oran 3 sarı : 1 yeşildir.",
+  "k": "Aa × Aa çaprazlamasında oran 3 baskın : 1 çekinik olur.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Her canlı, bir geni anneden, bir geni babadan alır."
+   ],
+   [
+    6.0,
+    12.0,
+    "Baskın gen büyük, çekinik gen küçük harfle gösterilir."
+   ],
+   [
+    12.0,
+    18.6,
+    "Aa çarpı Aa melezlemesinde ebeveynler A ve a eşey hücreleri oluşturur."
+   ],
+   [
+    18.6,
+    25.12,
+    "Punnett karesi, yavruların gen çiftlerini gösterir: AA, Aa, Aa ve aa."
+   ],
+   [
+    25.12,
+    31.48,
+    "Sonuç: üç baskın görünüşlü sarı, bir çekinik görünüşlü yeşil tohum."
+   ],
+   [
+    31.48,
+    37.48,
+    "Oran üç’e bir."
+   ],
+   [
+    37.48,
+    43.48,
+    "Aa × Aa çaprazlamasında oran 3 baskın : 1 çekinik olur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Aa × Aa çaprazlamasında aa genotipli yavru oranı kaçtır?",
+    "o": [
+     "1/4",
+     "1/2",
+     "3/4",
+     "Hiç"
+    ],
+    "w": "Dört kutudan biri aa olur."
+   },
+   {
+    "q": "Baskın özellik hangi genotiplerde görülür?",
+    "o": [
+     "AA ve Aa",
+     "Yalnız aa",
+     "Yalnız Aa",
+     "AA ve aa"
+    ],
+    "w": "En az bir baskın gen varsa baskın özellik görülür."
+   }
+  ]
+ },
+ {
+  "id": "sivi-basinci-kaldirma",
+  "kaz": "F3b",
+  "b": "Animasyon: Sıvı basıncı ve kaldırma kuvveti",
+  "m": "Sıvı basıncı derinlikle artar; bu yüzden kabın alt deliğinden su daha uzağa fışkırır. Sıvıya bırakılan cisme yukarı yönlü kaldırma kuvveti etki eder. Ağırlık kaldırma kuvvetinden büyükse cisim batar, küçük ya da eşitse yüzer.",
+  "k": "Derinlik arttıkça basınç artar; cisim G ≤ kaldırma ise yüzer.",
+  "steps": [
+   [
+    0.0,
+    6.68,
+    "Sıvı basıncı derinlikle artar: alttaki delikten su daha uzağa fışkırır."
+   ],
+   [
+    6.68,
+    14.56,
+    "Sıvı basıncı; sıvının yoğunluğuna ve derinliğe bağlıdır, kabın şekline bağlı değildir."
+   ],
+   [
+    14.56,
+    20.56,
+    "Sıvıdaki cisme yukarı yönlü kaldırma kuvveti etki eder."
+   ],
+   [
+    20.56,
+    26.56,
+    "Ağırlık kaldırma kuvvetinden büyükse cisim batar."
+   ],
+   [
+    26.56,
+    32.56,
+    "Küçük ya da eşitse yüzer."
+   ],
+   [
+    32.56,
+    38.56,
+    "Derinlik arttıkça basınç artar; cisim G ≤ kaldırma ise yüzer."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Bir kaptaki sıvının basıncı hangi durumda artar?",
+    "o": [
+     "Derinlik arttığında",
+     "Kabın şekli değiştiğinde",
+     "Kap genişlediğinde",
+     "Yüzey alanı büyüdüğünde"
+    ],
+    "w": "Sıvı basıncı derinlikle doğru orantılıdır."
+   },
+   {
+    "q": "Ağırlığı kaldırma kuvvetinden büyük olan cisim ne yapar?",
+    "o": [
+     "Batar",
+     "Yüzer",
+     "Askıda kalır",
+     "Hep yükselir"
+    ],
+    "w": "G > F_kaldırma ise cisim batar."
+   }
+  ]
+ },
+ {
+  "id": "kati-basinci",
+  "kaz": "F3a",
+  "b": "Animasyon: Katı basıncı",
+  "m": "Katı basıncı, birim yüzeye dik etki eden kuvvettir: P = F / A. Aynı kuvvet küçük yüzeye uygulanırsa basınç büyür; çivinin ucu bu yüzden batar. Geniş yüzeyde basınç küçülür; kar ayakkabısı bu nedenle batmayı önler.",
+  "k": "P = F / A; alan küçülünce basınç büyür.",
+  "steps": [
+   [
+    0.0,
+    6.2,
+    "Basınç, birim yüzeye dik etki eden kuvvettir: P eşittir F bölü A."
+   ],
+   [
+    6.2,
+    13.52,
+    "Aynı kuvvet küçük yüzeye uygulanırsa basınç büyür; çivinin ucu bu yüzden batar."
+   ],
+   [
+    13.52,
+    20.92,
+    "Aynı kuvvet geniş yüzeye yayılırsa basınç küçülür; kar ayakkabısı batmayı önler."
+   ],
+   [
+    20.92,
+    26.92,
+    "Ağırlık sabitken basınç, yüzey alanıyla ters orantılıdır."
+   ],
+   [
+    26.92,
+    32.92,
+    "P = F / A; alan küçülünce basınç büyür."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Ağırlığı sabit bir cismin yüzey alanı iki katına çıkarsa basınç ne olur?",
+    "o": [
+     "Yarıya iner",
+     "İki katına çıkar",
+     "Değişmez",
+     "Dört katına çıkar"
+    ],
+    "w": "P = F / A olduğundan alan arttıkça basınç azalır."
+   },
+   {
+    "q": "Çivinin ucunun sivri yapılmasının amacı nedir?",
+    "o": [
+     "Alanı küçülterek basıncı artırmak",
+     "Alanı büyüterek basıncı azaltmak",
+     "Ağırlığı artırmak",
+     "Sürtünmeyi artırmak"
+    ],
+    "w": "Küçük alan büyük basınç verir."
+   }
+  ]
+ },
+ {
+  "id": "kaldirac",
+  "kaz": "F5a",
+  "b": "Animasyon: Kaldıraç ve denge",
+  "m": "Kaldıraç, destek noktası etrafında dönebilen bir çubuktur. Dengede kuvvet × kuvvet kolu = yük × yük kolu olur. Kuvvet kolu uzadıkça aynı yükü daha küçük kuvvetle dengeleriz. Kaldıraç kuvvetten kazandırır, işten kazandırmaz.",
+  "k": "F · Kk = Y · Yk; kuvvet kolu uzadıkça kuvvet azalır.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Kaldıraç; destek noktası etrafında dönebilen bir çubuktur."
+   ],
+   [
+    6.0,
+    12.84,
+    "Denge için kuvvet çarpı kuvvet kolu, yük çarpı yük koluna eşit olmalıdır."
+   ],
+   [
+    12.84,
+    18.84,
+    "Kuvvet kolu uzadıkça aynı yükü daha küçük kuvvetle dengeleriz."
+   ],
+   [
+    18.84,
+    25.36,
+    "Kaldıraç kuvvetten kazandırır, ancak yoldan ve işten kazanç sağlamaz."
+   ],
+   [
+    25.36,
+    31.36,
+    "F · Kk = Y · Yk; kuvvet kolu uzadıkça kuvvet azalır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Yük 80 N, yük kolu 2 birimdir. Kuvvet kolu 4 birimse denge için kuvvet kaç N olmalıdır?",
+    "o": [
+     "40",
+     "20",
+     "160",
+     "80"
+    ],
+    "w": "F · 4 = 80 · 2 ve F = 40 N."
+   },
+   {
+    "q": "Kaldıraç aşağıdakilerden hangisini sağlamaz?",
+    "o": [
+     "İşten kazanç",
+     "Kuvvetten kazanç",
+     "Yönü değiştirmeyi",
+     "Yük kolunu seçme kolaylığı"
+    ],
+    "w": "Hiçbir basit makine işten kazandırmaz."
+   }
+  ]
+ },
+ {
+  "id": "elektriklenme",
+  "kaz": "F7a",
+  "b": "Animasyon: Elektriklenme",
+  "m": "Cisimler sürtünmeyle elektriklenir: elektron kazanan cisim (−), kaybeden cisim (+) yüklenir. Aynı cins yükler birbirini iter, zıt cins yükler birbirini çeker. Elektroskopa yüklü cisim dokundurulursa yapraklar aynı cins yüklenir ve açılır.",
+  "k": "Aynı yükler iter, zıt yükler çeker.",
+  "steps": [
+   [
+    0.0,
+    7.08,
+    "Cisimler sürtünmeyle elektriklenir: elektronlar bir cisimden diğerine geçer."
+   ],
+   [
+    7.08,
+    13.08,
+    "Elektron kazanan cisim eksi, kaybeden cisim artı yüklenir."
+   ],
+   [
+    13.08,
+    19.28,
+    "Aynı cins yükler birbirini iter, zıt cins yükler birbirini çeker."
+   ],
+   [
+    19.28,
+    27.96,
+    "Elektroskopa yüklü cisim dokundurulursa yapraklar aynı cins yüklenir ve birbirini iterek açılır."
+   ],
+   [
+    27.96,
+    33.96,
+    "Aynı yükler iter, zıt yükler çeker."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Sürtünmeyle elektriklenmede hangi parçacık bir cisimden diğerine geçer?",
+    "o": [
+     "Elektron",
+     "Proton",
+     "Nötron",
+     "Atom çekirdeği"
+    ],
+    "w": "Yük aktarımını elektronlar sağlar."
+   },
+   {
+    "q": "(+) yüklü iki cisim birbirine yaklaştırılırsa ne olur?",
+    "o": [
+     "İterler",
+     "Çekerler",
+     "Etkileşmezler",
+     "Nötrlenirler"
+    ],
+    "w": "Aynı cins yükler birbirini iter."
+   }
+  ]
+ },
+ {
+  "id": "fotosentez-solunum",
+  "kaz": "F6a",
+  "b": "Animasyon: Fotosentez ve solunum",
+  "m": "Fotosentezde bitki; ışık enerjisiyle CO₂ ve sudan besin (glikoz) ve O₂ üretir. Solunumda canlılar besin ve O₂ kullanarak enerji elde eder, CO₂ ve su açığa çıkarır. Fotosentezle çıkan O₂ solunumda, solunumla çıkan CO₂ fotosentezde kullanılır.",
+  "k": "Fotosentez ve solunum birbirini tamamlar.",
+  "steps": [
+   [
+    0.0,
+    7.48,
+    "Fotosentezde bitki; ışık enerjisiyle CO₂ ve sudan besin yani glikoz ve O₂ üretir."
+   ],
+   [
+    7.48,
+    15.28,
+    "Solunumda canlılar; besin ve O₂ kullanarak enerji elde eder, CO₂ ve su açığa çıkarır."
+   ],
+   [
+    15.28,
+    22.44,
+    "Fotosentezle çıkan O₂ solunumda, solunumla çıkan CO₂ fotosentezde kullanılır."
+   ],
+   [
+    22.44,
+    29.6,
+    "Böylece iki olay birbirini tamamlar; madde döner, enerji ise Güneş'ten gelir."
+   ],
+   [
+    29.6,
+    35.6,
+    "Fotosentez ve solunum birbirini tamamlar."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Fotosentezin ürünleri hangileridir?",
+    "o": [
+     "Glikoz ve oksijen",
+     "Karbondioksit ve su",
+     "Glikoz ve karbondioksit",
+     "Oksijen ve su"
+    ],
+    "w": "Bitki glikoz ve O₂ üretir."
+   },
+   {
+    "q": "Solunumda hangi gaz açığa çıkar?",
+    "o": [
+     "Karbondioksit",
+     "Oksijen",
+     "Azot",
+     "Hidrojen"
+    ],
+    "w": "Solunumda O₂ harcanır, CO₂ çıkar."
+   }
+  ]
+ },
+ {
+  "id": "kutlenin-korunumu",
+  "kaz": "F4c",
+  "b": "Animasyon: Kütlenin korunumu",
+  "m": "Tepkimede atomlar yok olmaz, yoktan var olmaz; yalnızca yeniden düzenlenir. 2 H₂ + O₂ → 2 H₂O tepkimesinde girenlerde ve ürünlerde 4 H ve 2 O atomu bulunur. Bu yüzden girenlerin toplam kütlesi ürünlerin toplam kütlesine eşittir.",
+  "k": "Kimyasal tepkimede toplam kütle korunur.",
+  "steps": [
+   [
+    0.0,
+    7.0,
+    "Tepkimede atomlar yok olmaz, yoktan var olmaz; yalnızca yeniden düzenlenir."
+   ],
+   [
+    7.0,
+    13.36,
+    "Örnek: 2 H₂ artı O₂ yönelir 2 H₂O. Girenlerde 4 H ve 2 O atomu var."
+   ],
+   [
+    13.36,
+    19.36,
+    "Ürünlerde de 4 H ve 2 O atomu bulunur; atom sayısı değişmez."
+   ],
+   [
+    19.36,
+    27.24,
+    "Bu yüzden kütle korunur: girenlerin toplam kütlesi ürünlerin toplam kütlesine eşittir."
+   ],
+   [
+    27.24,
+    33.24,
+    "Kimyasal tepkimede toplam kütle korunur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "4 g hidrojen ile 32 g oksijen tam tepkimeye girerse kaç g su oluşur?",
+    "o": [
+     "36",
+     "28",
+     "32",
+     "4"
+    ],
+    "w": "Kütle korunur: 4 + 32 = 36 g."
+   },
+   {
+    "q": "Kimyasal tepkimede aşağıdakilerden hangisi değişmez?",
+    "o": [
+     "Toplam atom sayısı",
+     "Molekül türü",
+     "Maddenin rengi",
+     "Maddenin hâli"
+    ],
+    "w": "Atomlar yeniden düzenlenir, sayıları değişmez."
+   }
+  ]
+ },
+ {
+  "id": "dna",
+  "kaz": "F2a",
+  "b": "Animasyon: DNA ve genetik kod",
+  "m": "DNA, çift sarmal yapıda bir moleküldür ve kalıtsal bilgiyi taşır. Nükleotitler fosfat, şeker ve azotlu bazdan oluşur; bazlar A, T, G ve C'dir. Bazlar A ile T, G ile C olarak eşleşir. Gen, DNA üzerinde bir özelliğin şifresini taşıyan bölgedir.",
+  "k": "A–T ve G–C eşleşir; gen DNA'nın bir bölgesidir.",
+  "steps": [
+   [
+    0.0,
+    6.04,
+    "DNA, çift sarmal yapıda bir moleküldür; kalıtsal bilgiyi taşır."
+   ],
+   [
+    6.04,
+    13.12,
+    "Nükleotitler fosfat, şeker ve azotlu bazdan oluşur; bazlar A, T, G ve C'dir."
+   ],
+   [
+    13.12,
+    19.12,
+    "Bazlar eşleşir: A ile T, G ile C birbirine bağlanır."
+   ],
+   [
+    19.12,
+    25.88,
+    "Genler, DNA üzerinde belirli özelliklerin şifresini taşıyan bölgelerdir."
+   ],
+   [
+    25.88,
+    31.88,
+    "DNA kromozomları oluşturur."
+   ],
+   [
+    31.88,
+    37.88,
+    "A–T ve G–C eşleşir; gen DNA'nın bir bölgesidir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "DNA'da adenin (A) hangi baz ile eşleşir?",
+    "o": [
+     "Timin (T)",
+     "Guanin (G)",
+     "Sitozin (C)",
+     "Urasil (U)"
+    ],
+    "w": "A ile T eşleşir."
+   },
+   {
+    "q": "Aşağıdakilerden hangisi DNA'nın görevidir?",
+    "o": [
+     "Kalıtsal bilgiyi taşımak",
+     "Enerji üretmek",
+     "Gaz alışverişi yapmak",
+     "Besin depolamak"
+    ],
+    "w": "DNA kalıtsal bilgiyi saklar."
+   }
+  ]
+ },
+ {
+  "id": "yagis-turleri",
+  "kaz": "F1b",
+  "b": "Animasyon: Yağış türleri",
+  "m": "Isınan hava yükselip soğuyunca konvektif (yükselim) yağışı olur. Nemli hava dağa çarpıp yükselince yamaç yağışı, sıcak ve soğuk hava kütleleri karşılaşınca cephe yağışı oluşur. Hava olayları kısa süreli, iklim ise uzun yıllara ait ortalama hava durumudur.",
+  "k": "Yağış, nemli havanın yükselip soğumasıyla oluşur.",
+  "steps": [
+   [
+    0.0,
+    6.68,
+    "Konvektif yağışta ısınan hava yükselir, soğur; bulut ve sağanak oluşur."
+   ],
+   [
+    6.68,
+    13.92,
+    "Yamaç yağışında nemli hava dağa çarpıp yükselir; rüzgâr üstü yamaç yağış alır."
+   ],
+   [
+    13.92,
+    22.36,
+    "Cephe yağışında sıcak ve soğuk hava kütleleri karşılaşınca sıcak hava yükselir ve yağış olur."
+   ],
+   [
+    22.36,
+    28.36,
+    "Üç yağışın ortak noktası: nemli havanın yükselip soğumasıdır."
+   ],
+   [
+    28.36,
+    34.36,
+    "Yağış, nemli havanın yükselip soğumasıyla oluşur."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Isınan havanın yükselip soğumasıyla oluşan yağış hangisidir?",
+    "o": [
+     "Konvektif (yükselim) yağışı",
+     "Yamaç yağışı",
+     "Cephe yağışı",
+     "Kar yağışı"
+    ],
+    "w": "Isınan hava yükselir, soğur ve sağanak yağış oluşturur."
+   },
+   {
+    "q": "Uzun yıllara ait hava olaylarının ortalaması neyi ifade eder?",
+    "o": [
+     "İklimi",
+     "Hava durumunu",
+     "Mevsimi",
+     "Rüzgârı"
+    ],
+    "w": "İklim, uzun yıllar boyunca gözlenen hava olaylarının ortalamasıdır."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

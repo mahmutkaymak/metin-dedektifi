@@ -1,414 +1,616 @@
 /* Fizik Dedektifi · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "sabit-hiz",
-"kaz": "10.1.1",
-"b": "Animasyon: Sabit hızlı hareket",
-"m": "Sabit hızlı harekette cisim eşit zaman aralıklarında eşit yol alır. Konum–zaman grafiği doğrusaldır ve eğimi hızı verir. Hız–zaman grafiği yatay bir doğrudur; grafiğin altındaki alan alınan yola eşittir.",
-"k": "Konum–zaman grafiğinin eğimi hızdır; hız–zaman grafiğinin alanı yoldur.",
-"steps": [
-[
-0,
-6.5,
-"Sabit hızlı harekette cisim eşit zaman aralıklarında eşit yol alır."
-],
-[
-6.5,
-14,
-"Konum–zaman grafiği doğrusaldır; doğrunun eğimi hızı verir."
-],
-[
-14,
-21,
-"Hız–zaman grafiği zaman eksenine paralel yatay doğrudur; altındaki alan yolu verir."
-],
-[
-21,
-28.5,
-"Daha hızlı cismin konum–zaman doğrusu daha diktir (eğim büyüktür)."
-]
-],
-"q": [
-{
-"q": "Sabit hızlı harekette konum–zaman grafiğinin eğimi neyi verir?",
-"o": [
-"Hızı",
-"İvmeyi",
-"Kuvveti",
-"Kütleyi"
-],
-"w": "Eğim, birim zamandaki konum değişimi yani hızdır."
-},
-{
-"q": "Hız–zaman grafiğinde eksenle çizgi arasında kalan alan neyi gösterir?",
-"o": [
-"Alınan yolu",
-"Hızı",
-"İvmeyi",
-"Zamanı"
-],
-"w": "Sabit hızda alan = v·t = yol."
-}
-]
-},
-{
-"id": "seri-paralel",
-"kaz": "10.3.4",
-"b": "Animasyon: Seri ve paralel devreler",
-"m": "Seri bağlamada akım tek yoldan geçer, bir eleman çıkarılırsa devre açılır ve hepsi durur. Paralel bağlamada akım kollara ayrılır, her kolun gerilimi aynıdır; bir kol açılsa da diğerleri çalışır. Seri bağlamada eşdeğer direnç artar, paralel bağlamada azalır.",
-"k": "Seride akım ortak, paralelde gerilim ortaktır.",
-"steps": [
-[
-0,
-7,
-"Seri bağlı devrede akım tek yoldan geçer; her elemandan aynı akım akar."
-],
-[
-7,
-13,
-"Seri devrede bir lamba sökülürse devre açılır ve diğer lamba da söner."
-],
-[
-13,
-21,
-"Paralel devrede akım kollara ayrılır; her koldaki lamba aynı gerilimi alır."
-],
-[
-21,
-28.5,
-"Paralelde bir kol açılsa da diğer lamba yanar; eşdeğer direnç seride artar, paralelde azalır."
-]
-],
-"q": [
-{
-"q": "Seri bağlı bir devrede lambalardan biri sökülürse ne olur?",
-"o": [
-"Devre açılır, diğer lamba da söner",
-"Diğer lamba daha parlak yanar",
-"Hiçbir şey değişmez",
-"Akım artar"
-],
-"w": "Seride tek yol vardır; yol kesilince akım durur."
-},
-{
-"q": "Paralel bağlı kolların hangi büyüklüğü ortaktır?",
-"o": [
-"Gerilim",
-"Akım",
-"Direnç",
-"Güç"
-],
-"w": "Paralel kolların uçları aynı iki noktaya bağlıdır; gerilim aynıdır."
-}
-]
-},
-{
-"id": "dalga-cesitleri",
-"kaz": "10.4.3",
-"b": "Animasyon: Enine ve boyuna dalgalar",
-"m": "Dalga ortamı taşımadan enerji taşır. Enine dalgada titreşim yayılma yönüne diktir (su, ip, ışık). Boyuna dalgada titreşim yayılma yönüne paraleldir ve sıkışma–genleşme bölgeleri oluşur (ses, yay). Her ikisinde de hız, dalga boyunun periyoda bölümüdür.",
-"k": "Enine: titreşim dik. Boyuna: titreşim paralel.",
-"steps": [
-[
-0,
-6,
-"Dalga, ortamı taşımadan enerjiyi bir yerden başka yere taşır."
-],
-[
-6,
-13,
-"Enine dalgada ortamın parçacıkları yayılma yönüne dik titreşir (ip, su, ışık)."
-],
-[
-13,
-21,
-"Boyuna dalgada parçacıklar yayılma yönüne paralel titreşir: sıkışma ve genleşme oluşur (ses)."
-],
-[
-21,
-26.5,
-"İki dalgada da dalga boyu ve periyot; hız = dalga boyu ÷ periyot ilişkisi geçerlidir."
-]
-],
-"q": [
-{
-"q": "Ses dalgası hangi tür dalgadır?",
-"o": [
-"Boyuna dalga",
-"Enine dalga",
-"Elektromanyetik dalga",
-"Yüzey dalgası"
-],
-"w": "Sesin yayılmasında ortamın tanecikleri yayılma yönünde titreşir."
-},
-{
-"q": "Enine dalgada ortamın parçacıkları nasıl titreşir?",
-"o": [
-"Yayılma yönüne dik",
-"Yayılma yönüne paralel",
-"Hiç titreşmez",
-"Dairesel olarak sürekli ilerler"
-],
-"w": "Enine dalgada titreşim yönü ile yayılma yönü diktir."
-}
-]
-},
-{
-"id": "limit-hiz",
-"kaz": "11.1.8",
-"b": "Animasyon: Limit hız",
-"m": "Havada düşen cisme ağırlık aşağı, hava direnci yukarı etki eder. Hız arttıkça direnç artar ve net kuvvet azalır. Direnç ağırlığa eşit olunca net kuvvet sıfır olur ve cisim sabit limit hızla düşer. Paraşüt direnci artırır ve limit hızı küçültür.",
-"k": "Limit hızda net kuvvet sıfırdır, ivme yoktur.",
-"steps": [
-[
-0,
-6,
-"Havada düşen cisme ağırlık (aşağı) ve hava direnci (yukarı) etki eder."
-],
-[
-6,
-13,
-"Hız arttıkça hava direnci de artar; net kuvvet ve ivme küçülür."
-],
-[
-13,
-20,
-"Direnç ağırlığa eşitlenince net kuvvet sıfır olur ve cisim sabit limit hızla düşer."
-],
-[
-20,
-28.5,
-"Paraşüt açılınca direnç artar, cisim yavaşlar ve daha küçük bir limit hıza ulaşır."
-]
-],
-"q": [
-{
-"q": "Cisim limit hıza ulaştığında net kuvvet nasıl olur?",
-"o": [
-"Sıfır",
-"Ağırlığa eşit",
-"Dirence eşit",
-"Sürekli artar"
-],
-"w": "Direnç ağırlığa eşitlenir, kuvvetler dengelenir."
-},
-{
-"q": "Paraşüt açılınca ne olur?",
-"o": [
-"Hava direnci artar, limit hız küçülür",
-"Ağırlık artar",
-"Limit hız büyür",
-"Direnç kaybolur"
-],
-"w": "Yüzey alanı büyür, direnç artar ve denge daha düşük hızda sağlanır."
-}
-]
-},
-{
-"id": "duzlem-ayna",
-"kaz": "11.3.2",
-"b": "Animasyon: Düzlem ayna",
-"m": "Düzlem aynada gelme açısı yansıma açısına eşittir. Yansıyan ışınların uzantıları ayna arkasında kesişir; bu yüzden görüntü sanaldır. Görüntü cisimle aynı boydadır ve aynaya cisimle aynı uzaklıktadır.",
-"k": "Görüntü sanal, aynı boyda ve aynadan aynı uzaklıktadır.",
-"steps": [
-[
-0,
-6,
-"Düzlem aynada görüntü, cismin ayna arkasındaki simetriğinde oluşur."
-],
-[
-6,
-14,
-"Gelen ışın ile yansıyan ışın, normalle eşit açı yapar: gelme açısı = yansıma açısı."
-],
-[
-14,
-21,
-"Yansıyan ışınların uzantıları ayna arkasında kesişir; görüntü sanaldır."
-],
-[
-21,
-26.5,
-"Görüntü cisimle aynı boyda, aynadan aynı uzaklıkta ve sağ-sol yönde ters görünür."
-]
-],
-"q": [
-{
-"q": "Düzlem aynada görüntü aynaya göre nerede oluşur?",
-"o": [
-"Cisim ile aynı uzaklıkta, ayna arkasında",
-"Ayna üzerinde",
-"Cisimden daha uzakta",
-"Cisimden daha yakında"
-],
-"w": "Görüntü cismin ayna düzlemine göre simetriğindedir."
-},
-{
-"q": "Düzlem aynadaki görüntü nasıl bir görüntüdür?",
-"o": [
-"Sanal ve cisimle aynı boyda",
-"Gerçek ve büyük",
-"Gerçek ve küçük",
-"Sanal ve küçük"
-],
-"w": "Işınlar gerçekte kesişmez, uzantıları kesişir."
-}
-]
-},
-{
-"id": "bernoulli",
-"kaz": "9.3.7",
-"b": "Animasyon: Bernoulli ilkesi",
-"m": "Akışkan dar kesitten geçerken hızlanır. Akışkanın hızı arttıkça basıncı azalır. Bu yüzden dar kesitte manometre daha alçak kalır. Uçak kanadında üst yüzeyde hız büyük, basınç küçüktür; alttaki büyük basınç yukarı kaldırma kuvveti oluşturur.",
-"k": "Hızın büyük olduğu yerde basınç küçüktür.",
-"steps": [
-[
-0,
-6,
-"Akışkan dar kesitten geçerken hızlanır: süreklilik, A·v = sabit."
-],
-[
-6,
-14,
-"Hız arttıkça akışkanın basıncı azalır: dar kesitte manometre daha alçak."
-],
-[
-14,
-21,
-"Kanatta üst yüzeyde hız büyük, basınç küçüktür; alttaki büyük basınç yukarı kuvvet doğurur."
-],
-[
-21,
-26.5,
-"Hızın büyük olduğu yerde basınç küçük, hızın küçük olduğu yerde basınç büyüktür."
-]
-],
-"q": [
-{
-"q": "Akışkanın hızı arttığında basıncı nasıl değişir?",
-"o": [
-"Azalır",
-"Artar",
-"Değişmez",
-"Önce artar sonra azalır"
-],
-"w": "Bernoulli ilkesine göre hız artarsa basınç azalır."
-},
-{
-"q": "Uçak kanadının üst yüzeyinde hız ve basınç nasıldır?",
-"o": [
-"Hız büyük, basınç küçük",
-"Hız küçük, basınç büyük",
-"İkisi de büyük",
-"İkisi de küçük"
-],
-"w": "Basınç farkı yukarı doğru kaldırma kuvveti oluşturur."
-}
-]
-},
-{
-"id": "hal-degisimi",
-"kaz": "9.4.3",
-"b": "Animasyon: Hâl değişimi ve ısıtma grafiği",
-"m": "Buz ısıtılınca sıcaklığı artar, 0 °C'de erimeye başlar. Erime sürerken sıcaklık sabit kalır, ısı tanecikler arası bağları koparmaya harcanır. Su 100 °C'de kaynar ve kaynama boyunca sıcaklık yine sabittir.",
-"k": "Hâl değişimi sırasında sıcaklık sabit kalır.",
-"steps": [
-[
-0,
-7,
-"Buz ısıtılınca sıcaklığı artar; 0 °C'ye gelince erimeye başlar."
-],
-[
-7,
-14,
-"Erime sürerken sıcaklık sabit kalır; ısı tanecikler arası bağları koparmaya harcanır."
-],
-[
-14,
-21,
-"Su ısınır, 100 °C'de kaynar ve kaynama boyunca sıcaklık yine sabit kalır."
-],
-[
-21,
-28.5,
-"Hâl değişiminde sıcaklık sabit; ısı, tanecikler arası çekimi yenmek için kullanılır."
-]
-],
-"q": [
-{
-"q": "Erime sırasında sıcaklık nasıl değişir?",
-"o": [
-"Sabit kalır",
-"Artar",
-"Azalır",
-"Önce artar sonra azalır"
-],
-"w": "Verilen ısı bağları koparmak için kullanılır, sıcaklığı artırmaz."
-},
-{
-"q": "Isıtma grafiğindeki yatay bölgeler neyi gösterir?",
-"o": [
-"Hâl değişimini",
-"Isı kaybını",
-"Kütle artışını",
-"Soğumayı"
-],
-"w": "Yatay bölgelerde ısı alınır ama sıcaklık değişmez."
-}
-]
-},
-{
-"id": "faraday-kafesi",
-"kaz": "11.2.3",
-"b": "Animasyon: Faraday kafesi",
-"m": "Yüklü bir iletkende fazla yük yalnızca dış yüzeyde toplanır. Kapalı bir iletkenin iç bölgesinde elektrik alan sıfırdır. Bu yüzden metal kasalı bir araca yıldırım düşse içindekiler korunur. Bu düzene Faraday kafesi denir.",
-"k": "İletkenin içinde elektrik alan sıfırdır.",
-"steps": [
-[
-0,
-6,
-"Yıldırım, iletken bir kafese düşerse yük dış yüzeyde toplanır."
-],
-[
-6,
-13,
-"Yük iletkenin yalnızca dış yüzeyine dağılır; iç kısımda yük bulunmaz."
-],
-[
-13,
-20,
-"İçerideki elektrik alan sıfırdır; bu yüzden araç içindekiler korunur."
-],
-[
-20,
-26.5,
-"Bu düzene Faraday kafesi denir; metal kasalı araç ve uçaklar buna örnektir."
-]
-],
-"q": [
-{
-"q": "Yüklü bir iletkende fazla yük nerede toplanır?",
-"o": [
-"Dış yüzeyde",
-"İç bölgede",
-"Her yerde eşit",
-"Yalnızca merkezde"
-],
-"w": "Yükler birbirini iter ve dış yüzeye yerleşir."
-},
-{
-"q": "Faraday kafesinin içinde elektrik alan nasıldır?",
-"o": [
-"Sıfırdır",
-"Dışarıdakinden büyüktür",
-"Dışarıyla aynıdır",
-"Düzensizdir"
-],
-"w": "İletkenin içinde net elektrik alan yoktur."
-}
-]
-}
+ {
+  "id": "sabit-hiz",
+  "kaz": "10.1.1",
+  "b": "Animasyon: Sabit hızlı hareket",
+  "m": "Sabit hızlı harekette cisim eşit zaman aralıklarında eşit yol alır. Konum–zaman grafiği doğrusaldır ve eğimi hızı verir. Hız–zaman grafiği yatay bir doğrudur; grafiğin altındaki alan alınan yola eşittir.",
+  "k": "Konum–zaman grafiğinin eğimi hızdır; hız–zaman grafiğinin alanı yoldur.",
+  "steps": [
+   [
+    0.0,
+    9.88,
+    "Sabit hızlı harekette cisim eşit zaman aralıklarında eşit yol alır. Burada araç her saniyede yirmi metre gider."
+   ],
+   [
+    9.88,
+    16.32,
+    "Konumlar birbirine eşit aralıklarla dizilir; hız ne artar ne azalır."
+   ],
+   [
+    16.32,
+    26.12,
+    "Konum–zaman grafiği doğrusaldır. Doğrunun eğimi, yani konumdaki değişimin zamandaki değişime oranı hızı verir."
+   ],
+   [
+    26.12,
+    32.88,
+    "İki saniyede kırk metre gidildiğine göre hız yirmi metre bölü saniyedir."
+   ],
+   [
+    32.88,
+    40.2,
+    "Hız–zaman grafiği zaman eksenine paralel yatay bir doğrudur çünkü hız değişmez."
+   ],
+   [
+    40.2,
+    48.64,
+    "Doğru ile zaman ekseni arasında kalan alan alınan yolu verir: yirmi çarpı dört, seksen metre."
+   ],
+   [
+    48.64,
+    55.32,
+    "Daha hızlı cismin konum–zaman doğrusu daha diktir; yani eğimi büyüktür."
+   ],
+   [
+    55.32,
+    61.52,
+    "A cismi aynı sürede B'nin iki katı yol alır; hızı da iki katıdır."
+   ],
+   [
+    61.52,
+    69.32,
+    "Sabit hızda konum–zaman grafiğinin eğimi hızı, hız–zaman grafiğinin alanı yolu verir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Sabit hızlı harekette konum–zaman grafiğinin eğimi neyi verir?",
+    "o": [
+     "Hızı",
+     "İvmeyi",
+     "Kuvveti",
+     "Kütleyi"
+    ],
+    "w": "Eğim, birim zamandaki konum değişimi yani hızdır."
+   },
+   {
+    "q": "Hız–zaman grafiğinde eksenle çizgi arasında kalan alan neyi gösterir?",
+    "o": [
+     "Alınan yolu",
+     "Hızı",
+     "İvmeyi",
+     "Zamanı"
+    ],
+    "w": "Sabit hızda alan = v·t = yol."
+   }
+  ]
+ },
+ {
+  "id": "seri-paralel",
+  "kaz": "10.3.4",
+  "b": "Animasyon: Seri ve paralel devreler",
+  "m": "Seri bağlamada akım tek yoldan geçer, bir eleman çıkarılırsa devre açılır ve hepsi durur. Paralel bağlamada akım kollara ayrılır, her kolun gerilimi aynıdır; bir kol açılsa da diğerleri çalışır. Seri bağlamada eşdeğer direnç artar, paralel bağlamada azalır.",
+  "k": "Seride akım ortak, paralelde gerilim ortaktır.",
+  "steps": [
+   [
+    0.0,
+    6.68,
+    "Seri bağlı devrede akım tek yoldan geçer; her elemandan aynı akım akar."
+   ],
+   [
+    6.68,
+    14.32,
+    "Pilin ürettiği akım önce birinci, sonra ikinci lambadan geçerek devresini tamamlar."
+   ],
+   [
+    14.32,
+    20.32,
+    "Seri devrede bir lamba sökülürse devre açılır ve akım durur."
+   ],
+   [
+    20.32,
+    26.32,
+    "Bu yüzden diğer lamba da söner."
+   ],
+   [
+    26.32,
+    35.0,
+    "Paralel bağlı devrede akım kollara ayrılır; ana koldaki akım, kol akımlarının toplamına eşittir."
+   ],
+   [
+    35.0,
+    43.12,
+    "Her kolun uçları aynı iki noktaya bağlı olduğundan, her koldaki lamba aynı gerilimi alır."
+   ],
+   [
+    43.12,
+    52.04,
+    "Paralelde bir kol açılsa da diğer kol çalışmaya devam eder; evlerdeki prizler bu yüzden paraleldir."
+   ],
+   [
+    52.04,
+    60.88,
+    "Eşdeğer direnç seride artar, paralelde azalır: iki ikişer ohm seride dört, paralelde bir ohm eder."
+   ],
+   [
+    60.88,
+    69.32,
+    "Seride akım ortak, paralelde gerilim ortaktır; eşdeğer direnç seride artar, paralelde azalır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Seri bağlı bir devrede lambalardan biri sökülürse ne olur?",
+    "o": [
+     "Devre açılır, diğer lamba da söner",
+     "Diğer lamba daha parlak yanar",
+     "Hiçbir şey değişmez",
+     "Akım artar"
+    ],
+    "w": "Seride tek yol vardır; yol kesilince akım durur."
+   },
+   {
+    "q": "Paralel bağlı kolların hangi büyüklüğü ortaktır?",
+    "o": [
+     "Gerilim",
+     "Akım",
+     "Direnç",
+     "Güç"
+    ],
+    "w": "Paralel kolların uçları aynı iki noktaya bağlıdır; gerilim aynıdır."
+   }
+  ]
+ },
+ {
+  "id": "dalga-cesitleri",
+  "kaz": "10.4.3",
+  "b": "Animasyon: Enine ve boyuna dalgalar",
+  "m": "Dalga ortamı taşımadan enerji taşır. Enine dalgada titreşim yayılma yönüne diktir (su, ip, ışık). Boyuna dalgada titreşim yayılma yönüne paraleldir ve sıkışma–genleşme bölgeleri oluşur (ses, yay). Her ikisinde de hız, dalga boyunun periyoda bölümüdür.",
+  "k": "Enine: titreşim dik. Boyuna: titreşim paralel.",
+  "steps": [
+   [
+    0.0,
+    10.36,
+    "Dalga, ortamı taşımadan enerjiyi bir yerden başka yere iletir. Enine dalgada parçacıklar yayılma yönüne dik titreşir."
+   ],
+   [
+    10.36,
+    18.48,
+    "İp, su yüzeyi ve ışık enine dalgaya örnektir. Parçacık yerinde yukarı aşağı hareket eder."
+   ],
+   [
+    18.48,
+    27.24,
+    "Boyuna dalgada parçacıklar yayılma yönüne paralel titreşir; sıkışma ve genleşme bölgeleri oluşur."
+   ],
+   [
+    27.24,
+    33.24,
+    "Yay üzerindeki dalga ve ses dalgası boyuna dalgadır."
+   ],
+   [
+    33.24,
+    41.28,
+    "Ses, havadaki taneciklerin sıkışıp genleşmesiyle yayılır; bu yüzden boyuna bir dalgadır."
+   ],
+   [
+    41.28,
+    51.32,
+    "Ses katı, sıvı ve gazlarda yayılır ama boşlukta yayılamaz. Havada hızı yaklaşık üç yüz kırk metre bölü saniyedir."
+   ],
+   [
+    51.32,
+    61.36,
+    "İki dalga türünde de dalga boyu bir tam dalganın uzunluğudur; periyot, bir dalganın geçmesi için gereken süredir."
+   ],
+   [
+    61.36,
+    73.24,
+    "Dalganın hızı dalga boyunun periyoda bölümüne eşittir. Dalga boyu iki metre, periyot yarım saniyeyse hız dört metre bölü saniye bulunur."
+   ],
+   [
+    73.24,
+    81.04,
+    "Dalga enerji taşır; enine ve boyuna dalgalarda hız, dalga boyunun periyoda bölümüdür."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Ses dalgası hangi tür dalgadır?",
+    "o": [
+     "Boyuna dalga",
+     "Enine dalga",
+     "Elektromanyetik dalga",
+     "Yüzey dalgası"
+    ],
+    "w": "Sesin yayılmasında ortamın tanecikleri yayılma yönünde titreşir."
+   },
+   {
+    "q": "Enine dalgada ortamın parçacıkları nasıl titreşir?",
+    "o": [
+     "Yayılma yönüne dik",
+     "Yayılma yönüne paralel",
+     "Hiç titreşmez",
+     "Dairesel olarak sürekli ilerler"
+    ],
+    "w": "Enine dalgada titreşim yönü ile yayılma yönü diktir."
+   }
+  ]
+ },
+ {
+  "id": "limit-hiz",
+  "kaz": "11.1.8",
+  "b": "Animasyon: Limit hız",
+  "m": "Havada düşen cisme ağırlık aşağı, hava direnci yukarı etki eder. Hız arttıkça direnç artar ve net kuvvet azalır. Direnç ağırlığa eşit olunca net kuvvet sıfır olur ve cisim sabit limit hızla düşer. Paraşüt direnci artırır ve limit hızı küçültür.",
+  "k": "Limit hızda net kuvvet sıfırdır, ivme yoktur.",
+  "steps": [
+   [
+    0.0,
+    6.6,
+    "Havada düşen cisme ağırlık aşağı, hava direnci yukarı doğru etki eder."
+   ],
+   [
+    6.6,
+    13.52,
+    "Düşmenin başında hız küçüktür ve direnç çok azdır; cisim hızlanarak düşer."
+   ],
+   [
+    13.52,
+    22.12,
+    "Hız arttıkça hava direnci de artar. Net kuvvet, ağırlıkla direncin farkıdır ve giderek küçülür."
+   ],
+   [
+    22.12,
+    29.6,
+    "Net kuvvet küçüldükçe ivme de küçülür; hız artmaya devam eder ama artış yavaşlar."
+   ],
+   [
+    29.6,
+    36.52,
+    "Hava direnci ağırlığa eşit olduğunda net kuvvet sıfır olur ve ivme kalmaz."
+   ],
+   [
+    36.52,
+    48.4,
+    "Cisim bundan sonra sabit hızla düşer; bu hıza limit hız denir. Açık vücutla düşen bir insan için yaklaşık elli beş metre bölü saniyedir."
+   ],
+   [
+    48.4,
+    55.8,
+    "Paraşüt açılınca yüzey alanı büyür ve hava direnci aniden artar; cisim yavaşlar."
+   ],
+   [
+    55.8,
+    65.76,
+    "Direnç ağırlığa daha küçük bir hızda eşitlendiği için paraşütlü limit hız yaklaşık beş metre bölü saniyeye iner."
+   ],
+   [
+    65.76,
+    73.16,
+    "Limit hızda net kuvvet sıfırdır; paraşüt direnci artırır ve limit hızı küçültür."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Cisim limit hıza ulaştığında net kuvvet nasıl olur?",
+    "o": [
+     "Sıfır",
+     "Ağırlığa eşit",
+     "Dirence eşit",
+     "Sürekli artar"
+    ],
+    "w": "Direnç ağırlığa eşitlenir, kuvvetler dengelenir."
+   },
+   {
+    "q": "Paraşüt açılınca ne olur?",
+    "o": [
+     "Hava direnci artar, limit hız küçülür",
+     "Ağırlık artar",
+     "Limit hız büyür",
+     "Direnç kaybolur"
+    ],
+    "w": "Yüzey alanı büyür, direnç artar ve denge daha düşük hızda sağlanır."
+   }
+  ]
+ },
+ {
+  "id": "duzlem-ayna",
+  "kaz": "11.3.2",
+  "b": "Animasyon: Düzlem ayna",
+  "m": "Düzlem aynada gelme açısı yansıma açısına eşittir. Yansıyan ışınların uzantıları ayna arkasında kesişir; bu yüzden görüntü sanaldır. Görüntü cisimle aynı boydadır ve aynaya cisimle aynı uzaklıktadır.",
+  "k": "Görüntü sanal, aynı boyda ve aynadan aynı uzaklıktadır.",
+  "steps": [
+   [
+    0.0,
+    6.36,
+    "Düzlem aynada görüntü, cismin ayna arkasındaki simetriğinde oluşur."
+   ],
+   [
+    6.36,
+    13.2,
+    "Cisim aynaya ne kadar uzaksa görüntü de ayna arkasında o kadar uzaktadır."
+   ],
+   [
+    13.2,
+    21.48,
+    "Gelen ışın ile yansıyan ışın, normalle eşit açı yapar: gelme açısı yansıma açısına eşittir."
+   ],
+   [
+    21.48,
+    27.84,
+    "Açılar yüzeye değil, yüzeyin dik doğrusu olan normale göre ölçülür."
+   ],
+   [
+    27.84,
+    34.84,
+    "Yansıyan ışınların kendisi ayna arkasında kesişmez; ama uzantıları kesişir."
+   ],
+   [
+    34.84,
+    42.24,
+    "Bu yüzden görüntü sanaldır: ekrana düşürülemez, yalnızca aynaya bakınca görünür."
+   ],
+   [
+    42.24,
+    48.24,
+    "Görüntü cisimle aynı boydadır ve aynadan aynı uzaklıktadır."
+   ],
+   [
+    48.24,
+    56.2,
+    "Ayrıca sağ ve sol yön ters görünür; bu yüzden R harfinin görüntüsü ters çevrilmiş olur."
+   ],
+   [
+    56.2,
+    64.0,
+    "Düzlem aynadaki görüntü sanaldır, cisimle aynı boydadır ve aynadan aynı uzaklıktadır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Düzlem aynada görüntü aynaya göre nerede oluşur?",
+    "o": [
+     "Cisim ile aynı uzaklıkta, ayna arkasında",
+     "Ayna üzerinde",
+     "Cisimden daha uzakta",
+     "Cisimden daha yakında"
+    ],
+    "w": "Görüntü cismin ayna düzlemine göre simetriğindedir."
+   },
+   {
+    "q": "Düzlem aynadaki görüntü nasıl bir görüntüdür?",
+    "o": [
+     "Sanal ve cisimle aynı boyda",
+     "Gerçek ve büyük",
+     "Gerçek ve küçük",
+     "Sanal ve küçük"
+    ],
+    "w": "Işınlar gerçekte kesişmez, uzantıları kesişir."
+   }
+  ]
+ },
+ {
+  "id": "bernoulli",
+  "kaz": "9.3.7",
+  "b": "Animasyon: Bernoulli ilkesi",
+  "m": "Akışkan dar kesitten geçerken hızlanır. Akışkanın hızı arttıkça basıncı azalır. Bu yüzden dar kesitte manometre daha alçak kalır. Uçak kanadında üst yüzeyde hız büyük, basınç küçüktür; alttaki büyük basınç yukarı kaldırma kuvveti oluşturur.",
+  "k": "Hızın büyük olduğu yerde basınç küçüktür.",
+  "steps": [
+   [
+    0.0,
+    8.04,
+    "Akışkan dar kesitten geçerken hızlanır; çünkü kesit alanı ile hızın çarpımı sabit kalır."
+   ],
+   [
+    8.04,
+    14.04,
+    "Boru daralınca aynı miktar akışkan geçebilmek için hız artar."
+   ],
+   [
+    14.04,
+    20.88,
+    "Akışkanın hızı arttıkça basıncı azalır. Bu ilkeye Bernoulli ilkesi denir."
+   ],
+   [
+    20.88,
+    29.56,
+    "Manometre tüplerinde dar kesitteki sıvı seviyesi daha alçaktır; yani orada basınç daha küçüktür."
+   ],
+   [
+    29.56,
+    36.8,
+    "Uçak kanadının üst yüzeyinde hava daha hızlı akar; hız büyük, basınç küçüktür."
+   ],
+   [
+    36.8,
+    44.52,
+    "Alt yüzeydeki büyük basınç kanadı yukarı iter; bu fark kaldırma kuvvetini oluşturur."
+   ],
+   [
+    44.52,
+    51.92,
+    "Hızın büyük olduğu yerde basınç küçük, hızın küçük olduğu yerde basınç büyüktür."
+   ],
+   [
+    51.92,
+    61.8,
+    "Kâğıdın üzerine üflemek, püskürtücüler ve kamyonun yanından geçerken hissedilen çekilme aynı ilkeyle açıklanır."
+   ],
+   [
+    61.8,
+    69.68,
+    "Hız arttıkça akışkanın basıncı azalır; uçak kanadındaki kaldırma kuvveti buna dayanır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Akışkanın hızı arttığında basıncı nasıl değişir?",
+    "o": [
+     "Azalır",
+     "Artar",
+     "Değişmez",
+     "Önce artar sonra azalır"
+    ],
+    "w": "Bernoulli ilkesine göre hız artarsa basınç azalır."
+   },
+   {
+    "q": "Uçak kanadının üst yüzeyinde hız ve basınç nasıldır?",
+    "o": [
+     "Hız büyük, basınç küçük",
+     "Hız küçük, basınç büyük",
+     "İkisi de büyük",
+     "İkisi de küçük"
+    ],
+    "w": "Basınç farkı yukarı doğru kaldırma kuvveti oluşturur."
+   }
+  ]
+ },
+ {
+  "id": "hal-degisimi",
+  "kaz": "9.4.3",
+  "b": "Animasyon: Hâl değişimi ve ısıtma grafiği",
+  "m": "Buz ısıtılınca sıcaklığı artar, 0 °C'de erimeye başlar. Erime sürerken sıcaklık sabit kalır, ısı tanecikler arası bağları koparmaya harcanır. Su 100 °C'de kaynar ve kaynama boyunca sıcaklık yine sabittir.",
+  "k": "Hâl değişimi sırasında sıcaklık sabit kalır.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Buz ısıtılınca sıcaklığı artar; sıfır derecede erimeye başlar."
+   ],
+   [
+    6.0,
+    13.56,
+    "Erime bitince su ısınmaya devam eder, yüz derecede kaynar ve sonunda buhar ısınır."
+   ],
+   [
+    13.56,
+    23.12,
+    "Erime sürerken sıcaklık sabit kalır. Katıdan sıvıya geçerken tanecikler daha serbest hareket etmeye başlar."
+   ],
+   [
+    23.12,
+    30.6,
+    "Verilen ısı sıcaklığı artırmaz; tanecikler arasındaki bağları koparmaya harcanır."
+   ],
+   [
+    30.6,
+    37.04,
+    "Su yüz derecede kaynar ve kaynama boyunca sıcaklık yine sabit kalır."
+   ],
+   [
+    37.04,
+    45.32,
+    "Bir gram suyu kaynatmak için, bir gram buzu eritmekten yaklaşık yedi kat fazla ısı gerekir."
+   ],
+   [
+    45.32,
+    53.28,
+    "Hâl değişiminde sıcaklık sabittir; ısı, tanecikler arası çekimi yenmek için kullanılır."
+   ],
+   [
+    53.28,
+    59.48,
+    "Isıtma grafiğindeki yatay bölgeler bu hâl değişimlerini gösterir."
+   ],
+   [
+    59.48,
+    67.76,
+    "Isıtma grafiğindeki yatay bölgeler hâl değişimini gösterir; bu sırada sıcaklık sabit kalır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Erime sırasında sıcaklık nasıl değişir?",
+    "o": [
+     "Sabit kalır",
+     "Artar",
+     "Azalır",
+     "Önce artar sonra azalır"
+    ],
+    "w": "Verilen ısı bağları koparmak için kullanılır, sıcaklığı artırmaz."
+   },
+   {
+    "q": "Isıtma grafiğindeki yatay bölgeler neyi gösterir?",
+    "o": [
+     "Hâl değişimini",
+     "Isı kaybını",
+     "Kütle artışını",
+     "Soğumayı"
+    ],
+    "w": "Yatay bölgelerde ısı alınır ama sıcaklık değişmez."
+   }
+  ]
+ },
+ {
+  "id": "faraday-kafesi",
+  "kaz": "11.2.3",
+  "b": "Animasyon: Faraday kafesi",
+  "m": "Yüklü bir iletkende fazla yük yalnızca dış yüzeyde toplanır. Kapalı bir iletkenin iç bölgesinde elektrik alan sıfırdır. Bu yüzden metal kasalı bir araca yıldırım düşse içindekiler korunur. Bu düzene Faraday kafesi denir.",
+  "k": "İletkenin içinde elektrik alan sıfırdır.",
+  "steps": [
+   [
+    0.0,
+    7.88,
+    "Yıldırım iletken bir kafese ya da metal kasalı araca düşerse yük dış yüzeyde toplanır."
+   ],
+   [
+    7.88,
+    13.88,
+    "İçeridekiler zarar görmez; çünkü yük içeriye geçmez."
+   ],
+   [
+    13.88,
+    21.44,
+    "Yüklü bir iletkende fazla yük yalnızca dış yüzeyde bulunur; iç kısımda yük yoktur."
+   ],
+   [
+    21.44,
+    30.04,
+    "Aynı cins yükler birbirini ittiği için birbirinden en uzak noktalara, yani dış yüzeye yerleşir."
+   ],
+   [
+    30.04,
+    38.08,
+    "Kapalı bir iletkenin iç bölgesinde elektrik alan sıfırdır; dışarıdaki alan içeri sızmaz."
+   ],
+   [
+    38.08,
+    44.08,
+    "Bu yüzden araç içindekiler korunur."
+   ],
+   [
+    44.08,
+    52.28,
+    "Bu düzene Faraday kafesi denir. Metal kasalı araçlar, asansörler ve uçaklar buna örnektir."
+   ],
+   [
+    52.28,
+    59.76,
+    "Mikrodalga fırının kapısındaki metal ağ da elektromanyetik ışınımı içeride tutar."
+   ],
+   [
+    59.76,
+    68.84,
+    "Yük iletkenin dış yüzeyinde toplanır, içeride elektrik alan sıfırdır; bu düzene Faraday kafesi denir."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Yüklü bir iletkende fazla yük nerede toplanır?",
+    "o": [
+     "Dış yüzeyde",
+     "İç bölgede",
+     "Her yerde eşit",
+     "Yalnızca merkezde"
+    ],
+    "w": "Yükler birbirini iter ve dış yüzeye yerleşir."
+   },
+   {
+    "q": "Faraday kafesinin içinde elektrik alan nasıldır?",
+    "o": [
+     "Sıfırdır",
+     "Dışarıdakinden büyüktür",
+     "Dışarıyla aynıdır",
+     "Düzensizdir"
+    ],
+    "w": "İletkenin içinde net elektrik alan yoktur."
+   }
+  ]
+ }
 ];
+
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;

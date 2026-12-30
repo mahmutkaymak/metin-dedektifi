@@ -1,414 +1,540 @@
 /* Tarih Dedektifi · animasyonlu anlatım. Videolar: video/*.mp4 */
 const VID=[
-{
-"id": "tarim-devrimi",
-"kaz": "9.2.1",
-"b": "Animasyon: Tarım Devrimi",
-"m": "Avcı-toplayıcılar yiyecek aradıkça yer değiştirirdi. Bereketli Hilal'de bitki ekimi ve hayvan evcilleştirme başladı. Tarım yerleşik hayatı, üretim fazlasını, ticareti, iş bölümünü ve ilk şehirleri doğurdu.",
-"k": "Tarım Devrimi: göçebelikten yerleşik hayata geçiş.",
-"steps": [
-[
-0,
-6,
-"Avcı-toplayıcılar yiyecek aradıkça yer değiştirirdi."
-],
-[
-6,
-13,
-"Bereketli Hilal'de bitki ekimi ve hayvan evcilleştirme başladı: Tarım Devrimi."
-],
-[
-13,
-20,
-"Tarım, yerleşik hayatı, fazla ürünü, ticareti ve ilk şehirleri doğurdu."
-],
-[
-20,
-26.5,
-"Tarım bilgisi Anadolu, Mısır ve Avrupa'ya yayıldı; Çatalhöyük bu dönemin büyük köylerindendir."
-]
-],
-"q": [
-{
-"q": "Tarım Devrimi'nin başladığı bölge hangisidir?",
-"o": [
-"Bereketli Hilal",
-"Sibirya",
-"Amazon Havzası",
-"Sahra Çölü"
-],
-"w": "Bitki ekimi ve hayvan evcilleştirme ilk olarak Bereketli Hilal'de görüldü."
-},
-{
-"q": "Tarımın doğrudan sonuçlarından biri hangisidir?",
-"o": [
-"Yerleşik hayata geçiş",
-"Avcılığın artması",
-"Yazının yok olması",
-"Ticaretin sona ermesi"
-],
-"w": "Ekim ve hasat bir yerde kalmayı gerektirdi."
-}
-]
-},
-{
-"id": "kitlesel-gocler",
-"kaz": "9.3.1",
-"b": "Animasyon: Kavimler Göçü",
-"m": "Orta Asya'dan batıya ilerleyen Hunlar 375'te Avrupa'daki kavimleri harekete geçirdi. Germen kavimleri Roma sınırlarını aştı ve topraklarında yeni krallıklar kurdu. Roma 395'te Doğu ve Batı olarak ikiye bölündü; Batı Roma 476'da yıkıldı.",
-"k": "Göç zinciri: Hunlar → Germenler → Roma'nın yıkılışı.",
-"steps": [
-[
-0,
-6,
-"Orta Asya'dan batıya ilerleyen Hunlar, 375'te Avrupa'daki kavimleri harekete geçirdi."
-],
-[
-6,
-13,
-"Germen kavimleri Roma sınırlarını aştı; Roma topraklarında yeni krallıklar kuruldu."
-],
-[
-13,
-20,
-"Roma, 395'te Doğu ve Batı olarak ikiye bölündü."
-],
-[
-20,
-26.5,
-"Batı Roma 476'da yıkıldı; Doğu Roma İstanbul merkezli yüzyıllarca yaşadı."
-]
-],
-"q": [
-{
-"q": "Kavimler Göçü'nü başlatan olay hangisidir?",
-"o": [
-"Hunların batıya ilerlemesi",
-"Roma'nın bölünmesi",
-"Haçlı Seferleri",
-"Malazgirt Savaşı"
-],
-"w": "Hun baskısı Avrupa'daki kavimleri yer değiştirmeye zorladı."
-},
-{
-"q": "Batı Roma İmparatorluğu hangi yıl yıkılmıştır?",
-"o": [
-"476",
-"395",
-"1071",
-"1453"
-],
-"w": "476, Orta Çağ'ın başlangıcı kabul edilir."
-}
-]
-},
-{
-"id": "ticaret-yollari",
-"kaz": "9.3.3",
-"b": "Animasyon: İpek Yolu ve Baharat Yolu",
-"m": "İpek Yolu Çin'den Orta Asya ve Anadolu üzerinden Akdeniz'e uzanıyordu. Baharat Yolu Hindistan'dan Kızıldeniz'e ve Akdeniz limanlarına bağlanıyordu. Ticaretle birlikte mallar, bilgiler ve inançlar da yayıldı.",
-"k": "Ticaret yolları kültür ve bilim alışverişini de taşır.",
-"steps": [
-[
-0,
-6,
-"İpek Yolu, Çin'den Anadolu ve Akdeniz'e uzanan kara ticaret ağıdır."
-],
-[
-6,
-13,
-"Yol boyunca ipek, porselen, baharat ve fikirler taşındı; Semerkant, Bağdat gibi şehirler zenginleşti."
-],
-[
-13,
-20,
-"Baharat Yolu Hindistan'dan Kızıldeniz'e, oradan Akdeniz limanlarına uzanıyordu."
-],
-[
-20,
-26.5,
-"Ticaret yolları, kültür ve bilim alışverişini artırdı; yol üzerindeki devletler güç kazandı."
-]
-],
-"q": [
-{
-"q": "İpek Yolu'nun başlangıç noktası neresidir?",
-"o": [
-"Çin",
-"Mısır",
-"İspanya",
-"Hindistan"
-],
-"w": "Yol Çin'den Orta Asya üzerinden Akdeniz'e uzanır."
-},
-{
-"q": "Ticaret yolları hangi sonucu doğurmuştur?",
-"o": [
-"Kültür ve bilim alışverişi",
-"Şehirlerin yok olması",
-"Yazının kaybolması",
-"Tarımın sona ermesi"
-],
-"w": "Ticaretle birlikte fikirler de dolaşıma girdi."
-}
-]
-},
-{
-"id": "anadolu-turklesme",
-"kaz": "10.1.4",
-"b": "Animasyon: Anadolu'nun Türkleşmesi",
-"m": "1071 Malazgirt Zaferi ile Anadolu'nun kapıları Türklere açıldı. Türkmen boyları yerleşti, Anadolu Selçuklu Devleti kuruldu; ilk başkent İznik, sonra Konya oldu. 1176 Miryokefalon sonrası Anadolu'daki Türk varlığı pekişti.",
-"k": "Malazgirt → yerleşme → Anadolu Selçuklu Devleti.",
-"steps": [
-[
-0,
-7,
-"1071 Malazgirt Zaferi ile Anadolu'nun kapıları Türklere açıldı."
-],
-[
-7,
-14,
-"Türkmen boyları Anadolu'ya yerleşti; Anadolu Selçuklu Devleti kuruldu, ilk başkent İznik oldu."
-],
-[
-14,
-21,
-"Haçlı seferleri sonrası merkez Konya'ya taşındı; 1176 Miryokefalon ile Anadolu'daki Türk varlığı pekişti."
-],
-[
-21,
-28.5,
-"Fetihle birlikte yerleşme, şehirleşme ve İslamiyet'in yayılması Anadolu'yu Türkleştirdi."
-]
-],
-"q": [
-{
-"q": "Anadolu'nun kapılarını Türklere açan savaş hangisidir?",
-"o": [
-"Malazgirt (1071)",
-"Kosova (1389)",
-"Mohaç (1526)",
-"Preveze (1538)"
-],
-"w": "Malazgirt, Anadolu'ya Türk yerleşiminin başlangıcıdır."
-},
-{
-"q": "Anadolu Selçuklu Devleti'nin ilk başkenti neresidir?",
-"o": [
-"İznik",
-"Konya",
-"Bursa",
-"Edirne"
-],
-"w": "Haçlı seferleri sonrası merkez Konya'ya taşındı."
-}
-]
-},
-{
-"id": "osmanli-kurulus",
-"kaz": "10.2.2",
-"b": "Animasyon: Osmanlı'nın kuruluşu ve yükselişi",
-"m": "Osmanlı Beyliği 1299'da Söğüt çevresinde kuruldu. Bursa 1326'da alındı. Gelibolu (1354) ve Edirne (1362) ile Rumeli'ye geçildi. Kosova (1389) ve Niğbolu (1396) Balkanlar'daki üstünlüğü pekiştirdi. 1402 Ankara Savaşı sarsıntı yarattı, 1453'te İstanbul fethedildi.",
-"k": "Söğüt → Bursa → Edirne → İstanbul.",
-"steps": [
-[
-0,
-7,
-"Osmanlı Beyliği 1299'da Söğüt çevresinde kuruldu; Bursa 1326'da alındı."
-],
-[
-7,
-15,
-"Rumeli'ye geçildi: Gelibolu (1354) ve Edirne (1362) fethedildi, Edirne başkent oldu."
-],
-[
-15,
-23,
-"Kosova (1389) ve Niğbolu (1396) Balkanlar'daki üstünlüğü pekiştirdi; Ankara (1402) büyük sarsıntıydı."
-],
-[
-23,
-30.5,
-"II. Mehmet 1453'te İstanbul'u fethetti; Osmanlı bir cihan devleti olma yoluna girdi."
-]
-],
-"q": [
-{
-"q": "Osmanlı'nın Rumeli'deki ilk kalıcı yerleşimi hangi kentle ilgilidir?",
-"o": [
-"Gelibolu",
-"Kahire",
-"Viyana",
-"Belgrad"
-],
-"w": "1354'te Gelibolu'nun alınması Rumeli'ye geçişi sağladı."
-},
-{
-"q": "İstanbul hangi yıl fethedilmiştir?",
-"o": [
-"1453",
-"1299",
-"1389",
-"1517"
-],
-"w": "II. Mehmet 1453'te İstanbul'u fethetti."
-}
-]
-},
-{
-"id": "cihan-devleti",
-"kaz": "10.3.1",
-"b": "Animasyon: Osmanlı Cihan Devleti",
-"m": "XVI. yüzyılda Osmanlı üç kıtaya yayılmıştı. Yavuz Sultan Selim 1517'de Mısır'ı aldı. Kanuni döneminde Mohaç (1526) ile Macaristan alındı, 1529'da Viyana kuşatıldı. Osmanlı Akdeniz, Karadeniz ve Kızıldeniz'de söz sahibiydi.",
-"k": "Üç kıta, üç deniz: Osmanlı'nın zirvesi.",
-"steps": [
-[
-0,
-6,
-"XVI. yüzyılda Osmanlı, üç kıtaya yayılan bir cihan devletiydi."
-],
-[
-6,
-13,
-"Yavuz Sultan Selim 1517'de Mısır'ı alarak Hilâfet ve kutsal şehirleri Osmanlı'ya kattı."
-],
-[
-13,
-20,
-"Kanuni döneminde Mohaç (1526) ile Macaristan alındı, 1529'da Viyana kuşatıldı."
-],
-[
-20,
-26.5,
-"Akdeniz, Karadeniz ve Kızıldeniz'de güçlü donanma ve ticaret yolları üzerinde söz sahibi olundu."
-]
-],
-"q": [
-{
-"q": "Mısır hangi padişah döneminde Osmanlı topraklarına katılmıştır?",
-"o": [
-"Yavuz Sultan Selim",
-"I. Murad",
-"II. Mehmet",
-"III. Ahmed"
-],
-"w": "1517'de Mısır'ın alınmasıyla Hilâfet Osmanlı'ya geçti."
-},
-{
-"q": "Mohaç Savaşı sonucunda hangi bölge Osmanlı'ya katıldı?",
-"o": [
-"Macaristan",
-"Mısır",
-"Kırım",
-"Hindistan"
-],
-"w": "1526 Mohaç, Macaristan'ın büyük bölümünün alınmasını sağladı."
-}
-]
-},
-{
-"id": "cografi-kesifler",
-"kaz": "10.3.3",
-"b": "Animasyon: Coğrafi keşifler",
-"m": "Doğu ticaret yolları pahalı ve zordu; Avrupalılar yeni deniz yolları aradı. Kolomb 1492'de Atlas Okyanusu'nu geçerek Amerika'ya ulaştı. Vasco da Gama 1498'de Ümit Burnu'nu dolaşarak Hindistan'a deniz yolunu açtı. Yeni yollar sömürgeciliğin ve dünya ticaretinin yönünü değiştirdi.",
-"k": "Keşifler ticaretin merkezini Akdeniz'den Atlantik'e kaydırdı.",
-"steps": [
-[
-0,
-7,
-"Doğu'ya giden eski ticaret yolları pahalıydı; Avrupalılar yeni deniz yolları aradı."
-],
-[
-7,
-14,
-"Kolomb 1492'de Atlas Okyanusu'nu geçerek Amerika kıtasına ulaştı."
-],
-[
-14,
-22,
-"Vasco da Gama 1498'de Ümit Burnu'nu dolaşarak Hindistan'a deniz yolunu açtı."
-],
-[
-22,
-28.5,
-"Yeni yollar ve sömürgeler Avrupa'yı zenginleştirdi, dünya ticaretinin merkezini değiştirdi."
-]
-],
-"q": [
-{
-"q": "Vasco da Gama hangi yolla Hindistan'a ulaşmıştır?",
-"o": [
-"Ümit Burnu'nu dolaşarak",
-"Süveyş Kanalı'ndan",
-"Panama'dan",
-"İpek Yolu'ndan"
-],
-"w": "1498'de Afrika'yı dolaşan deniz yolu açıldı."
-},
-{
-"q": "Kolomb 1492'de hangi kıtaya ulaşmıştır?",
-"o": [
-"Amerika",
-"Avustralya",
-"Antarktika",
-"Asya"
-],
-"w": "Kolomb, Hindistan'a ulaşmak için batıya yelken açmıştı."
-}
-]
-},
-{
-"id": "geri-cekilme",
-"kaz": "11.1.1",
-"b": "Animasyon: Geri çekilme dönemi (1683–1774)",
-"m": "1683'te II. Viyana Kuşatması başarısız oldu. 1699 Karlofça Antlaşması ile Macaristan ve Transilvanya'nın büyük bölümü Avusturya'ya bırakıldı. 1774 Küçük Kaynarca ile Kırım'ın bağımsızlığı kabul edildi. Kayıplar devleti ıslahat arayışına yöneltti.",
-"k": "Viyana (1683) → Karlofça (1699) → Küçük Kaynarca (1774).",
-"steps": [
-[
-0,
-7,
-"1683'te II. Viyana Kuşatması başarısız oldu; Osmanlı büyük bir geri çekilme dönemine girdi."
-],
-[
-7,
-14,
-"1699 Karlofça Antlaşması ile Macaristan ve Transilvanya'nın büyük bölümü Avusturya'ya bırakıldı."
-],
-[
-14,
-22,
-"1774 Küçük Kaynarca ile Kırım'ın bağımsızlığı kabul edildi; Rusya Karadeniz'e yerleşti."
-],
-[
-22,
-28.5,
-"Savaş kayıpları, devleti diplomasi ve yenilik (ıslahat) arayışına yöneltti."
-]
-],
-"q": [
-{
-"q": "Osmanlı'nın ilk büyük toprak kaybı hangi antlaşmayla yaşanmıştır?",
-"o": [
-"Karlofça",
-"Mondros",
-"Sevr",
-"Lozan"
-],
-"w": "1699'da Macaristan ve Transilvanya kaybedildi."
-},
-{
-"q": "Küçük Kaynarca Antlaşması'nda Kırım ile ilgili ne kararlaştırıldı?",
-"o": [
-"Bağımsızlığı kabul edildi",
-"Osmanlı'ya katıldı",
-"Rusya'ya bağlandı",
-"Fransa'ya verildi"
-],
-"w": "Bu karar Karadeniz'de Rus nüfuzunu artırdı."
-}
-]
-}
+ {
+  "id": "tarim-devrimi",
+  "kaz": "9.2.1",
+  "b": "Animasyon: Tarım Devrimi",
+  "m": "Avcı-toplayıcılar yiyecek aradıkça yer değiştirirdi. Bereketli Hilal'de bitki ekimi ve hayvan evcilleştirme başladı. Tarım yerleşik hayatı, üretim fazlasını, ticareti, iş bölümünü ve ilk şehirleri doğurdu.",
+  "k": "Tarım Devrimi: göçebelikten yerleşik hayata geçiş.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Avcı-toplayıcılar yiyecek aradıkça yer değiştirirdi."
+   ],
+   [
+    6.0,
+    12.0,
+    "Avlanır, toplayıcılık yapar, kalıcı yerleşim kurmazlardı."
+   ],
+   [
+    12.0,
+    18.04,
+    "Bitki ekimi ve hayvan evcilleştirme Bereketli Hilal'de başladı."
+   ],
+   [
+    18.04,
+    24.04,
+    "Buna Tarım Devrimi denir."
+   ],
+   [
+    24.04,
+    30.64,
+    "Tarım yerleşik hayatı, fazla ürünü, ticareti ve ilk şehirleri doğurdu."
+   ],
+   [
+    30.64,
+    36.64,
+    "Tarım bilgisi Anadolu, Mısır ve Avrupa'ya yayıldı."
+   ],
+   [
+    36.64,
+    42.64,
+    "Çatalhöyük bu dönemin büyük köylerindendir."
+   ],
+   [
+    42.64,
+    48.64,
+    "Tarım Devrimi: göçebelikten yerleşik hayata geçiş."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Tarım Devrimi'nin başladığı bölge hangisidir?",
+    "o": [
+     "Bereketli Hilal",
+     "Sibirya",
+     "Amazon Havzası",
+     "Sahra Çölü"
+    ],
+    "w": "Bitki ekimi ve hayvan evcilleştirme ilk olarak Bereketli Hilal'de görüldü."
+   },
+   {
+    "q": "Tarımın doğrudan sonuçlarından biri hangisidir?",
+    "o": [
+     "Yerleşik hayata geçiş",
+     "Avcılığın artması",
+     "Yazının yok olması",
+     "Ticaretin sona ermesi"
+    ],
+    "w": "Ekim ve hasat bir yerde kalmayı gerektirdi."
+   }
+  ]
+ },
+ {
+  "id": "kitlesel-gocler",
+  "kaz": "9.3.1",
+  "b": "Animasyon: Kavimler Göçü",
+  "m": "Orta Asya'dan batıya ilerleyen Hunlar 375'te Avrupa'daki kavimleri harekete geçirdi. Germen kavimleri Roma sınırlarını aştı ve topraklarında yeni krallıklar kurdu. Roma 395'te Doğu ve Batı olarak ikiye bölündü; Batı Roma 476'da yıkıldı.",
+  "k": "Göç zinciri: Hunlar → Germenler → Roma'nın yıkılışı.",
+  "steps": [
+   [
+    0.0,
+    7.72,
+    "Orta Asya'dan batıya ilerleyen Hunlar 375'te Avrupa'daki kavimleri harekete geçirdi."
+   ],
+   [
+    7.72,
+    13.72,
+    "Germen kavimleri Roma sınırlarını aştı."
+   ],
+   [
+    13.72,
+    19.72,
+    "Roma topraklarında yeni krallıklar kuruldu."
+   ],
+   [
+    19.72,
+    25.72,
+    "Roma 395'te Doğu ve Batı olarak ikiye bölündü."
+   ],
+   [
+    25.72,
+    31.72,
+    "Batı Roma 476'da yıkıldı."
+   ],
+   [
+    31.72,
+    37.72,
+    "Doğu Roma İstanbul merkezli yüzyıllarca yaşadı."
+   ],
+   [
+    37.72,
+    43.72,
+    "Göç zinciri: Hunlar → Germenler → Roma'nın yıkılışı."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Kavimler Göçü'nü başlatan olay hangisidir?",
+    "o": [
+     "Hunların batıya ilerlemesi",
+     "Roma'nın bölünmesi",
+     "Haçlı Seferleri",
+     "Malazgirt Savaşı"
+    ],
+    "w": "Hun baskısı Avrupa'daki kavimleri yer değiştirmeye zorladı."
+   },
+   {
+    "q": "Batı Roma İmparatorluğu hangi yıl yıkılmıştır?",
+    "o": [
+     "476",
+     "395",
+     "1071",
+     "1453"
+    ],
+    "w": "476, Orta Çağ'ın başlangıcı kabul edilir."
+   }
+  ]
+ },
+ {
+  "id": "ticaret-yollari",
+  "kaz": "9.3.3",
+  "b": "Animasyon: İpek Yolu ve Baharat Yolu",
+  "m": "İpek Yolu Çin'den Orta Asya ve Anadolu üzerinden Akdeniz'e uzanıyordu. Baharat Yolu Hindistan'dan Kızıldeniz'e ve Akdeniz limanlarına bağlanıyordu. Ticaretle birlikte mallar, bilgiler ve inançlar da yayıldı.",
+  "k": "Ticaret yolları kültür ve bilim alışverişini de taşır.",
+  "steps": [
+   [
+    0.0,
+    6.36,
+    "İpek Yolu, Çin'den Anadolu ve Akdeniz'e uzanan kara ticaret ağıdır."
+   ],
+   [
+    6.36,
+    12.36,
+    "Yol boyunca ipek, porselen, baharat ve fikirler taşındı."
+   ],
+   [
+    12.36,
+    18.36,
+    "Semerkant ve Bağdat gibi şehirler zenginleşti."
+   ],
+   [
+    18.36,
+    25.68,
+    "Baharat Yolu Hindistan'dan Kızıldeniz'e, oradan Akdeniz limanlarına uzanıyordu."
+   ],
+   [
+    25.68,
+    31.68,
+    "Ticaret yolları kültür ve bilim alışverişini artırdı."
+   ],
+   [
+    31.68,
+    37.68,
+    "Yol üzerindeki devletler güç kazandı."
+   ],
+   [
+    37.68,
+    43.68,
+    "Ticaret yolları kültür ve bilim alışverişini de taşır."
+   ]
+  ],
+  "q": [
+   {
+    "q": "İpek Yolu'nun başlangıç noktası neresidir?",
+    "o": [
+     "Çin",
+     "Mısır",
+     "İspanya",
+     "Hindistan"
+    ],
+    "w": "Yol Çin'den Orta Asya üzerinden Akdeniz'e uzanır."
+   },
+   {
+    "q": "Ticaret yolları hangi sonucu doğurmuştur?",
+    "o": [
+     "Kültür ve bilim alışverişi",
+     "Şehirlerin yok olması",
+     "Yazının kaybolması",
+     "Tarımın sona ermesi"
+    ],
+    "w": "Ticaretle birlikte fikirler de dolaşıma girdi."
+   }
+  ]
+ },
+ {
+  "id": "anadolu-turklesme",
+  "kaz": "10.1.4",
+  "b": "Animasyon: Anadolu'nun Türkleşmesi",
+  "m": "1071 Malazgirt Zaferi ile Anadolu'nun kapıları Türklere açıldı. Türkmen boyları yerleşti, Anadolu Selçuklu Devleti kuruldu; ilk başkent İznik, sonra Konya oldu. 1176 Miryokefalon sonrası Anadolu'daki Türk varlığı pekişti.",
+  "k": "Malazgirt → yerleşme → Anadolu Selçuklu Devleti.",
+  "steps": [
+   [
+    0.0,
+    6.04,
+    "1071 Malazgirt Zaferi ile Anadolu'nun kapıları Türklere açıldı."
+   ],
+   [
+    6.04,
+    12.04,
+    "Türkmen boyları Anadolu'ya yerleşti."
+   ],
+   [
+    12.04,
+    18.04,
+    "Anadolu Selçuklu Devleti kuruldu; ilk başkent İznik oldu."
+   ],
+   [
+    18.04,
+    24.04,
+    "Haçlı seferleri sonrası merkez Konya'ya taşındı."
+   ],
+   [
+    24.04,
+    30.04,
+    "1176 Miryokefalon ile Anadolu'daki Türk varlığı pekişti."
+   ],
+   [
+    30.04,
+    38.08,
+    "Fetihle birlikte yerleşme, şehirleşme ve İslamiyet'in yayılması Anadolu'yu Türkleştirdi."
+   ],
+   [
+    38.08,
+    44.08,
+    "Malazgirt → yerleşme → Anadolu Selçuklu Devleti."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Anadolu'nun kapılarını Türklere açan savaş hangisidir?",
+    "o": [
+     "Malazgirt (1071)",
+     "Kosova (1389)",
+     "Mohaç (1526)",
+     "Preveze (1538)"
+    ],
+    "w": "Malazgirt, Anadolu'ya Türk yerleşiminin başlangıcıdır."
+   },
+   {
+    "q": "Anadolu Selçuklu Devleti'nin ilk başkenti neresidir?",
+    "o": [
+     "İznik",
+     "Konya",
+     "Bursa",
+     "Edirne"
+    ],
+    "w": "Haçlı seferleri sonrası merkez Konya'ya taşındı."
+   }
+  ]
+ },
+ {
+  "id": "osmanli-kurulus",
+  "kaz": "10.2.2",
+  "b": "Animasyon: Osmanlı'nın kuruluşu ve yükselişi",
+  "m": "Osmanlı Beyliği 1299'da Söğüt çevresinde kuruldu. Bursa 1326'da alındı. Gelibolu (1354) ve Edirne (1362) ile Rumeli'ye geçildi. Kosova (1389) ve Niğbolu (1396) Balkanlar'daki üstünlüğü pekiştirdi. 1402 Ankara Savaşı sarsıntı yarattı, 1453'te İstanbul fethedildi.",
+  "k": "Söğüt → Bursa → Edirne → İstanbul.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Osmanlı Beyliği 1299'da Söğüt çevresinde kuruldu."
+   ],
+   [
+    6.0,
+    12.0,
+    "Bursa 1326'da alındı."
+   ],
+   [
+    12.0,
+    18.0,
+    "Gelibolu 1354, Edirne 1362: Rumeli'ye geçildi."
+   ],
+   [
+    18.0,
+    24.0,
+    "Edirne başkent oldu."
+   ],
+   [
+    24.0,
+    30.12,
+    "Kosova 1389 ve Niğbolu 1396 Balkanlar'daki üstünlüğü pekiştirdi."
+   ],
+   [
+    30.12,
+    36.12,
+    "1402 Ankara Savaşı büyük sarsıntıydı."
+   ],
+   [
+    36.12,
+    42.12,
+    "II. Mehmet 1453'te İstanbul'u fethetti."
+   ],
+   [
+    42.12,
+    48.12,
+    "Osmanlı cihan devleti olma yoluna girdi."
+   ],
+   [
+    48.12,
+    54.12,
+    "Söğüt → Bursa → Edirne → İstanbul."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Osmanlı'nın Rumeli'deki ilk kalıcı yerleşimi hangi kentle ilgilidir?",
+    "o": [
+     "Gelibolu",
+     "Kahire",
+     "Viyana",
+     "Belgrad"
+    ],
+    "w": "1354'te Gelibolu'nun alınması Rumeli'ye geçişi sağladı."
+   },
+   {
+    "q": "İstanbul hangi yıl fethedilmiştir?",
+    "o": [
+     "1453",
+     "1299",
+     "1389",
+     "1517"
+    ],
+    "w": "II. Mehmet 1453'te İstanbul'u fethetti."
+   }
+  ]
+ },
+ {
+  "id": "cihan-devleti",
+  "kaz": "10.3.1",
+  "b": "Animasyon: Osmanlı Cihan Devleti",
+  "m": "XVI. yüzyılda Osmanlı üç kıtaya yayılmıştı. Yavuz Sultan Selim 1517'de Mısır'ı aldı. Kanuni döneminde Mohaç (1526) ile Macaristan alındı, 1529'da Viyana kuşatıldı. Osmanlı Akdeniz, Karadeniz ve Kızıldeniz'de söz sahibiydi.",
+  "k": "Üç kıta, üç deniz: Osmanlı'nın zirvesi.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "XVI. yüzyılda Osmanlı, üç kıtaya yayılan bir cihan devletiydi."
+   ],
+   [
+    6.0,
+    13.96,
+    "Yavuz Sultan Selim 1517'de Mısır'ı alarak Hilâfet ve kutsal şehirleri Osmanlı'ya kattı."
+   ],
+   [
+    13.96,
+    21.2,
+    "Kanuni döneminde Mohaç (1526) ile Macaristan alındı, 1529'da Viyana kuşatıldı."
+   ],
+   [
+    21.2,
+    29.88,
+    "Akdeniz, Karadeniz ve Kızıldeniz'de güçlü donanma ve ticaret yolları üzerinde söz sahibi olundu."
+   ],
+   [
+    29.88,
+    35.88,
+    "Üç kıta, üç deniz: Osmanlı'nın zirvesi."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Mısır hangi padişah döneminde Osmanlı topraklarına katılmıştır?",
+    "o": [
+     "Yavuz Sultan Selim",
+     "I. Murad",
+     "II. Mehmet",
+     "III. Ahmed"
+    ],
+    "w": "1517'de Mısır'ın alınmasıyla Hilâfet Osmanlı'ya geçti."
+   },
+   {
+    "q": "Mohaç Savaşı sonucunda hangi bölge Osmanlı'ya katıldı?",
+    "o": [
+     "Macaristan",
+     "Mısır",
+     "Kırım",
+     "Hindistan"
+    ],
+    "w": "1526 Mohaç, Macaristan'ın büyük bölümünün alınmasını sağladı."
+   }
+  ]
+ },
+ {
+  "id": "cografi-kesifler",
+  "kaz": "10.3.3",
+  "b": "Animasyon: Coğrafi keşifler",
+  "m": "Doğu ticaret yolları pahalı ve zordu; Avrupalılar yeni deniz yolları aradı. Kolomb 1492'de Atlas Okyanusu'nu geçerek Amerika'ya ulaştı. Vasco da Gama 1498'de Ümit Burnu'nu dolaşarak Hindistan'a deniz yolunu açtı. Yeni yollar sömürgeciliğin ve dünya ticaretinin yönünü değiştirdi.",
+  "k": "Keşifler ticaretin merkezini Akdeniz'den Atlantik'e kaydırdı.",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "Doğu'ya giden eski ticaret yolları pahalıydı."
+   ],
+   [
+    6.0,
+    12.0,
+    "Avrupalılar yeni deniz yolları aradı."
+   ],
+   [
+    12.0,
+    18.2,
+    "Kolomb 1492'de Atlas Okyanusu'nu geçerek Amerika kıtasına ulaştı."
+   ],
+   [
+    18.2,
+    25.28,
+    "Vasco da Gama 1498'de Ümit Burnu'nu dolaşarak Hindistan'a deniz yolunu açtı."
+   ],
+   [
+    25.28,
+    31.28,
+    "Yeni yollar ve sömürgeler Avrupa'yı zenginleştirdi."
+   ],
+   [
+    31.28,
+    37.28,
+    "Dünya ticaretinin merkezi Akdeniz'den Atlantik'e kaydı."
+   ],
+   [
+    37.28,
+    43.28,
+    "Keşifler ticaretin merkezini Akdeniz'den Atlantik'e kaydırdı."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Vasco da Gama hangi yolla Hindistan'a ulaşmıştır?",
+    "o": [
+     "Ümit Burnu'nu dolaşarak",
+     "Süveyş Kanalı'ndan",
+     "Panama'dan",
+     "İpek Yolu'ndan"
+    ],
+    "w": "1498'de Afrika'yı dolaşan deniz yolu açıldı."
+   },
+   {
+    "q": "Kolomb 1492'de hangi kıtaya ulaşmıştır?",
+    "o": [
+     "Amerika",
+     "Avustralya",
+     "Antarktika",
+     "Asya"
+    ],
+    "w": "Kolomb, Hindistan'a ulaşmak için batıya yelken açmıştı."
+   }
+  ]
+ },
+ {
+  "id": "geri-cekilme",
+  "kaz": "11.1.1",
+  "b": "Animasyon: Geri çekilme dönemi (1683–1774)",
+  "m": "1683'te II. Viyana Kuşatması başarısız oldu. 1699 Karlofça Antlaşması ile Macaristan ve Transilvanya'nın büyük bölümü Avusturya'ya bırakıldı. 1774 Küçük Kaynarca ile Kırım'ın bağımsızlığı kabul edildi. Kayıplar devleti ıslahat arayışına yöneltti.",
+  "k": "Viyana (1683) → Karlofça (1699) → Küçük Kaynarca (1774).",
+  "steps": [
+   [
+    0.0,
+    6.0,
+    "1683'te II. Viyana Kuşatması başarısız oldu."
+   ],
+   [
+    6.0,
+    12.0,
+    "Osmanlı büyük bir geri çekilme dönemine girdi."
+   ],
+   [
+    12.0,
+    20.68,
+    "1699 Karlofça Antlaşması ile Macaristan ve Transilvanya'nın büyük bölümü Avusturya'ya bırakıldı."
+   ],
+   [
+    20.68,
+    26.68,
+    "1774 Küçük Kaynarca ile Kırım'ın bağımsızlığı kabul edildi."
+   ],
+   [
+    26.68,
+    32.68,
+    "Rusya Karadeniz'e yerleşti."
+   ],
+   [
+    32.68,
+    38.88,
+    "Savaş kayıpları, devleti diplomasi ve yenilik arayışına yöneltti."
+   ],
+   [
+    38.88,
+    44.88,
+    "Viyana (1683) → Karlofça (1699) → Küçük Kaynarca (1774)."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Osmanlı'nın ilk büyük toprak kaybı hangi antlaşmayla yaşanmıştır?",
+    "o": [
+     "Karlofça",
+     "Mondros",
+     "Sevr",
+     "Lozan"
+    ],
+    "w": "1699'da Macaristan ve Transilvanya kaybedildi."
+   },
+   {
+    "q": "Küçük Kaynarca Antlaşması'nda Kırım ile ilgili ne kararlaştırıldı?",
+    "o": [
+     "Bağımsızlığı kabul edildi",
+     "Osmanlı'ya katıldı",
+     "Rusya'ya bağlandı",
+     "Fransa'ya verildi"
+    ],
+    "w": "Bu karar Karadeniz'de Rus nüfuzunu artırdı."
+   }
+  ]
+ }
 ];
+
 (function(){
 "use strict";
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
