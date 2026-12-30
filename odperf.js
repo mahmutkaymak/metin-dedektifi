@@ -187,6 +187,16 @@ const ODP=(function(){
    RAPOR.indir(RAPOR.xlsxGenel([{ad:"Ödev puanları",t:N,w:[28,8,14,8,12].concat(KRIT.map(()=>16)),pk:3}]),"Odev_Puanlari_"+tr(o.ad).slice(0,40)+"_"+gunA()+".xlsx")};
   toTop()}
 
+ const KISA={tam:"Tam.",zam:"Zam.",dog:"Doğ.",oku:"Okuma",hata:"Hata",sure:"Süre",duz:"Düz.",cesit:"Çeş.",oz:"Öz"};
+ function pdfBloklar(V,E,not){
+  const th="background:#7A2B4A;color:#fff;font-weight:700;text-align:left;padding:4px 3px;border:1px solid #7A2B4A;font-size:10px;font-family:Arial,sans-serif",td="border:1px solid #bbb;padding:3px;font-size:10px;font-family:Arial,sans-serif;color:#222";
+  const hd=["Öğrenci","Şube","Durum","Puan","Düzey"].concat(KRIT.map(k=>(KISA[k[0]]||k[1])+" ("+k[2]+")"));
+  const w=[24,6,11,6,8].concat(KRIT.map(()=>5));const tw=w.reduce((a,c)=>a+c,0);
+  const tabloR=rows=>`<table style="border-collapse:collapse;width:100%;table-layout:fixed"><colgroup>${w.map(x=>`<col style="width:${(x/tw*100).toFixed(1)}%">`).join("")}</colgroup><thead><tr>${hd.map(h=>`<th style="${th}">${E(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>"<tr>"+r.map((c,j)=>`<td style="${td}${j===3&&c!==""?";background:"+renk(+c)+";font-weight:700":""};word-wrap:break-word">${E(c)}</td>`).join("")+"</tr>").join("")}</tbody></table>`;
+  const parca=[];for(let i=0;i<V.satir.length;i+=26)parca.push(V.satir.slice(i,i+26));
+  const lej=KRIT.map(k=>(KISA[k[0]]||k[1])+" = "+k[1]).join(" · ");
+  return `<div style="font-family:Arial,sans-serif;color:#222"><div><div style="font-size:20px;font-weight:700;color:#7A2B4A;margin:0 0 4px">Metin Dedektifi — Ödev Raporu</div><div style="font-size:12px;margin-bottom:4px"><b>${E(V.o.ad)}</b>${V.o.son?" · Son: "+E(odTarih(V.o.son)):""} · ${E(gunA())}</div>${V.ozet.map(t=>`<div style="font-size:11px;margin:2px 0">${E(t)}</div>`).join("")}<div style="height:6px"></div></div>${parca.map(P=>`<div>${tabloR(P)}<div style="height:6px"></div></div>`).join("")}<div style="font-size:9px;color:#666;margin-top:4px">${E(lej)}</div><div style="font-size:9px;color:#666;margin-top:3px">${E(not)}</div></div>`}
+
  /* --- Tek ödev raporu: Word / PDF / Excel --- */
  function odevVeri(oid){const o=(_pm.odevler||[]).find(z=>z.id===oid);if(!o||!K)return null;
   const R=filtre(K.rows,K.sube).filter(x=>x.grup===o.grup);
@@ -212,10 +222,7 @@ const ODP=(function(){
    #raporov .tw{overflow-x:auto}#raporov .bar{height:auto;overflow:visible;border-radius:0;position:fixed;top:0;left:0;right:0;background:#fff;padding:10px 14px;display:flex;gap:8px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.2)}#raporov .bar button{padding:10px 14px;font-size:15px;border-radius:10px;border:2px solid #7A2B4A;background:#7A2B4A;color:#fff}#raporov .bar button.g{background:#fff;color:#7A2B4A}
    @media print{html,body{background:#fff!important}@page{size:A4 landscape;margin:10mm}body>*:not(#raporov){display:none!important}#raporov{position:static;overflow:visible;padding:0!important}#raporov .bar{display:none}#raporov .tw{overflow:visible}#raporov .rt{font-size:10px}#raporov tr{page-break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
    <div class="bar"><button id="orpr">🖨️ Yazdır</button><button id="orpd">📥 PDF kaydet</button><button class="g" id="orpk">Kapat</button></div>
-   <div id="orpc" style="background:#fff;padding:6px"><h1>Metin Dedektifi — Ödev Raporu</h1><div class="alt"><b>${E(V.o.ad)}</b>${V.o.son?" · Son: "+E(odTarih(V.o.son)):""} · ${E(gunA())}</div>
-   ${V.ozet.map(t=>`<div class="alt" style="margin:2px 0">${E(t)}</div>`).join("")}
-   <div class="tw"><table class="rt"><thead><tr>${V.hd.map(h=>"<th>"+E(h)+"</th>").join("")}</tr></thead><tbody>${V.satir.map(r=>"<tr>"+r.map((c,j)=>"<td"+(j===3?' style="background:'+renk(+c)+';color:#14201a;font-weight:700"':"")+">"+E(c)+"</td>").join("")+"</tr>").join("")}</tbody></table></div>
-   <div style="font-size:11px;color:#666;margin-top:8px">${E(not)}</div></div>`;
+   <div id="orpc" style="background:#fff">${pdfBloklar(V,E,not)}</div>`;
   document.body.appendChild(ov);ov.scrollTop=0;document.getElementById("orpk").onclick=()=>ov.remove();document.getElementById("orpr").onclick=()=>window.mdYazdir();document.getElementById("orpd").onclick=()=>window.mdPdf(document.getElementById("orpc"),"Odev_Raporu_"+V.dosya+".pdf")}
  function odevRaporMenu(oid){const V=odevVeri(oid);if(!V){toast("Rapor için önce paneli aç.");return}
   let m=document.getElementById("ormenu");if(m)m.remove();m=document.createElement("div");m.id="ormenu";m.style.cssText="position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px";
