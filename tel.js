@@ -329,15 +329,15 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){if(!_pas&&_pm.rol==="a
  const obSec=()=>[...app.querySelectorAll(".obk:checked")];
  const obSil=async L=>{for(const c of L){try{await TEL.oku("islem=odevsil&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(c.value)+_asq())}catch(e){}}};
  if($("#obt"))$("#obt").onclick=()=>{const k=app.querySelectorAll(".obk"),h=[...k].every(c=>c.checked);k.forEach(c=>c.checked=!h)};
- if($("#obd"))$("#obd").onclick=async()=>{const L=obSec();if(!L.length){$("#obf").textContent="Önce silinecek ödevleri işaretle.";return}if(!confirm(L.length+" ödev silinsin mi?"))return;$("#obf").textContent="Siliniyor…";await obSil(L);paneleDon(kod)};
+ if($("#obd"))$("#obd").onclick=async()=>{const L=obSec();if(!L.length){$("#obf").textContent="Önce silinecek ödevleri işaretle.";return}if(!confirm("DİKKAT: "+L.length+" ödev silinirse öğrencilerin bu ödevlere ait puan ve sonuçları da sıfırlanır. Yine de silinsin mi?"))return;$("#obf").textContent="Siliniyor…";await obSil(L);paneleDon(kod)};
  if($("#obp"))$("#obp").onclick=async()=>{const L=obSec();if(L.length<2){$("#obf").textContent="Birleştirmek için en az 2 ödev işaretle.";return}
-  if(!confirm(L.length+" ödev, her sınıf için tek paket olarak birleştirilsin ve eskileri silinsin mi?"))return;$("#obf").textContent="Birleştiriliyor…";
+  if(!confirm(L.length+" ödev, her sınıf için tek paket olarak birleştirilsin ve eskileri silinsin mi?\n\nDİKKAT: Eski ödevlerin puanları sıfırlanır; öğrenciler uygulamayı açtıkça yeni pakete göre yeniden hesaplanır."))return;$("#obf").textContent="Birleştiriliyor…";
   const G={};L.forEach(c=>{(G[c.dataset.g]=G[c.dataset.g]||[]).push(c)});let hata=0;
   for(const g in G){const h=[...new Set(G[g].flatMap(c=>odParca(c.dataset.h)).filter(Boolean))],son=G[g].map(c=>c.dataset.s).filter(Boolean).sort().pop()||"";
    try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&grup="+encodeURIComponent(g)+"&hedef="+encodeURIComponent("p|"+h.join("~"))+"&ad="+encodeURIComponent("Ödev paketi: "+h.length+" bölüm")+"&son="+encodeURIComponent(son)+_asq());
     if(v&&v.ok)await obSil(G[g]);else hata++}catch(e){hata++}}
   if(hata){$("#obf").textContent="Bazı sınıflarda paket oluşturulamadı; o sınıfların eski ödevleri silinmedi."}else paneleDon(kod)};
- app.querySelectorAll("[data-os]").forEach(b=>b.onclick=async()=>{if(!confirm("Bu ödev silinsin mi? Öğrencilerin ekranından da kalkar."))return;
+ app.querySelectorAll("[data-os]").forEach(b=>b.onclick=async()=>{if(!confirm("DİKKAT: Bu ödev silinirse öğrencilerin bu ödeve ait puan ve sonuçları da sıfırlanır (aynı ödevi yeniden versen bile hemen geri gelmez). Yine de silinsin mi?"))return;
   try{const v=await TEL.oku("islem=odevsil&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&id="+encodeURIComponent(b.dataset.os)+_asq());if(v&&v.ok)paneleDon(kod);else b.textContent="!"}catch(e){b.textContent="!"}});
  app.querySelectorAll("[data-sy]").forEach(b=>b.onclick=async()=>{const u=b.dataset.sy;if(!u||!confirm(u+" için yeni şifre üretilsin mi? Eski şifre geçersiz olur."))return;
   try{const v=await TEL.oku("islem=sifreyenile&kod="+encodeURIComponent(kod)+"&kullanici="+encodeURIComponent(u));if(v&&v.ok)hesapSonuc(v,kod,"🔑 Yeni şifre");else b.textContent="Olmadı"}catch(e){b.textContent="Bağlantı yok"}});
