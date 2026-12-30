@@ -334,7 +334,7 @@ function ogretmenPanel(rows,kod,sube="",sirala="sure7Dk"){if(!_pas&&_pm.rol==="a
   if(!confirm(L.length+" ödev, her sınıf için tek paket olarak birleştirilsin ve eskileri silinsin mi?\n\nDİKKAT: Eski ödevlerin puanları sıfırlanır; öğrenciler uygulamayı açtıkça yeni pakete göre yeniden hesaplanır."))return;$("#obf").textContent="Birleştiriliyor…";
   const G={};L.forEach(c=>{(G[c.dataset.g]=G[c.dataset.g]||[]).push(c)});let hata=0;
   for(const g in G){const h=[...new Set(G[g].flatMap(c=>odParca(c.dataset.h)).filter(Boolean))],son=G[g].map(c=>c.dataset.s).filter(Boolean).sort().pop()||"";
-   try{const K=[];let c=[],n=2;for(const x of h){if(c.length&&(c.length>=25||n+x.length+1>1100)){K.push(c);c=[];n=2}c.push(x);n+=x.length+1}if(c.length)K.push(c);let tamam=true;
+   try{const K=[];let c=[],n=2;for(const x of h){if(c.length&&(c.length>=20||n+x.length+1>650)){K.push(c);c=[];n=2}c.push(x);n+=x.length+1}if(c.length)K.push(c);let tamam=true;
     for(let ci=0;ci<K.length;ci++){const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&grup="+encodeURIComponent(g)+"&hedef="+encodeURIComponent("p|"+K[ci].join("~"))+"&ad="+encodeURIComponent("Ödev paketi"+(K.length>1?" "+(ci+1)+"/"+K.length:"")+": "+K[ci].length+" bölüm")+"&son="+encodeURIComponent(son)+_asq());if(!(v&&v.ok))tamam=false}
     if(tamam)await obSil(G[g]);else hata++}catch(e){hata++}}
   if(hata){$("#obf").textContent="Bazı sınıflarda paket oluşturulamadı; o sınıfların eski ödevleri silinmedi."}else paneleDon(kod)};

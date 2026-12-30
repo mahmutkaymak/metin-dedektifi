@@ -125,7 +125,7 @@ function odevForm(kod){
   return{hedef,ad}};
   const kodlar=[...app.querySelectorAll(".osc:checked")].map(x=>x.value);if(!kodlar.length){f.innerHTML=`<div class="fb bad">En az bir sınıf seç.</div>`;return}
   f.textContent="Kaydediliyor…";const sonuc=[];
-  const odKes=a=>{const R=[];let c=[],n=2;for(const x of a){if(c.length&&(c.length>=25||n+x.length+1>1100)){R.push(c);c=[];n=2}c.push(x);n+=x.length+1}if(c.length)R.push(c);return R};
+  const odKes=a=>{const R=[];let c=[],n=2;for(const x of a){if(c.length&&(c.length>=20||n+x.length+1>650)){R.push(c);c=[];n=2}c.push(x);n+=x.length+1}if(c.length)R.push(c);return R};
   const isler=ids.length>1?(()=>{const L=ids.map((id,i)=>({id,h:mk(id).hedef})),K=odKes(L.map(x=>x.h));let k=0;return K.map((C,ci)=>{const ii=L.slice(k,k+C.length).map(x=>x.id);k+=C.length;const tp=ii.reduce((q,id)=>q+odDk(t,id,+$("#og").value,""),0);return{hedef:"p|"+C.join("~"),ad:"Ödev paketi"+(K.length>1?" "+(ci+1)+"/"+K.length:"")+": "+ii.length+" konu · "+adlar[t]+" (≈ "+tp+" dk)"}})})():[mk(ids[0])];
   for(const g of kodlar)for(const {hedef,ad} of isler){try{const v=await TEL.oku("islem=odevver&u="+encodeURIComponent(_pu)+"&kod="+encodeURIComponent(kod)+"&grup="+encodeURIComponent(g)+"&hedef="+encodeURIComponent(hedef)+"&ad="+encodeURIComponent(ad)+"&son="+encodeURIComponent($("#os").value)+_asq());
     sonuc.push({g,ok:!!(v&&v.ok),hata:(v&&v.hata)||"Verilemedi"})}catch(e){sonuc.push({g,ok:false,hata:"Bağlantı kurulamadı"})}}
