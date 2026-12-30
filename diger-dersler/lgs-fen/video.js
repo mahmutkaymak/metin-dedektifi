@@ -458,6 +458,52 @@ const VID=[
 "w": "DNA kalıtsal bilgiyi saklar."
 }
 ]
+},
+{
+"id": "yagis-turleri",
+"kaz": "F1b",
+"b": "Animasyon: Yağış türleri",
+"m": "Isınan hava yükselip soğuyunca konvektif (yükselim) yağışı olur. Nemli hava dağa çarpıp yükselince yamaç yağışı, sıcak ve soğuk hava kütleleri karşılaşınca cephe yağışı oluşur. Hava olayları kısa süreli, iklim ise uzun yıllara ait ortalama hava durumudur.",
+"k": "Yağış, nemli havanın yükselip soğumasıyla oluşur.",
+"steps": [
+[
+0,
+9.0,
+"Konvektif (yükselim) yağışı: ısınan hava yükselir, soğur, bulut ve sağanak oluşur."
+],
+[
+9.0,
+18.0,
+"Yamaç (orografik) yağışı: nemli hava dağa çarpıp yükselir; rüzgâr üstü yamaç yağış alır."
+],
+[
+18.0,
+27.5,
+"Cephe yağışı: sıcak ve soğuk hava kütleleri karşılaşınca sıcak hava yükselir, yağış olur."
+]
+],
+"q": [
+{
+"q": "Isınan havanın yükselip soğumasıyla oluşan yağış hangisidir?",
+"o": [
+"Konvektif (yükselim) yağışı",
+"Yamaç yağışı",
+"Cephe yağışı",
+"Kar yağışı"
+],
+"w": "Isınan hava yükselir, soğur ve sağanak yağış oluşturur."
+},
+{
+"q": "Uzun yıllara ait hava olaylarının ortalaması neyi ifade eder?",
+"o": [
+"İklimi",
+"Hava durumunu",
+"Mevsimi",
+"Rüzgârı"
+],
+"w": "İklim, uzun yıllar boyunca gözlenen hava olaylarının ortalamasıdır."
+}
+]
 }
 ];
 (function(){
