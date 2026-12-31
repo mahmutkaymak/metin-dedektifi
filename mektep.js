@@ -56,6 +56,7 @@ css+=P(".bar i","background:repeating-linear-gradient(135deg,var(--gc) 0 7px,var
 css+=P(".tag","border-radius:4px;border:1.5px solid currentColor;background:transparent;transform:rotate(-1deg);font-weight:700");
 /* kapılar, sınıf düğmeleri */
 css+=P(".door,.y-door,body.g9 .door,body.g10 .door,body.g11 .door,body.g9 .y-door,body.g10 .y-door,body.g11 .y-door","background-color:#fffbf1;background-image:"+GURULTU+";border:2px solid var(--cerceve);border-radius:4px 18px 4px 18px;box-shadow:4px 5px 0 rgba(120,95,40,.2)");
+css+=".y-door,.y-door b,.y-door span{color:#3a2a14!important}.y-door span{opacity:.85!important}\n";
 css+=P(".sinifb.rk","background:var(--ink-h,#2e2a3d);background-image:"+SEMSE+";background-repeat:no-repeat;background-position:right -20px center;border-radius:4px 18px 4px 18px;box-shadow:inset 0 0 0 3px var(--k),4px 5px 0 rgba(60,40,10,.28)");
 css+=P(".sinifb.rk::after","display:none");
 css+=P(".gorev-cta,.sd-t","border-radius:4px 18px 4px 18px;box-shadow:4px 5px 0 rgba(60,40,10,.25)");
