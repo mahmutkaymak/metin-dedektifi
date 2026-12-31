@@ -73,7 +73,7 @@ function kart(id){
    const wrong=m.kural.par[+mk],right=m.kural.err[mk][0][0];
    app.innerHTML=head(2)+`<div class="card"><b>Canlı örnek: ${m.baslik}</b><div class="muted">Bu paragraftaki bir cümle ${k.baslik.split(":").pop().trim()} bilgisine aykırı. Doğrusunu yaz.</div></div><div class="card">${m.kural.par.map((s,j)=>`<span class="sent ${j===+mk?"hasta":""}"><sup>${j+1}</sup>${eh(s)}</span>`).join(" ")}</div><div class="card"><b>Hasta cümle (${+mk+1}): </b>“${eh(wrong)}”<div class="defter"><textarea id="ta" rows="2" placeholder="Doğrusunu yaz..."></textarea></div></div><div id="fb"></div><div class="row"><button class="btn" id="kon">Kontrol et</button></div>`;
    $("#geri").onclick=maarif;
-   $("#kon").onclick=()=>{const n_=s=>tr(s).replace(/\s+/g," ").trim();const ok=n_($("#ta").value)===n_(right);max+=10;if(ok){pt+=10;S.streak++}else S.streak=0;hud();S.done["w3|"+k.id+"|"+m.id]=1;save();
+   $("#kon").onclick=()=>{const n_=s=>tr(s.normalize("NFC")).replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g,"").replace(/[\u2018\u2019\u02bc`´]/g,"'").replace(/\s+/g," ").replace(/\s*([.,;:!?])/g,"$1").trim();const ok=n_($("#ta").value)===n_(right);max+=10;if(ok){pt+=10;S.streak++}else S.streak=0;hud();S.done["w3|"+k.id+"|"+m.id]=1;save();
     $("#fb").innerHTML=`<div class="fb ${ok?"good":"bad"}">${ok?"✔ Doğru! +10 puan":"Doğrusu:"}<br><b>${eh(right)}</b><br>${eh(m.kural.err[mk][1])}</div>`+köprü;$("#kon").disabled=true;bind()};
   }else{
    const d=shuf(m.ded)[0],sel=new Set();
