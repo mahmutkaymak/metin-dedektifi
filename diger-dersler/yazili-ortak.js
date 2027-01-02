@@ -38,6 +38,9 @@ const CSS=`<style id="bzcss">
 const css=()=>{if(!document.getElementById("bzcss"))document.head.insertAdjacentHTML("beforeend",CSS)};
 const Y=()=>(S.yaz=S.yaz||{}),K=id=>(Y()[id]=Y()[id]||{a:{},k:{},pt:null});
 const V=id=>window.YZ.find(x=>x.id===id),L="abcdefgh";
+/* ÖDEV: öğrenci yazılıyı bitirince ana uygulamanın ödev listesi için "yapıldı" kaydı tutulur */
+const ODC=(location.pathname.match(/diger-dersler\/([^\/]+)\//)||[])[1]||"";
+function isaret(id){try{const o=JSON.parse(localStorage.getItem("md_dd")||"{}")||{};o[ODC+"|"+id]=Date.now();localStorage.setItem("md_dd",JSON.stringify(o))}catch(e){}}
 const no=(i,j)=>(i+1)+"."+(j+1);
 const KODF=()=>`Sorular; ${CF().kod} öğrenme çıktılarına, MEB “Yazılıya Hazırlanıyorum” örneğinin biçimine göre Claude tarafından yazıldı.`;
 const esc=s=>String(s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -64,7 +67,7 @@ function soruHTML(s,q,i,cevapAlani){return`<section class="bzq" style="--c:${s.r
 function cevap(id){css();const s=V(id),r=K(id);yukari();
  E.innerHTML=`<button class="btn sol" id="geri">← Çıkış</button><h1 class="bsl">${s.baslik}</h1>${s.q.map((q,i)=>soruHTML(s,q,i,true)).join("")}<button class="btn ana" id="bit" style="background:${s.renk};border-color:${s.renk};color:#fff">Bitir → Cevap anahtarı ve puanlama</button>`;
  let tm=null;E.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{r.a[t.dataset.n]=t.value;clearTimeout(tm);tm=setTimeout(kaydet,500)});
- $("#geri").onclick=()=>{kaydet();liste()};$("#bit").onclick=()=>{kaydet();anahtar(id)}}
+ $("#geri").onclick=()=>{kaydet();liste()};$("#bit").onclick=()=>{kaydet();isaret(id);anahtar(id)}}
 
 function anahtar(id){css();const s=V(id),r=K(id);yukari();
  E.innerHTML=`<button class="btn sol" id="geri">← Paket</button><h1 class="bsl">Cevap anahtarı</h1><div class="bztop" id="top">Puanın: 0 / 100</div><div class="soluk">Her ölçütü <b>cevabında gerçekten varsa</b> işaretle. Kısmi puan, ölçütlerden bir kısmını sağlamandır; hiçbiri yoksa o bölüm 0 puandır.</div>
@@ -94,6 +97,12 @@ window.ana=function(){_ana();css();
  const b=[...E.querySelectorAll(".sinifk")].pop();if(!b)return;
  const sets=(window.YZSET||[]).slice();if(window.YZ&&window.YZCFG)sets.unshift({cfg:window.YZCFG,list:window.YZ});
  let at=b;sets.forEach((st,k)=>{at.insertAdjacentHTML("afterend",`<button class="bzc" id="bzgit${k?k:""}" style="--c:#2E7A52"><div class="soluk mono">YAZILIYA HAZIRLIK</div><h3>📝 ${st.cfg.sinif}. Sınıf · 1. Dönem 2. Yazılı Paketi</h3><span class="soluk">${st.cfg.sinif}. sınıf · ${st.list.length} senaryo · MEB biçiminde açık uçlu sorular · PDF olarak da alınabilir</span></button>`);at=$("#bzgit"+(k?k:""));at.onclick=()=>{window.YZ=st.list;window.YZCFG=st.cfg;liste()}})};
+
+/* ödev bağlantısı: index.html#odev=<senaryo> ya da #odev=*<sınıf> */
+const mh=(location.hash||"").match(/^#odev=(.+)$/);
+if(mh){const v=decodeURIComponent(mh[1]),sets0=(window.YZSET||[]).slice();if(window.YZ&&window.YZCFG)sets0.unshift({cfg:window.YZCFG,list:window.YZ});
+ setTimeout(()=>{try{if(v[0]==="*"){const st=sets0.find(x=>x.cfg.sinif===+v.slice(1));if(st){window.YZ=st.list;window.YZCFG=st.cfg;liste()}}
+  else{const st=sets0.find(x=>x.list.some(y=>y.id===v));if(st){window.YZ=st.list;window.YZCFG=st.cfg;css();bas(true);giris(v)}}}catch(e){}},400)}
 }
 window.YZINIT=init;
 })();

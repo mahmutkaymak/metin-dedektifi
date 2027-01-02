@@ -11,7 +11,7 @@ const ODP=(function(){
   kisa:"yorum",dava:"yorum",mimar:"yorum",anlatici:"yorum",curut:"yorum",elestiri:"yorum"};
  const TURAD={okuma:"Okuma",dil:"Dil",yorum:"Yorum",kart:"Kavram kartı",senaryo:"Senaryo",yazma:"Yazma"};
  const SURE={okuma:150,dil:120,yorum:240,kart:150,senaryo:240,yazma:900}; /* etkinlik başına makul süre (sn) */
- const tur=k=>{const p=String(k).split("|");return p[0]==="z"?"yazma":p[0]==="w"?"yazma":p[0]==="c"?"kart":p[0]==="s"?"senaryo":(TURK[p[2]]||"okuma")};
+ const tur=k=>{const p=String(k).split("|");return p[0]==="d"?"yazma":p[0]==="z"?"yazma":p[0]==="w"?"yazma":p[0]==="c"?"kart":p[0]==="s"?"senaryo":(TURK[p[2]]||"okuma")};
  function anahtar(h){if(String(h).startsWith("p|"))return odParca(h).flatMap(anahtar);const p=String(h).split("|");
   if(p[0]==="m"&&p.length===2){const m=METINLER.find(x=>x.id===p[1]);return m?oyl(m).map(o=>dkey(m,o.k)):[]}
   if(p[0]==="s"&&/^y\d+$/.test(p[1]))return SENARYOLAR.filter(x=>x.sinif===+p[1].slice(1)).map(x=>"s|"+x.id);
